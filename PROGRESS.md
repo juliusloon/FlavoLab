@@ -1,3 +1,7 @@
+## 2026-12-02 · TASK-130 Vue 工作区闭合与旧副本退役
+
+完成现行 Git 基线、公开及研究回归、研究包和冷归档本地化。四个旧目录已移除，8768 已退役，现行站点复测可用。见 [REPORT-130](docs/reports/REPORT-130-vue-workspace-consolidation.md)。
+
 ## 2026-11-21 · TASK-129 两个主探究与课程总评
 
 完成两组主探究提交、百分制显示、课程总评和独立浏览器教师评阅。见 [REPORT-129](docs/reports/REPORT-129-course-portfolio.md)。

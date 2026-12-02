@@ -3,7 +3,7 @@
 ## 合同元数据
 
 - 任务ID：TASK-130
-- 状态：In Progress
+- 状态：Completed
 - 基线分支：codex/vue-integration，当时无分支提交
 - 授权来源：human_direct，2026-12-02 用户要求修复 Python 检查、复制研究包、核对冷归档、更新现行路径和 Git，并在验收后退役旧副本。
 - 人工负责人：项目所有者。执行者：Cano。

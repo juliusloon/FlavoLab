@@ -1,5 +1,11 @@
 # FlavoGlycoLab 当前状态
 
+## 2026-12-02 · TASK-130 Vue 工作区闭合
+
+服务器现行 FlavoGlycoLab 源码由 `/home/ljx/FlavoGlycoLab-Vue` 的本地 Git `main` 管理。干净检出可重建门户与三维。public 为日常默认，research 在本工作区已可显式启用。受限研究包与 21 份历史归档的唯一活跃位置及操作分别见[协作说明](docs/operations/collaboration.md)和[归档索引](docs/operations/historical-archives.md)。
+
+原版、`-integrated`、`-final`、`-archive` 四个旧目录已按所有者指令直接移除，8768 已退役。现行 Vue 由 8766、8769 和 80 提供。线上逆合成和实时导师继续使用独立服务。三类科学、教学和发布状态按原登记保留。见 [REPORT-130](docs/reports/REPORT-130-vue-workspace-consolidation.md)。
+
 ## 2026-11-21 · TASK-129 两个主探究与课程总评
 
 8766 实验记录显示单轮百分制基础分与课程 65 分基础项。完成两组主探究后，教师凭链接及评阅码一次评定 35 分并公布总评。见 [REPORT-129](docs/reports/REPORT-129-course-portfolio.md)。
