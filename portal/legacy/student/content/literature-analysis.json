@@ -1,0 +1,3762 @@
+{
+  "schema": "flavoglycolab.literature-analysis.v1",
+  "review_status": "agent_checked_candidate",
+  "visual_denominator": {
+    "main_pdf_leaf_panels_and_tables": 38,
+    "si_leaf_panels_and_tables": 24,
+    "total_leaf_entries": 62,
+    "SI_assets": 7,
+    "SI_FigS1_named_PCR_panels": 16,
+    "parent_group_entries_excluded": 1
+  },
+  "notes": "每张主图按字母分面展开；无字母分面的整图一项；每张表一项。Niu SI七项资产中的Fig.S2含A–C三个分面，因此SI形成9个查看条目，总计47。方法和正文关键数值另列25项。SI页码为DOCX保存时逻辑页，图/表号为主定位。",
+  "evidence": [
+    {
+      "evidence_id": "PEI2019-F01A",
+      "source_id": "Pei2019",
+      "source_sha256": "0820ef04fbf00fd72fa2f9e81c396e0fe8c4afddaa1151947bf500f92db5e67f",
+      "kind": "figure",
+      "figure": "Fig. 1",
+      "panel": "a",
+      "pdf_page": 2,
+      "locator": "PDF p.2／期刊454，Fig.1a",
+      "usage": "extended",
+      "condition_group_ids": [
+        "R1-SUS-SCREEN"
+      ],
+      "data_nature": "figure_approximate_reading",
+      "dq_refs": [
+        "DQ-R1-F01"
+      ],
+      "analysis_task": "比较三种蔗糖合酶在槲皮素存在时的相对活性，说明为何进入后续组合；不把柱高当精确酶活。",
+      "supports": "GmSUS用于后续组合的文献选择依据。",
+      "cannot_support": "精确活性、显著性或任意底物浓度下的预测。",
+      "view": {
+        "kind": "pdf_page",
+        "pdf_page": 2,
+        "url": "./api/paper/Pei2019#page=2"
+      },
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R1-F01"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap"
+    },
+    {
+      "evidence_id": "PEI2019-F01B",
+      "source_id": "Pei2019",
+      "source_sha256": "0820ef04fbf00fd72fa2f9e81c396e0fe8c4afddaa1151947bf500f92db5e67f",
+      "kind": "figure",
+      "figure": "Fig. 1",
+      "panel": "b",
+      "pdf_page": 2,
+      "locator": "PDF p.2／期刊454，Fig.1b",
+      "usage": "core",
+      "condition_group_ids": [
+        "R1-ENZYME-COMBINATION"
+      ],
+      "data_nature": "figure_approximate_reading",
+      "dq_refs": [
+        "DQ-R1-F01"
+      ],
+      "analysis_task": "核对UGT与不同SUS组合的产物信号及单酶对照文字，解释协同证据和缺失的定量链。",
+      "supports": "双酶组合与产物生成的关联。",
+      "cannot_support": "精确产量、纯度或任意双酶体系更优。",
+      "view": {
+        "kind": "pdf_page",
+        "pdf_page": 2,
+        "url": "./api/paper/Pei2019#page=2"
+      },
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R1-F01"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap"
+    },
+    {
+      "evidence_id": "PEI2019-F01C",
+      "source_id": "Pei2019",
+      "source_sha256": "0820ef04fbf00fd72fa2f9e81c396e0fe8c4afddaa1151947bf500f92db5e67f",
+      "kind": "figure",
+      "figure": "Fig. 1",
+      "panel": "c",
+      "pdf_page": 2,
+      "locator": "PDF p.2／期刊454，Fig.1c",
+      "usage": "extended",
+      "condition_group_ids": [
+        "R1-SUBSTRATE-TOLERANCE"
+      ],
+      "data_nature": "figure_approximate_reading",
+      "dq_refs": [
+        "DQ-R1-F01"
+      ],
+      "analysis_task": "比较槲皮素浓度档位与GmSUS相对活性，提出补料理由并标明读图精度。",
+      "supports": "避免一次性高底物浓度的设计动机。",
+      "cannot_support": "抑制模型、精确活性表或统计显著性。",
+      "view": {
+        "kind": "pdf_page",
+        "pdf_page": 2,
+        "url": "./api/paper/Pei2019#page=2"
+      },
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R1-F01"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap"
+    },
+    {
+      "evidence_id": "PEI2019-F02A",
+      "source_id": "Pei2019",
+      "source_sha256": "0820ef04fbf00fd72fa2f9e81c396e0fe8c4afddaa1151947bf500f92db5e67f",
+      "kind": "figure",
+      "figure": "Fig. 2",
+      "panel": "a",
+      "pdf_page": 3,
+      "locator": "PDF p.3／期刊455，Fig.2a",
+      "usage": "core",
+      "condition_group_ids": [
+        "R1-OPT-TEMP"
+      ],
+      "data_nature": "author_text_and_figure",
+      "dq_refs": [
+        "DQ-R1-F02"
+      ],
+      "analysis_task": "区分图中最高温度与标准反应温度，解释选择条件时还需考虑什么。",
+      "supports": "温度单因素趋势及作者选择理由。",
+      "cannot_support": "插值、连续最适预测或多因素拼接。",
+      "view": {
+        "kind": "pdf_page",
+        "pdf_page": 3,
+        "url": "./api/paper/Pei2019#page=3"
+      },
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R1-F02"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap"
+    },
+    {
+      "evidence_id": "PEI2019-F02B",
+      "source_id": "Pei2019",
+      "source_sha256": "0820ef04fbf00fd72fa2f9e81c396e0fe8c4afddaa1151947bf500f92db5e67f",
+      "kind": "figure",
+      "figure": "Fig. 2",
+      "panel": "b",
+      "pdf_page": 3,
+      "locator": "PDF p.3／期刊455，Fig.2b",
+      "usage": "core",
+      "condition_group_ids": [
+        "R1-OPT-PH"
+      ],
+      "data_nature": "figure_approximate_reading",
+      "dq_refs": [
+        "DQ-R1-F02"
+      ],
+      "analysis_task": "分别核对两种缓冲液的pH系列，说明缓冲液身份为何不能与pH分开记录。",
+      "supports": "两类缓冲液各自的pH响应。",
+      "cannot_support": "合并曲线或未测点精确数值。",
+      "view": {
+        "kind": "pdf_page",
+        "pdf_page": 3,
+        "url": "./api/paper/Pei2019#page=3"
+      },
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R1-F02"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap"
+    },
+    {
+      "evidence_id": "PEI2019-F02C",
+      "source_id": "Pei2019",
+      "source_sha256": "0820ef04fbf00fd72fa2f9e81c396e0fe8c4afddaa1151947bf500f92db5e67f",
+      "kind": "figure",
+      "figure": "Fig. 2",
+      "panel": "c",
+      "pdf_page": 3,
+      "locator": "PDF p.3／期刊455，Fig.2c",
+      "usage": "core",
+      "condition_group_ids": [
+        "R1-OPT-DMSO"
+      ],
+      "data_nature": "author_text_and_figure",
+      "dq_refs": [
+        "DQ-R1-F02"
+      ],
+      "analysis_task": "识别DMSO单因素变化及过高比例的不利趋势，不把正文同句条件拼成多因素实验。",
+      "supports": "标准体系的溶剂背景与限定趋势。",
+      "cannot_support": "未标档位的精确梯度或多因素最优配方。",
+      "view": {
+        "kind": "pdf_page",
+        "pdf_page": 3,
+        "url": "./api/paper/Pei2019#page=3"
+      },
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R1-F02"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap"
+    },
+    {
+      "evidence_id": "PEI2019-F02D",
+      "source_id": "Pei2019",
+      "source_sha256": "0820ef04fbf00fd72fa2f9e81c396e0fe8c4afddaa1151947bf500f92db5e67f",
+      "kind": "figure",
+      "figure": "Fig. 2",
+      "panel": "d",
+      "pdf_page": 3,
+      "locator": "PDF p.3／期刊455，Fig.2d",
+      "usage": "core",
+      "condition_group_ids": [
+        "R1-OPT-SUBSTRATE"
+      ],
+      "data_nature": "author_text_and_figure",
+      "dq_refs": [
+        "DQ-R1-F02"
+      ],
+      "analysis_task": "分析底物浓度与产物浓度的非线性关系，区分单因素峰值和标准组投料。",
+      "supports": "底物抑制及补料设计依据。",
+      "cannot_support": "标准组产量的插值或分离收率。",
+      "view": {
+        "kind": "pdf_page",
+        "pdf_page": 3,
+        "url": "./api/paper/Pei2019#page=3"
+      },
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R1-F02"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap"
+    },
+    {
+      "evidence_id": "PEI2019-F03",
+      "source_id": "Pei2019",
+      "source_sha256": "0820ef04fbf00fd72fa2f9e81c396e0fe8c4afddaa1151947bf500f92db5e67f",
+      "kind": "figure",
+      "figure": "Fig. 3",
+      "panel": null,
+      "pdf_page": 4,
+      "locator": "PDF p.4／期刊456，Fig.3",
+      "usage": "core",
+      "condition_group_ids": [
+        "R1-FED"
+      ],
+      "data_nature": "figure_approximate_reading",
+      "dq_refs": [
+        "DQ-R1-08"
+      ],
+      "analysis_task": "分别标注补底物、补酶和两条浓度曲线，核对取样时点并说明为何不能做精确摩尔衡算。",
+      "supports": "补料时序与产物积累的对应。",
+      "cannot_support": "逐点精确值、终体积或精确转化率。",
+      "view": {
+        "kind": "pdf_page",
+        "pdf_page": 4,
+        "url": "./api/paper/Pei2019#page=4"
+      },
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R1-08"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap"
+    },
+    {
+      "evidence_id": "PEI2019-T01",
+      "source_id": "Pei2019",
+      "source_sha256": "0820ef04fbf00fd72fa2f9e81c396e0fe8c4afddaa1151947bf500f92db5e67f",
+      "kind": "table",
+      "figure": "Table 1",
+      "panel": null,
+      "pdf_page": 2,
+      "locator": "PDF p.2／期刊454，Table 1三行及N.d.脚注",
+      "usage": "core",
+      "condition_group_ids": [
+        "R1-TABLE1-DIRECT",
+        "R1-TABLE1-SUS-UDPG",
+        "R1-TABLE1-SUS-UDP"
+      ],
+      "data_nature": "author_reported_table_values",
+      "dq_refs": [
+        "DQ-R1-02",
+        "DQ-R1-03",
+        "DQ-R1-04"
+      ],
+      "analysis_task": "在相同供体条件下计算百分点差，区分初速、时空收率、N.d.与转化率，并提出组别匹配问题。",
+      "supports": "供体和GmSUS组合的描述性比较。",
+      "cannot_support": "显著性、完整配方、任意时长或分离收率。",
+      "view": {
+        "kind": "pdf_page",
+        "pdf_page": 2,
+        "url": "./api/paper/Pei2019#page=2"
+      },
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R1-02",
+        "DQ-R1-03",
+        "DQ-R1-04"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap"
+    },
+    {
+      "evidence_id": "PEI2019-T02",
+      "source_id": "Pei2019",
+      "source_sha256": "0820ef04fbf00fd72fa2f9e81c396e0fe8c4afddaa1151947bf500f92db5e67f",
+      "kind": "table",
+      "figure": "Table 2",
+      "panel": null,
+      "pdf_page": 2,
+      "locator": "PDF p.2／期刊454，Table 2及p.455正文",
+      "usage": "core",
+      "condition_group_ids": [
+        "R1-ENZYME-GRADIENT"
+      ],
+      "data_nature": "author_reported_table_values",
+      "dq_refs": [
+        "DQ-R1-T02"
+      ],
+      "analysis_task": "分别沿固定UGT和固定GmSUS系列计算相邻浓度增量，识别共享组和酶活单位。",
+      "supports": "两个离散酶量系列与产物浓度的关系。",
+      "cannot_support": "连续预测、显著性、质量比或十个独立组合。",
+      "view": {
+        "kind": "pdf_page",
+        "pdf_page": 2,
+        "url": "./api/paper/Pei2019#page=2"
+      },
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R1-T02"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap"
+    },
+    {
+      "evidence_id": "PEI2019-TEXT-IDENT",
+      "source_id": "Pei2019",
+      "source_sha256": "0820ef04fbf00fd72fa2f9e81c396e0fe8c4afddaa1151947bf500f92db5e67f",
+      "kind": "text",
+      "pdf_page": 2,
+      "locator": "PDF p.2／454，产物鉴定段",
+      "usage": "core",
+      "condition_group_ids": [
+        "R1-IDENT"
+      ],
+      "data_nature": "author_text_value",
+      "dq_refs": [
+        "DQ-R1-09"
+      ],
+      "analysis_task": "解释两个[M−H]−离子及质量差能提供什么线索，并写出位点和纯度证据边界。",
+      "supports": "糖基化相关质谱线索与既有酶选择性背景。",
+      "cannot_support": "独立证明3-O位点、β构型、所有异构体排除或纯度。",
+      "view": {
+        "kind": "pdf_page",
+        "pdf_page": 2,
+        "url": "./api/paper/Pei2019#page=2"
+      },
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R1-09"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap"
+    },
+    {
+      "evidence_id": "PEI2019-METH-STD",
+      "source_id": "Pei2019",
+      "source_sha256": "0820ef04fbf00fd72fa2f9e81c396e0fe8c4afddaa1151947bf500f92db5e67f",
+      "kind": "method",
+      "pdf_page": 4,
+      "locator": "PDF p.4／456，Synergistic Catalysis",
+      "usage": "core",
+      "condition_group_ids": [
+        "R1-STD"
+      ],
+      "data_nature": "author_method_values",
+      "dq_refs": [
+        "DQ-R1-01"
+      ],
+      "analysis_task": "提取同一标准组的配方、体积、温度、时长和终止方式，计算投料及名义终止稀释并注明缺口。",
+      "supports": "标准组投料与单位换算。",
+      "cannot_support": "由名义稀释反推产量或完整定量链。",
+      "view": {
+        "kind": "pdf_page",
+        "pdf_page": 4,
+        "url": "./api/paper/Pei2019#page=4"
+      },
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R1-01"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap"
+    },
+    {
+      "evidence_id": "PEI2019-METH-FED",
+      "source_id": "Pei2019",
+      "source_sha256": "0820ef04fbf00fd72fa2f9e81c396e0fe8c4afddaa1151947bf500f92db5e67f",
+      "kind": "method",
+      "pdf_page": 5,
+      "locator": "PDF p.5／457，Fed-batch Conversions",
+      "usage": "core",
+      "condition_group_ids": [
+        "R1-FED"
+      ],
+      "data_nature": "author_method_values",
+      "dq_refs": [
+        "DQ-R1-08"
+      ],
+      "analysis_task": "核对初始体系、stock、六次补底物和两次补酶日程，列出未给体积。",
+      "supports": "补料组与标准组的隔离及名义投料分母。",
+      "cannot_support": "精确补料体积、终体积或物料平衡。",
+      "view": {
+        "kind": "pdf_page",
+        "pdf_page": 5,
+        "url": "./api/paper/Pei2019#page=5"
+      },
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R1-08"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap"
+    },
+    {
+      "evidence_id": "PEI2019-RESULT-FED",
+      "source_id": "Pei2019",
+      "source_sha256": "0820ef04fbf00fd72fa2f9e81c396e0fe8c4afddaa1151947bf500f92db5e67f",
+      "kind": "text",
+      "pdf_page": 3,
+      "locator": "PDF p.3–4／455–456，补料结果段",
+      "usage": "core",
+      "condition_group_ids": [
+        "R1-FED"
+      ],
+      "data_nature": "author_text_value",
+      "dq_refs": [
+        "DQ-R1-08"
+      ],
+      "analysis_task": "复核原文名义浓度基准的转化率和RCmax，比较区间生产强度而不改称分离收率。",
+      "supports": "补料终点和区间生产强度的原文报告。",
+      "cannot_support": "精确终体积衡算、纯度或学生方案预测。",
+      "view": {
+        "kind": "pdf_page",
+        "pdf_page": 3,
+        "url": "./api/paper/Pei2019#page=3"
+      },
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R1-08"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap"
+    },
+    {
+      "evidence_id": "PEI2019-METH-HPLC-LCMS",
+      "source_id": "Pei2019",
+      "source_sha256": "0820ef04fbf00fd72fa2f9e81c396e0fe8c4afddaa1151947bf500f92db5e67f",
+      "kind": "method",
+      "pdf_page": 5,
+      "locator": "PDF p.5／457，HPLC与LC/MS方法",
+      "usage": "core",
+      "condition_group_ids": [
+        "R1-ANALYTICS"
+      ],
+      "data_nature": "author_method_values",
+      "dq_refs": [
+        "DQ-R1-HPLC"
+      ],
+      "analysis_task": "核对检测方法和未提供的进样、标曲、峰面积及回收链，判断哪些定量不能完成。",
+      "supports": "作者使用的分析平台与部分参数。",
+      "cannot_support": "重建标准曲线、原始信号或学生样品浓度。",
+      "view": {
+        "kind": "pdf_page",
+        "pdf_page": 5,
+        "url": "./api/paper/Pei2019#page=5"
+      },
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R1-HPLC"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap"
+    },
+    {
+      "evidence_id": "PEI2019-METH-OPT-UNSHOWN",
+      "source_id": "Pei2019",
+      "source_sha256": "0820ef04fbf00fd72fa2f9e81c396e0fe8c4afddaa1151947bf500f92db5e67f",
+      "kind": "method",
+      "pdf_page": 5,
+      "locator": "PDF p.5／457，UDP和蔗糖优化方法",
+      "usage": "extended",
+      "condition_group_ids": [
+        "R1-OPT-UNSHOWN"
+      ],
+      "data_nature": "method_without_results",
+      "dq_refs": [],
+      "analysis_task": "登记只有方法而未展示结果图的优化，写出不能补画曲线的理由。",
+      "supports": "作者报告的研究范围。",
+      "cannot_support": "UDP或蔗糖连续最优值。",
+      "view": {
+        "kind": "pdf_page",
+        "pdf_page": 5,
+        "url": "./api/paper/Pei2019#page=5"
+      },
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [],
+      "quantification_status": "qualitative_only_no_numeric_payload"
+    },
+    {
+      "evidence_id": "PEI2019-BG-ENZ",
+      "source_id": "Pei2019",
+      "source_sha256": "0820ef04fbf00fd72fa2f9e81c396e0fe8c4afddaa1151947bf500f92db5e67f",
+      "kind": "background",
+      "pdf_page": 4,
+      "locator": "PDF p.4–5／456–457，酶表达与纯化",
+      "usage": "background",
+      "condition_group_ids": [
+        "R1-ENZYME-PREP"
+      ],
+      "data_nature": "author_method_text",
+      "dq_refs": [],
+      "analysis_task": "区分重组表达宿主、纯化酶和实际催化体系。",
+      "supports": "游离酶来源背景。",
+      "cannot_support": "全细胞生产或学生样品定量。",
+      "view": {
+        "kind": "pdf_page",
+        "pdf_page": 4,
+        "url": "./api/paper/Pei2019#page=4"
+      },
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [],
+      "quantification_status": "qualitative_only_no_numeric_payload"
+    },
+    {
+      "evidence_id": "ZHANG2015-F01",
+      "source_id": "Zhang2015",
+      "source_sha256": "26ef2ba07b43ffe53d18cdc1808b517c26137dfdc07fdb336ea3bf8a5d4e86a5",
+      "kind": "figure",
+      "figure": "Fig. 1",
+      "panel": null,
+      "pdf_page": 3,
+      "locator": "PDF p.3／1259，SDS-PAGE",
+      "usage": "background",
+      "condition_group_ids": [
+        "R2-ENZYME-PREP"
+      ],
+      "data_nature": "author_text_and_figure",
+      "dq_refs": [
+        "DQ-R2-F01"
+      ],
+      "analysis_task": "核对纯化条带、表观分子量和泳道含义，说明为何不能计算纯度或表达量。",
+      "supports": "重组酶纯化的定性证据。",
+      "cannot_support": "纯度、回收率、表达量或生物重复。",
+      "view": {
+        "kind": "pdf_page",
+        "pdf_page": 3,
+        "url": "./api/paper/Zhang2015#page=3"
+      },
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R2-F01"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap"
+    },
+    {
+      "evidence_id": "ZHANG2015-F02A",
+      "source_id": "Zhang2015",
+      "source_sha256": "26ef2ba07b43ffe53d18cdc1808b517c26137dfdc07fdb336ea3bf8a5d4e86a5",
+      "kind": "figure",
+      "figure": "Fig. 2",
+      "panel": "a",
+      "pdf_page": 4,
+      "locator": "PDF p.4／1260，Fig.2a",
+      "usage": "extended",
+      "condition_group_ids": [
+        "R2-PNP-TEMP"
+      ],
+      "data_nature": "figure_approximate_reading",
+      "dq_refs": [
+        "DQ-R2-F02"
+      ],
+      "analysis_task": "分析人工底物的温度活性，并说明它为何不是芦丁转化产率曲线。",
+      "supports": "pNP-Rha活性测定的温度特性。",
+      "cannot_support": "芦丁反应最适产量或精确动力学。",
+      "view": {
+        "kind": "pdf_page",
+        "pdf_page": 4,
+        "url": "./api/paper/Zhang2015#page=4"
+      },
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R2-F02"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap"
+    },
+    {
+      "evidence_id": "ZHANG2015-F02B",
+      "source_id": "Zhang2015",
+      "source_sha256": "26ef2ba07b43ffe53d18cdc1808b517c26137dfdc07fdb336ea3bf8a5d4e86a5",
+      "kind": "figure",
+      "figure": "Fig. 2",
+      "panel": "b",
+      "pdf_page": 4,
+      "locator": "PDF p.4／1260，Fig.2b及正文pH百分比",
+      "usage": "extended",
+      "condition_group_ids": [
+        "R2-PNP-PH"
+      ],
+      "data_nature": "author_text_and_figure_with_conflict",
+      "dq_refs": [
+        "DQ-R2-F02"
+      ],
+      "analysis_task": "并列摘要与正文的pH表述和缓冲液背景，不擅自裁成单一无冲突答案。",
+      "supports": "人工底物pH响应及原文口径差异。",
+      "cannot_support": "芦丁产率或无冲突精确曲线。",
+      "view": {
+        "kind": "pdf_page",
+        "pdf_page": 4,
+        "url": "./api/paper/Zhang2015#page=4"
+      },
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R2-F02"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap"
+    },
+    {
+      "evidence_id": "ZHANG2015-F03",
+      "source_id": "Zhang2015",
+      "source_sha256": "26ef2ba07b43ffe53d18cdc1808b517c26137dfdc07fdb336ea3bf8a5d4e86a5",
+      "kind": "figure",
+      "figure": "Fig. 3",
+      "panel": null,
+      "pdf_page": 4,
+      "locator": "PDF p.4／1260，热稳定图及正文长时陈述",
+      "usage": "extended",
+      "condition_group_ids": [
+        "R2-PNP-STABILITY"
+      ],
+      "data_nature": "author_text_and_figure",
+      "dq_refs": [
+        "DQ-R2-F03"
+      ],
+      "analysis_task": "区分图中短时系列与正文另报的长时半衰期，指出data not shown不能补图。",
+      "supports": "人工底物活性热稳定的限定证据。",
+      "cannot_support": "把长时结果归入本图或推出芦丁产率。",
+      "view": {
+        "kind": "pdf_page",
+        "pdf_page": 4,
+        "url": "./api/paper/Zhang2015#page=4"
+      },
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R2-F03"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap"
+    },
+    {
+      "evidence_id": "ZHANG2015-F04A",
+      "source_id": "Zhang2015",
+      "source_sha256": "26ef2ba07b43ffe53d18cdc1808b517c26137dfdc07fdb336ea3bf8a5d4e86a5",
+      "kind": "figure",
+      "figure": "Fig. 4",
+      "panel": "a",
+      "pdf_page": 6,
+      "locator": "PDF p.6／1262，Fig.4a三种标准品",
+      "usage": "core",
+      "condition_group_ids": [
+        "R2-HPLC"
+      ],
+      "data_nature": "figure_approximate_reading",
+      "dq_refs": [
+        "DQ-R2-05"
+      ],
+      "analysis_task": "用三种标准品核对保留位置，解释标准混合物为何不是标准曲线。",
+      "supports": "三类化合物的峰归属线索。",
+      "cannot_support": "精确保留时间、峰面积或浓度。",
+      "view": {
+        "kind": "pdf_page",
+        "pdf_page": 6,
+        "url": "./api/paper/Zhang2015#page=6"
+      },
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R2-05"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap"
+    },
+    {
+      "evidence_id": "ZHANG2015-F04B",
+      "source_id": "Zhang2015",
+      "source_sha256": "26ef2ba07b43ffe53d18cdc1808b517c26137dfdc07fdb336ea3bf8a5d4e86a5",
+      "kind": "figure",
+      "figure": "Fig. 4",
+      "panel": "b",
+      "pdf_page": 6,
+      "locator": "PDF p.6／1262，Fig.4b反应起点",
+      "usage": "core",
+      "condition_group_ids": [
+        "R2-HPLC-0"
+      ],
+      "data_nature": "figure_approximate_reading",
+      "dq_refs": [
+        "DQ-R2-05"
+      ],
+      "analysis_task": "核对反应起点的峰形和未见信号，区分未见与检出限意义上的零。",
+      "supports": "初始色谱形态。",
+      "cannot_support": "绝对不存在或精确零浓度。",
+      "view": {
+        "kind": "pdf_page",
+        "pdf_page": 6,
+        "url": "./api/paper/Zhang2015#page=6"
+      },
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R2-05"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap"
+    },
+    {
+      "evidence_id": "ZHANG2015-F04C",
+      "source_id": "Zhang2015",
+      "source_sha256": "26ef2ba07b43ffe53d18cdc1808b517c26137dfdc07fdb336ea3bf8a5d4e86a5",
+      "kind": "figure",
+      "figure": "Fig. 4",
+      "panel": "c",
+      "pdf_page": 6,
+      "locator": "PDF p.6／1262，Fig.4c中间时点",
+      "usage": "core",
+      "condition_group_ids": [
+        "R2-HPLC-30"
+      ],
+      "data_nature": "figure_approximate_reading",
+      "dq_refs": [
+        "DQ-R2-05"
+      ],
+      "analysis_task": "比较底物峰下降与目标峰出现，解释为何仍需标准品而非只看峰高。",
+      "supports": "选择性去鼠李糖的过程证据。",
+      "cannot_support": "峰高换算浓度或排除所有副产物。",
+      "view": {
+        "kind": "pdf_page",
+        "pdf_page": 6,
+        "url": "./api/paper/Zhang2015#page=6"
+      },
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R2-05"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap"
+    },
+    {
+      "evidence_id": "ZHANG2015-F04D",
+      "source_id": "Zhang2015",
+      "source_sha256": "26ef2ba07b43ffe53d18cdc1808b517c26137dfdc07fdb336ea3bf8a5d4e86a5",
+      "kind": "figure",
+      "figure": "Fig. 4",
+      "panel": "d",
+      "pdf_page": 6,
+      "locator": "PDF p.6／1262，Fig.4d九十分钟的色谱",
+      "usage": "core",
+      "condition_group_ids": [
+        "R2-HPLC-90"
+      ],
+      "data_nature": "figure_approximate_reading",
+      "dq_refs": [
+        "DQ-R2-05"
+      ],
+      "analysis_task": "核对目标主峰和残余底物，明确该分面不是正文最后时点的色谱。",
+      "supports": "该时点的选择性色谱证据。",
+      "cannot_support": "更晚时点、百分之百纯度或绝对无槲皮素。",
+      "view": {
+        "kind": "pdf_page",
+        "pdf_page": 6,
+        "url": "./api/paper/Zhang2015#page=6"
+      },
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R2-05"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap"
+    },
+    {
+      "evidence_id": "ZHANG2015-F05",
+      "source_id": "Zhang2015",
+      "source_sha256": "26ef2ba07b43ffe53d18cdc1808b517c26137dfdc07fdb336ea3bf8a5d4e86a5",
+      "kind": "figure",
+      "figure": "Fig. 5",
+      "panel": null,
+      "pdf_page": 6,
+      "locator": "PDF p.6／1262，Fig.5及六十分钟正文值",
+      "usage": "core",
+      "condition_group_ids": [
+        "R2-STD"
+      ],
+      "data_nature": "author_text_and_figure",
+      "dq_refs": [
+        "DQ-R2-01",
+        "DQ-R2-02"
+      ],
+      "analysis_task": "提取完整体系和浓度时间进程，计算正文时点的产物摩尔收率并区分底物转化率。",
+      "supports": "同一体系下的浓度变化和产物摩尔收率。",
+      "cannot_support": "图中没有的最后时点、精确底物残余或重算SD。",
+      "view": {
+        "kind": "pdf_page",
+        "pdf_page": 6,
+        "url": "./api/paper/Zhang2015#page=6"
+      },
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R2-01",
+        "DQ-R2-02"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap"
+    },
+    {
+      "evidence_id": "ZHANG2015-F06",
+      "source_id": "Zhang2015",
+      "source_sha256": "26ef2ba07b43ffe53d18cdc1808b517c26137dfdc07fdb336ea3bf8a5d4e86a5",
+      "kind": "figure",
+      "figure": "Fig. 6",
+      "panel": null,
+      "pdf_page": 7,
+      "locator": "PDF p.7／1263，反应示意",
+      "usage": "core",
+      "condition_group_ids": [
+        "R2-REACTION"
+      ],
+      "data_nature": "reaction_scheme",
+      "dq_refs": [],
+      "analysis_task": "标出被水解的末端鼠糖连接和保留的葡萄糖基，说明一比一计量及无需糖基化供体。",
+      "supports": "反应方向和选择性去糖计量。",
+      "cannot_support": "速率、转化率或选择性定量。",
+      "view": {
+        "kind": "pdf_page",
+        "pdf_page": 7,
+        "url": "./api/paper/Zhang2015#page=7"
+      },
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [],
+      "quantification_status": "qualitative_only_no_numeric_payload"
+    },
+    {
+      "evidence_id": "ZHANG2015-T01",
+      "source_id": "Zhang2015",
+      "source_sha256": "26ef2ba07b43ffe53d18cdc1808b517c26137dfdc07fdb336ea3bf8a5d4e86a5",
+      "kind": "table",
+      "figure": "Table 1",
+      "panel": null,
+      "pdf_page": 5,
+      "locator": "PDF p.5／1261，三种天然底物底物谱",
+      "usage": "extended",
+      "condition_group_ids": [
+        "R2-SUBSTRATE-SPECIFICITY"
+      ],
+      "data_nature": "author_reported_table_values",
+      "dq_refs": [
+        "DQ-R2-04"
+      ],
+      "analysis_task": "比较三种天然底物的鼠李糖释放率，说明该指标为何不是异槲皮苷收率或纯度。",
+      "supports": "同条件下天然底物去鼠李糖差异。",
+      "cannot_support": "产物收率、显著性或原始分子分母重建。",
+      "view": {
+        "kind": "pdf_page",
+        "pdf_page": 5,
+        "url": "./api/paper/Zhang2015#page=5"
+      },
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R2-04"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap"
+    },
+    {
+      "evidence_id": "ZHANG2015-METH-ENZ",
+      "source_id": "Zhang2015",
+      "source_sha256": "26ef2ba07b43ffe53d18cdc1808b517c26137dfdc07fdb336ea3bf8a5d4e86a5",
+      "kind": "method",
+      "pdf_page": 2,
+      "locator": "PDF p.2–3／1258–1259，表达与pNP酶活定义",
+      "usage": "background",
+      "condition_group_ids": [
+        "R2-ENZYME-ASSAY"
+      ],
+      "data_nature": "author_method_values",
+      "dq_refs": [
+        "DQ-R2-METH-ENZ"
+      ],
+      "analysis_task": "核对表达、酶活单位和终止方法，解释为何pNP单位不能直接写成异槲皮苷生成单位。",
+      "supports": "酶活测定定义和表达背景。",
+      "cannot_support": "把不同底物的酶活定义混用。",
+      "view": {
+        "kind": "pdf_page",
+        "pdf_page": 2,
+        "url": "./api/paper/Zhang2015#page=2"
+      },
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R2-METH-ENZ"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap"
+    },
+    {
+      "evidence_id": "ZHANG2015-RESULT-KIN",
+      "source_id": "Zhang2015",
+      "source_sha256": "26ef2ba07b43ffe53d18cdc1808b517c26137dfdc07fdb336ea3bf8a5d4e86a5",
+      "kind": "text",
+      "pdf_page": 5,
+      "locator": "PDF p.1／1257摘要与p.5／1261结果段",
+      "usage": "extended",
+      "condition_group_ids": [
+        "R2-KINETICS"
+      ],
+      "data_nature": "author_values_with_conflict",
+      "dq_refs": [
+        "DQ-R2-KIN"
+      ],
+      "analysis_task": "并列摘要和结果段的动力学数值，检查双倒数计算所需原始数据是否提供。",
+      "supports": "作者报告的动力学参数及冲突。",
+      "cannot_support": "重算参数或套用到制备体系。",
+      "view": {
+        "kind": "pdf_page",
+        "pdf_page": 5,
+        "url": "./api/paper/Zhang2015#page=5"
+      },
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R2-KIN"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap"
+    },
+    {
+      "evidence_id": "ZHANG2015-RESULT-OPT",
+      "source_id": "Zhang2015",
+      "source_sha256": "26ef2ba07b43ffe53d18cdc1808b517c26137dfdc07fdb336ea3bf8a5d4e86a5",
+      "kind": "text",
+      "pdf_page": 5,
+      "locator": "PDF p.5／1261，优化结果未示与DMSO冲突",
+      "usage": "core",
+      "condition_group_ids": [
+        "R2-DMSO-CONFLICT"
+      ],
+      "data_nature": "author_values_with_conflict",
+      "dq_refs": [
+        "DQ-R2-OPT"
+      ],
+      "analysis_task": "围绕DMSO冲突设计单变量核对实验，不把优化段未示曲线补成数据。",
+      "supports": "条件核对的真实研究问题。",
+      "cannot_support": "任选一个DMSO比例为唯一标准或预测哪组更好。",
+      "view": {
+        "kind": "pdf_page",
+        "pdf_page": 5,
+        "url": "./api/paper/Zhang2015#page=5"
+      },
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R2-OPT"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap"
+    },
+    {
+      "evidence_id": "ZHANG2015-METH-PRODUCT",
+      "source_id": "Zhang2015",
+      "source_sha256": "26ef2ba07b43ffe53d18cdc1808b517c26137dfdc07fdb336ea3bf8a5d4e86a5",
+      "kind": "method",
+      "pdf_page": 3,
+      "locator": "PDF p.3／1259，终止、前处理、TLC与HPLC",
+      "usage": "core",
+      "condition_group_ids": [
+        "R2-ANALYTICS"
+      ],
+      "data_nature": "author_method_values",
+      "dq_refs": [
+        "DQ-R2-01"
+      ],
+      "analysis_task": "排列加热终止、冷却、提取、干燥、复溶和过滤，列出回收率与稀释链缺口。",
+      "supports": "本路线样品前处理和部分检测参数。",
+      "cannot_support": "图像积分求浓度或把终止时间计入催化时长。",
+      "view": {
+        "kind": "pdf_page",
+        "pdf_page": 3,
+        "url": "./api/paper/Zhang2015#page=3"
+      },
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R2-01"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap"
+    },
+    {
+      "evidence_id": "ZHANG2015-TEXT-TLC",
+      "source_id": "Zhang2015",
+      "source_sha256": "26ef2ba07b43ffe53d18cdc1808b517c26137dfdc07fdb336ea3bf8a5d4e86a5",
+      "kind": "text",
+      "pdf_page": 5,
+      "locator": "PDF p.5–6／1261–1262，TLC文字陈述",
+      "usage": "extended",
+      "condition_group_ids": [
+        "R2-TLC"
+      ],
+      "data_nature": "text_data_not_shown",
+      "dq_refs": [],
+      "analysis_task": "登记authentic sample对照与文字时点，说明为何不能生成TLC图或斑点定量。",
+      "supports": "作者所述TLC过程。",
+      "cannot_support": "未展示图谱或斑点定量。",
+      "view": {
+        "kind": "pdf_page",
+        "pdf_page": 5,
+        "url": "./api/paper/Zhang2015#page=5"
+      },
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [],
+      "quantification_status": "qualitative_only_no_numeric_payload"
+    },
+    {
+      "evidence_id": "ZHANG2015-TEXT-060",
+      "source_id": "Zhang2015",
+      "source_sha256": "26ef2ba07b43ffe53d18cdc1808b517c26137dfdc07fdb336ea3bf8a5d4e86a5",
+      "kind": "text",
+      "pdf_page": 6,
+      "locator": "PDF p.6／1262，六十分钟正文终点",
+      "usage": "core",
+      "condition_group_ids": [
+        "R2-STD-60"
+      ],
+      "data_nature": "author_text_value",
+      "dq_refs": [
+        "DQ-R2-02"
+      ],
+      "analysis_task": "用一比一计量和同体积基准复核产物摩尔收率，比较原文取整值。",
+      "supports": "产物摩尔收率及取整讨论。",
+      "cannot_support": "分离收率、纯度或独立底物转化率。",
+      "view": {
+        "kind": "pdf_page",
+        "pdf_page": 6,
+        "url": "./api/paper/Zhang2015#page=6"
+      },
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R2-02"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap"
+    },
+    {
+      "evidence_id": "ZHANG2015-TEXT-240",
+      "source_id": "Zhang2015",
+      "source_sha256": "26ef2ba07b43ffe53d18cdc1808b517c26137dfdc07fdb336ea3bf8a5d4e86a5",
+      "kind": "text",
+      "pdf_page": 6,
+      "locator": "PDF p.6／1262及摘要，最后时点正文；不在Fig.5",
+      "usage": "core",
+      "condition_group_ids": [
+        "R2-STD-240"
+      ],
+      "data_nature": "author_text_with_original_wording_error",
+      "dq_refs": [
+        "DQ-R2-03"
+      ],
+      "analysis_task": "区分正文终点与图中时点，复核产物摩尔收率并保留原句反应方向笔误记录。",
+      "supports": "正文最后时点的产物值和取整比较。",
+      "cannot_support": "补画曲线、精确残余底物或绝对无副产物。",
+      "view": {
+        "kind": "pdf_page",
+        "pdf_page": 6,
+        "url": "./api/paper/Zhang2015#page=6"
+      },
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R2-03"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap"
+    },
+    {
+      "evidence_id": "ZHANG2015-TEXT-120",
+      "source_id": "Zhang2015",
+      "source_sha256": "26ef2ba07b43ffe53d18cdc1808b517c26137dfdc07fdb336ea3bf8a5d4e86a5",
+      "kind": "text",
+      "pdf_page": 7,
+      "locator": "PDF p.7／1263，另一正文时间点",
+      "usage": "extended",
+      "condition_group_ids": [
+        "R2-TEXT-120"
+      ],
+      "data_nature": "author_text_value",
+      "dq_refs": [
+        "DQ-R2-TEXT-120"
+      ],
+      "analysis_task": "单列另一正文百分比，检查公式和分母是否足以换算浓度。",
+      "supports": "作者另报的时间点结果。",
+      "cannot_support": "自行换算产物浓度或并入图中精确点表。",
+      "view": {
+        "kind": "pdf_page",
+        "pdf_page": 7,
+        "url": "./api/paper/Zhang2015#page=7"
+      },
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R2-TEXT-120"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap"
+    },
+    {
+      "evidence_id": "NIU24-F01-A-PATHWAY",
+      "source_id": "Niu2024",
+      "source_sha256": "95f63a8c3d8a4d6d96fc9421eaae96297fc3e4c2f00c31f034b66cc7fbd22513",
+      "kind": "figure",
+      "figure": "Fig. 1",
+      "panel": "A",
+      "pdf_page": 3,
+      "locator": "PDF/期刊p.3，Fig.1A",
+      "usage": "background",
+      "condition_group_ids": [
+        "R3-PATHWAY"
+      ],
+      "data_nature": "pathway_scheme",
+      "dq_refs": [
+        "DQ-R3-METHODS"
+      ],
+      "analysis_task": "标注供体合成、糖基化、降解和水解路径，区分工程靶点与已证实通量。",
+      "supports": "工程改造逻辑和反应方向。",
+      "cannot_support": "实际通量、速率或单基因效果。",
+      "view": {
+        "kind": "pdf_page",
+        "pdf_page": 3,
+        "url": "./api/paper/Niu2024#page=3"
+      },
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R3-METHODS"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap"
+    },
+    {
+      "evidence_id": "NIU24-F01-B-TITER",
+      "source_id": "Niu2024",
+      "source_sha256": "95f63a8c3d8a4d6d96fc9421eaae96297fc3e4c2f00c31f034b66cc7fbd22513",
+      "kind": "figure",
+      "figure": "Fig. 1",
+      "panel": "B",
+      "pdf_page": 3,
+      "locator": "PDF/期刊p.3，Fig.1B及p.5结果",
+      "usage": "core",
+      "condition_group_ids": [
+        "R3-DONOR-STRAINS"
+      ],
+      "data_nature": "author_reported_rounded_mean",
+      "dq_refs": [
+        "DQ-R3-01"
+      ],
+      "analysis_task": "比较四种菌株的产物浓度，检查逐组投料和显著性前提，解释作者为何未称增产。",
+      "supports": "供体路径菌株的报告浓度比较。",
+      "cannot_support": "显著增产、单因果或未知投料下的收率。",
+      "view": {
+        "kind": "pdf_page",
+        "pdf_page": 3,
+        "url": "./api/paper/Niu2024#page=3"
+      },
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R3-01"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap"
+    },
+    {
+      "evidence_id": "NIU24-F01-C-UDPGLC",
+      "source_id": "Niu2024",
+      "source_sha256": "95f63a8c3d8a4d6d96fc9421eaae96297fc3e4c2f00c31f034b66cc7fbd22513",
+      "kind": "figure",
+      "figure": "Fig. 1",
+      "panel": "C",
+      "pdf_page": 3,
+      "locator": "PDF/期刊p.3，Fig.1C及p.4归一方法",
+      "usage": "core",
+      "condition_group_ids": [
+        "R3-DONOR-STRAINS"
+      ],
+      "data_nature": "author_reported_rounded_mean",
+      "dq_refs": [
+        "DQ-R3-02"
+      ],
+      "analysis_task": "计算胞内供体相对变化，区分按细胞体积归一与培养液产物浓度。并列正文0.288与图中0.2828的冲突，按明示口径分别复算。",
+      "supports": "供体路径改造与胞内UDP-Glc的关联。",
+      "cannot_support": "供体与产物同比例变化或直接物料平衡。",
+      "view": {
+        "kind": "pdf_page",
+        "pdf_page": 3,
+        "url": "./api/paper/Niu2024#page=3"
+      },
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R3-02"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap"
+    },
+    {
+      "evidence_id": "NIU24-F01-D-RESIDUAL-Q",
+      "source_id": "Niu2024",
+      "source_sha256": "95f63a8c3d8a4d6d96fc9421eaae96297fc3e4c2f00c31f034b66cc7fbd22513",
+      "kind": "figure",
+      "figure": "Fig. 1",
+      "panel": "D",
+      "pdf_page": 3,
+      "locator": "PDF/期刊p.3，Fig.1D",
+      "usage": "extended",
+      "condition_group_ids": [
+        "R3-DONOR-STRAINS"
+      ],
+      "data_nature": "author_reported_rounded_mean",
+      "dq_refs": [
+        "DQ-R3-F01-RESIDUAL"
+      ],
+      "analysis_task": "比较残余底物并列出计算降解量还缺的初始投料、时点和体积基准。",
+      "supports": "进一步研究底物降解的动机。",
+      "cannot_support": "具体降解物、速率或完全降解。",
+      "view": {
+        "kind": "pdf_page",
+        "pdf_page": 3,
+        "url": "./api/paper/Niu2024#page=3"
+      },
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R3-F01-RESIDUAL"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap"
+    },
+    {
+      "evidence_id": "NIU24-F01-E-ENZYME",
+      "source_id": "Niu2024",
+      "source_sha256": "95f63a8c3d8a4d6d96fc9421eaae96297fc3e4c2f00c31f034b66cc7fbd22513",
+      "kind": "figure",
+      "figure": "Fig. 1",
+      "panel": "E",
+      "pdf_page": 3,
+      "locator": "PDF/期刊p.3，Fig.1E及p.5酶活结果",
+      "usage": "extended",
+      "condition_group_ids": [
+        "R3-CRUDE-ENZYME"
+      ],
+      "data_nature": "author_text_and_figure",
+      "dq_refs": [
+        "DQ-R3-F01-ENZYME"
+      ],
+      "analysis_task": "核对三种粗酶液比活力及作者unit定义，区分粗酶活与体内通量。",
+      "supports": "粗酶液测定中的活性差异。",
+      "cannot_support": "表达量、体内通量或定量因果。",
+      "view": {
+        "kind": "pdf_page",
+        "pdf_page": 3,
+        "url": "./api/paper/Niu2024#page=3"
+      },
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R3-F01-ENZYME"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap"
+    },
+    {
+      "evidence_id": "NIU24-F02-A-HPLC",
+      "source_id": "Niu2024",
+      "source_sha256": "95f63a8c3d8a4d6d96fc9421eaae96297fc3e4c2f00c31f034b66cc7fbd22513",
+      "kind": "figure",
+      "figure": "Fig. 2",
+      "panel": "A",
+      "pdf_page": 6,
+      "locator": "PDF/期刊p.6，Fig.2A及p.5结果",
+      "usage": "core",
+      "condition_group_ids": [
+        "R3-IDENT-HPLC"
+      ],
+      "data_nature": "figure_approximate_reading",
+      "dq_refs": [
+        "DQ-R3-07"
+      ],
+      "analysis_task": "用标准品、无底物对照和菌株轨迹核对峰归属，保留未知峰和未检出边界。",
+      "supports": "保留时间与标准品对照的身份线索。",
+      "cannot_support": "未知物命名、峰纯度、截图积分或绝对未检出。",
+      "view": {
+        "kind": "pdf_page",
+        "pdf_page": 6,
+        "url": "./api/paper/Niu2024#page=6"
+      },
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R3-07"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap"
+    },
+    {
+      "evidence_id": "NIU24-F02-B-LCMS",
+      "source_id": "Niu2024",
+      "source_sha256": "95f63a8c3d8a4d6d96fc9421eaae96297fc3e4c2f00c31f034b66cc7fbd22513",
+      "kind": "figure",
+      "figure": "Fig. 2",
+      "panel": "B",
+      "pdf_page": 6,
+      "locator": "PDF/期刊p.6，Fig.2B高精度离子标签",
+      "usage": "core",
+      "condition_group_ids": [
+        "R3-IDENT-LCMS"
+      ],
+      "data_nature": "author_figure_values",
+      "dq_refs": [
+        "DQ-R3-07"
+      ],
+      "analysis_task": "比较标准品与样品峰的高精度MS1/MS2线索，并分别保留正文低精度值。",
+      "supports": "色谱与质谱共同支持的产物鉴定。",
+      "cannot_support": "全部结构细节、定量纯度或未知物身份。",
+      "view": {
+        "kind": "pdf_page",
+        "pdf_page": 6,
+        "url": "./api/paper/Niu2024#page=6"
+      },
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R3-07"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap"
+    },
+    {
+      "evidence_id": "NIU24-F03-A-DEGRADATION-Q",
+      "source_id": "Niu2024",
+      "source_sha256": "95f63a8c3d8a4d6d96fc9421eaae96297fc3e4c2f00c31f034b66cc7fbd22513",
+      "kind": "figure",
+      "figure": "Fig. 3",
+      "panel": "A",
+      "pdf_page": 7,
+      "locator": "PDF/期刊p.7，Fig.3A及敲除矩阵",
+      "usage": "core",
+      "condition_group_ids": [
+        "R3-DEGRADATION"
+      ],
+      "data_nature": "author_reported_rounded_mean",
+      "dq_refs": [
+        "DQ-R3-03"
+      ],
+      "analysis_task": "沿谱系比较残余底物，核对组合敲除与BS209/BS210冲突，不把组合效果线性相加。",
+      "supports": "降解相关基因组合与残余底物的关联。",
+      "cannot_support": "完全阻断、单基因独立贡献或无冲突谱系。",
+      "view": {
+        "kind": "pdf_page",
+        "pdf_page": 7,
+        "url": "./api/paper/Niu2024#page=7"
+      },
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R3-03"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap"
+    },
+    {
+      "evidence_id": "NIU24-F03-B-DEGRADATION-IQ",
+      "source_id": "Niu2024",
+      "source_sha256": "95f63a8c3d8a4d6d96fc9421eaae96297fc3e4c2f00c31f034b66cc7fbd22513",
+      "kind": "figure",
+      "figure": "Fig. 3",
+      "panel": "B",
+      "pdf_page": 7,
+      "locator": "PDF/期刊p.7，Fig.3B",
+      "usage": "core",
+      "condition_group_ids": [
+        "R3-DEGRADATION-G"
+      ],
+      "data_nature": "author_reported_rounded_mean",
+      "dq_refs": [
+        "DQ-R3-03"
+      ],
+      "analysis_task": "比较相应G系列产物浓度，区分非G与G组，避免跨分面做配对物料平衡。",
+      "supports": "相同UGT表达背景下的报告产物浓度。",
+      "cannot_support": "与非G组直接配对或把组合效果归因于一个基因。",
+      "view": {
+        "kind": "pdf_page",
+        "pdf_page": 7,
+        "url": "./api/paper/Niu2024#page=7"
+      },
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R3-03"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap"
+    },
+    {
+      "evidence_id": "NIU24-F04-A-DEGLYCO-MECHANISM",
+      "source_id": "Niu2024",
+      "source_sha256": "95f63a8c3d8a4d6d96fc9421eaae96297fc3e4c2f00c31f034b66cc7fbd22513",
+      "kind": "figure",
+      "figure": "Fig. 4",
+      "panel": "A",
+      "pdf_page": 8,
+      "locator": "PDF/期刊p.8，Fig.4A",
+      "usage": "background",
+      "condition_group_ids": [
+        "R3-DEGLYCOSYLATION"
+      ],
+      "data_nature": "pathway_scheme",
+      "dq_refs": [
+        "DQ-R3-METHODS"
+      ],
+      "analysis_task": "解释糖基化与去糖基化竞争，写出为何需要酶活和产物数据共同验证。",
+      "supports": "阻断去糖的设计逻辑。",
+      "cannot_support": "速率、平衡或去糖已完全消失。",
+      "view": {
+        "kind": "pdf_page",
+        "pdf_page": 8,
+        "url": "./api/paper/Niu2024#page=8"
+      },
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R3-METHODS"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap"
+    },
+    {
+      "evidence_id": "NIU24-F04-B-BGL-PGI-TITER",
+      "source_id": "Niu2024",
+      "source_sha256": "95f63a8c3d8a4d6d96fc9421eaae96297fc3e4c2f00c31f034b66cc7fbd22513",
+      "kind": "figure",
+      "figure": "Fig. 4",
+      "panel": "B（原图；图注B/C冲突）",
+      "pdf_page": 8,
+      "locator": "PDF/期刊p.8，Fig.4B及p.8–9正文",
+      "usage": "core",
+      "condition_group_ids": [
+        "R3-BGL-PGI"
+      ],
+      "data_nature": "author_reported_rounded_mean_with_caption_conflict",
+      "dq_refs": [
+        "DQ-R3-03",
+        "DQ-R3-04"
+      ],
+      "analysis_task": "按原图和正文核对产物柱值，保留图注冲突并比较多轮改造的收益与归因边界。",
+      "supports": "bgl和pgi改造组的报告浓度比较。",
+      "cannot_support": "去糖完全消失、单基因效应或收益线性相乘。",
+      "view": {
+        "kind": "pdf_page",
+        "pdf_page": 8,
+        "url": "./api/paper/Niu2024#page=8"
+      },
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R3-03",
+        "DQ-R3-04"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap"
+    },
+    {
+      "evidence_id": "NIU24-F04-C-GROWTH",
+      "source_id": "Niu2024",
+      "source_sha256": "95f63a8c3d8a4d6d96fc9421eaae96297fc3e4c2f00c31f034b66cc7fbd22513",
+      "kind": "figure",
+      "figure": "Fig. 4",
+      "panel": "C（原图；图注B/C冲突）",
+      "pdf_page": 8,
+      "locator": "PDF/期刊p.8，Fig.4C生长曲线",
+      "usage": "core",
+      "condition_group_ids": [
+        "R3-BGL-PGI-GROWTH"
+      ],
+      "data_nature": "figure_approximate_reading",
+      "dq_refs": [
+        "DQ-R3-F04-GROWTH"
+      ],
+      "analysis_task": "比较生长趋势与产物结果，讨论生长代价并避免由OD推断活菌数。",
+      "supports": "不同改造组的生长代价线索。",
+      "cannot_support": "精确中间OD、生产强度或活菌数。",
+      "view": {
+        "kind": "pdf_page",
+        "pdf_page": 8,
+        "url": "./api/paper/Niu2024#page=8"
+      },
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R3-F04-GROWTH"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap"
+    },
+    {
+      "evidence_id": "NIU24-F04-D-UDPGLC",
+      "source_id": "Niu2024",
+      "source_sha256": "95f63a8c3d8a4d6d96fc9421eaae96297fc3e4c2f00c31f034b66cc7fbd22513",
+      "kind": "figure",
+      "figure": "Fig. 4",
+      "panel": "D",
+      "pdf_page": 8,
+      "locator": "PDF/期刊p.8，Fig.4D",
+      "usage": "core",
+      "condition_group_ids": [
+        "R3-BGL-PGI"
+      ],
+      "data_nature": "author_reported_rounded_mean",
+      "dq_refs": [
+        "DQ-R3-F04-UDP"
+      ],
+      "analysis_task": "计算供体池倍数并与产物变化分开解释，不把胞内浓度当培养液浓度。",
+      "supports": "pgi改造与胞内供体池提高的关联。",
+      "cannot_support": "无代价增产或供体唯一因果。",
+      "view": {
+        "kind": "pdf_page",
+        "pdf_page": 8,
+        "url": "./api/paper/Niu2024#page=8"
+      },
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R3-F04-UDP"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap"
+    },
+    {
+      "evidence_id": "NIU24-F04-E-BGL-ACTIVITY",
+      "source_id": "Niu2024",
+      "source_sha256": "95f63a8c3d8a4d6d96fc9421eaae96297fc3e4c2f00c31f034b66cc7fbd22513",
+      "kind": "figure",
+      "figure": "Fig. 4",
+      "panel": "E",
+      "pdf_page": 8,
+      "locator": "PDF/期刊p.8，Fig.4E",
+      "usage": "extended",
+      "condition_group_ids": [
+        "R3-BGL-PGI"
+      ],
+      "data_nature": "author_reported_rounded_mean",
+      "dq_refs": [
+        "DQ-R3-F04-BGL"
+      ],
+      "analysis_task": "比较粗酶液葡萄糖苷酶活，核对残余活性并避免写成完全为零。",
+      "supports": "不同bgl组合与粗酶活的关系。",
+      "cannot_support": "体内水解速率或完全无活性。",
+      "view": {
+        "kind": "pdf_page",
+        "pdf_page": 8,
+        "url": "./api/paper/Niu2024#page=8"
+      },
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R3-F04-BGL"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap"
+    },
+    {
+      "evidence_id": "NIU24-F05-FEED48H",
+      "source_id": "Niu2024",
+      "source_sha256": "95f63a8c3d8a4d6d96fc9421eaae96297fc3e4c2f00c31f034b66cc7fbd22513",
+      "kind": "figure",
+      "figure": "Fig. 5",
+      "panel": "整图（五个饼图不另计字母分面）",
+      "pdf_page": 9,
+      "locator": "PDF/期刊p.9，Fig.5五组投料",
+      "usage": "core",
+      "condition_group_ids": [
+        "R3-FEED-4",
+        "R3-FEED-6",
+        "R3-FEED-8",
+        "R3-FEED-10",
+        "R3-FEED-12"
+      ],
+      "data_nature": "author_reported_rounded_mean",
+      "dq_refs": [
+        "DQ-R3-05"
+      ],
+      "analysis_task": "比较离散投料组的产物、残余底物、终点两物质摩尔占比与初始投料摩尔收率，讨论最高浓度是否等于最优方案。",
+      "supports": "投料梯度下产物和底物利用的描述性比较。",
+      "cannot_support": "连续预测、总投料质量、最优工艺或把饼图百分比当收率。",
+      "view": {
+        "kind": "pdf_page",
+        "pdf_page": 9,
+        "url": "./api/paper/Niu2024#page=9"
+      },
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R3-05"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap"
+    },
+    {
+      "evidence_id": "NIU24-F06-A-GLUCOSE-FEDBATCH",
+      "source_id": "Niu2024",
+      "source_sha256": "95f63a8c3d8a4d6d96fc9421eaae96297fc3e4c2f00c31f034b66cc7fbd22513",
+      "kind": "figure",
+      "figure": "Fig. 6",
+      "panel": "A",
+      "pdf_page": 10,
+      "locator": "PDF/期刊p.10，Fig.6A及p.9正文；方法p.4",
+      "usage": "core",
+      "condition_group_ids": [
+        "R3-FEDBATCH-A"
+      ],
+      "data_nature": "author_text_and_figure",
+      "dq_refs": [
+        "DQ-R3-06-A"
+      ],
+      "analysis_task": "核对葡萄糖补料策略、罐体工作体积、投料时点和终点，尝试复核yield分母并列出最终体积缺口。",
+      "supports": "该罐体策略的生长、补料和产物结果。",
+      "cannot_support": "归到另一糖策略、精确总质量或唯一因果。",
+      "view": {
+        "kind": "pdf_page",
+        "pdf_page": 10,
+        "url": "./api/paper/Niu2024#page=10"
+      },
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R3-06-A"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap"
+    },
+    {
+      "evidence_id": "NIU24-F06-B-GLUCOSE-FRUCTOSE-FEDBATCH",
+      "source_id": "Niu2024",
+      "source_sha256": "95f63a8c3d8a4d6d96fc9421eaae96297fc3e4c2f00c31f034b66cc7fbd22513",
+      "kind": "figure",
+      "figure": "Fig. 6",
+      "panel": "B",
+      "pdf_page": 10,
+      "locator": "PDF/期刊p.10，Fig.6B及p.9正文；方法p.4",
+      "usage": "core",
+      "condition_group_ids": [
+        "R3-FEDBATCH-B"
+      ],
+      "data_nature": "author_text_and_figure",
+      "dq_refs": [
+        "DQ-R3-06-B"
+      ],
+      "analysis_task": "比较两种罐体策略的浓度、yield和生产强度口径，判断生产强度时间窗是否可复算。",
+      "supports": "葡萄糖与果糖组合策略的报告结果。",
+      "cannot_support": "果糖唯一因果、任意总时长除法或实际总产物质量。",
+      "view": {
+        "kind": "pdf_page",
+        "pdf_page": 10,
+        "url": "./api/paper/Niu2024#page=10"
+      },
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R3-06-B"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap"
+    },
+    {
+      "evidence_id": "NIU24-M01-STRAIN-CONSTRUCTION",
+      "source_id": "Niu2024",
+      "source_sha256": "95f63a8c3d8a4d6d96fc9421eaae96297fc3e4c2f00c31f034b66cc7fbd22513",
+      "kind": "method",
+      "pdf_page": 3,
+      "locator": "PDF/期刊p.3–4，菌株构建方法",
+      "usage": "background",
+      "condition_group_ids": [
+        "R3-CONSTRUCTION"
+      ],
+      "data_nature": "author_method_values",
+      "dq_refs": [
+        "DQ-R3-METHODS"
+      ],
+      "analysis_task": "核对载体、同源重组和筛选背景，关联SI的lox冲突，不补造序列验证。",
+      "supports": "工程菌构建方法和部分条件。",
+      "cannot_support": "全部株系已验证或统一lox命名。",
+      "view": {
+        "kind": "pdf_page",
+        "pdf_page": 3,
+        "url": "./api/paper/Niu2024#page=3"
+      },
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R3-METHODS"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap"
+    },
+    {
+      "evidence_id": "NIU24-M02-SHAKE-CULTURE",
+      "source_id": "Niu2024",
+      "source_sha256": "95f63a8c3d8a4d6d96fc9421eaae96297fc3e4c2f00c31f034b66cc7fbd22513",
+      "kind": "method",
+      "pdf_page": 4,
+      "locator": "PDF/期刊p.4，摇瓶培养与投料方法",
+      "usage": "core",
+      "condition_group_ids": [
+        "R3-SHAKE"
+      ],
+      "data_nature": "author_method_values",
+      "dq_refs": [
+        "DQ-R3-METHODS"
+      ],
+      "analysis_task": "提取培养基、预培养和投料时点，列出装液量、摇速、pH和接种量缺口。",
+      "supports": "摇瓶组别背景和计时边界。",
+      "cannot_support": "实际投料总质量或把预培养与转化时长合并。",
+      "view": {
+        "kind": "pdf_page",
+        "pdf_page": 4,
+        "url": "./api/paper/Niu2024#page=4"
+      },
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R3-METHODS"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap"
+    },
+    {
+      "evidence_id": "NIU24-M03-FEDBATCH",
+      "source_id": "Niu2024",
+      "source_sha256": "95f63a8c3d8a4d6d96fc9421eaae96297fc3e4c2f00c31f034b66cc7fbd22513",
+      "kind": "method",
+      "pdf_page": 4,
+      "locator": "PDF/期刊p.4，罐体方法",
+      "usage": "core",
+      "condition_group_ids": [
+        "R3-FEDBATCH-A",
+        "R3-FEDBATCH-B"
+      ],
+      "data_nature": "author_method_values_with_ambiguity",
+      "dq_refs": [
+        "DQ-R3-METHODS"
+      ],
+      "analysis_task": "核对工作体积、两种糖料、溶氧和补料范围，列出碳源百分比、确切剂量和终体积歧义。",
+      "supports": "罐体条件组和策略差异。",
+      "cannot_support": "总碳源、最终体积或完整物料平衡。",
+      "view": {
+        "kind": "pdf_page",
+        "pdf_page": 4,
+        "url": "./api/paper/Niu2024#page=4"
+      },
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R3-METHODS"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap"
+    },
+    {
+      "evidence_id": "NIU24-M04-HPLC-FLAVONOID",
+      "source_id": "Niu2024",
+      "source_sha256": "95f63a8c3d8a4d6d96fc9421eaae96297fc3e4c2f00c31f034b66cc7fbd22513",
+      "kind": "method",
+      "pdf_page": 4,
+      "locator": "PDF/期刊p.4，黄酮与糖HPLC方法",
+      "usage": "core",
+      "condition_group_ids": [
+        "R3-ANALYTICS"
+      ],
+      "data_nature": "author_method_values_with_conflict",
+      "dq_refs": [
+        "DQ-R3-METHODS"
+      ],
+      "analysis_task": "核对黄酮检测及柱长冲突，区分糖检测条件和进样量语义归属。",
+      "supports": "部分分析参数和待核冲突。",
+      "cannot_support": "补全洗脱梯度、前处理或把糖检测条件套到黄酮。",
+      "view": {
+        "kind": "pdf_page",
+        "pdf_page": 4,
+        "url": "./api/paper/Niu2024#page=4"
+      },
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R3-METHODS"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap"
+    },
+    {
+      "evidence_id": "NIU24-M05-UDPGLC",
+      "source_id": "Niu2024",
+      "source_sha256": "95f63a8c3d8a4d6d96fc9421eaae96297fc3e4c2f00c31f034b66cc7fbd22513",
+      "kind": "method",
+      "pdf_page": 4,
+      "locator": "PDF/期刊p.4，胞内UDP-Glc前处理与归一",
+      "usage": "core",
+      "condition_group_ids": [
+        "R3-UDPGLC-ASSAY"
+      ],
+      "data_nature": "author_method_values",
+      "dq_refs": [
+        "DQ-R3-METHODS"
+      ],
+      "analysis_task": "核对细胞体积归一和提取流程，说明为何不能与培养液黄酮浓度直接做物料平衡。",
+      "supports": "胞内供体指标的测量基准。",
+      "cannot_support": "把该前处理用于学生黄酮样品。",
+      "view": {
+        "kind": "pdf_page",
+        "pdf_page": 4,
+        "url": "./api/paper/Niu2024#page=4"
+      },
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R3-METHODS"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap"
+    },
+    {
+      "evidence_id": "NIU24-M06-LCMS",
+      "source_id": "Niu2024",
+      "source_sha256": "95f63a8c3d8a4d6d96fc9421eaae96297fc3e4c2f00c31f034b66cc7fbd22513",
+      "kind": "method",
+      "pdf_page": 4,
+      "locator": "PDF/期刊p.4，LC-MS方法",
+      "usage": "core",
+      "condition_group_ids": [
+        "R3-ANALYTICS"
+      ],
+      "data_nature": "author_method_values",
+      "dq_refs": [
+        "DQ-R3-METHODS"
+      ],
+      "analysis_task": "核对离子模式和梯度，区分鉴定线索与定量校准。",
+      "supports": "产物和降解相关信号的鉴定方法。",
+      "cannot_support": "没有标曲时的浓度或纯度。",
+      "view": {
+        "kind": "pdf_page",
+        "pdf_page": 4,
+        "url": "./api/paper/Niu2024#page=4"
+      },
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R3-METHODS"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap"
+    },
+    {
+      "evidence_id": "NIU24-M07-ENZYME-ASSAYS",
+      "source_id": "Niu2024",
+      "source_sha256": "95f63a8c3d8a4d6d96fc9421eaae96297fc3e4c2f00c31f034b66cc7fbd22513",
+      "kind": "method",
+      "pdf_page": 4,
+      "locator": "PDF/期刊p.4–5，粗酶活测定",
+      "usage": "extended",
+      "condition_group_ids": [
+        "R3-CRUDE-ENZYME"
+      ],
+      "data_nature": "author_method_values",
+      "dq_refs": [
+        "DQ-R3-METHODS"
+      ],
+      "analysis_task": "核对粗酶液测定体系和作者unit定义，不擅自换成常见酶活定义。",
+      "supports": "粗酶活指标的测量背景。",
+      "cannot_support": "体内速率或不同定义间直接换算。",
+      "view": {
+        "kind": "pdf_page",
+        "pdf_page": 4,
+        "url": "./api/paper/Niu2024#page=4"
+      },
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R3-METHODS"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap"
+    },
+    {
+      "evidence_id": "NIU24-M08-STATS",
+      "source_id": "Niu2024",
+      "source_sha256": "95f63a8c3d8a4d6d96fc9421eaae96297fc3e4c2f00c31f034b66cc7fbd22513",
+      "kind": "method",
+      "pdf_page": 5,
+      "locator": "PDF/期刊p.5，统计学方法",
+      "usage": "core",
+      "condition_group_ids": [
+        "R3-STATS"
+      ],
+      "data_nature": "author_method_text",
+      "dq_refs": [
+        "DQ-R3-METHODS"
+      ],
+      "analysis_task": "登记重复、均值和检验声明，检查逐重复值、精确P及比较对是否足以重算。",
+      "supports": "作者报告的统计方法范围。",
+      "cannot_support": "重新计算显著性或自动声称每个罐体独立重复。",
+      "view": {
+        "kind": "pdf_page",
+        "pdf_page": 5,
+        "url": "./api/paper/Niu2024#page=5"
+      },
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R3-METHODS"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap"
+    },
+    {
+      "evidence_id": "NIU24-T02-DATA-AVAILABILITY",
+      "source_id": "Niu2024",
+      "source_sha256": "95f63a8c3d8a4d6d96fc9421eaae96297fc3e4c2f00c31f034b66cc7fbd22513",
+      "kind": "text",
+      "pdf_page": 11,
+      "locator": "PDF/期刊p.11，Data availability",
+      "usage": "background",
+      "condition_group_ids": [
+        "R3-DATA-AVAILABILITY"
+      ],
+      "data_nature": "author_statement",
+      "dq_refs": [],
+      "analysis_task": "准确引用原文声明，区分未随所核文件提供原始数据与绝对不存在数据。",
+      "supports": "原文的数据可用性表述。",
+      "cannot_support": "扩写为全部原始数据不存在。",
+      "view": {
+        "kind": "pdf_page",
+        "pdf_page": 11,
+        "url": "./api/paper/Niu2024#page=11"
+      },
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [],
+      "quantification_status": "qualitative_only_no_numeric_payload"
+    },
+    {
+      "evidence_id": "NIU24-BG-PRIOR-ART",
+      "source_id": "Niu2024",
+      "source_sha256": "95f63a8c3d8a4d6d96fc9421eaae96297fc3e4c2f00c31f034b66cc7fbd22513",
+      "kind": "background",
+      "pdf_page": 2,
+      "locator": "PDF/期刊p.2，背景文献报告值",
+      "usage": "background",
+      "condition_group_ids": [
+        "R3-PRIOR-ART"
+      ],
+      "data_nature": "prior_art_citation",
+      "dq_refs": [],
+      "analysis_task": "区分Niu自身实验组与其引用的其他研究，不混入本路线观测序列。",
+      "supports": "研究背景与既有工作范围。",
+      "cannot_support": "把引用值当Niu实验结果或直接排名。",
+      "view": {
+        "kind": "pdf_page",
+        "pdf_page": 2,
+        "url": "./api/paper/Niu2024#page=2"
+      },
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [],
+      "quantification_status": "qualitative_only_no_numeric_payload"
+    },
+    {
+      "evidence_id": "NIU24SI-F01-PCR",
+      "source_id": "Niu2024-SI1",
+      "source_sha256": "01f86b05cbe0cbabb76a607df09c0f186a635f3f598b9661223a9ce431563ed8",
+      "kind": "figure_group",
+      "figure": "Fig. S1",
+      "panel": "整图（16组凝胶）",
+      "locator": "SI逻辑p.2／段落20／image1.tiff",
+      "usage": "extended",
+      "condition_group_ids": [
+        "R3-SI-PCR"
+      ],
+      "data_nature": "restricted_si_figure",
+      "dq_refs": [
+        "DQ-R3-SI1"
+      ],
+      "analysis_task": "Fig.S1由16个独立位点PCR胶图组成。按下列16个命名分面逐项核对；不能由PCR条带证明表达量、产率或完整序列。",
+      "supports": "所列位点的构建验证线索。",
+      "cannot_support": "所有改造、完整序列、拷贝数或表达量已验证。",
+      "view": {
+        "kind": "external_official_docx",
+        "url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1186%2Fs12934-024-02390-5/MediaObjects/12934_2024_2390_MOESM1_ESM.docx"
+      },
+      "public_asset": null,
+      "public_redistribution_authorized": false,
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R3-SI1"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap"
+    },
+    {
+      "evidence_id": "NIU24SI-F02-A-HPLC",
+      "source_id": "Niu2024-SI1",
+      "source_sha256": "01f86b05cbe0cbabb76a607df09c0f186a635f3f598b9661223a9ce431563ed8",
+      "kind": "figure",
+      "figure": "Fig. S2",
+      "panel": "A",
+      "locator": "SI逻辑p.3／段落24／image2.tiff，Fig.S2A",
+      "usage": "extended",
+      "condition_group_ids": [
+        "R3-SI-DEGRADED"
+      ],
+      "data_nature": "restricted_si_figure",
+      "dq_refs": [
+        "DQ-R3-07",
+        "DQ-R3-SI1"
+      ],
+      "analysis_task": "关联正文未知峰与SI的降解相关HPLC轨迹，保留方法差异和近似读图边界。",
+      "supports": "未知信号的降解相关线索。",
+      "cannot_support": "跨方法保留时间、精确定量或确定命名。",
+      "view": {
+        "kind": "external_official_docx",
+        "url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1186%2Fs12934-024-02390-5/MediaObjects/12934_2024_2390_MOESM1_ESM.docx"
+      },
+      "public_asset": null,
+      "public_redistribution_authorized": false,
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R3-07",
+        "DQ-R3-SI1"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap"
+    },
+    {
+      "evidence_id": "NIU24SI-F02-B-MS2",
+      "source_id": "Niu2024-SI1",
+      "source_sha256": "01f86b05cbe0cbabb76a607df09c0f186a635f3f598b9661223a9ce431563ed8",
+      "kind": "figure",
+      "figure": "Fig. S2",
+      "panel": "B",
+      "locator": "SI逻辑p.3／Fig.S2B，MS2",
+      "usage": "extended",
+      "condition_group_ids": [
+        "R3-SI-DEGRADED"
+      ],
+      "data_nature": "restricted_si_values",
+      "dq_refs": [
+        "DQ-R3-07",
+        "DQ-R3-SI1"
+      ],
+      "analysis_task": "核对未知信号的MS2片段，写出仍不能确定化学名称和浓度的原因。",
+      "supports": "约305信号的碎片特征。",
+      "cannot_support": "未知物确定身份或定量。",
+      "view": {
+        "kind": "external_official_docx",
+        "url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1186%2Fs12934-024-02390-5/MediaObjects/12934_2024_2390_MOESM1_ESM.docx"
+      },
+      "public_asset": null,
+      "public_redistribution_authorized": false,
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R3-07",
+        "DQ-R3-SI1"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap"
+    },
+    {
+      "evidence_id": "NIU24SI-F02-C-MS1",
+      "source_id": "Niu2024-SI1",
+      "source_sha256": "01f86b05cbe0cbabb76a607df09c0f186a635f3f598b9661223a9ce431563ed8",
+      "kind": "figure",
+      "figure": "Fig. S2",
+      "panel": "C",
+      "locator": "SI逻辑p.3／Fig.S2C，MS1",
+      "usage": "extended",
+      "condition_group_ids": [
+        "R3-SI-DEGRADED"
+      ],
+      "data_nature": "restricted_si_values",
+      "dq_refs": [
+        "DQ-R3-07",
+        "DQ-R3-SI1"
+      ],
+      "analysis_task": "核对MS1及二聚体相关离子，区分质谱线索、结构推断与定量证据。",
+      "supports": "未知信号的负离子质谱特征。",
+      "cannot_support": "唯一结构、浓度或异槲皮苷定量依据。",
+      "view": {
+        "kind": "external_official_docx",
+        "url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1186%2Fs12934-024-02390-5/MediaObjects/12934_2024_2390_MOESM1_ESM.docx"
+      },
+      "public_asset": null,
+      "public_redistribution_authorized": false,
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R3-07",
+        "DQ-R3-SI1"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap"
+    },
+    {
+      "evidence_id": "NIU24SI-F03-HPLC",
+      "source_id": "Niu2024-SI1",
+      "source_sha256": "01f86b05cbe0cbabb76a607df09c0f186a635f3f598b9661223a9ce431563ed8",
+      "kind": "figure",
+      "figure": "Fig. S3",
+      "panel": "整图（7条轨迹）",
+      "locator": "SI逻辑p.4／段落27／image3.tiff",
+      "usage": "extended",
+      "condition_group_ids": [
+        "R3-SI-STRAIN-HPLC"
+      ],
+      "data_nature": "restricted_si_figure",
+      "dq_refs": [
+        "DQ-R3-SI1"
+      ],
+      "analysis_task": "定性比较所列菌株的峰形，关联BS209/BS210冲突，不用峰高重建正文浓度。",
+      "supports": "所列菌株的色谱定性比较。",
+      "cannot_support": "精确浓度、得率、降解率或无冲突机制。",
+      "view": {
+        "kind": "external_official_docx",
+        "url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1186%2Fs12934-024-02390-5/MediaObjects/12934_2024_2390_MOESM1_ESM.docx"
+      },
+      "public_asset": null,
+      "public_redistribution_authorized": false,
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R3-SI1"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap"
+    },
+    {
+      "evidence_id": "NIU24SI-F04-BIOMASS",
+      "source_id": "Niu2024-SI1",
+      "source_sha256": "01f86b05cbe0cbabb76a607df09c0f186a635f3f598b9661223a9ce431563ed8",
+      "kind": "figure",
+      "figure": "Fig. S4",
+      "panel": "整图（34个菌株柱）",
+      "locator": "SI逻辑p.5／段落31／image4.tiff",
+      "usage": "extended",
+      "condition_group_ids": [
+        "R3-SI-BIOMASS"
+      ],
+      "data_nature": "restricted_si_rounded_values",
+      "dq_refs": [
+        "DQ-R3-SI1"
+      ],
+      "analysis_task": "通过官方SI比较生物量与正文生长代价，注明时点、逐重复值和误差定义缺口。",
+      "supports": "同图内OD均值的描述性比较。",
+      "cannot_support": "生长速率、活菌数、细胞干重或产物/菌体得率。",
+      "view": {
+        "kind": "external_official_docx",
+        "url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1186%2Fs12934-024-02390-5/MediaObjects/12934_2024_2390_MOESM1_ESM.docx"
+      },
+      "public_asset": null,
+      "public_redistribution_authorized": false,
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R3-SI1"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap"
+    },
+    {
+      "evidence_id": "NIU24SI-T01-UGT78D2-SEQ",
+      "source_id": "Niu2024-SI1",
+      "source_sha256": "01f86b05cbe0cbabb76a607df09c0f186a635f3f598b9661223a9ce431563ed8",
+      "kind": "table",
+      "figure": "Table S1",
+      "panel": null,
+      "locator": "SI逻辑p.6／段落33，UGT78D2序列",
+      "usage": "background",
+      "condition_group_ids": [
+        "R3-SI-SEQUENCE"
+      ],
+      "data_nature": "restricted_si_table",
+      "dq_refs": [
+        "DQ-R3-SI1"
+      ],
+      "analysis_task": "通过官方SI核对优化序列存在性和长度，说明没有比对时不能证明优化效果；不复制序列载荷。",
+      "supports": "构建背景和序列核查入口。",
+      "cannot_support": "优化效果、表达性能或可执行克隆方案。",
+      "view": {
+        "kind": "external_official_docx",
+        "url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1186%2Fs12934-024-02390-5/MediaObjects/12934_2024_2390_MOESM1_ESM.docx"
+      },
+      "public_asset": null,
+      "public_redistribution_authorized": false,
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R3-SI1"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap"
+    },
+    {
+      "evidence_id": "NIU24SI-T02-STRAINS-PLASMIDS",
+      "source_id": "Niu2024-SI1",
+      "source_sha256": "01f86b05cbe0cbabb76a607df09c0f186a635f3f598b9661223a9ce431563ed8",
+      "kind": "table",
+      "figure": "Table S2",
+      "panel": null,
+      "locator": "SI逻辑p.7–9／段落42，菌株与质粒",
+      "usage": "core",
+      "condition_group_ids": [
+        "R3-SI-STRAINS"
+      ],
+      "data_nature": "restricted_si_table_with_conflicts",
+      "dq_refs": [
+        "DQ-R3-SI1"
+      ],
+      "analysis_task": "通过官方SI核对对照谱系，保留BS215重复标签、BS209/BS210及lox冲突，未解决前隔离精确机制判分。",
+      "supports": "实验组、菌株和质粒背景核查。",
+      "cannot_support": "自动规范化谱系或宣称只差一个因素。",
+      "view": {
+        "kind": "external_official_docx",
+        "url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1186%2Fs12934-024-02390-5/MediaObjects/12934_2024_2390_MOESM1_ESM.docx"
+      },
+      "public_asset": null,
+      "public_redistribution_authorized": false,
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R3-SI1"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap"
+    },
+    {
+      "evidence_id": "NIU24SI-T03-PRIMERS",
+      "source_id": "Niu2024-SI1",
+      "source_sha256": "01f86b05cbe0cbabb76a607df09c0f186a635f3f598b9661223a9ce431563ed8",
+      "kind": "table",
+      "figure": "Table S3",
+      "panel": null,
+      "locator": "SI逻辑p.10–12／段落270，引物表",
+      "usage": "background",
+      "condition_group_ids": [
+        "R3-SI-PRIMERS"
+      ],
+      "data_nature": "restricted_si_table_needs_sequence_review",
+      "dq_refs": [
+        "DQ-R3-SI1"
+      ],
+      "analysis_task": "通过官方SI核对引物命名和构建策略，保留结合区疑点；不复制引物序列或据此生成PCR方案。",
+      "supports": "构建策略与序列复核入口。",
+      "cannot_support": "完整PCR条件、编辑成功或已验证优化基因克隆配方。",
+      "view": {
+        "kind": "external_official_docx",
+        "url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1186%2Fs12934-024-02390-5/MediaObjects/12934_2024_2390_MOESM1_ESM.docx"
+      },
+      "public_asset": null,
+      "public_redistribution_authorized": false,
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R3-SI1"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap"
+    },
+    {
+      "evidence_id": "NIU24SI-F01-PCR-PGCA",
+      "source_id": "Niu2024-SI1",
+      "source_sha256": "01f86b05cbe0cbabb76a607df09c0f186a635f3f598b9661223a9ce431563ed8",
+      "kind": "figure",
+      "figure": "Fig. S1",
+      "panel": "pgcA-P43",
+      "locator": "SI逻辑p.2／Fig.S1，第1行第1个独立胶图区，标签pgcA-P43",
+      "usage": "extended",
+      "condition_group_ids": [
+        "R3-SI-PCR"
+      ],
+      "data_nature": "restricted_si_figure",
+      "dq_refs": [
+        "DQ-R3-SI1"
+      ],
+      "analysis_task": "在官方SI中核对pgcA-P43位点的Marker、Control与改造泳道。记录条带差异和标签/lox疑点，说明PCR不能证明表达或产物结果。",
+      "supports": "pgcA-P43位点构建的PCR条带线索，需与Table S2谱系核对。",
+      "cannot_support": "所有改造、完整序列、拷贝数或表达量已验证。",
+      "view": {
+        "kind": "external_official_docx",
+        "url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1186%2Fs12934-024-02390-5/MediaObjects/12934_2024_2390_MOESM1_ESM.docx"
+      },
+      "public_asset": null,
+      "public_redistribution_authorized": false,
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R3-SI1"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap",
+      "parent_evidence_id": "NIU24SI-F01-PCR"
+    },
+    {
+      "evidence_id": "NIU24SI-F01-PCR-GTAB",
+      "source_id": "Niu2024-SI1",
+      "source_sha256": "01f86b05cbe0cbabb76a607df09c0f186a635f3f598b9661223a9ce431563ed8",
+      "kind": "figure",
+      "figure": "Fig. S1",
+      "panel": "gtaB-PsrfA",
+      "locator": "SI逻辑p.2／Fig.S1，第1行第2个独立胶图区，标签gtaB-PsrfA",
+      "usage": "extended",
+      "condition_group_ids": [
+        "R3-SI-PCR"
+      ],
+      "data_nature": "restricted_si_figure",
+      "dq_refs": [
+        "DQ-R3-SI1"
+      ],
+      "analysis_task": "在官方SI中核对gtaB-PsrfA位点的Marker、Control与改造泳道。记录条带差异和标签/lox疑点，说明PCR不能证明表达或产物结果。",
+      "supports": "gtaB-PsrfA位点构建的PCR条带线索，需与Table S2谱系核对。",
+      "cannot_support": "所有改造、完整序列、拷贝数或表达量已验证。",
+      "view": {
+        "kind": "external_official_docx",
+        "url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1186%2Fs12934-024-02390-5/MediaObjects/12934_2024_2390_MOESM1_ESM.docx"
+      },
+      "public_asset": null,
+      "public_redistribution_authorized": false,
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R3-SI1"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap",
+      "parent_evidence_id": "NIU24SI-F01-PCR"
+    },
+    {
+      "evidence_id": "NIU24SI-F01-PCR-YXAG",
+      "source_id": "Niu2024-SI1",
+      "source_sha256": "01f86b05cbe0cbabb76a607df09c0f186a635f3f598b9661223a9ce431563ed8",
+      "kind": "figure",
+      "figure": "Fig. S1",
+      "panel": "yxaG",
+      "locator": "SI逻辑p.2／Fig.S1，第1行第3个独立胶图区，标签yxaG",
+      "usage": "extended",
+      "condition_group_ids": [
+        "R3-SI-PCR"
+      ],
+      "data_nature": "restricted_si_figure",
+      "dq_refs": [
+        "DQ-R3-SI1"
+      ],
+      "analysis_task": "在官方SI中核对yxaG位点的Marker、Control与改造泳道。记录条带差异和标签/lox疑点，说明PCR不能证明表达或产物结果。",
+      "supports": "yxaG位点构建的PCR条带线索，需与Table S2谱系核对。",
+      "cannot_support": "所有改造、完整序列、拷贝数或表达量已验证。",
+      "view": {
+        "kind": "external_official_docx",
+        "url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1186%2Fs12934-024-02390-5/MediaObjects/12934_2024_2390_MOESM1_ESM.docx"
+      },
+      "public_asset": null,
+      "public_redistribution_authorized": false,
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R3-SI1"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap",
+      "parent_evidence_id": "NIU24SI-F01-PCR"
+    },
+    {
+      "evidence_id": "NIU24SI-F01-PCR-YDFO",
+      "source_id": "Niu2024-SI1",
+      "source_sha256": "01f86b05cbe0cbabb76a607df09c0f186a635f3f598b9661223a9ce431563ed8",
+      "kind": "figure",
+      "figure": "Fig. S1",
+      "panel": "ydfO",
+      "locator": "SI逻辑p.2／Fig.S1，第1行第4个独立胶图区，标签ydfO",
+      "usage": "extended",
+      "condition_group_ids": [
+        "R3-SI-PCR"
+      ],
+      "data_nature": "restricted_si_figure",
+      "dq_refs": [
+        "DQ-R3-SI1"
+      ],
+      "analysis_task": "在官方SI中核对ydfO位点的Marker、Control与改造泳道。记录条带差异和标签/lox疑点，说明PCR不能证明表达或产物结果。",
+      "supports": "ydfO位点构建的PCR条带线索，需与Table S2谱系核对。",
+      "cannot_support": "所有改造、完整序列、拷贝数或表达量已验证。",
+      "view": {
+        "kind": "external_official_docx",
+        "url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1186%2Fs12934-024-02390-5/MediaObjects/12934_2024_2390_MOESM1_ESM.docx"
+      },
+      "public_asset": null,
+      "public_redistribution_authorized": false,
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R3-SI1"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap",
+      "parent_evidence_id": "NIU24SI-F01-PCR"
+    },
+    {
+      "evidence_id": "NIU24SI-F01-PCR-MHQA",
+      "source_id": "Niu2024-SI1",
+      "source_sha256": "01f86b05cbe0cbabb76a607df09c0f186a635f3f598b9661223a9ce431563ed8",
+      "kind": "figure",
+      "figure": "Fig. S1",
+      "panel": "mhqA",
+      "locator": "SI逻辑p.2／Fig.S1，第1行第5个独立胶图区，标签mhqA",
+      "usage": "extended",
+      "condition_group_ids": [
+        "R3-SI-PCR"
+      ],
+      "data_nature": "restricted_si_figure",
+      "dq_refs": [
+        "DQ-R3-SI1"
+      ],
+      "analysis_task": "在官方SI中核对mhqA位点的Marker、Control与改造泳道。记录条带差异和标签/lox疑点，说明PCR不能证明表达或产物结果。",
+      "supports": "mhqA位点构建的PCR条带线索，需与Table S2谱系核对。",
+      "cannot_support": "所有改造、完整序列、拷贝数或表达量已验证。",
+      "view": {
+        "kind": "external_official_docx",
+        "url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1186%2Fs12934-024-02390-5/MediaObjects/12934_2024_2390_MOESM1_ESM.docx"
+      },
+      "public_asset": null,
+      "public_redistribution_authorized": false,
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R3-SI1"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap",
+      "parent_evidence_id": "NIU24SI-F01-PCR"
+    },
+    {
+      "evidence_id": "NIU24SI-F01-PCR-YODE",
+      "source_id": "Niu2024-SI1",
+      "source_sha256": "01f86b05cbe0cbabb76a607df09c0f186a635f3f598b9661223a9ce431563ed8",
+      "kind": "figure",
+      "figure": "Fig. S1",
+      "panel": "yodE",
+      "locator": "SI逻辑p.2／Fig.S1，第1行第6个独立胶图区，标签yodE",
+      "usage": "extended",
+      "condition_group_ids": [
+        "R3-SI-PCR"
+      ],
+      "data_nature": "restricted_si_figure",
+      "dq_refs": [
+        "DQ-R3-SI1"
+      ],
+      "analysis_task": "在官方SI中核对yodE位点的Marker、Control与改造泳道。记录条带差异和标签/lox疑点，说明PCR不能证明表达或产物结果。",
+      "supports": "yodE位点构建的PCR条带线索，需与Table S2谱系核对。",
+      "cannot_support": "所有改造、完整序列、拷贝数或表达量已验证。",
+      "view": {
+        "kind": "external_official_docx",
+        "url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1186%2Fs12934-024-02390-5/MediaObjects/12934_2024_2390_MOESM1_ESM.docx"
+      },
+      "public_asset": null,
+      "public_redistribution_authorized": false,
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R3-SI1"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap",
+      "parent_evidence_id": "NIU24SI-F01-PCR"
+    },
+    {
+      "evidence_id": "NIU24SI-F01-PCR-YHJG",
+      "source_id": "Niu2024-SI1",
+      "source_sha256": "01f86b05cbe0cbabb76a607df09c0f186a635f3f598b9661223a9ce431563ed8",
+      "kind": "figure",
+      "figure": "Fig. S1",
+      "panel": "yhjG",
+      "locator": "SI逻辑p.2／Fig.S1，第2行第1个独立胶图区，标签yhjG",
+      "usage": "extended",
+      "condition_group_ids": [
+        "R3-SI-PCR"
+      ],
+      "data_nature": "restricted_si_figure",
+      "dq_refs": [
+        "DQ-R3-SI1"
+      ],
+      "analysis_task": "在官方SI中核对yhjG位点的Marker、Control与改造泳道。记录条带差异和标签/lox疑点，说明PCR不能证明表达或产物结果。",
+      "supports": "yhjG位点构建的PCR条带线索，需与Table S2谱系核对。",
+      "cannot_support": "所有改造、完整序列、拷贝数或表达量已验证。",
+      "view": {
+        "kind": "external_official_docx",
+        "url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1186%2Fs12934-024-02390-5/MediaObjects/12934_2024_2390_MOESM1_ESM.docx"
+      },
+      "public_asset": null,
+      "public_redistribution_authorized": false,
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R3-SI1"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap",
+      "parent_evidence_id": "NIU24SI-F01-PCR"
+    },
+    {
+      "evidence_id": "NIU24SI-F01-PCR-YETG",
+      "source_id": "Niu2024-SI1",
+      "source_sha256": "01f86b05cbe0cbabb76a607df09c0f186a635f3f598b9661223a9ce431563ed8",
+      "kind": "figure",
+      "figure": "Fig. S1",
+      "panel": "yetG",
+      "locator": "SI逻辑p.2／Fig.S1，第2行第2个独立胶图区，标签yetG",
+      "usage": "extended",
+      "condition_group_ids": [
+        "R3-SI-PCR"
+      ],
+      "data_nature": "restricted_si_figure",
+      "dq_refs": [
+        "DQ-R3-SI1"
+      ],
+      "analysis_task": "在官方SI中核对yetG位点的Marker、Control与改造泳道。记录条带差异和标签/lox疑点，说明PCR不能证明表达或产物结果。",
+      "supports": "yetG位点构建的PCR条带线索，需与Table S2谱系核对。",
+      "cannot_support": "所有改造、完整序列、拷贝数或表达量已验证。",
+      "view": {
+        "kind": "external_official_docx",
+        "url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1186%2Fs12934-024-02390-5/MediaObjects/12934_2024_2390_MOESM1_ESM.docx"
+      },
+      "public_asset": null,
+      "public_redistribution_authorized": false,
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R3-SI1"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap",
+      "parent_evidence_id": "NIU24SI-F01-PCR"
+    },
+    {
+      "evidence_id": "NIU24SI-F01-PCR-YETO",
+      "source_id": "Niu2024-SI1",
+      "source_sha256": "01f86b05cbe0cbabb76a607df09c0f186a635f3f598b9661223a9ce431563ed8",
+      "kind": "figure",
+      "figure": "Fig. S1",
+      "panel": "yetO",
+      "locator": "SI逻辑p.2／Fig.S1，第2行第3个独立胶图区，标签yetO",
+      "usage": "extended",
+      "condition_group_ids": [
+        "R3-SI-PCR"
+      ],
+      "data_nature": "restricted_si_figure",
+      "dq_refs": [
+        "DQ-R3-SI1"
+      ],
+      "analysis_task": "在官方SI中核对yetO位点的Marker、Control与改造泳道。记录条带差异和标签/lox疑点，说明PCR不能证明表达或产物结果。",
+      "supports": "yetO位点构建的PCR条带线索，需与Table S2谱系核对。",
+      "cannot_support": "所有改造、完整序列、拷贝数或表达量已验证。",
+      "view": {
+        "kind": "external_official_docx",
+        "url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1186%2Fs12934-024-02390-5/MediaObjects/12934_2024_2390_MOESM1_ESM.docx"
+      },
+      "public_asset": null,
+      "public_redistribution_authorized": false,
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R3-SI1"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap",
+      "parent_evidence_id": "NIU24SI-F01-PCR"
+    },
+    {
+      "evidence_id": "NIU24SI-F01-PCR-CATE",
+      "source_id": "Niu2024-SI1",
+      "source_sha256": "01f86b05cbe0cbabb76a607df09c0f186a635f3f598b9661223a9ce431563ed8",
+      "kind": "figure",
+      "figure": "Fig. S1",
+      "panel": "catE",
+      "locator": "SI逻辑p.2／Fig.S1，第2行第4个独立胶图区，标签catE",
+      "usage": "extended",
+      "condition_group_ids": [
+        "R3-SI-PCR"
+      ],
+      "data_nature": "restricted_si_figure",
+      "dq_refs": [
+        "DQ-R3-SI1"
+      ],
+      "analysis_task": "在官方SI中核对catE位点的Marker、Control与改造泳道。记录条带差异和标签/lox疑点，说明PCR不能证明表达或产物结果。",
+      "supports": "catE位点构建的PCR条带线索，需与Table S2谱系核对。",
+      "cannot_support": "所有改造、完整序列、拷贝数或表达量已验证。",
+      "view": {
+        "kind": "external_official_docx",
+        "url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1186%2Fs12934-024-02390-5/MediaObjects/12934_2024_2390_MOESM1_ESM.docx"
+      },
+      "public_asset": null,
+      "public_redistribution_authorized": false,
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R3-SI1"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap",
+      "parent_evidence_id": "NIU24SI-F01-PCR"
+    },
+    {
+      "evidence_id": "NIU24SI-F01-PCR-MOXC",
+      "source_id": "Niu2024-SI1",
+      "source_sha256": "01f86b05cbe0cbabb76a607df09c0f186a635f3f598b9661223a9ce431563ed8",
+      "kind": "figure",
+      "figure": "Fig. S1",
+      "panel": "moxC",
+      "locator": "SI逻辑p.2／Fig.S1，第2行第5个独立胶图区，标签moxC",
+      "usage": "extended",
+      "condition_group_ids": [
+        "R3-SI-PCR"
+      ],
+      "data_nature": "restricted_si_figure",
+      "dq_refs": [
+        "DQ-R3-SI1"
+      ],
+      "analysis_task": "在官方SI中核对moxC位点的Marker、Control与改造泳道。记录条带差异和标签/lox疑点，说明PCR不能证明表达或产物结果。",
+      "supports": "moxC位点构建的PCR条带线索，需与Table S2谱系核对。",
+      "cannot_support": "所有改造、完整序列、拷贝数或表达量已验证。",
+      "view": {
+        "kind": "external_official_docx",
+        "url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1186%2Fs12934-024-02390-5/MediaObjects/12934_2024_2390_MOESM1_ESM.docx"
+      },
+      "public_asset": null,
+      "public_redistribution_authorized": false,
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R3-SI1"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap",
+      "parent_evidence_id": "NIU24SI-F01-PCR"
+    },
+    {
+      "evidence_id": "NIU24SI-F01-PCR-YCNE",
+      "source_id": "Niu2024-SI1",
+      "source_sha256": "01f86b05cbe0cbabb76a607df09c0f186a635f3f598b9661223a9ce431563ed8",
+      "kind": "figure",
+      "figure": "Fig. S1",
+      "panel": "ycnE",
+      "locator": "SI逻辑p.2／Fig.S1，第2行第6个独立胶图区，标签ycnE",
+      "usage": "extended",
+      "condition_group_ids": [
+        "R3-SI-PCR"
+      ],
+      "data_nature": "restricted_si_figure",
+      "dq_refs": [
+        "DQ-R3-SI1"
+      ],
+      "analysis_task": "在官方SI中核对ycnE位点的Marker、Control与改造泳道。记录条带差异和标签/lox疑点，说明PCR不能证明表达或产物结果。",
+      "supports": "ycnE位点构建的PCR条带线索，需与Table S2谱系核对。",
+      "cannot_support": "所有改造、完整序列、拷贝数或表达量已验证。",
+      "view": {
+        "kind": "external_official_docx",
+        "url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1186%2Fs12934-024-02390-5/MediaObjects/12934_2024_2390_MOESM1_ESM.docx"
+      },
+      "public_asset": null,
+      "public_redistribution_authorized": false,
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R3-SI1"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap",
+      "parent_evidence_id": "NIU24SI-F01-PCR"
+    },
+    {
+      "evidence_id": "NIU24SI-F01-PCR-YOAI",
+      "source_id": "Niu2024-SI1",
+      "source_sha256": "01f86b05cbe0cbabb76a607df09c0f186a635f3f598b9661223a9ce431563ed8",
+      "kind": "figure",
+      "figure": "Fig. S1",
+      "panel": "yoaI",
+      "locator": "SI逻辑p.2／Fig.S1，第3行第1个独立胶图区，标签yoaI",
+      "usage": "extended",
+      "condition_group_ids": [
+        "R3-SI-PCR"
+      ],
+      "data_nature": "restricted_si_figure",
+      "dq_refs": [
+        "DQ-R3-SI1"
+      ],
+      "analysis_task": "在官方SI中核对yoaI位点的Marker、Control与改造泳道。记录条带差异和标签/lox疑点，说明PCR不能证明表达或产物结果。",
+      "supports": "yoaI位点构建的PCR条带线索，需与Table S2谱系核对。",
+      "cannot_support": "所有改造、完整序列、拷贝数或表达量已验证。",
+      "view": {
+        "kind": "external_official_docx",
+        "url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1186%2Fs12934-024-02390-5/MediaObjects/12934_2024_2390_MOESM1_ESM.docx"
+      },
+      "public_asset": null,
+      "public_redistribution_authorized": false,
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R3-SI1"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap",
+      "parent_evidence_id": "NIU24SI-F01-PCR"
+    },
+    {
+      "evidence_id": "NIU24SI-F01-PCR-BGLA",
+      "source_id": "Niu2024-SI1",
+      "source_sha256": "01f86b05cbe0cbabb76a607df09c0f186a635f3f598b9661223a9ce431563ed8",
+      "kind": "figure",
+      "figure": "Fig. S1",
+      "panel": "bglA",
+      "locator": "SI逻辑p.2／Fig.S1，第3行第2个独立胶图区，标签bglA",
+      "usage": "extended",
+      "condition_group_ids": [
+        "R3-SI-PCR"
+      ],
+      "data_nature": "restricted_si_figure",
+      "dq_refs": [
+        "DQ-R3-SI1"
+      ],
+      "analysis_task": "在官方SI中核对bglA位点的Marker、Control与改造泳道。记录条带差异和标签/lox疑点，说明PCR不能证明表达或产物结果。",
+      "supports": "bglA位点构建的PCR条带线索，需与Table S2谱系核对。",
+      "cannot_support": "所有改造、完整序列、拷贝数或表达量已验证。",
+      "view": {
+        "kind": "external_official_docx",
+        "url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1186%2Fs12934-024-02390-5/MediaObjects/12934_2024_2390_MOESM1_ESM.docx"
+      },
+      "public_asset": null,
+      "public_redistribution_authorized": false,
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R3-SI1"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap",
+      "parent_evidence_id": "NIU24SI-F01-PCR"
+    },
+    {
+      "evidence_id": "NIU24SI-F01-PCR-BGLC",
+      "source_id": "Niu2024-SI1",
+      "source_sha256": "01f86b05cbe0cbabb76a607df09c0f186a635f3f598b9661223a9ce431563ed8",
+      "kind": "figure",
+      "figure": "Fig. S1",
+      "panel": "bglC",
+      "locator": "SI逻辑p.2／Fig.S1，第3行第3个独立胶图区，标签bglC",
+      "usage": "extended",
+      "condition_group_ids": [
+        "R3-SI-PCR"
+      ],
+      "data_nature": "restricted_si_figure",
+      "dq_refs": [
+        "DQ-R3-SI1"
+      ],
+      "analysis_task": "在官方SI中核对bglC位点的Marker、Control与改造泳道。记录条带差异和标签/lox疑点，说明PCR不能证明表达或产物结果。",
+      "supports": "bglC位点构建的PCR条带线索，需与Table S2谱系核对。",
+      "cannot_support": "所有改造、完整序列、拷贝数或表达量已验证。",
+      "view": {
+        "kind": "external_official_docx",
+        "url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1186%2Fs12934-024-02390-5/MediaObjects/12934_2024_2390_MOESM1_ESM.docx"
+      },
+      "public_asset": null,
+      "public_redistribution_authorized": false,
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R3-SI1"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap",
+      "parent_evidence_id": "NIU24SI-F01-PCR"
+    },
+    {
+      "evidence_id": "NIU24SI-F01-PCR-BGLH",
+      "source_id": "Niu2024-SI1",
+      "source_sha256": "01f86b05cbe0cbabb76a607df09c0f186a635f3f598b9661223a9ce431563ed8",
+      "kind": "figure",
+      "figure": "Fig. S1",
+      "panel": "bglH",
+      "locator": "SI逻辑p.2／Fig.S1，第3行第4个独立胶图区，标签bglH",
+      "usage": "extended",
+      "condition_group_ids": [
+        "R3-SI-PCR"
+      ],
+      "data_nature": "restricted_si_figure",
+      "dq_refs": [
+        "DQ-R3-SI1"
+      ],
+      "analysis_task": "在官方SI中核对bglH位点的Marker、Control与改造泳道。记录条带差异和标签/lox疑点，说明PCR不能证明表达或产物结果。",
+      "supports": "bglH位点构建的PCR条带线索，需与Table S2谱系核对。",
+      "cannot_support": "所有改造、完整序列、拷贝数或表达量已验证。",
+      "view": {
+        "kind": "external_official_docx",
+        "url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1186%2Fs12934-024-02390-5/MediaObjects/12934_2024_2390_MOESM1_ESM.docx"
+      },
+      "public_asset": null,
+      "public_redistribution_authorized": false,
+      "quality_status": "agent_checked_candidate",
+      "teacher_review_status": "pending_teacher_review",
+      "rights_verified": false,
+      "evaluation_basis": {
+        "type": "source_grounded_interpretation",
+        "criteria": [
+          "变量/对照/指标与原图表对应",
+          "引用原单位、时点和读图精度",
+          "结论与证据边界相称；允许有依据的不同解释"
+        ],
+        "not_a_teacher_rubric": true
+      },
+      "report_target": "notebook.analysis.entries",
+      "variable_control_metric_refs": [
+        "DQ-R3-SI1"
+      ],
+      "quantification_status": "registered_formula_or_explicit_gap",
+      "parent_evidence_id": "NIU24SI-F01-PCR"
+    }
+  ]
+}

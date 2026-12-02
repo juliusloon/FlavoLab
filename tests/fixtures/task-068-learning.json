@@ -1,0 +1,719 @@
+{
+  "purpose": "TASK-068历史学习字段，专用于旧档与practice-100-v1测试，不加载至产品。",
+  "baseline_head": "85b9b68e9dcd15ce123b83877756930e6a299c4f",
+  "steps": [
+    {
+      "id": "01",
+      "stage": 0,
+      "title": "明确实验任务",
+      "prompt": "本次实验以异槲皮苷为目标产物，围绕生物催化制备开展方案设计与流程演练。本步骤先明确实验要解决什么问题，以及判断任务完成需要记录什么结果。",
+      "choices": [],
+      "answer": null,
+      "feedback": "实验目标已记录；后续结果需由可追溯证据支持，流程演练本身不是实验观测。",
+      "source_ids": [
+        "Pei2019",
+        "Zhang2015",
+        "Niu2024"
+      ],
+      "hint": "先写“我要制备什么、完成什么任务”，再写“需要哪些结果才能判断是否完成”。",
+      "note_prompt": "写出实验目标，以及判断任务完成所需的结果记录（至少8字）",
+      "guidance": [
+        "明确目标产物为异槲皮苷，任务为生物催化制备方案的设计与流程演练。",
+        "说明需要记录产物鉴定结果与制备过程，才能判断目标是否达成。"
+      ],
+      "guidance_source_ids": [
+        "ChEBI16243",
+        "ChEBI68352"
+      ],
+      "coach_question": "任务01：怎样把本次实验的目标与判断任务完成需要的结果记录写清楚？",
+      "example": "本次实验以异槲皮苷为目标，完成生物催化制备方案设计与流程演练；需要记录制备过程和产物鉴定结果，再判断是否达成目标。",
+      "matrix_title": "明确实验任务",
+      "goal_requirement": "用自己的话写清本次实验的目标，以及判断目标是否达成所需的结果记录。",
+      "data_dependency": false,
+      "review_status": "pending_teacher_review"
+    },
+    {
+      "id": "02",
+      "stage": 0,
+      "title": "认识底物和产物",
+      "prompt": "槲皮素、芦丁和异槲皮苷具有相同的黄酮骨架，糖基的种类、数量和连接位置不同。分子辨析还需区分 EMIQ 与位点异构糖苷。",
+      "choices": [
+        {
+          "id": "c1",
+          "text": "三者糖基完全相同"
+        },
+        {
+          "id": "c2",
+          "text": "芦丁比异槲皮苷多一个鼠李糖；槲皮素没有糖基"
+        },
+        {
+          "id": "c3",
+          "text": "异槲皮苷比芦丁多一个葡萄糖"
+        }
+      ],
+      "answer": "c2",
+      "feedback": "芦丁是3-O芸香糖（葡萄糖+鼠李糖）；异槲皮苷是3-O葡萄糖；槲皮素为苷元。分子式相近不足以确认身份。",
+      "source_ids": [
+        "ChEBI68352",
+        "ChEBI28527",
+        "ChEBI16243"
+      ],
+      "hint": "先看糖的种类、数量和连接位置。",
+      "note_prompt": "写清你判断糖基差异的依据：各带什么糖、连在什么位点、芦丁比目标多什么（至少8字）",
+      "matrix_title": "认识底物和产物",
+      "goal_requirement": "比较槲皮素、芦丁和异槲皮苷，找出三者在糖基上的差别。",
+      "data_dependency": false,
+      "review_status": "pending_teacher_review"
+    },
+    {
+      "id": "03",
+      "stage": 0,
+      "title": "比较三条路线",
+      "prompt": "三条路线的差别集中在起始底物、催化剂和糖基变化。R1 为体外酶促糖基化，R2 为选择性水解，R3 为工程菌转化。",
+      "choices": [
+        {
+          "id": "c1",
+          "text": "R1 体外加糖；R2 从芦丁去鼠李糖；R3 工程细胞转化外加槲皮素"
+        },
+        {
+          "id": "c2",
+          "text": "三条路线都从芦丁出发，使用同一种水解酶"
+        },
+        {
+          "id": "c3",
+          "text": "R1、R2、R3 是必须依次完成的三个连续反应"
+        }
+      ],
+      "answer": "c1",
+      "feedback": "R1体外加糖，R2选择性去糖，R3全细胞转化外加底物；三条是替代路线，不是连续操作。",
+      "source_ids": [
+        "Pei2019",
+        "Zhang2015",
+        "Niu2024"
+      ],
+      "hint": "点击路线卡阅读对应论文；在笔记本首页并排比较研究思路与证据。",
+      "note_prompt": "比较至少两条路线的底物、催化体系或糖基变化，说明一项差异（至少8字）",
+      "matrix_title": "比较三条路线",
+      "goal_requirement": "借助论文笔记本，对照三条路线的底物、催化体系和糖基变化。",
+      "data_dependency": false,
+      "review_status": "pending_teacher_review"
+    },
+    {
+      "id": "04",
+      "stage": 0,
+      "title": "选择路线并说明理由",
+      "prompt": "根据前三步的学习，选择一条准备开展的制备路线，并写明原料、催化体系或已有证据如何支持你的选择。",
+      "choices": [],
+      "answer": null,
+      "feedback": "已保存路线理由。选择理由不等于化学可行性或产率证明；科学依据待教师审定。",
+      "source_ids": [
+        "Pei2019",
+        "Zhang2015",
+        "Niu2024"
+      ],
+      "hint": "说明这条路线为什么适合你的研究目标，并指出尚缺哪项证据。",
+      "note_prompt": "写清：所选路线 + 选择该路线的理由（原料/催化体系）+ 仍待核的证据（至少8字）",
+      "matrix_title": "选择路线并说明理由",
+      "goal_requirement": "选择一条规划路线，写清理由、对应证据和仍需核对的问题。",
+      "data_dependency": true,
+      "review_status": "pending_teacher_review"
+    },
+    {
+      "id": "05",
+      "stage": 1,
+      "title": "选择底物",
+      "prompt": "R1 和 R3 以槲皮素为底物，通过加糖生成异槲皮苷；R2 以芦丁为底物，通过去除末端鼠李糖基生成异槲皮苷。底物选择应与反应方向一致。",
+      "choices": [
+        {
+          "id": "c1",
+          "text": "槲皮素"
+        },
+        {
+          "id": "c2",
+          "text": "芦丁"
+        }
+      ],
+      "answer": null,
+      "route_answers": {
+        "R1": "c1",
+        "R2": "c2",
+        "R3": "c1"
+      },
+      "feedback": "R1/R3从槲皮素加糖，R2从芦丁去掉鼠李糖。底物选择必须与路线一致。",
+      "source_ids": [
+        "Pei2019",
+        "Zhang2015",
+        "Niu2024"
+      ],
+      "hint": "先确认目标是加糖还是去糖，再选起始原料。",
+      "note_prompt": "写清：所选底物 + 底物通过加糖还是去糖、断开或形成什么连接变成异槲皮苷（至少8字）",
+      "matrix_title": "选择底物",
+      "goal_requirement": "R1、R3选槲皮素；R2选芦丁。说明该底物怎样变成异槲皮苷，再加入体系。",
+      "data_dependency": false,
+      "review_status": "pending_teacher_review"
+    },
+    {
+      "id": "06",
+      "stage": 1,
+      "title": "选择催化剂",
+      "prompt": "R1 使用游离双酶：拟南芥 AtUGT78D2 负责糖基化，大豆 GmSUS 再生供体。R2 使用短双歧杆菌来源、经大肠杆菌重组表达的 α-L-鼠李糖苷酶。R3 使用工程化枯草芽孢杆菌全细胞。重组表达宿主与实际催化体系需要分别辨明。",
+      "choices": [
+        {
+          "id": "c1",
+          "text": "UGT与蔗糖合酶"
+        },
+        {
+          "id": "c2",
+          "text": "α-L-鼠李糖苷酶"
+        },
+        {
+          "id": "c3",
+          "text": "工程化枯草芽孢杆菌"
+        }
+      ],
+      "answer": null,
+      "route_answers": {
+        "R1": "c1",
+        "R2": "c2",
+        "R3": "c3"
+      },
+      "feedback": "酶来源、重组表达宿主与实际反应体系要分别记录。R3是工程枯草芽孢杆菌全细胞体系。",
+      "source_ids": [
+        "Pei2019",
+        "Zhang2015",
+        "Niu2024"
+      ],
+      "hint": "不要混用三条路线的催化体系。",
+      "note_prompt": "写清：所选催化体系的作用（加糖/去糖/全细胞转化）+ 一条适用限制（如体系不可混用）（至少8字）",
+      "matrix_title": "选择催化剂",
+      "goal_requirement": "按路线选择“UGT与蔗糖合酶”“α-L-鼠李糖苷酶”或“工程化枯草芽孢杆菌”，说明其作用并加入。",
+      "data_dependency": false,
+      "review_status": "pending_teacher_review"
+    },
+    {
+      "id": "07",
+      "stage": 1,
+      "title": "选择供体方案",
+      "prompt": "R1 由 GmSUS 利用蔗糖与 UDP 再生 UDP-葡萄糖，游离葡萄糖不能直接作为 UGT 的供体。R2 为水解路线，无需引入糖基化供体。R3 通过细胞代谢供给胞内 UDP-葡萄糖。",
+      "choices": [
+        {
+          "id": "c1",
+          "text": "UDP-葡萄糖与蔗糖再生"
+        },
+        {
+          "id": "c2",
+          "text": "不引入糖基化供体"
+        },
+        {
+          "id": "c3",
+          "text": "胞内供体供给"
+        }
+      ],
+      "answer": null,
+      "route_answers": {
+        "R1": "c1",
+        "R2": "c2",
+        "R3": "c3"
+      },
+      "feedback": "游离葡萄糖不能直接替代UGT所需活化供体；R2是水解；R3还要考虑胞内供体及生长负担。",
+      "source_ids": [
+        "Pei2019",
+        "Zhang2015",
+        "Niu2024"
+      ],
+      "hint": "供体策略必须与加糖、去糖或全细胞转化对应。",
+      "note_prompt": "写清你的路线中糖基来自哪里（外加活化供体再生/无需供体/胞内供给）（至少8字）",
+      "matrix_title": "选择供体方案",
+      "goal_requirement": "R1选“供体与再生方案”；R2选“不引入糖基化供体”；R3选“细胞内供体供给方案”，解释选择并加入。",
+      "data_dependency": false,
+      "review_status": "pending_teacher_review"
+    },
+    {
+      "id": "08",
+      "stage": 1,
+      "title": "确认体系是否合理",
+      "prompt": "底物、催化剂和供体共同决定反应体系是否配套。R1 形成槲皮素 3-O 糖苷键，R2 切断芦丁的末端鼠李糖连接；各组分应与所选路线一致。",
+      "choices": [
+        {
+          "id": "c1",
+          "text": "三者按当前路线配套，并说明加糖/去糖过程"
+        },
+        {
+          "id": "c2",
+          "text": "催化剂正确即可，底物和供体可随意"
+        },
+        {
+          "id": "c3",
+          "text": "所有路线都需外加UDP-葡萄糖"
+        }
+      ],
+      "answer": "c1",
+      "feedback": "体系合理性要同时看三者的配套关系以及加糖/去糖方向。催化剂正确不能弥补底物或供体错配。",
+      "source_ids": [
+        "Pei2019",
+        "Zhang2015",
+        "Niu2024"
+      ],
+      "hint": "用一句话串起“底物→催化剂/供体→产物”。",
+      "note_prompt": "用一句话串起“底物→催化剂/供体→产物”，并写清哪个键被形成或被切断（至少8字）",
+      "matrix_title": "确认体系是否合理",
+      "goal_requirement": "核对底物、催化剂与供体是否配套，说清加糖或去糖的过程，再进入条件设置；有疑问时向右侧AI导师提问。",
+      "data_dependency": false,
+      "review_status": "pending_teacher_review"
+    },
+    {
+      "id": "09",
+      "stage": 2,
+      "title": "提出本路线的小问题",
+      "prompt": "可检验的问题需要明确改变的因素、观察指标和推翻判断的条件。每次只改变一个主要因素，其余条件和对照保持一致。可比较因素包括 R1 的 GmSUS 用量档位、R2 的反应时间和 R3 的投料档位。",
+      "choices": [],
+      "answer": null,
+      "feedback": "假设已记录。当前没有学生样品测量，不预填结果或产率。",
+      "source_ids": [
+        "Pei2019",
+        "Zhang2015",
+        "Niu2024"
+      ],
+      "hint": "用“改变…；观察…；证伪…”表达，只改变一个主要因素。",
+      "note_prompt": "按“改变…/观察…/证伪…”三句式写出你的假设，注明只改变的一个因素（至少8字）",
+      "matrix_title": "提出本路线的小问题",
+      "goal_requirement": "在假设框写清准备观察什么，例如“延长反应时间后，异槲皮苷会怎样变化”。",
+      "data_dependency": true,
+      "review_status": "pending_teacher_review"
+    },
+    {
+      "id": "10",
+      "stage": 2,
+      "title": "确定底物用量",
+      "prompt": "底物浓度与反应体积的乘积表示计划投料量。mmol/L 与 mL 相乘，数值单位为 μmol，例如 20 mmol/L × 10 mL = 200 μmol。计划投料量与产物测量结果需要区分。",
+      "choices": [
+        {
+          "id": "c1",
+          "text": "计划投料的物质的量（μmol）"
+        },
+        {
+          "id": "c2",
+          "text": "本次实测产率"
+        },
+        {
+          "id": "c3",
+          "text": "目标物纯度"
+        }
+      ],
+      "answer": "c1",
+      "feedback": "mmol/L × mL在数值上对应μmol。该物质的量是计划投料量，不是产物量或实验结果。",
+      "source_ids": [
+        "Pei2019",
+        "Zhang2015",
+        "Niu2024"
+      ],
+      "hint": "注意单位换算，并区分投料量与产物量。",
+      "note_prompt": "写出一次“浓度×体积”的计算过程与单位（mmol/L×mL=μmol），并说明该物质的量是计划投料量（至少8字）",
+      "matrix_title": "确定底物用量",
+      "goal_requirement": "填写反应体积和底物浓度，核对界面显示的底物物质的量，记录本次投料。",
+      "data_dependency": false,
+      "review_status": "pending_teacher_review"
+    },
+    {
+      "id": "11",
+      "stage": 2,
+      "title": "设置反应条件",
+      "prompt": "温度、pH 和时长应对应本路线的文献方法或教师给定方案，并注明来源与适用体系。数据查询中的方法条件记录可用于核对，如 R1 的 DQ-R1-01、R2 的 DQ-R2-01。",
+      "choices": [
+        {
+          "id": "c1",
+          "text": "按本路线文献或教师方案并注明来源和适用体系"
+        },
+        {
+          "id": "c2",
+          "text": "把三篇文献的条件拼成“最优配方”"
+        },
+        {
+          "id": "c3",
+          "text": "由AI直接给一个未核对数值"
+        }
+      ],
+      "answer": "c1",
+      "feedback": "条件必须与本路线体系对应并注明来源。把不同研究的条件拼成“最优配方”会越出证据范围。",
+      "source_ids": [
+        "Pei2019",
+        "Zhang2015",
+        "Niu2024"
+      ],
+      "hint": "写清条件来自哪里、适用于哪个体系。",
+      "note_prompt": "写明你填的温度/pH/时长的来源（如 DQ 记录编号或教师方案）及该条件适用的体系（至少8字）",
+      "matrix_title": "设置反应条件",
+      "goal_requirement": "按本路线文献或教师给定方案填写温度、pH、时长，说明这些条件为何适合该体系。",
+      "data_dependency": false,
+      "review_status": "pending_teacher_review"
+    },
+    {
+      "id": "12",
+      "stage": 2,
+      "title": "设置对照与取样",
+      "prompt": "无酶或无细胞对照用于检查非催化变化，无底物空白用于检查体系背景。样品记录需要对应组别与时点，取样安排应支持目标物生成情况的判断。",
+      "choices": [
+        {
+          "id": "c1",
+          "text": "只做实验组，最后取一次样"
+        },
+        {
+          "id": "c2",
+          "text": "设无酶/无细胞或无底物对照，并按计划时点取样"
+        },
+        {
+          "id": "c3",
+          "text": "缺数据时把结果记作零"
+        }
+      ],
+      "answer": "c2",
+      "feedback": "无催化体系对照帮助审查非催化变化，无底物空白帮助审查体系背景；取样要能对应组别与时点。",
+      "source_ids": [
+        "Pei2019",
+        "Zhang2015",
+        "Niu2024"
+      ],
+      "hint": "说明每个对照要排除什么替代解释。",
+      "note_prompt": "写清：所选对照要排除的解释 + 取样时点怎样对应组别（至少8字）",
+      "matrix_title": "设置对照与取样",
+      "goal_requirement": "选择无酶、无细胞对照或无底物空白，设置取样时点，说明要比较什么，再保存方案。",
+      "data_dependency": false,
+      "review_status": "pending_teacher_review"
+    },
+    {
+      "id": "13",
+      "stage": 3,
+      "title": "检查方案",
+      "prompt": "方案检查覆盖底物、催化剂、条件来源、对照、单位和投料计算。路线错配、条件来源不明、遗漏对照或混用其他体系条件，均会影响后续比较。",
+      "choices": [],
+      "answer": null,
+      "feedback": "已保存检查意见。格式完整不等于条件有科学支持；支持域仍待教师审定。",
+      "source_ids": [
+        "Pei2019",
+        "Zhang2015",
+        "Niu2024"
+      ],
+      "hint": "可从错配、缺对照、单位或条件来源中选一处。",
+      "note_prompt": "写清你发现的至少一处错误或待核项，以及该问题对后续比较的影响（至少8字）",
+      "matrix_title": "检查方案",
+      "goal_requirement": "点击“检查方案”，复核底物、催化剂、条件和对照，指出可能影响比较的错误。",
+      "data_dependency": true,
+      "review_status": "pending_teacher_review"
+    },
+    {
+      "id": "14",
+      "stage": 3,
+      "title": "混合体系",
+      "prompt": "混合体系演练需要区分底物、催化剂和供体的作用。R2 水解体系不需要外加糖基化供体；酶的重组表达宿主也不等于实际反应体系。",
+      "choices": [],
+      "answer": null,
+      "feedback": "已记录。混合演练只表示操作顺序，不表示反应已经发生。",
+      "source_ids": [
+        "Pei2019",
+        "Zhang2015",
+        "Niu2024"
+      ],
+      "hint": "把底物、催化剂和供体各自的作用分开说。",
+      "note_prompt": "分开写清底物、催化剂、供体各自的作用，并指出一个最易混淆点（至少8字）",
+      "matrix_title": "混合体系",
+      "goal_requirement": "点击“混合体系”，说明各组分在反应中的作用，完成配制过程演练。",
+      "data_dependency": true,
+      "review_status": "pending_teacher_review"
+    },
+    {
+      "id": "15",
+      "stage": 3,
+      "title": "启动反应演练",
+      "prompt": "计时起点、计划总时长和取样时点需要相互对应。R3 从加入底物起计时；R2 的加热终止时间不计入催化反应时间。演练计时与真实反应计时分别记录。",
+      "choices": [],
+      "answer": null,
+      "feedback": "已记录。演练计时不等于真实反应时间，也不产生测量结果。",
+      "source_ids": [
+        "Pei2019",
+        "Zhang2015",
+        "Niu2024"
+      ],
+      "hint": "区分“演练开始”和“真实反应开始”。",
+      "note_prompt": "写清：计时起点、计划总时长、取样时点如何对应计时（至少8字）",
+      "matrix_title": "启动反应演练",
+      "goal_requirement": "点击“启动演练”，明确反应计时起点，关注计划反应时长与取样安排。",
+      "data_dependency": true,
+      "review_status": "pending_teacher_review"
+    },
+    {
+      "id": "16",
+      "stage": 3,
+      "title": "按计划取样",
+      "prompt": "计划样品记录包括组别、时点、终止方式和送检去向。R1 可按原文以甲醇终止，R2 可按原文加热终止；具体操作需与所用文献方法对应。样品标签不代表测量数据。",
+      "choices": [],
+      "answer": null,
+      "feedback": "已记录。计划样品标签不是测量数据；终止处理也不等于得到已知纯度产品。",
+      "source_ids": [
+        "Pei2019",
+        "Zhang2015",
+        "Niu2024"
+      ],
+      "hint": "写清组别、时点、终止和送检去向。",
+      "note_prompt": "写清组别、时点、终止方式、送检去向中的至少三项（至少8字）",
+      "matrix_title": "按计划取样",
+      "goal_requirement": "点击“按计划取样”，核对实验组、对照组与时点，简述样品取出后如何终止反应和送检。",
+      "data_dependency": true,
+      "review_status": "pending_teacher_review"
+    },
+    {
+      "id": "17",
+      "stage": 4,
+      "title": "核对样品与结果来源",
+      "prompt": "样品编号、组别和时点用于关联本次取样记录。论文图表反映作者在特定条件下的结果，本次样品结论仍需对应的真实测量和完整定量链。",
+      "choices": [
+        {
+          "id": "c1",
+          "text": "论文图表可直接当作本次样品结果"
+        },
+        {
+          "id": "c2",
+          "text": "论文图表是作者报告；本次样品仍需自己的测量和定量链"
+        },
+        {
+          "id": "c3",
+          "text": "没有测量就把结果填0"
+        }
+      ],
+      "answer": "c2",
+      "feedback": "论文报告、结构命中、样品测量和教师审定是不同证据层级。论文图表不能替代本次样品测量。",
+      "source_ids": [
+        "Pei2019",
+        "Zhang2015",
+        "Niu2024"
+      ],
+      "hint": "先问：这条材料对应的是论文、数据库、本次样品，还是教师审定？",
+      "note_prompt": "写清你核对的一个样品标识（组别/时点），以及为什么论文图不能直接当作本次结果（至少8字）",
+      "matrix_title": "核对样品与结果来源",
+      "goal_requirement": "进入分析页，核对样品编号、组别和时点；采用文献图表时，注明对应路线、条件和时间。",
+      "data_dependency": true,
+      "review_status": "pending_teacher_review"
+    },
+    {
+      "id": "18",
+      "stage": 4,
+      "title": "判断是否生成目标物",
+      "prompt": "异槲皮苷的生成判断需要产物身份鉴定依据。数据查询的身份或谱图记录可用于核对原文方法，如 DQ-R1-09、DQ-R2-05、DQ-R3-07。单凭峰高不能确认身份，m/z 约 305 等未知信号仍需补充鉴定。",
+      "choices": [
+        {
+          "id": "c1",
+          "text": "只看目标峰是否变高"
+        },
+        {
+          "id": "c2",
+          "text": "标准品/鉴定依据、原始色谱和样品对应关系"
+        },
+        {
+          "id": "c3",
+          "text": "用论文图片代替本次样品图"
+        }
+      ],
+      "answer": "c2",
+      "feedback": "目标峰变高不足以单独确认身份。标准品/鉴定依据、原始色谱和样品对应关系缺一不可。",
+      "source_ids": [
+        "Pei2019",
+        "Zhang2015",
+        "Niu2024"
+      ],
+      "hint": "列出至少一种帮助排除未知峰的证据。",
+      "note_prompt": "列出一项帮助确认身份或排除未知峰的鉴定证据（如标准品比对、m/z）（至少8字）",
+      "matrix_title": "判断是否生成目标物",
+      "goal_requirement": "结合对应文献的鉴定资料，辨认底物和异槲皮苷，观察是否存在残余底物或其他产物。",
+      "data_dependency": true,
+      "review_status": "pending_teacher_review"
+    },
+    {
+      "id": "19",
+      "stage": 4,
+      "title": "比较目标物生成情况",
+      "prompt": "文献数据比较需要统一体系、时间点和指标口径。产物浓度、转化率、得率与纯度含义不同；DQ-R2-02、DQ-R2-03 和 DQ-R1-08 等记录需在各自条件下解读。",
+      "choices": [
+        {
+          "id": "c1",
+          "text": "把三条路线的终点百分数直接排名"
+        },
+        {
+          "id": "c2",
+          "text": "注明体系、时间、投料和指标口径，区分浓度、收率与纯度"
+        },
+        {
+          "id": "c3",
+          "text": "把转化率当作纯度"
+        }
+      ],
+      "answer": "c2",
+      "feedback": "文献报告值必须连同体系、时间、投料和指标口径一起看；转化率不等于纯度，不同规模的结果不能直接排名。",
+      "source_ids": [
+        "Pei2019",
+        "Zhang2015",
+        "Niu2024"
+      ],
+      "hint": "先确认数值来自哪个体系、哪个时间点、什么分母。",
+      "note_prompt": "写清一个你查看的 DQ 记录的体系、时点与指标口径，以及为什么不能直接跨路线排名（至少8字）",
+      "matrix_title": "比较目标物生成情况",
+      "goal_requirement": "读取有依据的产物浓度和转化效果；有足够数据时计算摩尔收率，分清浓度、收率与纯度。",
+      "data_dependency": true,
+      "review_status": "pending_teacher_review"
+    },
+    {
+      "id": "20",
+      "stage": 4,
+      "title": "解释反应过程的差异",
+      "prompt": "反应过程的解释需要联系时间、底物变化和产物变化，并回应第 09 步的小问题。文献事实、机制假设和本次演练记录应分别表述；跨路线排名、将转化率视为纯度或将文献值视为本次观测均缺少依据。",
+      "choices": [],
+      "answer": null,
+      "feedback": "已记录。文献报告值可用于讨论，但不能当作本次样品观测或跨路线排名依据。",
+      "source_ids": [
+        "Pei2019",
+        "Zhang2015",
+        "Niu2024"
+      ],
+      "hint": "把“文献报告”“操作记录”“本次测量”分开写。",
+      "note_prompt": "写清：你的解释依据哪条 DQ 记录或论文页码 + 至少一条仍不能得出的结论（至少8字）",
+      "matrix_title": "解释反应过程的差异",
+      "goal_requirement": "结合反应时间、底物减少和产物增加，回答本路线的小问题，为三路线比较准备结果。",
+      "data_dependency": true,
+      "review_status": "pending_teacher_review"
+    },
+    {
+      "id": "21",
+      "stage": 5,
+      "title": "汇总三路线结果",
+      "prompt": "三路线比较表统一记录底物、催化剂、条件、时间和产物证据，每项对应论文或数据查询记录。缺少依据的项目标为“待补”，不以零值替代缺失。",
+      "choices": [],
+      "answer": null,
+      "feedback": "已保存汇总。没有依据的项目写“待补”，不要把缺失填成零或补造数值。",
+      "source_ids": [
+        "Pei2019",
+        "Zhang2015",
+        "Niu2024"
+      ],
+      "hint": "逐项标注依据来源，缺少的写“待补”。",
+      "note_prompt": "至少写出一项有依据的三路线对比和一项标为“待补”的项目（至少8字）",
+      "matrix_title": "汇总三路线结果",
+      "goal_requirement": "结合本组和其他组记录，在“我的结论”中比较底物、催化剂、条件、时间和产物情况。",
+      "data_dependency": true,
+      "review_status": "pending_teacher_review"
+    },
+    {
+      "id": "22",
+      "stage": 5,
+      "title": "解释为什么不同",
+      "prompt": "路线差异包括反应方向、糖供体需求和体系类型。R1 为体外供体再生与游离双酶加糖，R2 为无需糖基化供体的单酶水解，R3 为胞内供体支持的全细胞转化。证据不足的部分需保留未知。",
+      "choices": [],
+      "answer": null,
+      "feedback": "已保存解释。机制解释与文献报告值需分开，教师审定前不形成路线优劣结论。",
+      "source_ids": [
+        "Pei2019",
+        "Zhang2015",
+        "Niu2024"
+      ],
+      "hint": "先说机制差异，再说证据还不能回答什么。",
+      "note_prompt": "从方向、供体需求、体系类型三方面各写一句差异，再写一条仍不能确定的结论（至少8字）",
+      "matrix_title": "解释为什么不同",
+      "goal_requirement": "用加糖/去糖、供体需要及酶体系/细胞体系说明差异；在“证据与局限”写出仍不能确定的内容。",
+      "data_dependency": true,
+      "review_status": "pending_teacher_review"
+    },
+    {
+      "id": "23",
+      "stage": 5,
+      "title": "提出一个改进方案",
+      "prompt": "改进方案每次只调整一个条件，并明确保留的对照、测量指标和证伪标准。可调整因素包括 R1 的 GmSUS 用量档位、R2 的反应时长和 R3 的投料档位，预期数值需有实测依据。",
+      "choices": [],
+      "answer": null,
+      "feedback": "已保存改进方案。改进方案不会自动替换当前实验条件，也不生成预期产率。",
+      "source_ids": [
+        "Pei2019",
+        "Zhang2015",
+        "Niu2024"
+      ],
+      "hint": "不要同时改变多个条件，也不要填写预期数值。",
+      "note_prompt": "写清：改动的一个因素 + 保留的对照 + 一条证伪判据（至少8字）",
+      "matrix_title": "提出一个改进方案",
+      "goal_requirement": "在“下一步实验”中只改变一个条件，说明要保留的对照、需要测什么及希望看到的变化。",
+      "data_dependency": false,
+      "review_status": "pending_teacher_review"
+    },
+    {
+      "id": "24",
+      "stage": 5,
+      "title": "保存并形成实验报告",
+      "prompt": "实验总结分别记录文献报告、本次演练操作与计划样品，以及仍然未知的内容。路线特点与选择理由需要对应论文或 DQ 记录；完成后保存并导出练习记录。",
+      "choices": [],
+      "answer": null,
+      "feedback": "已记录。可与上方结论、局限和下一步一起保存为练习快照；正式教师复核与成绩未启用。",
+      "source_ids": [
+        "Pei2019",
+        "Zhang2015",
+        "Niu2024"
+      ],
+      "hint": "按“文献报告—本次演练—仍未知”三部分写。",
+      "note_prompt": "按“文献报告—本次演练—仍未知”三部分写出你的总结（至少8字）",
+      "matrix_title": "保存并形成实验报告",
+      "goal_requirement": "保存练习记录并导出，附三路线比较表，用几句话回答总问题，说明各路线的特点和选择理由。",
+      "data_dependency": false,
+      "review_status": "pending_teacher_review"
+    }
+  ],
+  "intro": {
+    "case": {
+      "question": {
+        "prompt": "先看分子，再回答：异槲皮苷的葡萄糖连接在槲皮素的哪个位置？",
+        "choices": [
+          {
+            "id": "a",
+            "text": "3-O 位，β 构型"
+          },
+          {
+            "id": "b",
+            "text": "4′-O 位"
+          },
+          {
+            "id": "c",
+            "text": "异槲皮苷不带糖基"
+          }
+        ],
+        "answer": "a",
+        "feedback": "正确。3-O-β-D 连接是异槲皮苷的结构特征；4′-O 位连接的糖苷为 spiraeoside，属于另一种化合物。",
+        "retry": "回答不正确，请重新选择。",
+        "source_ids": [
+          "ChEBI68352",
+          "ChEBI75839"
+        ],
+        "review_status": "pending_teacher_review"
+      }
+    },
+    "chemical_limit": {
+      "question": {
+        "prompt": "用化学方法直接合成异槲皮苷，主要的难处是什么？",
+        "choices": [
+          {
+            "id": "a",
+            "text": "异槲皮苷一接触空气就会分解"
+          },
+          {
+            "id": "b",
+            "text": "要把糖接到正确的位点并保持正确构型，选择性控制难，常需多步保护与脱保护"
+          },
+          {
+            "id": "c",
+            "text": "没有难处，化学合成已经完全成熟"
+          }
+        ],
+        "answer": "b",
+        "feedback": "对。位点与构型的选择性控制是主要负担；这正是三篇论文转向酶法或细胞转化的动机。",
+        "retry": "位点与构型的选择性控制需要重新核对。",
+        "source_ids": [
+          "Pei2019",
+          "Niu2024"
+        ],
+        "review_status": "pending_teacher_review"
+      }
+    }
+  }
+}

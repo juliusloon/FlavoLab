@@ -1,0 +1,27 @@
+{
+  "source_id": "lyw-platform-imports-20261115",
+  "imported_by": "TASK-088",
+  "entries": [
+    {
+      "id": "lab3d-source",
+      "path": "platforms/lab3d-source",
+      "origin": "/home/lyw/flavo5177-course-20261114（lyw@10.70.160.64，tar 只读复制，排除 node_modules）",
+      "copied_at": "2026-11-15",
+      "file_count": 707,
+      "combined_sha256": "f77420e93c1b42eba6c18da9b9ba67196ae5e7ff086669ebeb0a7c54a461deba",
+      "note": "目录级登记；组合 SHA 对全部文件路径+字节计算见下方 combined 字段"
+    },
+    {
+      "id": "lab3d-dist-reference",
+      "path": "platforms/lab3d-dist-reference",
+      "origin": "/home/lyw/isoquercitrin-lab/dist-immersive-v2（发布基线参考，未直接服役）",
+      "copied_at": "2026-11-15",
+      "file_count": 64,
+      "combined_sha256": "dc72a6890e2fcc2e69bf70169010b1d70a50bf4cc7195663da795f694b06484f",
+      "note": "目录级登记；组合 SHA 对全部文件路径+字节计算见下方 combined 字段"
+    }
+  ],
+  "serving": {
+    "/lab3d/": "platforms/lab3d-source/dist（相对基址构建，同源托管）"
+  }
+}

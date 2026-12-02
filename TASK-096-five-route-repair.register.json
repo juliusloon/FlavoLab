@@ -1,0 +1,938 @@
+{
+  "task_id": "TASK-096",
+  "created": "2026-11-17",
+  "scope": "8769 four main routes plus whole-cell extension",
+  "task_status": "charter_recorded_repairs_not_started",
+  "source_audit_ids": [
+    "G01",
+    "G02",
+    "G03",
+    "G04",
+    "G05",
+    "G06",
+    "G07",
+    "G08",
+    "G09",
+    "G10",
+    "G11",
+    "G12",
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "A05",
+    "B01",
+    "B02",
+    "B03",
+    "B04",
+    "B05",
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "E01",
+    "E02",
+    "E03",
+    "E04"
+  ],
+  "status_vocabulary": [
+    "open",
+    "in_progress",
+    "evidence_pending",
+    "implemented_unverified",
+    "verified_closed",
+    "reopened"
+  ],
+  "completion_rule": "All work items verified_closed with evidence; no open/evidence_pending/implemented_unverified items. No bulk closure by source-test counts.",
+  "items": [
+    {
+      "id": "F01",
+      "priority": "P0",
+      "kind": "bug",
+      "audit_refs": [
+        "A01"
+      ],
+      "workstream": "scene",
+      "title": "R1 对象重建与核磁关盖异常",
+      "acceptance": "稳定路线和样品实体身份；修复已脱离父节点对象的动画引用。正常课程入口关盖、送管、采集无 null.worldToLocal 异常，重建/恢复不丢盖子、液体或定位。",
+      "status": "open",
+      "implementation_refs": [],
+      "verification_refs": [],
+      "source_refs": [],
+      "closure_note": null
+    },
+    {
+      "id": "F02",
+      "priority": "P0",
+      "kind": "bug",
+      "audit_refs": [
+        "B01",
+        "B02"
+      ],
+      "workstream": "interaction",
+      "title": "全部架孔目标注册与配平管归位",
+      "acceptance": "补全所有实际使用 rack:N、转子及进样孔位的可见命中与承托关系；rack:15 可真实拖回；单组、奇数组和多组均可归位，不能只补一个孔号。",
+      "status": "open",
+      "implementation_refs": [],
+      "verification_refs": [],
+      "source_refs": [],
+      "closure_note": null
+    },
+    {
+      "id": "F03",
+      "priority": "P1",
+      "kind": "bug",
+      "audit_refs": [
+        "C02",
+        "D01"
+      ],
+      "workstream": "journey",
+      "title": "现行路线与样品显示编号",
+      "acceptance": "双酶显示 R3、单酶显示 R4、工程菌显示拓展；旧内部 ID 和历史记录不静默重写。仪器、提示、台账、结果、导出和旧笔记本统一显示映射。",
+      "status": "open",
+      "implementation_refs": [],
+      "verification_refs": [],
+      "source_refs": [],
+      "closure_note": null
+    },
+    {
+      "id": "F04",
+      "priority": "P1",
+      "kind": "bug",
+      "audit_refs": [
+        "G08",
+        "A05",
+        "B05"
+      ],
+      "workstream": "camera",
+      "title": "完整的镜头实体障碍集合",
+      "acceptance": "包含核磁仪、化学水浴、加热装置、台面、瓶架、废弃盒和当前可见实体；活动仪器变化自动更新，不靠少量硬编码名称覆盖。",
+      "status": "open",
+      "implementation_refs": [],
+      "verification_refs": [],
+      "source_refs": [],
+      "closure_note": null
+    },
+    {
+      "id": "F05",
+      "priority": "P1",
+      "kind": "bug",
+      "audit_refs": [
+        "G07"
+      ],
+      "workstream": "camera",
+      "title": "自动切换与绕行全过程避障",
+      "acceptance": "所有路径段均校验相机体积及近裁面；安全机位在实体外，起点异常先恢复；无安全连续路径时从外部机位淡入，不从仪器内部飞出或穿过实体。",
+      "status": "open",
+      "implementation_refs": [],
+      "verification_refs": [],
+      "source_refs": [],
+      "closure_note": null
+    },
+    {
+      "id": "F06",
+      "priority": "P1",
+      "kind": "bug",
+      "audit_refs": [
+        "G09"
+      ],
+      "workstream": "camera",
+      "title": "手动旋转、缩放、复位避障",
+      "acceptance": "手动与自动镜头共用安全约束；缩放、右键旋转、跨区、全景、F 聚焦及恢复均不得进入实体或让近裁面切开仪器。",
+      "status": "open",
+      "implementation_refs": [],
+      "verification_refs": [],
+      "source_refs": [],
+      "closure_note": null
+    },
+    {
+      "id": "F07",
+      "priority": "P1",
+      "kind": "bug",
+      "audit_refs": [
+        "G10"
+      ],
+      "workstream": "motion",
+      "title": "所有实体动画的净空与路径",
+      "acceptance": "按完整物体外形规划退出、抬高、平移、对准、下降；盖子、枪头、注射器、玻璃器皿和管瓶分别校验，替代固定高度万能弧线。",
+      "status": "open",
+      "implementation_refs": [],
+      "verification_refs": [],
+      "source_refs": [],
+      "closure_note": null
+    },
+    {
+      "id": "F08",
+      "priority": "P1",
+      "kind": "bug",
+      "audit_refs": [
+        "G11"
+      ],
+      "workstream": "interaction",
+      "title": "连续拖动的碰撞与回弹",
+      "acceptance": "拖动途中阻挡台面、壳体、盖子和邻瓶；错误目标无状态变化，落位失败明确回弹；不同父节点使用正确坐标转换。",
+      "status": "open",
+      "implementation_refs": [],
+      "verification_refs": [],
+      "source_refs": [],
+      "closure_note": null
+    },
+    {
+      "id": "F09",
+      "priority": "P1",
+      "kind": "ux",
+      "audit_refs": [
+        "G04"
+      ],
+      "workstream": "interaction",
+      "title": "操作点高亮、吸附与视野",
+      "acceptance": "显示真实瓶口、杯面和孔位；源与目标同时可见、可点击，不被面板遮住；给出接触姿态和成功反馈，不要求猜测 18–24 像素小点。",
+      "status": "open",
+      "implementation_refs": [],
+      "verification_refs": [],
+      "source_refs": [],
+      "closure_note": null
+    },
+    {
+      "id": "F10",
+      "priority": "P1",
+      "kind": "bug",
+      "audit_refs": [
+        "G01",
+        "A02"
+      ],
+      "workstream": "models",
+      "title": "R1 成品瓶与进样瓶分别适配瓶位",
+      "acceptance": "大瓶使用独立承托位或匹配孔径瓶架；小进样瓶按自身底部/瓶颈定位；瓶身、壁厚和孔板不相交，无悬浮。",
+      "status": "open",
+      "implementation_refs": [],
+      "verification_refs": [],
+      "source_refs": [],
+      "closure_note": null
+    },
+    {
+      "id": "F11",
+      "priority": "P1",
+      "kind": "bug",
+      "audit_refs": [
+        "共享-3"
+      ],
+      "workstream": "models",
+      "title": "五路线同类管瓶与所有架孔尺寸",
+      "acceptance": "统一活动与非活动样品的同类模型；按不同高度截面、壁厚、孔径和承托深度检查，修复 0.011 半径样品与 0.010 孔半径的冲突。",
+      "status": "open",
+      "implementation_refs": [],
+      "verification_refs": [],
+      "source_refs": [],
+      "closure_note": null
+    },
+    {
+      "id": "F12",
+      "priority": "P1",
+      "kind": "verification",
+      "audit_refs": [
+        "待查-1"
+      ],
+      "workstream": "models",
+      "title": "盖子、铰链、仪器罩门生命周期",
+      "acceptance": "开关盖和搬运时盖子跟随正确母体；开合弧线不穿容器、罩门或邻物；手动/演示/恢复使用同一组姿态，修复专项复测发现的问题。",
+      "status": "open",
+      "implementation_refs": [],
+      "verification_refs": [],
+      "source_refs": [],
+      "closure_note": null
+    },
+    {
+      "id": "F13",
+      "priority": "P1",
+      "kind": "bug",
+      "audit_refs": [
+        "G02",
+        "C01"
+      ],
+      "workstream": "interaction",
+      "title": "涡旋管底与橡胶杯真实接触",
+      "acceptance": "不同管型分别校准接触锚点和姿态；放置后不悬空、不穿杯、不自行漂移。",
+      "status": "open",
+      "implementation_refs": [],
+      "verification_refs": [],
+      "source_refs": [],
+      "closure_note": null
+    },
+    {
+      "id": "F14",
+      "priority": "P1",
+      "kind": "bug",
+      "audit_refs": [
+        "G03",
+        "C01"
+      ],
+      "workstream": "interaction",
+      "title": "涡旋触压模式与启动逻辑",
+      "acceptance": "明确触压模式；保持压管才混匀，释放停止；前旋钮只承担清楚的模式/速度功能。提示、蓝色高亮、实体动作与状态一致。",
+      "status": "open",
+      "implementation_refs": [],
+      "verification_refs": [],
+      "source_refs": [],
+      "closure_note": null
+    },
+    {
+      "id": "F15",
+      "priority": "P1",
+      "kind": "bug",
+      "audit_refs": [
+        "G05"
+      ],
+      "workstream": "models",
+      "title": "废弃枪头盒和滤器回收盒重建",
+      "acceptance": "使用真实开口、薄壁、底面和内腔，可用内衬袋；与洁净枪头盒明显区分，入口可见可达。",
+      "status": "open",
+      "implementation_refs": [],
+      "verification_refs": [],
+      "source_refs": [],
+      "closure_note": null
+    },
+    {
+      "id": "F16",
+      "priority": "P1",
+      "kind": "bug",
+      "audit_refs": [
+        "G06"
+      ],
+      "workstream": "motion",
+      "title": "退枪头与废弃耗材落入内腔",
+      "acceptance": "移液器留在入口外上方；耗材可观察地脱离并落入盒内，不穿盖、壁或底；手动和演示一致，落点可保留且不堆叠穿出盒体。",
+      "status": "open",
+      "implementation_refs": [],
+      "verification_refs": [],
+      "source_refs": [],
+      "closure_note": null
+    },
+    {
+      "id": "F17",
+      "priority": "P1",
+      "kind": "verification",
+      "audit_refs": [
+        "待查-2"
+      ],
+      "workstream": "interaction",
+      "title": "吸液、排液、液面与瓶口专项",
+      "acceptance": "微量枪和刻度移液管均沿真实瓶口工作；枪尖、盖子、邻瓶、液面和液柱对应；换头、冰盒归位和多次加液不虚增/丢失液量，修复专项复测问题。",
+      "status": "open",
+      "implementation_refs": [],
+      "verification_refs": [],
+      "source_refs": [],
+      "closure_note": null
+    },
+    {
+      "id": "F18",
+      "priority": "P1",
+      "kind": "verification",
+      "audit_refs": [
+        "待查-4"
+      ],
+      "workstream": "interaction",
+      "title": "注射器—滤膜—接收瓶的完整流路",
+      "acceptance": "连接、装液、压活塞、收集、换滤器可辨认，出口对接瓶口，流束不中断跳位或穿壳；样品逐份独立，修复专项复测问题。",
+      "status": "open",
+      "implementation_refs": [],
+      "verification_refs": [],
+      "source_refs": [],
+      "closure_note": null
+    },
+    {
+      "id": "F19",
+      "priority": "P1",
+      "kind": "verification",
+      "audit_refs": [
+        "待查-3"
+      ],
+      "workstream": "devices",
+      "title": "设备开合、装载、配平和停机联锁",
+      "acceptance": "覆盖恒温混匀仪、水浴、干式终止器、离心机、摇床和核磁进样器；关闭前无夹管，转子未停止不能开盖/取管，热状态与允许操作一致。",
+      "status": "open",
+      "implementation_refs": [],
+      "verification_refs": [],
+      "source_refs": [],
+      "closure_note": null
+    },
+    {
+      "id": "F20",
+      "priority": "P2",
+      "kind": "ux",
+      "audit_refs": [
+        "共享-7"
+      ],
+      "workstream": "models",
+      "title": "仪器功能区与结果终端辨识",
+      "acceptance": "修正 HPLC 结果终端的通用双旋钮仪器外形，清楚区分终端与泵、进样器、柱箱、检测器；保留现有美术体系，不另做无关仪器大全。",
+      "status": "open",
+      "implementation_refs": [],
+      "verification_refs": [],
+      "source_refs": [],
+      "closure_note": null
+    },
+    {
+      "id": "F21",
+      "priority": "P1",
+      "kind": "evidence",
+      "audit_refs": [
+        "A03",
+        "R1-准备"
+      ],
+      "workstream": "science",
+      "title": "R1 完整方法来源和教学 SOP",
+      "acceptance": "核对对应全文、补充材料与可追溯方法；逐项标注文献条件、独立有依据的教学设置和未知。不得拿 2011 路线参数填入 2002，也不得将 TEMPO 氧化支线并入目标路线。",
+      "status": "open",
+      "implementation_refs": [],
+      "verification_refs": [],
+      "source_refs": [],
+      "closure_note": null
+    },
+    {
+      "id": "F22",
+      "priority": "P1",
+      "kind": "interaction_gap",
+      "audit_refs": [
+        "A03",
+        "R1-01"
+      ],
+      "workstream": "R1",
+      "title": "R1 起始准备与逐项投料",
+      "acceptance": "实现身份核对、容器选择、称量/取液、试剂加入及反馈；保存投料来源和样品编号，不用一键“已加好全部物料”代替核心操作。",
+      "status": "open",
+      "implementation_refs": [],
+      "verification_refs": [],
+      "source_refs": [],
+      "closure_note": null
+    },
+    {
+      "id": "F23",
+      "priority": "P1",
+      "kind": "interaction_gap",
+      "audit_refs": [
+        "A03",
+        "R1-02"
+      ],
+      "workstream": "R1",
+      "title": "R1 高温保护的实体流程",
+      "acceptance": "补放瓶、测/设温、升温、到温保温、停热、冷却与取出；区分设定温度和样品温度；图示条件按来源保留，装置与热状态匹配。",
+      "status": "open",
+      "implementation_refs": [],
+      "verification_refs": [],
+      "source_refs": [],
+      "closure_note": null
+    },
+    {
+      "id": "F24",
+      "priority": "P1",
+      "kind": "interaction_gap",
+      "audit_refs": [
+        "A03",
+        "R1-03"
+      ],
+      "workstream": "R1",
+      "title": "保护中间体的分离与交接",
+      "acceptance": "查看结构不得自动生成“已分离”；按核实方法后处理、收集、干燥和编号；预制中间体入口必须列出已完成的准备及来源。",
+      "status": "open",
+      "implementation_refs": [],
+      "verification_refs": [],
+      "source_refs": [],
+      "closure_note": null
+    },
+    {
+      "id": "F25",
+      "priority": "P1",
+      "kind": "interaction_gap",
+      "audit_refs": [
+        "A03",
+        "R1-04"
+      ],
+      "workstream": "R1",
+      "title": "糖基化差异试剂手动加入",
+      "acceptance": "受保护受体、糖供体、碳酸钾和 DMF 分项操作，核对用量/次序及容器；公共准备仅合并真正相同且明确列出的部分。",
+      "status": "open",
+      "implementation_refs": [],
+      "verification_refs": [],
+      "source_refs": [],
+      "closure_note": null
+    },
+    {
+      "id": "F26",
+      "priority": "P1",
+      "kind": "evidence",
+      "audit_refs": [
+        "A03",
+        "R1-05"
+      ],
+      "workstream": "R1",
+      "title": "糖基化反应条件和计时",
+      "acceptance": "有出处才显示对应数值；未知不填 0、不沿用其他路线。若采用教学条件，明确独立来源和用途，不制造该条件的文献产率。",
+      "status": "open",
+      "implementation_refs": [],
+      "verification_refs": [],
+      "source_refs": [],
+      "closure_note": null
+    },
+    {
+      "id": "F27",
+      "priority": "P1",
+      "kind": "interaction_gap",
+      "audit_refs": [
+        "A03",
+        "R1-06"
+      ],
+      "workstream": "R1",
+      "title": "糖基化中间体后处理及分离",
+      "acceptance": "反应结束后按方法完成有意义的后处理、分离、收集和中间体交接；动作必须改变真实容器/样品状态，不能只点“已分离”。",
+      "status": "open",
+      "implementation_refs": [],
+      "verification_refs": [],
+      "source_refs": [],
+      "closure_note": null
+    },
+    {
+      "id": "F28",
+      "priority": "P1",
+      "kind": "interaction_gap",
+      "audit_refs": [
+        "A03",
+        "R1-07"
+      ],
+      "workstream": "R1",
+      "title": "糖上乙酰基去除与顺序",
+      "acceptance": "核实该分支的处理和次序，独立呈现乙酰保护变化；不将其画成由氢气直接一并脱除；与后续样品连续。",
+      "status": "open",
+      "implementation_refs": [],
+      "verification_refs": [],
+      "source_refs": [],
+      "closure_note": null
+    },
+    {
+      "id": "F29",
+      "priority": "P1",
+      "kind": "interaction_gap",
+      "audit_refs": [
+        "A03",
+        "R1-08"
+      ],
+      "workstream": "R1",
+      "title": "氢解装置与实体操作",
+      "acceptance": "补有依据的装置、试剂/催化剂加入、准备、反应状态和结束交接；压力、气路及时间不臆造。不能用只读论文图替代核心氢解步骤。",
+      "status": "open",
+      "implementation_refs": [],
+      "verification_refs": [],
+      "source_refs": [],
+      "closure_note": null
+    },
+    {
+      "id": "F30",
+      "priority": "P1",
+      "kind": "interaction_gap",
+      "audit_refs": [
+        "A03",
+        "R1-09"
+      ],
+      "workstream": "R1",
+      "title": "除催化剂、纯化、收集与产物量",
+      "acceptance": "按方法分离催化剂、纯化及收集；固体质量、配液量和教学送检体积分别记录。取消把程序占位量解释成原文产量的可能。",
+      "status": "open",
+      "implementation_refs": [],
+      "verification_refs": [],
+      "source_refs": [],
+      "closure_note": null
+    },
+    {
+      "id": "F31",
+      "priority": "P1",
+      "kind": "interaction_gap",
+      "audit_refs": [
+        "A04",
+        "R1-10"
+      ],
+      "workstream": "R1",
+      "title": "MS 与 NMR 分别制样和送检",
+      "acceptance": "实现独立取样、溶解、对应氘代溶剂、装管和编号；分析采集可按外送边界表示，制样不跳过。分析平台返回同一 run/样品，不重建实验。",
+      "status": "open",
+      "implementation_refs": [],
+      "verification_refs": [],
+      "source_refs": [],
+      "closure_note": null
+    },
+    {
+      "id": "F32",
+      "priority": "P1",
+      "kind": "science_ux",
+      "audit_refs": [
+        "R1-11",
+        "共享-5"
+      ],
+      "workstream": "science",
+      "title": "结构判断证据分层解释",
+      "acceptance": "分别展示 HMBC 对连接位置、端基偶合对该糖结构中 β 的支持、MS 对质量的支持；中间体与终产物分开，参考值与实测值分开，无虚构谱图。",
+      "status": "open",
+      "implementation_refs": [],
+      "verification_refs": [],
+      "source_refs": [],
+      "closure_note": null
+    },
+    {
+      "id": "F33",
+      "priority": "P1",
+      "kind": "interaction_gap",
+      "audit_refs": [
+        "B03"
+      ],
+      "workstream": "R2",
+      "title": "差异酸液量取和加入",
+      "acceptance": "公共准备后仍由学生手动量取本组差异酸液；显示预稀释液身份、目标体积和加入后的浓度/总体积核对，其他组辅助处理清楚标识。",
+      "status": "open",
+      "implementation_refs": [],
+      "verification_refs": [],
+      "source_refs": [],
+      "closure_note": null
+    },
+    {
+      "id": "F34",
+      "priority": "P1",
+      "kind": "interaction_gap",
+      "audit_refs": [
+        "B04"
+      ],
+      "workstream": "R2",
+      "title": "质量配平的依据与反馈",
+      "acceptance": "提供同型管质量核对、差值反馈及必要调整；若使用已预配等质量管，展示预配依据。不能仅以同体积宣称已经完成质量配平。",
+      "status": "open",
+      "implementation_refs": [],
+      "verification_refs": [],
+      "source_refs": [],
+      "closure_note": null
+    },
+    {
+      "id": "F35",
+      "priority": "P1",
+      "kind": "regression_guard",
+      "audit_refs": [
+        "R2-保留项"
+      ],
+      "workstream": "R2",
+      "title": "酸水解前处理与两套分析不回退",
+      "acceptance": "保留正确的配液/分装收支、rpm 与 ×g 区别、离心时长及两种 HPLC 方法；按同号样品分支装瓶、换瓶和读数，逐瓶检查。",
+      "status": "open",
+      "implementation_refs": [],
+      "verification_refs": [],
+      "source_refs": [],
+      "closure_note": null
+    },
+    {
+      "id": "F36",
+      "priority": "P1",
+      "kind": "clarification",
+      "audit_refs": [
+        "C03"
+      ],
+      "workstream": "R3",
+      "title": "双酶反应起点与预设条件",
+      "acceptance": "加活性体系前预设相应条件；明确哪个加样/混合事件定义零时刻，与虚拟等待和 Start 控件含义对应，不能把操作期间说成真实反应尚未开始。",
+      "status": "open",
+      "implementation_refs": [],
+      "verification_refs": [],
+      "source_refs": [],
+      "closure_note": null
+    },
+    {
+      "id": "F37",
+      "priority": "P1",
+      "kind": "clarification",
+      "audit_refs": [
+        "C04"
+      ],
+      "workstream": "science",
+      "title": "LC-MS 分析平台交接范围",
+      "acceptance": "R3 和全细胞清楚区分制样、送检、返回的文献参照及身份解释；不把一个确认按钮计为亲自完成质谱或完整立体结构证明。",
+      "status": "open",
+      "implementation_refs": [],
+      "verification_refs": [],
+      "source_refs": [],
+      "closure_note": null
+    },
+    {
+      "id": "F38",
+      "priority": "P1",
+      "kind": "interaction_gap",
+      "audit_refs": [
+        "D02"
+      ],
+      "workstream": "R4",
+      "title": "单酶路线提取、冻干和复溶",
+      "acceptance": "以核实方法补可观察的处理、独立收集、干燥和复溶过程；未披露的试剂/回收量不编造；不得按钮一次把有液样品无依据变成可送检干品。",
+      "status": "open",
+      "implementation_refs": [],
+      "verification_refs": [],
+      "source_refs": [],
+      "closure_note": null
+    },
+    {
+      "id": "F39",
+      "priority": "P1",
+      "kind": "interaction_gap",
+      "audit_refs": [
+        "D03"
+      ],
+      "workstream": "R4",
+      "title": "TLC 实体过程及定性证据",
+      "acceptance": "至少完成编号、标准与样品分别点样、展开、干燥显色和斑点比较；展示有来源的图/示意边界，不伪造本次实测 Rf 或斑点。",
+      "status": "open",
+      "implementation_refs": [],
+      "verification_refs": [],
+      "source_refs": [],
+      "closure_note": null
+    },
+    {
+      "id": "F40",
+      "priority": "P1",
+      "kind": "clarification",
+      "audit_refs": [
+        "D04"
+      ],
+      "workstream": "journey",
+      "title": "HPLC 数据来源文案",
+      "acceptance": "删除“流程直接生成本次检测数据”的误导，按文献参照、教学示意、派生计算分别显示。未知不当零，原始积分/标曲不存在时不生成。",
+      "status": "open",
+      "implementation_refs": [],
+      "verification_refs": [],
+      "source_refs": [],
+      "closure_note": null
+    },
+    {
+      "id": "F41",
+      "priority": "P1",
+      "kind": "clarification",
+      "audit_refs": [
+        "D05"
+      ],
+      "workstream": "R4",
+      "title": "主反应时点与样品终止时钟",
+      "acceptance": "分别记录主反应、0/60/240 min 取样和各管终止；过程末时刻 270 不误作终点样品反应时点，样品不可串管或回流。",
+      "status": "open",
+      "implementation_refs": [],
+      "verification_refs": [],
+      "source_refs": [],
+      "closure_note": null
+    },
+    {
+      "id": "F42",
+      "priority": "P1",
+      "kind": "interaction_gap",
+      "audit_refs": [
+        "E01"
+      ],
+      "workstream": "wholecell",
+      "title": "工程菌差异投料称量和转移",
+      "acceptance": "完成容器/去皮、取固体或明确等效称量操作、目标质量与转移反馈；按取样后实际体积计算投料，保留 0.392 g 正确案例。",
+      "status": "open",
+      "implementation_refs": [],
+      "verification_refs": [],
+      "source_refs": [],
+      "closure_note": null
+    },
+    {
+      "id": "F43",
+      "priority": "P1",
+      "kind": "interaction_gap",
+      "audit_refs": [
+        "E02"
+      ],
+      "workstream": "wholecell",
+      "title": "全细胞产物分析前处理",
+      "acceptance": "区分培养液、处理后分析液和胞内 UDP-Glc 提取支路；补有依据的演练或明确外送平台的样品接收/交付过程，避免原管凭空变进样瓶。",
+      "status": "open",
+      "implementation_refs": [],
+      "verification_refs": [],
+      "source_refs": [],
+      "closure_note": null
+    },
+    {
+      "id": "F44",
+      "priority": "P1",
+      "kind": "clarification",
+      "audit_refs": [
+        "E03"
+      ],
+      "workstream": "wholecell",
+      "title": "检测方法 A/B、梯度和来源统一",
+      "acceptance": "核对产物方法中的组分、A/B 命名、柱信息和梯度；教学重命名必须显式且全程一致，不把自设梯度标成原文完整方法。",
+      "status": "open",
+      "implementation_refs": [],
+      "verification_refs": [],
+      "source_refs": [],
+      "closure_note": null
+    },
+    {
+      "id": "F45",
+      "priority": "P1",
+      "kind": "evidence",
+      "audit_refs": [
+        "E04"
+      ],
+      "workstream": "wholecell",
+      "title": "12 h 加料与 48 h 终点口径",
+      "acceptance": "核对原文时间起点并统一时间轴；未核实前保留不确定，不能擅改 60 h。结果、培养/转化时间和生产强度计算采用同一有依据的定义。",
+      "status": "open",
+      "implementation_refs": [],
+      "verification_refs": [],
+      "source_refs": [],
+      "closure_note": null
+    },
+    {
+      "id": "F46",
+      "priority": "P1",
+      "kind": "verification",
+      "audit_refs": [
+        "待查-5"
+      ],
+      "workstream": "journey",
+      "title": "多组样品持续性与组切换",
+      "acceptance": "三项多组探究逐组核对样品实体、位置、液量、处理状态和编号；换当前组不重新生成样品、重做共同准备或覆盖已有结果。",
+      "status": "open",
+      "implementation_refs": [],
+      "verification_refs": [],
+      "source_refs": [],
+      "closure_note": null
+    },
+    {
+      "id": "F47",
+      "priority": "P1",
+      "kind": "verification",
+      "audit_refs": [
+        "待查-6"
+      ],
+      "workstream": "recovery",
+      "title": "动画取消、刷新、恢复及尺寸变化",
+      "acceptance": "覆盖动作前、中、后取消/重试/恢复，普通视口与全屏切换；无重复加样、耗材复活、双份样品、悬空盖或错误进度。",
+      "status": "open",
+      "implementation_refs": [],
+      "verification_refs": [],
+      "source_refs": [],
+      "closure_note": null
+    },
+    {
+      "id": "F48",
+      "priority": "P1",
+      "kind": "ux",
+      "audit_refs": [
+        "待查-7"
+      ],
+      "workstream": "journey",
+      "title": "旧笔记本与现行五路线衔接",
+      "acceptance": "查全部可达入口；显示现行四主一拓展及两个比较，旧三篇学习材料作为来源保留，消除必须完成过时三路线才能继续的门槛。",
+      "status": "open",
+      "implementation_refs": [],
+      "verification_refs": [],
+      "source_refs": [],
+      "closure_note": null
+    },
+    {
+      "id": "F49",
+      "priority": "P2",
+      "kind": "ux",
+      "audit_refs": [
+        "开放回答"
+      ],
+      "workstream": "answers",
+      "title": "所有学习开放题预填参考作答",
+      "acceptance": "覆盖当前结果页、两项比较、24 项旧任务、阅读笔记和分析解释等学习字段；实际填入框并可编辑，按路线/证据绑定，不覆盖已有人工输入、不自动评分/提交。原文摘录不得冒充原文。",
+      "status": "open",
+      "implementation_refs": [],
+      "verification_refs": [],
+      "source_refs": [],
+      "closure_note": null
+    },
+    {
+      "id": "F50",
+      "priority": "P1",
+      "kind": "science_ux",
+      "audit_refs": [
+        "共享-5"
+      ],
+      "workstream": "science",
+      "title": "指标口径及跨路线比较解释",
+      "acceptance": "区分浓度、分离收率、文献 yield、派生比值和未知；R1/R3 与 R2/R4 比较保留各自条件，不跨文献直接排名，不将未测副产物当零。",
+      "status": "open",
+      "implementation_refs": [],
+      "verification_refs": [],
+      "source_refs": [],
+      "closure_note": null
+    },
+    {
+      "id": "F51",
+      "priority": "P1",
+      "kind": "verification",
+      "audit_refs": [
+        "共享-6",
+        "G12"
+      ],
+      "workstream": "verification",
+      "title": "碰撞诊断覆盖与手动回归",
+      "acceptance": "诊断同时覆盖活动/非活动样品及实体、台面、孔壁、盖子、工具、镜头；合法孔内嵌入有明确定义，不只检对比样品集合，不以按钮派发代替真实命中。",
+      "status": "open",
+      "implementation_refs": [],
+      "verification_refs": [],
+      "source_refs": [],
+      "closure_note": null
+    },
+    {
+      "id": "F52",
+      "priority": "P1",
+      "kind": "verification",
+      "audit_refs": [
+        "全量验收"
+      ],
+      "workstream": "verification",
+      "title": "五路线全动作清单与回归矩阵",
+      "acceptance": "从现行目录生成开放步骤/动作清单，纳入新增操作；全量手动必做动作有普通动画测试，自动演示另验，结果报告分母真实，不沿用 21 步抽检作为完整验收。",
+      "status": "open",
+      "implementation_refs": [],
+      "verification_refs": [],
+      "source_refs": [],
+      "closure_note": null
+    },
+    {
+      "id": "F53",
+      "priority": "P1",
+      "kind": "regression_guard",
+      "audit_refs": [
+        "记录兼容"
+      ],
+      "workstream": "journey",
+      "title": "学习记录、来源与历史兼容",
+      "acceptance": "保留已有 run、版本、任务、样品、原始来源、数值及可编辑笔记；必要迁移先备份并可回退，内部 ID 修复与显示映射分开。",
+      "status": "open",
+      "implementation_refs": [],
+      "verification_refs": [],
+      "source_refs": [],
+      "closure_note": null
+    },
+    {
+      "id": "F54",
+      "priority": "P1",
+      "kind": "verification",
+      "audit_refs": [
+        "诊断工具"
+      ],
+      "workstream": "verification",
+      "title": "开发检查自动完成的生命周期",
+      "acceptance": "修复独立检查快照中版本变化后 procedureRunning 残留的问题；检查工具应报告真实失败而非挂住，且不能污染学生记录。",
+      "status": "open",
+      "implementation_refs": [],
+      "verification_refs": [],
+      "source_refs": [],
+      "closure_note": null
+    }
+  ]
+}

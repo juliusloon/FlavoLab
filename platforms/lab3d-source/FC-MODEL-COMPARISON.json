@@ -1,0 +1,268 @@
+{
+  "revision": "14bfc5f",
+  "total": {
+    "before": {
+      "triangles": 331784,
+      "meshes": 229,
+      "materials": 107,
+      "geometries": 160
+    },
+    "after": {
+      "triangles": 336242,
+      "meshes": 251,
+      "materials": 113,
+      "geometries": 179
+    }
+  },
+  "equipment": [
+    {
+      "name": "pipette",
+      "before": {
+        "triangles": 8968,
+        "meshes": 11,
+        "materials": 6,
+        "geometries": 6
+      },
+      "after": {
+        "triangles": 10912,
+        "meshes": 17,
+        "materials": 9,
+        "geometries": 9
+      }
+    },
+    {
+      "name": "tipBox",
+      "before": {
+        "triangles": 2904,
+        "meshes": 4,
+        "materials": 4,
+        "geometries": 3
+      },
+      "after": {
+        "triangles": 3974,
+        "meshes": 7,
+        "materials": 7,
+        "geometries": 6
+      }
+    },
+    {
+      "name": "sampleRack",
+      "before": {
+        "triangles": 1360,
+        "meshes": 2,
+        "materials": 2,
+        "geometries": 2
+      },
+      "after": {
+        "triangles": 2420,
+        "meshes": 3,
+        "materials": 2,
+        "geometries": 3
+      }
+    },
+    {
+      "name": "reactionTube",
+      "before": {
+        "triangles": 19724,
+        "meshes": 5,
+        "materials": 4,
+        "geometries": 4
+      },
+      "after": {
+        "triangles": 19820,
+        "meshes": 8,
+        "materials": 5,
+        "geometries": 7
+      }
+    },
+    {
+      "name": "mixer",
+      "before": {
+        "triangles": 2750,
+        "meshes": 11,
+        "materials": 11,
+        "geometries": 11
+      },
+      "after": {
+        "triangles": 2750,
+        "meshes": 11,
+        "materials": 11,
+        "geometries": 11
+      }
+    },
+    {
+      "name": "waterBath",
+      "before": {
+        "triangles": 2660,
+        "meshes": 12,
+        "materials": 7,
+        "geometries": 9
+      },
+      "after": {
+        "triangles": 2660,
+        "meshes": 12,
+        "materials": 7,
+        "geometries": 9
+      }
+    },
+    {
+      "name": "shaker",
+      "before": {
+        "triangles": 3758,
+        "meshes": 17,
+        "materials": 12,
+        "geometries": 15
+      },
+      "after": {
+        "triangles": 3758,
+        "meshes": 17,
+        "materials": 12,
+        "geometries": 15
+      }
+    },
+    {
+      "name": "fermenter",
+      "before": {
+        "triangles": 100474,
+        "meshes": 70,
+        "materials": 28,
+        "geometries": 48
+      },
+      "after": {
+        "triangles": 100474,
+        "meshes": 70,
+        "materials": 28,
+        "geometries": 48
+      }
+    },
+    {
+      "name": "HPLC",
+      "before": {
+        "triangles": 50414,
+        "meshes": 31,
+        "materials": 17,
+        "geometries": 18
+      },
+      "after": {
+        "triangles": 50414,
+        "meshes": 31,
+        "materials": 17,
+        "geometries": 18
+      }
+    }
+  ],
+  "framing": [
+    {
+      "mode": "R1_standard",
+      "aspect": 1.6,
+      "before": {
+        "width": 0.4893845201349373,
+        "height": 0.24522586141379754,
+        "distance": 1.7724291496725024
+      },
+      "after": {
+        "width": 0.48766872798671246,
+        "height": 0.25047106610653413,
+        "distance": 1.770636100662684
+      }
+    },
+    {
+      "mode": "R1_standard",
+      "aspect": 0.8,
+      "before": {
+        "width": 0.7812500000000002,
+        "height": 0.20086146343310635,
+        "distance": 2.1566964699652633
+      },
+      "after": {
+        "width": 0.5178792259850055,
+        "height": 0.14177986830444592,
+        "distance": 3.104373082701419
+      }
+    },
+    {
+      "mode": "R2_hydrolysis",
+      "aspect": 1.6,
+      "before": {
+        "width": 0.48985668300028923,
+        "height": 0.2426705682542667,
+        "distance": 1.790717826710306
+      },
+      "after": {
+        "width": 0.4886208259650029,
+        "height": 0.24590178289520193,
+        "distance": 1.802816820079489
+      }
+    },
+    {
+      "mode": "R2_hydrolysis",
+      "aspect": 0.8,
+      "before": {
+        "width": 0.7812500000000001,
+        "height": 0.19854948665578714,
+        "distance": 2.1814682336356794
+      },
+      "after": {
+        "width": 0.5183628675185515,
+        "height": 0.13891503963384116,
+        "distance": 3.167935080129467
+      }
+    },
+    {
+      "mode": "R3_shake_flask",
+      "aspect": 1.6,
+      "before": {
+        "width": 0.4906242988797024,
+        "height": 0.23828965012058162,
+        "distance": 1.8229944532075086
+      },
+      "after": {
+        "width": 0.4894780479085853,
+        "height": 0.24151358336356862,
+        "distance": 1.8348806305285317
+      }
+    },
+    {
+      "mode": "R3_shake_flask",
+      "aspect": 0.8,
+      "before": {
+        "width": 0.7812500000000003,
+        "height": 0.19461112218190252,
+        "distance": 2.2250303045665665
+      },
+      "after": {
+        "width": 0.5188219766650545,
+        "height": 0.13618690197836156,
+        "distance": 3.2309589096012368
+      }
+    },
+    {
+      "mode": "R3_fermenter",
+      "aspect": 1.6,
+      "before": {
+        "width": 0.3807494473552935,
+        "height": 0.5576526281819434,
+        "distance": 2.72597705846446
+      },
+      "after": {
+        "width": 0.36546508104688785,
+        "height": 0.5397956318660215,
+        "distance": 2.8150893907710914
+      }
+    },
+    {
+      "mode": "R3_fermenter",
+      "aspect": 0.8,
+      "before": {
+        "width": 0.761498894710587,
+        "height": 0.5576526281819434,
+        "distance": 2.72597705846446
+      },
+      "after": {
+        "width": 0.4994209414897852,
+        "height": 0.39425600884803286,
+        "distance": 3.8441268833835247
+      }
+    }
+  ]
+}

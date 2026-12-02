@@ -1,0 +1,46 @@
+# 原始/受限数据与受控副本的数据层：禁入 Git（依据 migrations/mapping.csv git_tracked 列）
+data/private/
+reference/flavoretro-snapshot/data/
+reference/flavoretro-snapshot/metadata/
+
+# macOS 挂载旁车与系统文件
+._*
+.DS_Store
+.AppleDouble
+__MACOSX/
+
+# 过程暂存与缓存
+temp/
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+.venv/
+*.egg-info/
+build/
+dist/
+
+# Standalone restricted source originals and locally rebuilt candidate indices
+/data/raw/*
+!/data/raw/literature/
+/data/raw/literature/*
+!/data/raw/literature/Biotransformation of rutin to isoquercitrin using recombinant α-l-rhamnosidase from Bifidobacterium breve.pdf
+!/data/raw/literature/Combinatorial metabolic engineering of Bacillus subtilis enables the efficient biosynthesis of isoquercitrin from quercetin.pdf
+!/data/raw/literature/Synergistic Catalysis of Glycosyltransferase and Sucrose Synthase to Produce Isoquercitrin Through Glycosylation of Quercetin.pdf
+/data/derived/
+/data/private/
+
+# TASK-009：本地保留的汇报与申报附件
+/docs/p10ns/261017/
+/docs/research/附件1_2026年度“人工智能”虚拟仿真实验教学项目申报书(1).docx
+/docs/research/附件2_2026年度“人工智能”虚拟仿真实验教学项目征集说明(1).pdf
+
+# 本地材料与历史构建快照保留在工作区，运行源码及所需资产另行跟踪。
+/docs/copyright/
+/docs/reports/task096-baseline/
+/platforms/lab3d-dist-reference/
+/platforms/lab3d-source/assets-source/literature/
+/platforms/lab3d-source/handoff/
+/portal/public/lab3d/
+/portal/legacy/student/**/*.gz
+/portal/src/assets/papers/Bouktaib2002-teaching.pdf

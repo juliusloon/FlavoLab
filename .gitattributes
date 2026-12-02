@@ -1,0 +1,19 @@
+* text=auto eol=lf
+*.csv text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.py text eol=lf
+*.toml text eol=lf
+*.parquet binary
+*.pdf binary
+*.png binary
+*.xlsx binary
+
+# 来源登记与迁移凭据保留既有CRLF字节，不参与自动换行转换
+/data/registries/source_registry.csv -text
+/migrations/mapping.csv -text
+
+# TASK-033: LYW原始交件按登记SHA原样入库，不做行尾规范化（原件字节保全）
+docs/p10ns/261019/24step_teaching_matrix_LYW_v2.md -text
+docs/p10ns/261019/b2_shotlist_LYW_v1.md -text
+docs/p10ns/261019/evaluation_rubric_LYW_v1.md -text

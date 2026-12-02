@@ -1,0 +1,204 @@
+/* Host layout only. Instrument controls and SVG states live in bench/bench.css. */
+.workspace.has-integrated-bench {
+  grid-template-columns: var(--fg-rail-width) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  --bench-response-inset: calc(48px + var(--fg-space-4) - env(safe-area-inset-bottom, 0px));
+}
+.workspace.has-integrated-bench > #main-content {
+  height: 100%;
+  padding: var(--fg-workspace-top) 0 calc(var(--fg-page-gutter) + env(safe-area-inset-bottom, 0px));
+  overflow: hidden;
+}
+.integrated-bench { height: 100%; min-height: 0; }
+#bench-host {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--fg-response-width);
+  gap: var(--fg-space-4);
+  height: 100%;
+  min-height: 0;
+  color: var(--fg-color-text);
+}
+#bench-host > .bench-column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fg-space-3);
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.integrated-bench-heading {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--fg-space-4);
+}
+.integrated-bench-heading h1 { font-size: var(--fg-text-title); line-height: 1.5; }
+.integrated-bench-heading p { margin-top: var(--fg-space-2); }
+.bench-route-label {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: var(--fg-radius-control);
+  background: var(--fg-color-accent-soft);
+  color: var(--fg-color-accent);
+  font-size: var(--fg-text-sm);
+  font-weight: 600;
+}
+.bench-heading-actions { flex: none; padding-top: 8px; }
+#bench-host > .inspector {
+  display: flex;
+  flex-direction: column;
+  align-self: end;
+  min-width: 0;
+  min-height: 0;
+  max-height: calc(100% - var(--bench-response-inset));
+  margin-bottom: var(--bench-response-inset);
+  overflow: hidden;
+  padding: 0;
+  background: var(--fg-color-surface);
+  border: 1px solid var(--fg-color-border);
+  border-radius: var(--fg-radius-panel);
+  box-shadow: var(--fg-shadow);
+}
+#bench-host .panel-tabs {
+  display: flex;
+  gap: var(--fg-space-1);
+  flex: none;
+  margin: 0;
+  padding: var(--fg-space-4);
+  background: var(--fg-color-surface);
+  border-bottom: 1px solid var(--fg-color-border);
+}
+#bench-host .panel-tabs button {
+  flex: 1;
+  padding: 9px 3px;
+  border: 0;
+  border-radius: var(--fg-radius-control);
+  background: transparent;
+  color: var(--fg-color-muted);
+  font-size: var(--fg-text-sm);
+}
+#bench-host .panel-tabs [aria-pressed=true] {
+  background: var(--fg-color-accent-soft);
+  color: var(--fg-color-accent);
+  font-weight: 600;
+}
+#bench-host .bench-inspector-body {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: var(--fg-space-6);
+}
+.bench-stage-footer {
+  flex: none;
+  padding: var(--fg-space-4) var(--fg-space-6);
+  border-top: 1px solid var(--fg-color-border);
+}
+.bench-stage-footer .button { width: 100%; }
+
+/* The same numbered rail expands over the canvas without moving its numbers. */
+.has-integrated-bench.sidebar-collapsed .left-dock { overflow: visible; }
+.has-integrated-bench #bench-steps { flex: 1; min-height: 0; position: relative; z-index: 20; }
+.bench-step-rail {
+  display: grid;
+  gap: 4px;
+  position: relative;
+  width: var(--fg-rail-collapsed-width);
+  max-height: calc(100dvh - 168px);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 7px 4px;
+  border: 1px solid var(--fg-color-border);
+  border-radius: var(--fg-radius-panel);
+  background: var(--fg-color-surface);
+  transition: width .22s ease, box-shadow .22s ease;
+}
+#bench-steps.is-expanded .bench-step-rail { width: min(280px, calc(100vw - 32px)); box-shadow: 0 12px 36px #17352f1a; }
+.bench-step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--fg-radius-control);
+  background: transparent;
+  color: var(--fg-color-muted);
+  text-align: left;
+  font-size: var(--fg-text-sm);
+  line-height: 1.6;
+}
+.bench-step > span:first-child {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 25px;
+  height: 25px;
+  border: 1px solid var(--fg-color-border);
+  border-radius: 50%;
+  font-size: var(--fg-text-xs);
+}
+.bench-step.current, .bench-step:hover { background: var(--fg-color-accent-soft); color: var(--fg-color-accent); }
+.bench-step.current > span:first-child { background: var(--fg-color-accent); border-color: var(--fg-color-accent); color: var(--fg-color-surface); }
+.bench-step.done > span:first-child { background: var(--fg-color-accent-soft); color: var(--fg-color-accent); }
+.bench-step-trigger { justify-content: flex-start; min-width: 0; padding: 6px 10px; white-space: nowrap; }
+.bench-step-label { opacity: 0; transition: opacity .15s ease; }
+#bench-steps.is-expanded .bench-step-label { opacity: 1; transition-delay: .06s; }
+
+/* Existing host forms stay in the same DOM and keep their original events. */
+.bench-lesson .task-workspace, .bench-lesson .task-view { padding: 0; min-height: 0; display: block; }
+.bench-lesson .task-narrative { padding: 0; border: 0; border-radius: 0; background: transparent; min-height: 0; }
+.bench-lesson .task-title { margin: 0 0 16px; }
+.bench-lesson .task-title h1 { font-size: var(--fg-text-xl); line-height: 1.6; }
+.bench-lesson .task-view > .task-rail {
+  position: static;
+  width: auto;
+  max-height: none;
+  min-height: 0;
+  overflow: visible;
+  margin: 18px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.bench-lesson .narr-page-title { font-size: var(--fg-text-lg); }
+.bench-lesson :is(.narr-prose, p, li, .rail-prompt) { font-size: var(--fg-text-base); line-height: 1.85; }
+.bench-lesson .narr-pager { gap: 7px; flex-wrap: wrap; }
+.bench-lesson .task-route-context { display: block; }
+.bench-lesson .task-actions { display: flex; flex-wrap: wrap; }
+.bench-lesson .task-actions .button { width: 100%; }
+.bench-lesson .answer-option { font-size: var(--fg-text-base); padding: 10px; }
+.bench-plan .fg-page-header { margin: 20px 0 14px; }
+.bench-plan .fg-page-header h1 { font-size: var(--fg-text-xl); }
+.bench-plan .form-grid { grid-template-columns: 1fr; gap: 14px; }
+.bench-plan .form-section { padding: 14px 0; border: 0; border-top: 1px solid var(--fg-color-border); border-radius: 0; margin: 16px 0; }
+.bench-plan .actions { flex-wrap: wrap; }
+.bench-plan .actions .button { width: 100%; }
+.bench-plan :is(.field > span, .inline-note), .bench-plan-tip { font-size: var(--fg-text-base); line-height: 1.85; }
+.bench-plan .calculation { font-size: var(--fg-text-sm); line-height: 1.85; }
+.bench-plan .field { margin-bottom: 8px; }
+.bench-plan-tip { color: var(--fg-color-muted); margin-bottom: 16px; }
+
+@media (max-width: 900px) {
+  .workspace.has-integrated-bench > #main-content { overflow: auto; padding-bottom: var(--fg-workspace-bottom); }
+  .integrated-bench, #bench-host { height: auto; }
+  #bench-host { grid-template-columns: minmax(0, 1fr); }
+  #bench-host > .bench-column { overflow: visible; }
+  #bench-host > .inspector { max-height: none; margin-bottom: 0; overflow: visible; }
+  #bench-host .bench-inspector-body { overflow: visible; }
+  .bench-stage-footer { padding-bottom: var(--fg-space-4); }
+}
+@media (max-width: 760px) {
+  .workspace.has-integrated-bench > #main-content { height: auto; padding: 20px 16px var(--fg-workspace-bottom); overflow: visible; }
+  .has-integrated-bench.sidebar-collapsed .left-dock { display: flex; align-items: start; gap: var(--fg-space-3); }
+  .has-integrated-bench #bench-steps { max-width: calc(100% - 68px); }
+  .bench-step-rail { max-height: min(60dvh, 560px); }
+  #bench-steps.is-expanded .bench-step-rail { width: min(280px, calc(100vw - 100px)); }
+  #bench-host .bench-inspector-body { padding: var(--fg-space-4); }
+  #bench-host .panel-tabs { padding: 12px; }
+  .bench-stage-footer { padding: var(--fg-space-4); }
+}

@@ -1,0 +1,121 @@
+{
+  "recordedAt": "2026-11-09T09:37:05.314Z",
+  "gl": {
+    "available": true,
+    "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+  },
+  "steps": [
+    {
+      "check": "no-clean-tip-rejected",
+      "passed": true
+    },
+    {
+      "check": "native-drag-clean-tip-attachment",
+      "passed": true
+    },
+    {
+      "check": "wrong-target-native-drag-no-stock-or-volume-change",
+      "passed": true
+    },
+    {
+      "role": "buffer",
+      "volume": 10,
+      "priorVolume": 0,
+      "resultVolume": 10,
+      "stockBefore": 10000000,
+      "stockAfter": 9999990,
+      "lastOperation": "in-scene-172f213e0d4cffd2cf6a3cabeb6af8f1"
+    },
+    {
+      "check": "accepted-aspiration-tip-at-source-mouth",
+      "passed": true
+    },
+    {
+      "check": "repeated-model-dispense-no-double-addition",
+      "passed": true
+    },
+    {
+      "role": "quercetin",
+      "volume": 10,
+      "priorVolume": 10,
+      "resultVolume": 20,
+      "stockBefore": 10000000,
+      "stockAfter": 9999990,
+      "lastOperation": "in-scene-e27b8978e1ad11be8ce20efecaf4759b"
+    },
+    {
+      "role": "sucrose",
+      "volume": 20,
+      "priorVolume": 20,
+      "resultVolume": 40,
+      "stockBefore": 10000000,
+      "stockAfter": 9999980,
+      "lastOperation": "in-scene-3274c9c444f6f348ee8a7ef072458516"
+    },
+    {
+      "role": "udp",
+      "volume": 5,
+      "priorVolume": 40,
+      "resultVolume": 45,
+      "stockBefore": 10000000,
+      "stockAfter": 9999995,
+      "lastOperation": "in-scene-112b67aeeffbfaf21ff710e57cf7cdcd"
+    },
+    {
+      "role": "ugt",
+      "volume": 5,
+      "priorVolume": 45,
+      "resultVolume": 50,
+      "stockBefore": 10000000,
+      "stockAfter": 9999995,
+      "lastOperation": "in-scene-662cd1192d2bf7452ffa24acaccb9094"
+    },
+    {
+      "role": "sus",
+      "volume": 5,
+      "priorVolume": 50,
+      "resultVolume": 55,
+      "stockBefore": 10000000,
+      "stockAfter": 9999995,
+      "lastOperation": "in-scene-9b76a52292f33ddb1c311f15b9efbfaf"
+    },
+    {
+      "role": "water",
+      "volume": 20,
+      "priorVolume": 55,
+      "resultVolume": 75,
+      "stockBefore": 10000000,
+      "stockAfter": 9999980,
+      "lastOperation": "in-scene-c158611b28abb81581554b0e386cb3f3"
+    },
+    {
+      "role": "water",
+      "volume": 20,
+      "priorVolume": 75,
+      "resultVolume": 95,
+      "stockBefore": 9999980,
+      "stockAfter": 9999960,
+      "lastOperation": "in-scene-d46e7b38e2c3647e1a76d287fe648ebc"
+    },
+    {
+      "role": "water",
+      "volume": 5,
+      "priorVolume": 95,
+      "resultVolume": 100,
+      "stockBefore": 9999960,
+      "stockAfter": 9999955,
+      "lastOperation": "in-scene-5dc5c880fee970a7350f45578b3dcdb9"
+    }
+  ],
+  "errors": [],
+  "images": [
+    "01-model-preparation-controls.png",
+    "dose-0-10ul.png",
+    "03-tip-immersed-source.png",
+    "dose-4-50ul.png",
+    "dose-8-100ul.png",
+    "02-r1-complete-group-100ul.png"
+  ],
+  "notice": "Explicit teaching fixture; only native 3D body/control input for dosing. No bottom dosing actions.",
+  "successfulAdditions": 9
+}

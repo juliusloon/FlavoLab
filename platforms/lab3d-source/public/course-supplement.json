@@ -1,0 +1,2242 @@
+[
+  {
+    "id": "r1-a-compare",
+    "route": "r1-a",
+    "title": "保护策略与区域选择性",
+    "common": "从不同保护反应开始，分离并查看中间体鉴定记录，再预测和检验糖基连接位置。",
+    "methodId": "kajjout-structure",
+    "samplingPlanId": "isolated-product",
+    "groups": [
+      {
+        "id": "position-3",
+        "plan": "position-3",
+        "label": "甲 · 二氯二苯甲烷保护",
+        "readings": [
+          {
+            "metric": "protection-0",
+            "label": "保护产物分离收率 1",
+            "value": 39,
+            "unit": "%",
+            "source": "Kajjout 与 Rolando 2011 · §4.2–4.4",
+            "precision": "reported"
+          },
+          {
+            "metric": "yield-0",
+            "label": "糖基化分离收率",
+            "value": 56,
+            "unit": "%",
+            "source": "Kajjout 与 Rolando 2011 · 表 1",
+            "precision": "reported"
+          },
+          {
+            "metric": "yield-1",
+            "label": "骨架再保护分离收率",
+            "value": 94,
+            "unit": "%",
+            "source": "Kajjout 与 Rolando 2011 · 表 1",
+            "precision": "reported"
+          },
+          {
+            "metric": "yield-2",
+            "label": "糖去乙酰分离收率",
+            "value": 86,
+            "unit": "%",
+            "source": "Kajjout 与 Rolando 2011 · 表 1",
+            "precision": "reported"
+          },
+          {
+            "metric": "yield-3",
+            "label": "骨架脱保护分离收率",
+            "value": 72,
+            "unit": "%",
+            "source": "Kajjout 与 Rolando 2011 · 表 1",
+            "precision": "reported"
+          },
+          {
+            "metric": "nmrAnomeric",
+            "label": "糖的异头氢 δ",
+            "value": 5.23,
+            "unit": "ppm",
+            "source": "Kajjout 与 Rolando 2011 · 表 2",
+            "precision": "reported"
+          },
+          {
+            "metric": "nmrCoupling",
+            "label": "异头氢偶合常数",
+            "value": 7.7,
+            "unit": "Hz",
+            "source": "Kajjout 与 Rolando 2011 · 实验部分",
+            "precision": "reported"
+          },
+          {
+            "metric": "mass",
+            "label": "高分辨质谱 [M+Na]⁺",
+            "value": 487.0848,
+            "unit": "m/z",
+            "source": "Kajjout 与 Rolando 2011 · 实验部分",
+            "precision": "reported"
+          }
+        ]
+      },
+      {
+        "id": "position-5",
+        "plan": "position-5",
+        "label": "乙 · 溴化苄与碳酸钾保护",
+        "readings": [
+          {
+            "metric": "protection-0",
+            "label": "保护产物分离收率 1",
+            "value": 60,
+            "unit": "%",
+            "source": "Kajjout 与 Rolando 2011 · §4.2–4.4",
+            "precision": "reported"
+          },
+          {
+            "metric": "yield-0",
+            "label": "糖基化分离收率",
+            "value": 74,
+            "unit": "%",
+            "source": "Kajjout 与 Rolando 2011 · 表 1",
+            "precision": "reported"
+          },
+          {
+            "metric": "yield-1",
+            "label": "糖去乙酰分离收率",
+            "value": 82,
+            "unit": "%",
+            "source": "Kajjout 与 Rolando 2011 · 表 1",
+            "precision": "reported"
+          },
+          {
+            "metric": "yield-2",
+            "label": "骨架脱保护分离收率",
+            "value": 82,
+            "unit": "%",
+            "source": "Kajjout 与 Rolando 2011 · 表 1",
+            "precision": "reported"
+          },
+          {
+            "metric": "nmrAnomeric",
+            "label": "糖的异头氢 δ",
+            "value": 4.78,
+            "unit": "ppm",
+            "source": "Kajjout 与 Rolando 2011 · 表 2",
+            "precision": "reported"
+          },
+          {
+            "metric": "nmrCoupling",
+            "label": "异头氢偶合常数",
+            "value": 6.7,
+            "unit": "Hz",
+            "source": "Kajjout 与 Rolando 2011 · 实验部分",
+            "precision": "reported"
+          },
+          {
+            "metric": "mass",
+            "label": "高分辨质谱 [M+H]⁺",
+            "value": 465.1036,
+            "unit": "m/z",
+            "source": "Kajjout 与 Rolando 2011 · 实验部分",
+            "precision": "reported"
+          }
+        ]
+      },
+      {
+        "id": "position-7",
+        "plan": "position-7",
+        "label": "丙 · 先缩酮反应，再苄基保护",
+        "readings": [
+          {
+            "metric": "protection-0",
+            "label": "保护产物分离收率 1",
+            "value": 39,
+            "unit": "%",
+            "source": "Kajjout 与 Rolando 2011 · §4.2–4.4",
+            "precision": "reported"
+          },
+          {
+            "metric": "protection-1",
+            "label": "保护产物分离收率 2",
+            "value": 65,
+            "unit": "%",
+            "source": "Kajjout 与 Rolando 2011 · §4.2–4.4",
+            "precision": "reported"
+          },
+          {
+            "metric": "yield-0",
+            "label": "糖基化分离收率",
+            "value": 69,
+            "unit": "%",
+            "source": "Kajjout 与 Rolando 2011 · 表 1",
+            "precision": "reported"
+          },
+          {
+            "metric": "yield-1",
+            "label": "骨架再保护分离收率",
+            "value": 85,
+            "unit": "%",
+            "source": "Kajjout 与 Rolando 2011 · 表 1",
+            "precision": "reported"
+          },
+          {
+            "metric": "yield-2",
+            "label": "糖去乙酰分离收率",
+            "value": 85,
+            "unit": "%",
+            "source": "Kajjout 与 Rolando 2011 · 表 1",
+            "precision": "reported"
+          },
+          {
+            "metric": "yield-3",
+            "label": "骨架脱保护分离收率",
+            "value": 78,
+            "unit": "%",
+            "source": "Kajjout 与 Rolando 2011 · 表 1",
+            "precision": "reported"
+          },
+          {
+            "metric": "nmrAnomeric",
+            "label": "糖的异头氢 δ",
+            "value": 4.98,
+            "unit": "ppm",
+            "source": "Kajjout 与 Rolando 2011 · 表 2",
+            "precision": "reported"
+          },
+          {
+            "metric": "nmrCoupling",
+            "label": "异头氢偶合常数",
+            "value": 6.7,
+            "unit": "Hz",
+            "source": "Kajjout 与 Rolando 2011 · 实验部分",
+            "precision": "reported"
+          },
+          {
+            "metric": "mass",
+            "label": "高分辨质谱 [M+H]⁺",
+            "value": 465.104,
+            "unit": "m/z",
+            "source": "Kajjout 与 Rolando 2011 · 实验部分",
+            "precision": "reported"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r1-b-acids",
+    "route": "r1-b",
+    "title": "为目标产物选择酸条件",
+    "common": "同一批芦丁，70°C、120 rpm、20 h。所有选定条件同时水浴，分别编号取样。",
+    "methodId": "wang-dual-hplc",
+    "samplingPlanId": "wang-20h",
+    "groups": [
+      {
+        "id": "s025",
+        "label": "0.25% 硫酸",
+        "readings": [
+          {
+            "metric": "isoquercitrin",
+            "label": "异槲皮苷得率",
+            "value": 0.64,
+            "unit": "%",
+            "source": "Wang 2011 · 图 2",
+            "precision": "reported",
+            "time": 1200
+          },
+          {
+            "metric": "quercetin",
+            "label": "槲皮素得率",
+            "value": 2.31,
+            "unit": "%",
+            "source": "Wang 2011 · 图 2",
+            "precision": "reported",
+            "time": 1200
+          }
+        ]
+      },
+      {
+        "id": "s05",
+        "label": "0.5% 硫酸",
+        "readings": [
+          {
+            "metric": "isoquercitrin",
+            "label": "异槲皮苷得率",
+            "value": 1.25,
+            "unit": "%",
+            "source": "Wang 2011 · 图 2",
+            "precision": "reported",
+            "time": 1200
+          },
+          {
+            "metric": "quercetin",
+            "label": "槲皮素得率",
+            "value": 2.15,
+            "unit": "%",
+            "source": "Wang 2011 · 图 2",
+            "precision": "reported",
+            "time": 1200
+          }
+        ]
+      },
+      {
+        "id": "s1",
+        "label": "1% 硫酸",
+        "readings": [
+          {
+            "metric": "isoquercitrin",
+            "label": "异槲皮苷得率",
+            "value": 1.1,
+            "unit": "%",
+            "source": "Wang 2011 · 图 2",
+            "precision": "reported",
+            "time": 1200
+          },
+          {
+            "metric": "quercetin",
+            "label": "槲皮素得率",
+            "value": 2.57,
+            "unit": "%",
+            "source": "Wang 2011 · 图 2",
+            "precision": "reported",
+            "time": 1200
+          }
+        ]
+      },
+      {
+        "id": "p25",
+        "label": "2.5% 磷酸",
+        "readings": [
+          {
+            "metric": "isoquercitrin",
+            "label": "异槲皮苷得率",
+            "value": 9.6,
+            "unit": "%",
+            "source": "Wang 2011 · 图 2",
+            "precision": "reported",
+            "time": 1200
+          },
+          {
+            "metric": "quercetin",
+            "label": "槲皮素得率",
+            "value": 11.13,
+            "unit": "%",
+            "source": "Wang 2011 · 图 2",
+            "precision": "reported",
+            "time": 1200
+          }
+        ]
+      },
+      {
+        "id": "h1",
+        "label": "1% 盐酸",
+        "readings": [
+          {
+            "metric": "isoquercitrin",
+            "label": "异槲皮苷得率",
+            "value": 0.69,
+            "unit": "%",
+            "source": "Wang 2011 · 图 2",
+            "precision": "reported",
+            "time": 1200
+          },
+          {
+            "metric": "quercetin",
+            "label": "槲皮素得率",
+            "value": 100,
+            "unit": "%",
+            "source": "Wang 2011 · 图 2",
+            "precision": "read-from-figure",
+            "time": 1200
+          }
+        ]
+      },
+      {
+        "id": "p01",
+        "label": "0.1% 磷酸",
+        "readings": [
+          {
+            "metric": "isoquercitrin",
+            "label": "异槲皮苷得率",
+            "value": 1,
+            "unit": "%",
+            "source": "Wang 2011 · 图 2",
+            "precision": "read-from-figure",
+            "time": 1200
+          },
+          {
+            "metric": "quercetin",
+            "label": "槲皮素得率",
+            "value": 2.6,
+            "unit": "%",
+            "source": "Wang 2011 · 图 2",
+            "precision": "read-from-figure",
+            "time": 1200
+          }
+        ]
+      },
+      {
+        "id": "p05",
+        "label": "0.5% 磷酸",
+        "readings": [
+          {
+            "metric": "isoquercitrin",
+            "label": "异槲皮苷得率",
+            "value": 1.3,
+            "unit": "%",
+            "source": "Wang 2011 · 图 2",
+            "precision": "read-from-figure",
+            "time": 1200
+          },
+          {
+            "metric": "quercetin",
+            "label": "槲皮素得率",
+            "value": 3,
+            "unit": "%",
+            "source": "Wang 2011 · 图 2",
+            "precision": "read-from-figure",
+            "time": 1200
+          }
+        ]
+      },
+      {
+        "id": "p1",
+        "label": "1% 磷酸",
+        "readings": [
+          {
+            "metric": "isoquercitrin",
+            "label": "异槲皮苷得率",
+            "value": 1.9,
+            "unit": "%",
+            "source": "Wang 2011 · 图 2",
+            "precision": "read-from-figure",
+            "time": 1200
+          },
+          {
+            "metric": "quercetin",
+            "label": "槲皮素得率",
+            "value": 4.3,
+            "unit": "%",
+            "source": "Wang 2011 · 图 2",
+            "precision": "read-from-figure",
+            "time": 1200
+          }
+        ]
+      },
+      {
+        "id": "p5",
+        "label": "5% 磷酸",
+        "readings": [
+          {
+            "metric": "isoquercitrin",
+            "label": "异槲皮苷得率",
+            "value": 4.1,
+            "unit": "%",
+            "source": "Wang 2011 · 图 2",
+            "precision": "read-from-figure",
+            "time": 1200
+          },
+          {
+            "metric": "quercetin",
+            "label": "槲皮素得率",
+            "value": 8.8,
+            "unit": "%",
+            "source": "Wang 2011 · 图 2",
+            "precision": "read-from-figure",
+            "time": 1200
+          }
+        ]
+      },
+      {
+        "id": "s25",
+        "label": "2.5% 硫酸",
+        "readings": [
+          {
+            "metric": "isoquercitrin",
+            "label": "异槲皮苷得率",
+            "value": 0.8,
+            "unit": "%",
+            "source": "Wang 2011 · 图 2",
+            "precision": "read-from-figure",
+            "time": 1200
+          },
+          {
+            "metric": "quercetin",
+            "label": "槲皮素得率",
+            "value": 2.1,
+            "unit": "%",
+            "source": "Wang 2011 · 图 2",
+            "precision": "read-from-figure",
+            "time": 1200
+          }
+        ]
+      },
+      {
+        "id": "s5",
+        "label": "5% 硫酸",
+        "readings": [
+          {
+            "metric": "isoquercitrin",
+            "label": "异槲皮苷得率",
+            "value": 0.7,
+            "unit": "%",
+            "source": "Wang 2011 · 图 2",
+            "precision": "read-from-figure",
+            "time": 1200
+          },
+          {
+            "metric": "quercetin",
+            "label": "槲皮素得率",
+            "value": 0,
+            "unit": "%",
+            "source": "Wang 2011 · 图 2",
+            "precision": "read-from-figure",
+            "time": 1200
+          }
+        ]
+      },
+      {
+        "id": "h01",
+        "label": "0.1% 盐酸",
+        "readings": [
+          {
+            "metric": "isoquercitrin",
+            "label": "异槲皮苷得率",
+            "value": 0.9,
+            "unit": "%",
+            "source": "Wang 2011 · 图 2",
+            "precision": "read-from-figure",
+            "time": 1200
+          },
+          {
+            "metric": "quercetin",
+            "label": "槲皮素得率",
+            "value": 0,
+            "unit": "%",
+            "source": "Wang 2011 · 图 2",
+            "precision": "read-from-figure",
+            "time": 1200
+          }
+        ]
+      },
+      {
+        "id": "h05",
+        "label": "0.5% 盐酸",
+        "readings": [
+          {
+            "metric": "isoquercitrin",
+            "label": "异槲皮苷得率",
+            "value": 1.8,
+            "unit": "%",
+            "source": "Wang 2011 · 图 2",
+            "precision": "read-from-figure",
+            "time": 1200
+          },
+          {
+            "metric": "quercetin",
+            "label": "槲皮素得率",
+            "value": 0,
+            "unit": "%",
+            "source": "Wang 2011 · 图 2",
+            "precision": "read-from-figure",
+            "time": 1200
+          }
+        ]
+      },
+      {
+        "id": "h25",
+        "label": "2.5% 盐酸",
+        "readings": [
+          {
+            "metric": "isoquercitrin",
+            "label": "异槲皮苷得率",
+            "value": 1.1,
+            "unit": "%",
+            "source": "Wang 2011 · 图 2",
+            "precision": "read-from-figure",
+            "time": 1200
+          },
+          {
+            "metric": "quercetin",
+            "label": "槲皮素得率",
+            "value": 1,
+            "unit": "%",
+            "source": "Wang 2011 · 图 2",
+            "precision": "read-from-figure",
+            "time": 1200
+          }
+        ]
+      },
+      {
+        "id": "h5",
+        "label": "5% 盐酸",
+        "readings": [
+          {
+            "metric": "isoquercitrin",
+            "label": "异槲皮苷得率",
+            "value": 0.1,
+            "unit": "%",
+            "source": "Wang 2011 · 图 2",
+            "precision": "read-from-figure",
+            "time": 1200
+          },
+          {
+            "metric": "quercetin",
+            "label": "槲皮素得率",
+            "value": 6,
+            "unit": "%",
+            "source": "Wang 2011 · 图 2",
+            "precision": "read-from-figure",
+            "time": 1200
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r2-synthase",
+    "route": "r2",
+    "title": "比较蔗糖合酶种类",
+    "common": "底物为槲皮素。共同条件沿用对应实验系列。",
+    "methodId": "pei-hplc",
+    "samplingPlanId": "pei-series-endpoint",
+    "groups": [
+      {
+        "id": "synthase-gmsus",
+        "plan": "synthase-gmsus",
+        "label": "GmSUS",
+        "readings": [
+          {
+            "metric": "product",
+            "label": "异槲皮苷",
+            "value": 360,
+            "unit": "mg/L",
+            "source": "Pei 2019 · 图 1b，按图读取约值",
+            "precision": "read-from-figure",
+            "time": 30
+          }
+        ]
+      },
+      {
+        "id": "synthase-sus3",
+        "plan": "synthase-sus3",
+        "label": "SUS3",
+        "readings": [
+          {
+            "metric": "product",
+            "label": "异槲皮苷",
+            "value": 30,
+            "unit": "mg/L",
+            "source": "Pei 2019 · 图 1b，按图读取约值",
+            "precision": "read-from-figure",
+            "time": 30
+          }
+        ]
+      },
+      {
+        "id": "synthase-acsus",
+        "plan": "synthase-acsus",
+        "label": "AcSUS",
+        "readings": [
+          {
+            "metric": "product",
+            "label": "异槲皮苷",
+            "value": 30,
+            "unit": "mg/L",
+            "source": "Pei 2019 · 图 1b，按图读取约值",
+            "precision": "read-from-figure",
+            "time": 30
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r2-dose",
+    "route": "r2",
+    "title": "比较再生酶用量",
+    "common": "底物为槲皮素。共同条件沿用对应实验系列。固定 AtUGT78D2 为 70 mU/mL。",
+    "methodId": "pei-hplc",
+    "samplingPlanId": "pei-30min",
+    "groups": [
+      {
+        "id": "dose-12",
+        "plan": "dose-12",
+        "label": "12 mU/mL",
+        "readings": [
+          {
+            "metric": "product",
+            "label": "异槲皮苷",
+            "value": 0.056,
+            "unit": "mM",
+            "source": "Pei 2019 · 表 2",
+            "precision": "reported",
+            "time": 30
+          }
+        ]
+      },
+      {
+        "id": "dose-60",
+        "plan": "dose-60",
+        "label": "60 mU/mL",
+        "readings": [
+          {
+            "metric": "product",
+            "label": "异槲皮苷",
+            "value": 0.23,
+            "unit": "mM",
+            "source": "Pei 2019 · 表 2",
+            "precision": "reported",
+            "time": 30
+          }
+        ]
+      },
+      {
+        "id": "dose-120",
+        "plan": "dose-120",
+        "label": "120 mU/mL",
+        "readings": [
+          {
+            "metric": "product",
+            "label": "异槲皮苷",
+            "value": 0.45,
+            "unit": "mM",
+            "source": "Pei 2019 · 表 2",
+            "precision": "reported",
+            "time": 30
+          }
+        ]
+      },
+      {
+        "id": "dose-180",
+        "plan": "dose-180",
+        "label": "180 mU/mL",
+        "readings": [
+          {
+            "metric": "product",
+            "label": "异槲皮苷",
+            "value": 0.49,
+            "unit": "mM",
+            "source": "Pei 2019 · 表 2",
+            "precision": "reported",
+            "time": 30
+          }
+        ]
+      },
+      {
+        "id": "dose-240",
+        "plan": "dose-240",
+        "label": "240 mU/mL",
+        "readings": [
+          {
+            "metric": "product",
+            "label": "异槲皮苷",
+            "value": 0.53,
+            "unit": "mM",
+            "source": "Pei 2019 · 表 2",
+            "precision": "reported",
+            "time": 30
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r2-ugt",
+    "route": "r2",
+    "title": "比较糖基转移酶用量",
+    "common": "底物为槲皮素。共同条件沿用对应实验系列。固定 GmSUS 为 120 mU/mL。",
+    "methodId": "pei-hplc",
+    "samplingPlanId": "pei-30min",
+    "groups": [
+      {
+        "id": "ugt-7",
+        "plan": "ugt-7",
+        "label": "7 mU/mL",
+        "readings": [
+          {
+            "metric": "product",
+            "label": "异槲皮苷",
+            "value": 0.11,
+            "unit": "mM",
+            "source": "Pei 2019 · 表 2",
+            "precision": "reported",
+            "time": 30
+          }
+        ]
+      },
+      {
+        "id": "ugt-35",
+        "plan": "ugt-35",
+        "label": "35 mU/mL",
+        "readings": [
+          {
+            "metric": "product",
+            "label": "异槲皮苷",
+            "value": 0.32,
+            "unit": "mM",
+            "source": "Pei 2019 · 表 2",
+            "precision": "reported",
+            "time": 30
+          }
+        ]
+      },
+      {
+        "id": "ugt-70",
+        "plan": "ugt-70",
+        "label": "70 mU/mL",
+        "readings": [
+          {
+            "metric": "product",
+            "label": "异槲皮苷",
+            "value": 0.45,
+            "unit": "mM",
+            "source": "Pei 2019 · 表 2",
+            "precision": "reported",
+            "time": 30
+          }
+        ]
+      },
+      {
+        "id": "ugt-140",
+        "plan": "ugt-140",
+        "label": "140 mU/mL",
+        "readings": [
+          {
+            "metric": "product",
+            "label": "异槲皮苷",
+            "value": 0.52,
+            "unit": "mM",
+            "source": "Pei 2019 · 表 2",
+            "precision": "reported",
+            "time": 30
+          }
+        ]
+      },
+      {
+        "id": "ugt-350",
+        "plan": "ugt-350",
+        "label": "350 mU/mL",
+        "readings": [
+          {
+            "metric": "product",
+            "label": "异槲皮苷",
+            "value": 0.57,
+            "unit": "mM",
+            "source": "Pei 2019 · 表 2",
+            "precision": "reported",
+            "time": 30
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r2-donor",
+    "route": "r2",
+    "title": "比较糖供体与再生酶",
+    "common": "各组均使用槲皮素与糖基转移酶 AtUGT78D2。按各组标签选择起始供体和再生酶。",
+    "methodId": "pei-table1-hplc",
+    "samplingPlanId": "pei-table1-early-and-final",
+    "groups": [
+      {
+        "id": "udp-glc-125-no-gmsus",
+        "plan": "control-off",
+        "label": "1.25 mM UDP-葡萄糖，不加 GmSUS",
+        "readings": [
+          {
+            "metric": "finalConversion",
+            "label": "终转化率",
+            "value": 64.8,
+            "unit": "%",
+            "source": "Pei 2019 · 表 1",
+            "precision": "reported"
+          },
+          {
+            "metric": "initialRate",
+            "label": "初速",
+            "value": 4.1,
+            "unit": "mM/h",
+            "source": "Pei 2019 · 表 1",
+            "precision": "reported"
+          }
+        ]
+      },
+      {
+        "id": "udp-glc-125-with-gmsus",
+        "plan": "control-on",
+        "label": "1.25 mM UDP-葡萄糖，加入 GmSUS",
+        "readings": [
+          {
+            "metric": "finalConversion",
+            "label": "终转化率",
+            "value": 98.4,
+            "unit": "%",
+            "source": "Pei 2019 · 表 1",
+            "precision": "reported"
+          },
+          {
+            "metric": "initialRate",
+            "label": "初速",
+            "value": 4.8,
+            "unit": "mM/h",
+            "source": "Pei 2019 · 表 1",
+            "precision": "reported"
+          }
+        ]
+      },
+      {
+        "id": "udp-025-with-gmsus",
+        "plan": "control-udp",
+        "label": "0.25 mM UDP，加入蔗糖与 GmSUS",
+        "readings": [
+          {
+            "metric": "finalConversion",
+            "label": "终转化率",
+            "value": 96.8,
+            "unit": "%",
+            "source": "Pei 2019 · 表 1",
+            "precision": "reported"
+          },
+          {
+            "metric": "initialRate",
+            "label": "初速",
+            "value": 1.9,
+            "unit": "mM/h",
+            "source": "Pei 2019 · 表 1",
+            "precision": "reported"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r2-temperature",
+    "route": "r2",
+    "title": "比较温度",
+    "common": "底物为槲皮素。共同条件沿用对应实验系列。",
+    "methodId": "pei-hplc",
+    "samplingPlanId": "pei-series-endpoint",
+    "groups": [
+      {
+        "id": "temp-25",
+        "plan": "temp-25",
+        "label": "25°C",
+        "readings": [
+          {
+            "metric": "product",
+            "label": "异槲皮苷",
+            "value": 0.29,
+            "unit": "mM",
+            "source": "Pei 2019 · 图 2，按坐标读取约值",
+            "precision": "read-from-figure"
+          }
+        ]
+      },
+      {
+        "id": "temp-30",
+        "plan": "temp-30",
+        "label": "30°C",
+        "readings": [
+          {
+            "metric": "product",
+            "label": "异槲皮苷",
+            "value": 0.55,
+            "unit": "mM",
+            "source": "Pei 2019 · 图 2，按坐标读取约值",
+            "precision": "read-from-figure"
+          }
+        ]
+      },
+      {
+        "id": "temp-35",
+        "plan": "temp-35",
+        "label": "35°C",
+        "readings": [
+          {
+            "metric": "product",
+            "label": "异槲皮苷",
+            "value": 0.75,
+            "unit": "mM",
+            "source": "Pei 2019 · 图 2，按坐标读取约值",
+            "precision": "read-from-figure"
+          }
+        ]
+      },
+      {
+        "id": "temp-40",
+        "plan": "temp-40",
+        "label": "40°C",
+        "readings": [
+          {
+            "metric": "product",
+            "label": "异槲皮苷",
+            "value": 0.85,
+            "unit": "mM",
+            "source": "Pei 2019 · 图 2，按坐标读取约值",
+            "precision": "read-from-figure"
+          }
+        ]
+      },
+      {
+        "id": "temp-45",
+        "plan": "temp-45",
+        "label": "45°C",
+        "readings": [
+          {
+            "metric": "product",
+            "label": "异槲皮苷",
+            "value": 0.66,
+            "unit": "mM",
+            "source": "Pei 2019 · 图 2，按坐标读取约值",
+            "precision": "read-from-figure"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r2-buffer",
+    "route": "r2",
+    "title": "比较缓冲液与 pH",
+    "common": "底物为槲皮素。共同条件沿用对应实验系列。",
+    "methodId": "pei-hplc",
+    "samplingPlanId": "pei-series-endpoint",
+    "groups": [
+      {
+        "id": "phosphate-7",
+        "plan": "phosphate-7",
+        "label": "磷酸盐 pH 7.0",
+        "readings": [
+          {
+            "metric": "product",
+            "label": "异槲皮苷",
+            "value": 0.47,
+            "unit": "mM",
+            "source": "Pei 2019 · 图 2，按坐标读取约值",
+            "precision": "read-from-figure"
+          }
+        ]
+      },
+      {
+        "id": "phosphate-7.5",
+        "plan": "phosphate-7.5",
+        "label": "磷酸盐 pH 7.5",
+        "readings": [
+          {
+            "metric": "product",
+            "label": "异槲皮苷",
+            "value": 0.55,
+            "unit": "mM",
+            "source": "Pei 2019 · 图 2，按坐标读取约值",
+            "precision": "read-from-figure"
+          }
+        ]
+      },
+      {
+        "id": "phosphate-8",
+        "plan": "phosphate-8",
+        "label": "磷酸盐 pH 8.0",
+        "readings": [
+          {
+            "metric": "product",
+            "label": "异槲皮苷",
+            "value": 0.45,
+            "unit": "mM",
+            "source": "Pei 2019 · 图 2，按坐标读取约值",
+            "precision": "read-from-figure"
+          }
+        ]
+      },
+      {
+        "id": "tris-7",
+        "plan": "tris-7",
+        "label": "Tris-HCl pH 7.0",
+        "readings": [
+          {
+            "metric": "product",
+            "label": "异槲皮苷",
+            "value": 0.31,
+            "unit": "mM",
+            "source": "Pei 2019 · 图 2，按坐标读取约值",
+            "precision": "read-from-figure"
+          }
+        ]
+      },
+      {
+        "id": "tris-7.5",
+        "plan": "tris-7.5",
+        "label": "Tris-HCl pH 7.5",
+        "readings": [
+          {
+            "metric": "product",
+            "label": "异槲皮苷",
+            "value": 0.51,
+            "unit": "mM",
+            "source": "Pei 2019 · 图 2，按坐标读取约值",
+            "precision": "read-from-figure"
+          }
+        ]
+      },
+      {
+        "id": "tris-8",
+        "plan": "tris-8",
+        "label": "Tris-HCl pH 8.0",
+        "readings": [
+          {
+            "metric": "product",
+            "label": "异槲皮苷",
+            "value": 0.51,
+            "unit": "mM",
+            "source": "Pei 2019 · 图 2，按坐标读取约值",
+            "precision": "read-from-figure"
+          }
+        ]
+      },
+      {
+        "id": "tris-8.5",
+        "plan": "tris-8.5",
+        "label": "Tris-HCl pH 8.5",
+        "readings": [
+          {
+            "metric": "product",
+            "label": "异槲皮苷",
+            "value": 0.38,
+            "unit": "mM",
+            "source": "Pei 2019 · 图 2，按坐标读取约值",
+            "precision": "read-from-figure"
+          }
+        ]
+      },
+      {
+        "id": "tris-9",
+        "plan": "tris-9",
+        "label": "Tris-HCl pH 9.0",
+        "readings": [
+          {
+            "metric": "product",
+            "label": "异槲皮苷",
+            "value": 0.35,
+            "unit": "mM",
+            "source": "Pei 2019 · 图 2，按坐标读取约值",
+            "precision": "read-from-figure"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r2-solvent",
+    "route": "r2",
+    "title": "比较 DMSO 浓度",
+    "common": "底物为槲皮素。共同条件沿用对应实验系列。",
+    "methodId": "pei-hplc",
+    "samplingPlanId": "pei-series-endpoint",
+    "groups": [
+      {
+        "id": "dmso-1",
+        "plan": "dmso-1",
+        "label": "1% DMSO",
+        "readings": [
+          {
+            "metric": "product",
+            "label": "异槲皮苷",
+            "value": 0.34,
+            "unit": "mM",
+            "source": "Pei 2019 · 图 2，按坐标读取约值",
+            "precision": "read-from-figure"
+          }
+        ]
+      },
+      {
+        "id": "dmso-2",
+        "plan": "dmso-2",
+        "label": "2% DMSO",
+        "readings": [
+          {
+            "metric": "product",
+            "label": "异槲皮苷",
+            "value": 0.45,
+            "unit": "mM",
+            "source": "Pei 2019 · 图 2，按坐标读取约值",
+            "precision": "read-from-figure"
+          }
+        ]
+      },
+      {
+        "id": "dmso-3",
+        "plan": "dmso-3",
+        "label": "约 3% DMSO",
+        "readings": [
+          {
+            "metric": "product",
+            "label": "异槲皮苷",
+            "value": 0.55,
+            "unit": "mM",
+            "source": "Pei 2019 · 图 2，按坐标读取约值",
+            "precision": "read-from-figure"
+          }
+        ]
+      },
+      {
+        "id": "dmso-10",
+        "plan": "dmso-10",
+        "label": "10% DMSO",
+        "readings": [
+          {
+            "metric": "product",
+            "label": "异槲皮苷",
+            "value": 0.64,
+            "unit": "mM",
+            "source": "Pei 2019 · 图 2，按坐标读取约值",
+            "precision": "read-from-figure"
+          }
+        ]
+      },
+      {
+        "id": "dmso-15",
+        "plan": "dmso-15",
+        "label": "15% DMSO",
+        "readings": [
+          {
+            "metric": "product",
+            "label": "异槲皮苷",
+            "value": 0.51,
+            "unit": "mM",
+            "source": "Pei 2019 · 图 2，按坐标读取约值",
+            "precision": "read-from-figure"
+          }
+        ]
+      },
+      {
+        "id": "dmso-20",
+        "plan": "dmso-20",
+        "label": "20% DMSO",
+        "readings": [
+          {
+            "metric": "product",
+            "label": "异槲皮苷",
+            "value": 0.33,
+            "unit": "mM",
+            "source": "Pei 2019 · 图 2，按坐标读取约值",
+            "precision": "read-from-figure"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r2-substrate",
+    "route": "r2",
+    "title": "比较槲皮素投料量",
+    "common": "底物为槲皮素。共同条件沿用对应实验系列。",
+    "methodId": "pei-hplc",
+    "samplingPlanId": "pei-series-endpoint",
+    "groups": [
+      {
+        "id": "quercetin-0.1",
+        "plan": "quercetin-0.1",
+        "label": "0.1 mM",
+        "readings": [
+          {
+            "metric": "product",
+            "label": "异槲皮苷",
+            "value": 0.06,
+            "unit": "mM",
+            "source": "Pei 2019 · 图 2，按坐标读取约值",
+            "precision": "read-from-figure"
+          }
+        ]
+      },
+      {
+        "id": "quercetin-0.5",
+        "plan": "quercetin-0.5",
+        "label": "0.5 mM",
+        "readings": [
+          {
+            "metric": "product",
+            "label": "异槲皮苷",
+            "value": 0.34,
+            "unit": "mM",
+            "source": "Pei 2019 · 图 2，按坐标读取约值",
+            "precision": "read-from-figure"
+          }
+        ]
+      },
+      {
+        "id": "quercetin-1",
+        "plan": "quercetin-1",
+        "label": "1 mM",
+        "readings": [
+          {
+            "metric": "product",
+            "label": "异槲皮苷",
+            "value": 0.63,
+            "unit": "mM",
+            "source": "Pei 2019 · 图 2，按坐标读取约值",
+            "precision": "read-from-figure"
+          }
+        ]
+      },
+      {
+        "id": "quercetin-1.5",
+        "plan": "quercetin-1.5",
+        "label": "1.5 mM",
+        "readings": [
+          {
+            "metric": "product",
+            "label": "异槲皮苷",
+            "value": 0.64,
+            "unit": "mM",
+            "source": "Pei 2019 · 图 2，按坐标读取约值",
+            "precision": "read-from-figure"
+          }
+        ]
+      },
+      {
+        "id": "quercetin-2",
+        "plan": "quercetin-2",
+        "label": "2 mM",
+        "readings": [
+          {
+            "metric": "product",
+            "label": "异槲皮苷",
+            "value": 0.46,
+            "unit": "mM",
+            "source": "Pei 2019 · 图 2，按坐标读取约值",
+            "precision": "read-from-figure"
+          }
+        ]
+      },
+      {
+        "id": "quercetin-3",
+        "plan": "quercetin-3",
+        "label": "3 mM",
+        "readings": [
+          {
+            "metric": "product",
+            "label": "异槲皮苷",
+            "value": 0.26,
+            "unit": "mM",
+            "source": "Pei 2019 · 图 2，按坐标读取约值",
+            "precision": "read-from-figure"
+          }
+        ]
+      },
+      {
+        "id": "quercetin-5",
+        "plan": "quercetin-5",
+        "label": "5 mM",
+        "readings": [
+          {
+            "metric": "product",
+            "label": "异槲皮苷",
+            "value": 0.19,
+            "unit": "mM",
+            "source": "Pei 2019 · 图 2，按坐标读取约值",
+            "precision": "read-from-figure"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r2-fed",
+    "route": "r2",
+    "title": "16 h 分批加料演示",
+    "common": "独立 1 mL 配方，35°C、150 rpm，500 mM 蔗糖、8% DMSO。",
+    "methodId": "pei-hplc",
+    "samplingPlanId": "pei-fed16h",
+    "groups": [
+      {
+        "id": "fed-16h",
+        "plan": "fed-16h",
+        "label": "16 h 分批加料",
+        "readings": [
+          {
+            "metric": "product",
+            "label": "异槲皮苷",
+            "value": 3.83,
+            "unit": "g/L",
+            "source": "Pei 图 3",
+            "precision": "reported"
+          },
+          {
+            "metric": "conversion",
+            "label": "摩尔转化率",
+            "value": 94.3,
+            "unit": "%",
+            "source": "Pei 图 3",
+            "precision": "reported"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r2-extension-strains",
+    "route": "r2-extension",
+    "title": "比较预配菌株",
+    "common": "用原研究的同系列样品比较异槲皮苷。",
+    "methodId": "niu-hplc",
+    "samplingPlanId": "niu-strain-endpoint",
+    "groups": [
+      {
+        "id": "strain-BS221G",
+        "plan": "strain-BS221G",
+        "label": "BS221G 对照",
+        "readings": [
+          {
+            "metric": "product",
+            "label": "异槲皮苷",
+            "value": 1.64,
+            "unit": "g/L",
+            "source": "Niu 2024 · 图 4",
+            "precision": "reported"
+          }
+        ]
+      },
+      {
+        "id": "strain-BS300G",
+        "plan": "strain-BS300G",
+        "label": "BS300G",
+        "readings": [
+          {
+            "metric": "product",
+            "label": "异槲皮苷",
+            "value": 2.21,
+            "unit": "g/L",
+            "source": "Niu 2024 · 图 4",
+            "precision": "reported"
+          }
+        ]
+      },
+      {
+        "id": "strain-BS301G",
+        "plan": "strain-BS301G",
+        "label": "BS301G",
+        "readings": [
+          {
+            "metric": "product",
+            "label": "异槲皮苷",
+            "value": 1.96,
+            "unit": "g/L",
+            "source": "Niu 2024 · 图 4",
+            "precision": "reported"
+          }
+        ]
+      },
+      {
+        "id": "strain-BS302G",
+        "plan": "strain-BS302G",
+        "label": "BS302G",
+        "readings": [
+          {
+            "metric": "product",
+            "label": "异槲皮苷",
+            "value": 1.87,
+            "unit": "g/L",
+            "source": "Niu 2024 · 图 4",
+            "precision": "reported"
+          }
+        ]
+      },
+      {
+        "id": "strain-BS303G",
+        "plan": "strain-BS303G",
+        "label": "BS303G",
+        "readings": [
+          {
+            "metric": "product",
+            "label": "异槲皮苷",
+            "value": 2.45,
+            "unit": "g/L",
+            "source": "Niu 2024 · 图 4",
+            "precision": "reported"
+          }
+        ]
+      },
+      {
+        "id": "strain-BS304G",
+        "plan": "strain-BS304G",
+        "label": "BS304G",
+        "readings": [
+          {
+            "metric": "product",
+            "label": "异槲皮苷",
+            "value": 2.17,
+            "unit": "g/L",
+            "source": "Niu 2024 · 图 4",
+            "precision": "reported"
+          }
+        ]
+      },
+      {
+        "id": "strain-BS305G",
+        "plan": "strain-BS305G",
+        "label": "BS305G",
+        "readings": [
+          {
+            "metric": "product",
+            "label": "异槲皮苷",
+            "value": 2.55,
+            "unit": "g/L",
+            "source": "Niu 2024 · 图 4",
+            "precision": "reported"
+          }
+        ]
+      },
+      {
+        "id": "strain-BS306G",
+        "plan": "strain-BS306G",
+        "label": "BS306G",
+        "readings": [
+          {
+            "metric": "product",
+            "label": "异槲皮苷",
+            "value": 3.58,
+            "unit": "g/L",
+            "source": "Niu 2024 · 图 4",
+            "precision": "reported"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r2-extension-strain-pair",
+    "route": "r2-extension",
+    "title": "比较 BS306G 与 BS400G",
+    "common": "两株使用原研究的比较条件。",
+    "methodId": "niu-hplc",
+    "samplingPlanId": "niu-strain-endpoint",
+    "groups": [
+      {
+        "id": "strain-BS306G",
+        "plan": "strain-BS306G",
+        "label": "BS306G",
+        "readings": [
+          {
+            "metric": "product",
+            "label": "异槲皮苷",
+            "value": 3.58,
+            "unit": "g/L",
+            "source": "Niu 2024 · 图 4",
+            "precision": "reported"
+          }
+        ]
+      },
+      {
+        "id": "strain-BS400G",
+        "plan": "strain-BS400G",
+        "label": "BS400G",
+        "readings": [
+          {
+            "metric": "product",
+            "label": "异槲皮苷",
+            "value": 5.83,
+            "unit": "g/L",
+            "source": "Niu 2024 · 图 4",
+            "precision": "reported"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r2-extension-feed",
+    "route": "r2-extension",
+    "title": "为 BS400G 选择投料量",
+    "common": "固定预配 BS400G，比较终点产物和剩余底物。",
+    "methodId": "niu-hplc",
+    "samplingPlanId": "niu-48h",
+    "groups": [
+      {
+        "id": "feed-4",
+        "plan": "feed-4",
+        "label": "4 g/L 槲皮素",
+        "readings": [
+          {
+            "metric": "product",
+            "label": "异槲皮苷",
+            "value": 5.83,
+            "unit": "g/L",
+            "source": "Niu 2024 · 图 5",
+            "precision": "reported",
+            "time": 2880
+          },
+          {
+            "metric": "residual",
+            "label": "剩余槲皮素",
+            "value": 0.11,
+            "unit": "g/L",
+            "source": "Niu 2024 · 图 5",
+            "precision": "reported",
+            "time": 2880
+          },
+          {
+            "metric": "molarShare",
+            "label": "异槲皮苷摩尔占比",
+            "value": 97,
+            "unit": "%",
+            "source": "Niu 2024 · 图 5",
+            "precision": "reported",
+            "time": 2880
+          }
+        ]
+      },
+      {
+        "id": "feed-6",
+        "plan": "feed-6",
+        "label": "6 g/L 槲皮素",
+        "readings": [
+          {
+            "metric": "product",
+            "label": "异槲皮苷",
+            "value": 8.24,
+            "unit": "g/L",
+            "source": "Niu 2024 · 图 5",
+            "precision": "reported",
+            "time": 2880
+          },
+          {
+            "metric": "residual",
+            "label": "剩余槲皮素",
+            "value": 0.52,
+            "unit": "g/L",
+            "source": "Niu 2024 · 图 5",
+            "precision": "reported",
+            "time": 2880
+          },
+          {
+            "metric": "molarShare",
+            "label": "异槲皮苷摩尔占比",
+            "value": 91,
+            "unit": "%",
+            "source": "Niu 2024 · 图 5",
+            "precision": "reported",
+            "time": 2880
+          }
+        ]
+      },
+      {
+        "id": "feed-8",
+        "plan": "feed-8",
+        "label": "8 g/L 槲皮素",
+        "readings": [
+          {
+            "metric": "product",
+            "label": "异槲皮苷",
+            "value": 10.01,
+            "unit": "g/L",
+            "source": "Niu 2024 · 图 5",
+            "precision": "reported",
+            "time": 2880
+          },
+          {
+            "metric": "residual",
+            "label": "剩余槲皮素",
+            "value": 1.19,
+            "unit": "g/L",
+            "source": "Niu 2024 · 图 5",
+            "precision": "reported",
+            "time": 2880
+          },
+          {
+            "metric": "molarShare",
+            "label": "异槲皮苷摩尔占比",
+            "value": 85,
+            "unit": "%",
+            "source": "Niu 2024 · 图 5",
+            "precision": "reported",
+            "time": 2880
+          }
+        ]
+      },
+      {
+        "id": "feed-10",
+        "plan": "feed-10",
+        "label": "10 g/L 槲皮素",
+        "readings": [
+          {
+            "metric": "product",
+            "label": "异槲皮苷",
+            "value": 10.6,
+            "unit": "g/L",
+            "source": "Niu 2024 · 图 5",
+            "precision": "reported",
+            "time": 2880
+          },
+          {
+            "metric": "residual",
+            "label": "剩余槲皮素",
+            "value": 2.76,
+            "unit": "g/L",
+            "source": "Niu 2024 · 图 5",
+            "precision": "reported",
+            "time": 2880
+          },
+          {
+            "metric": "molarShare",
+            "label": "异槲皮苷摩尔占比",
+            "value": 72,
+            "unit": "%",
+            "source": "Niu 2024 · 图 5",
+            "precision": "reported",
+            "time": 2880
+          }
+        ]
+      },
+      {
+        "id": "feed-12",
+        "plan": "feed-12",
+        "label": "12 g/L 槲皮素",
+        "readings": [
+          {
+            "metric": "product",
+            "label": "异槲皮苷",
+            "value": 10.66,
+            "unit": "g/L",
+            "source": "Niu 2024 · 图 5",
+            "precision": "reported",
+            "time": 2880
+          },
+          {
+            "metric": "residual",
+            "label": "剩余槲皮素",
+            "value": 4.65,
+            "unit": "g/L",
+            "source": "Niu 2024 · 图 5",
+            "precision": "reported",
+            "time": 2880
+          },
+          {
+            "metric": "molarShare",
+            "label": "异槲皮苷摩尔占比",
+            "value": 60,
+            "unit": "%",
+            "source": "Niu 2024 · 图 5",
+            "precision": "reported",
+            "time": 2880
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r3-time",
+    "route": "r3",
+    "title": "选择芦丁水解终点",
+    "common": "20 mM 芦丁，55°C、pH 6.5。比较 60 与 240 min。",
+    "methodId": "zhang-hplc",
+    "samplingPlanId": "zhang-60-240",
+    "groups": [
+      {
+        "id": "rutin-time",
+        "label": "芦丁水解，55°C、pH 6.5",
+        "readings": [
+          {
+            "metric": "product",
+            "label": "异槲皮苷",
+            "value": 18.25,
+            "unit": "mM",
+            "source": "Zhang 2015 · 图 5 与正文",
+            "precision": "reported",
+            "time": 60
+          },
+          {
+            "metric": "yield",
+            "label": "目标产物摩尔得率",
+            "value": 91.25,
+            "unit": "%",
+            "source": "按初始 20 mM 芦丁换算",
+            "precision": "reported",
+            "time": 60
+          },
+          {
+            "metric": "product",
+            "label": "异槲皮苷",
+            "value": 19.87,
+            "unit": "mM",
+            "source": "Zhang 2015 · 图 5 与正文",
+            "precision": "reported",
+            "time": 240
+          },
+          {
+            "metric": "yield",
+            "label": "目标产物摩尔得率",
+            "value": 99.35,
+            "unit": "%",
+            "source": "按初始 20 mM 芦丁换算",
+            "precision": "reported",
+            "time": 240
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r3-scope",
+    "route": "r3",
+    "title": "比较不同底物",
+    "common": "三种底物各 5 mM，使用同一种 α-L-鼠李糖苷酶。",
+    "methodId": "zhang-rhamnose",
+    "samplingPlanId": "zhang-series-endpoint",
+    "groups": [
+      {
+        "id": "scope-rutin",
+        "plan": "scope-rutin",
+        "label": "芦丁",
+        "readings": [
+          {
+            "metric": "activity",
+            "label": "鼠李糖释放比例",
+            "value": 97.4,
+            "unit": "%",
+            "source": "Zhang 2015 · 表 1",
+            "precision": "reported"
+          }
+        ]
+      },
+      {
+        "id": "scope-hesperidin",
+        "plan": "scope-hesperidin",
+        "label": "橙皮苷",
+        "readings": [
+          {
+            "metric": "activity",
+            "label": "鼠李糖释放比例",
+            "value": 72.1,
+            "unit": "%",
+            "source": "Zhang 2015 · 表 1",
+            "precision": "reported"
+          }
+        ]
+      },
+      {
+        "id": "scope-naringin",
+        "plan": "scope-naringin",
+        "label": "柚皮苷",
+        "readings": [
+          {
+            "metric": "activity",
+            "label": "鼠李糖释放比例",
+            "value": 35.2,
+            "unit": "%",
+            "source": "Zhang 2015 · 表 1",
+            "precision": "reported"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r3-zhang-ph",
+    "route": "r3",
+    "title": "比较 pH 对酶活的影响",
+    "common": "用 pNP-Rha 测酶活，检测对硝基苯酚。",
+    "methodId": "zhang-405nm",
+    "samplingPlanId": "zhang-series-endpoint",
+    "groups": [
+      {
+        "id": "zhang-ph-5.5",
+        "plan": "zhang-ph-5.5",
+        "label": "pH 5.5",
+        "readings": [
+          {
+            "metric": "activity",
+            "label": "相对酶活",
+            "value": 90.5,
+            "unit": "%",
+            "source": "Zhang 2015 · 图 2",
+            "precision": "reported"
+          }
+        ]
+      },
+      {
+        "id": "zhang-ph-6",
+        "plan": "zhang-ph-6",
+        "label": "pH 6.0",
+        "readings": [
+          {
+            "metric": "activity",
+            "label": "相对酶活",
+            "value": 95.8,
+            "unit": "%",
+            "source": "Zhang 2015 · 图 2",
+            "precision": "reported"
+          }
+        ]
+      },
+      {
+        "id": "zhang-ph-6.5",
+        "plan": "zhang-ph-6.5",
+        "label": "pH 6.5",
+        "readings": [
+          {
+            "metric": "activity",
+            "label": "相对酶活",
+            "value": 97.8,
+            "unit": "%",
+            "source": "Zhang 2015 · 图 2",
+            "precision": "reported"
+          }
+        ]
+      },
+      {
+        "id": "zhang-ph-7",
+        "plan": "zhang-ph-7",
+        "label": "pH 7.0",
+        "readings": [
+          {
+            "metric": "activity",
+            "label": "相对酶活",
+            "value": 91.2,
+            "unit": "%",
+            "source": "Zhang 2015 · 图 2",
+            "precision": "reported"
+          }
+        ]
+      },
+      {
+        "id": "zhang-ph-3",
+        "plan": "zhang-ph-3",
+        "label": "pH 3",
+        "readings": [
+          {
+            "metric": "activity",
+            "label": "相对酶活",
+            "value": 3,
+            "unit": "%",
+            "source": "Zhang 2015 · 图 2",
+            "precision": "read-from-figure"
+          }
+        ]
+      },
+      {
+        "id": "zhang-ph-3.5",
+        "plan": "zhang-ph-3.5",
+        "label": "pH 3.5",
+        "readings": [
+          {
+            "metric": "activity",
+            "label": "相对酶活",
+            "value": 7,
+            "unit": "%",
+            "source": "Zhang 2015 · 图 2",
+            "precision": "read-from-figure"
+          }
+        ]
+      },
+      {
+        "id": "zhang-ph-4",
+        "plan": "zhang-ph-4",
+        "label": "pH 4",
+        "readings": [
+          {
+            "metric": "activity",
+            "label": "相对酶活",
+            "value": 19,
+            "unit": "%",
+            "source": "Zhang 2015 · 图 2",
+            "precision": "read-from-figure"
+          }
+        ]
+      },
+      {
+        "id": "zhang-ph-4.5",
+        "plan": "zhang-ph-4.5",
+        "label": "pH 4.5",
+        "readings": [
+          {
+            "metric": "activity",
+            "label": "相对酶活",
+            "value": 35,
+            "unit": "%",
+            "source": "Zhang 2015 · 图 2",
+            "precision": "read-from-figure"
+          }
+        ]
+      },
+      {
+        "id": "zhang-ph-5",
+        "plan": "zhang-ph-5",
+        "label": "pH 5",
+        "readings": [
+          {
+            "metric": "activity",
+            "label": "相对酶活",
+            "value": 65,
+            "unit": "%",
+            "source": "Zhang 2015 · 图 2",
+            "precision": "read-from-figure"
+          }
+        ]
+      },
+      {
+        "id": "zhang-ph-7.5",
+        "plan": "zhang-ph-7.5",
+        "label": "pH 7.5",
+        "readings": [
+          {
+            "metric": "activity",
+            "label": "相对酶活",
+            "value": 63,
+            "unit": "%",
+            "source": "Zhang 2015 · 图 2",
+            "precision": "read-from-figure"
+          }
+        ]
+      },
+      {
+        "id": "zhang-ph-8",
+        "plan": "zhang-ph-8",
+        "label": "pH 8",
+        "readings": [
+          {
+            "metric": "activity",
+            "label": "相对酶活",
+            "value": 41,
+            "unit": "%",
+            "source": "Zhang 2015 · 图 2",
+            "precision": "read-from-figure"
+          }
+        ]
+      },
+      {
+        "id": "zhang-ph-8.5",
+        "plan": "zhang-ph-8.5",
+        "label": "pH 8.5",
+        "readings": [
+          {
+            "metric": "activity",
+            "label": "相对酶活",
+            "value": 18,
+            "unit": "%",
+            "source": "Zhang 2015 · 图 2",
+            "precision": "read-from-figure"
+          }
+        ]
+      },
+      {
+        "id": "zhang-ph-9",
+        "plan": "zhang-ph-9",
+        "label": "pH 9",
+        "readings": [
+          {
+            "metric": "activity",
+            "label": "相对酶活",
+            "value": 7,
+            "unit": "%",
+            "source": "Zhang 2015 · 图 2",
+            "precision": "read-from-figure"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r3-zhang-temp",
+    "route": "r3",
+    "title": "比较温度对酶活的影响",
+    "common": "用 pNP-Rha 测酶活，检测对硝基苯酚。",
+    "methodId": "zhang-405nm",
+    "samplingPlanId": "zhang-series-endpoint",
+    "groups": [
+      {
+        "id": "zhang-temp-20",
+        "plan": "zhang-temp-20",
+        "label": "20°C",
+        "readings": [
+          {
+            "metric": "activity",
+            "label": "相对酶活",
+            "value": 20,
+            "unit": "%",
+            "source": "Zhang 2015 · 图 2",
+            "precision": "read-from-figure"
+          }
+        ]
+      },
+      {
+        "id": "zhang-temp-25",
+        "plan": "zhang-temp-25",
+        "label": "25°C",
+        "readings": [
+          {
+            "metric": "activity",
+            "label": "相对酶活",
+            "value": 21,
+            "unit": "%",
+            "source": "Zhang 2015 · 图 2",
+            "precision": "read-from-figure"
+          }
+        ]
+      },
+      {
+        "id": "zhang-temp-30",
+        "plan": "zhang-temp-30",
+        "label": "30°C",
+        "readings": [
+          {
+            "metric": "activity",
+            "label": "相对酶活",
+            "value": 27,
+            "unit": "%",
+            "source": "Zhang 2015 · 图 2",
+            "precision": "read-from-figure"
+          }
+        ]
+      },
+      {
+        "id": "zhang-temp-35",
+        "plan": "zhang-temp-35",
+        "label": "35°C",
+        "readings": [
+          {
+            "metric": "activity",
+            "label": "相对酶活",
+            "value": 44,
+            "unit": "%",
+            "source": "Zhang 2015 · 图 2",
+            "precision": "read-from-figure"
+          }
+        ]
+      },
+      {
+        "id": "zhang-temp-40",
+        "plan": "zhang-temp-40",
+        "label": "40°C",
+        "readings": [
+          {
+            "metric": "activity",
+            "label": "相对酶活",
+            "value": 58,
+            "unit": "%",
+            "source": "Zhang 2015 · 图 2",
+            "precision": "read-from-figure"
+          }
+        ]
+      },
+      {
+        "id": "zhang-temp-45",
+        "plan": "zhang-temp-45",
+        "label": "45°C",
+        "readings": [
+          {
+            "metric": "activity",
+            "label": "相对酶活",
+            "value": 70,
+            "unit": "%",
+            "source": "Zhang 2015 · 图 2",
+            "precision": "read-from-figure"
+          }
+        ]
+      },
+      {
+        "id": "zhang-temp-50",
+        "plan": "zhang-temp-50",
+        "label": "50°C",
+        "readings": [
+          {
+            "metric": "activity",
+            "label": "相对酶活",
+            "value": 94,
+            "unit": "%",
+            "source": "Zhang 2015 · 图 2",
+            "precision": "read-from-figure"
+          }
+        ]
+      },
+      {
+        "id": "zhang-temp-55",
+        "plan": "zhang-temp-55",
+        "label": "55°C",
+        "readings": [
+          {
+            "metric": "activity",
+            "label": "相对酶活",
+            "value": 98,
+            "unit": "%",
+            "source": "Zhang 2015 · 图 2",
+            "precision": "read-from-figure"
+          }
+        ]
+      },
+      {
+        "id": "zhang-temp-60",
+        "plan": "zhang-temp-60",
+        "label": "60°C",
+        "readings": [
+          {
+            "metric": "activity",
+            "label": "相对酶活",
+            "value": 88,
+            "unit": "%",
+            "source": "Zhang 2015 · 图 2",
+            "precision": "read-from-figure"
+          }
+        ]
+      },
+      {
+        "id": "zhang-temp-65",
+        "plan": "zhang-temp-65",
+        "label": "65°C",
+        "readings": [
+          {
+            "metric": "activity",
+            "label": "相对酶活",
+            "value": 56,
+            "unit": "%",
+            "source": "Zhang 2015 · 图 2",
+            "precision": "read-from-figure"
+          }
+        ]
+      },
+      {
+        "id": "zhang-temp-70",
+        "plan": "zhang-temp-70",
+        "label": "70°C",
+        "readings": [
+          {
+            "metric": "activity",
+            "label": "相对酶活",
+            "value": 31,
+            "unit": "%",
+            "source": "Zhang 2015 · 图 2",
+            "precision": "read-from-figure"
+          }
+        ]
+      },
+      {
+        "id": "zhang-temp-75",
+        "plan": "zhang-temp-75",
+        "label": "75°C",
+        "readings": [
+          {
+            "metric": "activity",
+            "label": "相对酶活",
+            "value": 17,
+            "unit": "%",
+            "source": "Zhang 2015 · 图 2",
+            "precision": "read-from-figure"
+          }
+        ]
+      },
+      {
+        "id": "zhang-temp-80",
+        "plan": "zhang-temp-80",
+        "label": "80°C",
+        "readings": [
+          {
+            "metric": "activity",
+            "label": "相对酶活",
+            "value": 12,
+            "unit": "%",
+            "source": "Zhang 2015 · 图 2",
+            "precision": "read-from-figure"
+          }
+        ]
+      }
+    ]
+  }
+]

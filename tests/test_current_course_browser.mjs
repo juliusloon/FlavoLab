@@ -1,0 +1,68 @@
+import assert from 'node:assert/strict'
+import { mkdir } from 'node:fs/promises'
+import { join } from 'node:path'
+import { chromium } from 'playwright'
+
+const base = new URL(process.env.FRONTEND_URL || 'http://127.0.0.1:8767/')
+const output = process.env.QA_OUTPUT
+if (output) await mkdir(output, { recursive: true })
+
+const browser = await chromium.launch({
+  args: ['--enable-unsafe-swiftshader', '--disable-dev-shm-usage'],
+})
+const failures = []
+
+async function openHome(viewport, label) {
+  const page = await browser.newPage({ viewport, reducedMotion: 'reduce' })
+  page.on('pageerror', error => failures.push(error.message))
+  page.on('console', message => {
+    if (message.type() === 'error') failures.push(message.text())
+  })
+  page.on('response', response => {
+    if (response.status() >= 400) failures.push(`${response.status()} ${response.url()}`)
+  })
+  page.on('request', request => {
+    const url = new URL(request.url())
+    if (['http:', 'https:'].includes(url.protocol) && url.origin !== base.origin) {
+      failures.push(`Unexpected request to ${url.origin}`)
+    }
+  })
+  const response = await page.goto(base.href)
+  assert.equal(response.status(), 200)
+  const title = page.locator('h1#home-title')
+  await title.waitFor()
+  assert.match((await title.textContent()).replace(/\s+/g, ''), /智能算法驱动的药物逆合成路线设计/)
+  if (output) await page.screenshot({ path: join(output, `${label}.png`) })
+  await page.getByRole('button', { name: '开始学习', exact: true }).click()
+  await page.waitForURL(url => url.hash.startsWith('#/intro/'))
+  await page.getByRole('button', { name: '了解合成难点', exact: true }).waitFor()
+  return page
+}
+
+try {
+  const desktop = await openHome({ width: 1440, height: 1000 }, 'desktop')
+  await desktop.goto(new URL('#/experiments', base).href)
+  const tasks = desktop.getByRole('heading', { name: '选择本次实验任务', exact: true })
+  await tasks.waitFor()
+  assert.equal(await desktop.getByRole('button', { name: '开始这项比较', exact: true }).count(), 2)
+  const standard = desktop.getByRole('button', { name: '先做一条标准实验', exact: true })
+  await standard.click()
+  assert.equal(await standard.getAttribute('aria-pressed'), 'true')
+
+  await desktop.goto(new URL('#/experiments?view=prepare&route=r2', base).href)
+  await desktop.getByRole('button', { name: '进入 3D 实验台', exact: true }).click()
+  await desktop.frameLocator('.course-bench iframe').locator('canvas').waitFor({ timeout: 45_000 })
+  const lab = desktop.frames().find(frame => new URL(frame.url()).searchParams.get('protocol') === '3')
+  assert.ok(lab)
+  assert.equal(new URL(lab.url()).origin, base.origin)
+  await lab.waitForFunction(() => Boolean(window.studentLabDebug?.getCourse()?.plan))
+
+  await desktop.goto(new URL('lab/', base).href)
+  await desktop.waitForURL(url => url.hash === '#/experiments' && url.pathname === base.pathname)
+  await tasks.waitFor()
+  await openHome({ width: 390, height: 844 }, 'mobile')
+  assert.deepEqual(failures, [])
+  console.log('Desktop and mobile home, course selection, 3D plan, and compatibility route passed.')
+} finally {
+  await browser.close()
+}

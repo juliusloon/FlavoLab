@@ -1,0 +1,60 @@
+import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
+import { withBrowser, prepareGroup,useReview } from './browserHarness.mjs'
+import {groupNames} from '../src/ui/practicalHudModel.ts'
+import {sampleName} from '../src/ui/practicalPanels.ts'
+import { restoreLabState } from '../src/lab/persistence.ts'
+await withBrowser('samples-presets',async a=>{
+ await useReview(a)
+ await a.click('[data-route="R2"]');await a.begin()
+ await prepareGroup(a,'R2_hydrolysis')
+ await a.select('reaction');await a.click('[data-command="other-group"]')
+ await prepareGroup(a,'R2_hydrolysis',true)
+ await a.select('reaction');await a.click('[data-command="review"]');await a.click('[data-command="start"]')
+ await a.click('[data-command="samples"]')
+ const beforeCollect=await a.snapshot()
+ await a.volume(20000,'sample');assert.equal(await a.evaluate('JSON.stringify(document.querySelector("[data-sample-collect]").disabled)'),true)
+ assert.deepEqual((await a.snapshot()).containers,beforeCollect.containers);assert.deepEqual((await a.snapshot()).samples,beforeCollect.samples)
+ await a.volume(20,'sample');assert.deepEqual((await a.snapshot()).samples,beforeCollect.samples)
+ await a.click('[data-sample-collect]')
+ let s=await a.snapshot(),sample=s.samples.at(-1),run=s.runs.find(r=>r.id===sample.runId),source=s.containers.find(c=>c.id===sample.sourceContainerId)
+ assert.equal(sample.status,'collected');assert.equal(source.nominalVolumeUl.value,9980)
+ assert.equal(s.samples.filter(p=>p.collectedAtMs!==null).length,1)
+ const sampleCard=await a.evaluate('JSON.stringify({hidden:document.querySelector("[data-current-sample]").hidden,text:document.querySelector("[data-current-sample]").textContent})')
+ assert.equal(sampleCard.hidden,false);assert.ok(sampleCard.text.includes(sampleName(s,sample.id)))
+ assert.ok(sampleCard.text.includes(groupNames[s.groups.find(g=>g.id===sample.groupId).kind]))
+ const runningReadings=await a.evaluate('JSON.stringify(document.querySelector("[data-ledger-readings]").textContent)')
+ assert.match(runningReadings,/反应后实际浓度待确定/);assert.doesNotMatch(runningReadings,/名义配制浓度/)
+ await a.click('[data-sample-action="heat"]')
+ s=await a.snapshot();sample=s.samples.at(-1)
+ assert.equal(sample.status,'quenching');assert.equal(s.clocks.find(c=>c.runId===run.id).status,'running')
+ assert.equal(await a.evaluate('JSON.stringify([...document.querySelectorAll("[data-sample-action]")].find(b=>b.dataset.sampleAction==="complete").disabled)'),true)
+ const beforeMain=s.clocks.find(c=>c.runId===run.id).virtualElapsedMs
+ await a.delay(15600)
+ await a.click('[data-sample-action="complete"]')
+ s=await a.snapshot();sample=s.samples.at(-1)
+ assert.equal(sample.status,'quenched')
+ assert.ok(s.clocks.find(c=>c.runId===run.id).virtualElapsedMs>beforeMain)
+ assert.equal(s.runs.find(r=>r.id===run.id).phase,'running')
+ for(const [index,step]of ['extraction','freeze_dry','methanol_reconstitution','filter_0_45um'].entries()){await a.click('[data-sample-action="process-'+step+'"]');await a.delay(60);assert.equal((await a.snapshot()).sampleProcessingSteps.length,index+1,step)}
+ await a.click('[data-sample-action="ready"]');await a.click('[data-sample-action="handoff"]')
+ s=await a.snapshot();sample=s.samples.at(-1)
+ assert.equal(sample.location,'hplc');assert.equal(s.analysisHandoffs.at(-1).quantitativeEligible,false)
+ assert.equal(s.analysisHandoffs.at(-1).chromatogram,null);assert.equal(s.analysisHandoffs.at(-1).concentration,null)
+ assert.equal(s.rawChromatograms.length,0);assert.equal(s.analysisResults.length,0)
+ await a.close()
+ await a.select('hplc');await a.click('[data-command="analysis"]')
+ const analysis=await a.evaluate('JSON.stringify(document.querySelector("[data-dialog-body]").innerText)')
+ assert.match(analysis,/尚无原始信号/);assert.match(analysis,/尚缺已审核的校准依据/)
+ assert.equal(await a.evaluate('JSON.stringify(document.querySelectorAll("#practical-dialog select").length)'),0)
+ assert.equal(await a.evaluate('JSON.stringify(document.querySelectorAll("#practical-dialog input[data-sample-time]").length)'),1)
+ await a.close();await a.click('[data-export]')
+ let summary=null
+ for(let i=0;i<20;i++){try{summary=JSON.parse(await readFile(a.profile+'/downloads/实验摘要-R2_hydrolysis.json','utf8'));break}catch{await a.delay(100)}}
+ assert.equal(summary.identity.id,run.id);assert.equal(summary.sampleLineage.filter(p=>p.record.collectedAtMs!==null).length,1)
+ assert.equal(summary.sampleLineage.find(p=>p.record.collectedAtMs!==null).qualification.quantitativeEligible,false)
+ const saved=await a.evaluate('JSON.stringify(JSON.parse(localStorage.getItem("flavoglycolab.state.v1")))')
+ assert.equal(restoreLabState(saved).accepted,true)
+ await a.screenshot('/tmp/preset-r2-analysis.png')
+ console.log(JSON.stringify({sampleNotebookIdentity:true,reactionConcentrationUnknown:true,sourceVolume:9980,independentQuench:true,processingChain:4,handoffWithoutFakeSignal:true,downloadedSummary:true,missingCalibration:true}))
+})

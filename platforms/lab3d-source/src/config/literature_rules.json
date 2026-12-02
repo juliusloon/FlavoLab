@@ -1,0 +1,706 @@
+{
+  "R1_Pei2019": {
+    "schema_version": 1,
+    "units": {
+      "temperature": "degC",
+      "volume": "uL",
+      "concentration": "mM",
+      "activity": "mU/mL",
+      "time": "ms",
+      "dmso_percent": "v/v_percent"
+    },
+    "execution_policy": {
+      "automatically_enforce": false,
+      "automatically_create_reagent_lots": false,
+      "automatically_generate_measurements": false,
+      "null_means": "missing_or_unresolved_not_zero",
+      "literature_setpoints_are_not_exclusive_allowed_values": true,
+      "temperature_tolerance_c": null,
+      "ph_tolerance": null
+    },
+    "source": {
+      "source_kind": "literature",
+      "source_document_type": "user_provided_full_text",
+      "title": "Synergistic Catalysis of Glycosyltransferase and Sucrose Synthase to Produce Isoquercitrin Through Glycosylation of Quercetin",
+      "doi": "10.1007/s10600-019-02712-9",
+      "url": "https://doi.org/10.1007/s10600-019-02712-9",
+      "user_text_file": "Synergistic Catalysis of Glycosyltransferase and Sucrose Synthase to Produce Isoquercitrin Through Glycosylation of Quercetin.txt",
+      "user_text_sha256": "f5f171b768907ab9503bef67b0d21909f29a95f0ebb932b5f9eb8d28eaf67dc6",
+      "pdf_cross_checked": true
+    },
+    "route_modes": [
+      "R1_standard",
+      "R1_fed_batch"
+    ],
+    "mode": "离体AtUGT78D2-GmSUS双酶耦合，UDP-葡萄糖循环再生",
+    "default_profile": "standard",
+    "profile_selection_required": true,
+    "temperature": 35,
+    "ph": 7.5,
+    "max_dmso_percent": 10,
+    "parameter_interpretation": {
+      "temperature": "标准反应及补料操作温度；不是温度优化峰值",
+      "temperature_optimum_c": 40,
+      "max_dmso_percent": "标准体系的优化边界参考；论文报告超过10%时产物生成下降，不是通用安全阈值",
+      "max_dmso_percent_applies_to": [
+        "R1_standard"
+      ],
+      "max_dmso_percent_must_not_be_inherited_by": [
+        "R1_fed_batch"
+      ],
+      "evidence": "pp.455-457; Fig.2; Synergistic Catalysis; Fed-batch Conversions"
+    },
+    "required_reagents": [
+      "磷酸缓冲液",
+      "槲皮素",
+      "蔗糖",
+      "UDP",
+      "AtUGT78D2",
+      "GmSUS",
+      "DMSO"
+    ],
+    "required_reagents_scope": "所选双酶耦合方案的完整实验组",
+    "forbidden_reagents": [
+      "鼠李糖苷酶",
+      "芦丁"
+    ],
+    "forbidden_reagents_provenance": {
+      "source_kind": "teaching_fixture",
+      "basis": "用户指定的教学路线区分；这些试剂不属于所选配方，不表示论文证明其为化学禁忌",
+      "scope": "R1双酶耦合教学任务"
+    },
+    "control_policy": {
+      "source_kind": "teaching_fixture",
+      "role": "no_enzyme",
+      "exempt_required_reagents": [
+        "AtUGT78D2",
+        "GmSUS"
+      ],
+      "note": "项目对照设计；合法无酶对照不按完整组的酶要求校验"
+    },
+    "profiles": {
+      "standard": {
+        "route_mode": "R1_standard",
+        "source_locator": "p.456, Experimental / Synergistic Catalysis",
+        "temperature": 35,
+        "ph": 7.5,
+        "reaction_volume_ul": 100,
+        "duration_ms": 1800000,
+        "buffer": {
+          "reagent": "phosphate",
+          "concentration_mm": 50
+        },
+        "quercetin_mm": 1.25,
+        "sucrose_mm": 200,
+        "udp_mm": 0.25,
+        "dmso_percent": 10,
+        "enzyme_activity_mu_per_ml": {
+          "AtUGT78D2": 70,
+          "GmSUS": 120
+        },
+        "enzyme_activity_definition": {
+          "AtUGT78D2": "本文引用参考文献5的测活方法",
+          "GmSUS": "本文引用参考文献11的测活方法",
+          "full_assay_definitions_available_in_supplied_article": false,
+          "cross_enzyme_activity_units_interchangeable": false
+        },
+        "quench": {
+          "method": "methanol_addition",
+          "reaction_aliquot_ul": 100,
+          "methanol_volume_ul": 400,
+          "nominal_total_volume_ul": 500,
+          "nominal_volume_dilution_factor": 5,
+          "volume_semantics": "名义配制体积；不等同于经测量确认的混合后体积或回收率",
+          "applies_only_to_exact_standard_aliquot": true
+        }
+      },
+      "fed_batch": {
+        "route_mode": "R1_fed_batch",
+        "source_locator": "p.457, Fed-batch Conversions; p.456, Fig.3 caption",
+        "temperature": 35,
+        "ph": 7.5,
+        "initial_reaction_volume_ul": 1000,
+        "shaking_rpm": 150,
+        "buffer": {
+          "reagent": "phosphate",
+          "concentration_mm": 50
+        },
+        "initial_quercetin_mm": 1.25,
+        "sucrose_mm": 500,
+        "udp_mm": 0.25,
+        "initial_dmso_percent": 8,
+        "max_dmso_percent": null,
+        "max_dmso_percent_reason": "本文未给出补料体系独立的强制上限；逐次DMSO带入量和动态总体积需单独记账",
+        "initial_enzyme_activity_mu_per_ml": {
+          "AtUGT78D2": 70,
+          "GmSUS": 120
+        },
+        "time_origin_definition": "双酶补料反应开始",
+        "quercetin_feed": {
+          "times_ms": [
+            1800000,
+            7200000,
+            10800000,
+            21600000,
+            28800000,
+            43200000
+          ],
+          "reported_quercetin_mm_per_feed": 1.25,
+          "stock_concentration_mm": 300,
+          "stock_solvent": "DMSO",
+          "stock_solvent_volume_fraction": 1,
+          "addition_volume_ul": null,
+          "volume_reason": "需明确每次目标增量与动态体积口径后计算；原文未逐次列出移液体积",
+          "source_kind": "literature",
+          "stock_quantitative_approval": "reported_stock_only_not_a_prepared_or_reviewed_project_lot"
+        },
+        "enzyme_feed": {
+          "times_ms": [
+            14400000,
+            28800000
+          ],
+          "reported_activity_mu_per_ml": {
+            "AtUGT78D2": 70,
+            "GmSUS": 120
+          },
+          "addition_volume_ul": null,
+          "volume_reason": "补酶母液活力浓度和加入体积未报告；不得把该读数直接当成母液浓度或操作后总活力"
+        },
+        "same_time_order_at_ms": {
+          "28800000": null
+        },
+        "unresolved_plan_details": [
+          "8 h补底物与补酶的先后顺序",
+          "补酶母液参数",
+          "逐次加样体积",
+          "补料体系样品终止与前处理"
+        ],
+        "same_time_order_note": "文献未说明8 h两类加样的先后；执行计划必须另行明确，不能任意生成顺序",
+        "reported_followup_until_ms": 57600000,
+        "automatic_endpoint": false,
+        "quench": null,
+        "quench_reason": "100 uL反应液加400 uL甲醇的标准规则不得套用到整个1 mL补料体系"
+      }
+    },
+    "analytical_method": {
+      "source_locator": "p.457, HPLC and LC/MS Analysis",
+      "instrument": "Agilent HPLC 1200",
+      "column": {
+        "phase": "C18",
+        "length_mm": 250,
+        "internal_diameter_mm": 4.6,
+        "particle_um": 5
+      },
+      "mobile_phases": {
+        "A": "methanol",
+        "B": "distilled_water"
+      },
+      "methanol_water_volume_ratio": [
+        55,
+        45
+      ],
+      "elution_mode": "isocratic",
+      "run_duration_ms": 900000,
+      "flow_ul_per_min": 800,
+      "detection_nm": 368,
+      "injection_volume_ul": null,
+      "column_temperature_c": null,
+      "calibration": null,
+      "missing_information": [
+        "进样量",
+        "柱温",
+        "可执行标曲数据与审核依据"
+      ]
+    },
+    "workflow_verification": {
+      "review_basis": "user_supplied_local_full_text",
+      "reviewed_on": "2026-11-08",
+      "text_sha256_matches_existing_source": true,
+      "extraction_table_sha256": "ab905c67a028e7222e532dbd1980d2f8e520a84e630ef39779a2891159f3b3a7",
+      "pdf_render_verified_this_phase": false,
+      "verified_fields": [
+        "标准100μL、35°C/30min、50mM磷酸pH7.5、1.25mM槲皮素、200mM蔗糖、0.25mM UDP、10%DMSO、70/120mU/mL双酶；100+400μL甲醇终止",
+        "补料初始1mL、8%DMSO、500mM蔗糖、150rpm；30min/2/3/6/8/12h补底物，4/8h补酶"
+      ],
+      "unresolved_fields": [
+        "各次实际补料/补酶体积及母液酶活",
+        "8h两类加样顺序",
+        "补料样品终止协议、原始信号及标曲"
+      ],
+      "interpretation_notes": [
+        "35°C是标准操作温度；优化峰值40°C不能混写为同一条件"
+      ]
+    }
+  },
+  "R2_Zhang2015": {
+    "schema_version": 1,
+    "units": {
+      "temperature": "degC",
+      "volume": "uL",
+      "concentration": "mM",
+      "activity": "mU/mL",
+      "time": "ms",
+      "dmso_percent": "v/v_percent"
+    },
+    "execution_policy": {
+      "automatically_enforce": false,
+      "automatically_create_reagent_lots": false,
+      "automatically_generate_measurements": false,
+      "null_means": "missing_or_unresolved_not_zero",
+      "literature_setpoints_are_not_exclusive_allowed_values": true,
+      "temperature_tolerance_c": null,
+      "ph_tolerance": null
+    },
+    "source": {
+      "source_kind": "literature",
+      "source_document_type": "user_provided_full_text",
+      "title": "Biotransformation of rutin to isoquercitrin using recombinant α-l-rhamnosidase from Bifidobacterium breve",
+      "doi": "10.1007/s10529-015-1792-6",
+      "url": "https://doi.org/10.1007/s10529-015-1792-6",
+      "user_text_file": "Biotransformation of rutin to isoquercitrin using recombinant α-l-rhamnosidase from Bifidobacterium breve.txt",
+      "user_text_sha256": "bd287d05b726137bf7c8497f3054aa74a06f98cc1cd80146c329b2b2dbf18a0d",
+      "pdf_cross_checked": true
+    },
+    "route_modes": [
+      "R2_hydrolysis"
+    ],
+    "mode": "Bifidobacterium breve来源重组α-L-鼠李糖苷酶催化芦丁脱鼠李糖",
+    "default_profile": "methods_and_figure5",
+    "profile_selection_required": true,
+    "temperature": 55,
+    "ph": 6.5,
+    "max_dmso_percent": null,
+    "required_reagents": [
+      "芦丁",
+      "B. breve来源重组α-L-鼠李糖苷酶",
+      "磷酸钠缓冲液",
+      "DMSO"
+    ],
+    "required_reagents_scope": "所选水解方案的完整实验组",
+    "forbidden_reagents": [
+      "UDP",
+      "蔗糖",
+      "糖基供体"
+    ],
+    "forbidden_reagents_provenance": {
+      "source_kind": "teaching_fixture",
+      "basis": "用户指定的教学路线区分，非论文证明的禁忌",
+      "glycosyl_donor_scope": "指额外加入的R1核苷酸糖供体；不把芦丁这一底物归入禁用项"
+    },
+    "control_policy": {
+      "source_kind": "teaching_fixture",
+      "role": "no_enzyme",
+      "exempt_required_reagents": [
+        "B. breve来源重组α-L-鼠李糖苷酶"
+      ],
+      "note": "合法无酶对照保留其他方案条件，不要求加酶"
+    },
+    "parameter_interpretation": {
+      "temperature_and_ph": "本文实际转化条件；不是只允许这些精确数值的全局硬约束",
+      "max_dmso_percent": "未提供耐受上限实验；5%是多处配方条件，不能直接宣称为最大允许值",
+      "enzyme_activity_definition": "1 U为每分钟从pNP-Rha释放1 umol pNP的酶量；1.2 U/mL换算为1200 mU/mL",
+      "enzyme_activity_assay_substrate": "pNP-Rha",
+      "enzyme_activity_assay_substrate_mm": 10,
+      "enzyme_activity_assay_source": "p.1259, Assays for enzyme activity",
+      "fixed_temperature_in_activity_unit_definition": null,
+      "fixed_ph_in_activity_unit_definition": null
+    },
+    "evidence_conflicts": [
+      {
+        "id": "R2_DMSO_5_VS_0_5",
+        "parameter": "dmso_percent",
+        "status": "unresolved",
+        "reported_variants": [
+          {
+            "value": 5,
+            "unit": "v/v_percent",
+            "source_locator": "p.1259 methods; p.1261 Table 1 note; p.1262 Figs.4-5 captions"
+          },
+          {
+            "value": 0.5,
+            "unit": "v/v_percent",
+            "source_locator": "p.1261, Production of isoquercitrin from rutin, improved reaction conditions"
+          }
+        ],
+        "pdf_visually_verified": true,
+        "selected_for_automatic_execution": null,
+        "resolution_required": "保留原文冲突，需教师选定并声明采用哪一配方或取得作者澄清；不得静默改为任一数值"
+      }
+    ],
+    "profiles": {
+      "methods_and_figure5": {
+        "route_mode": "R2_hydrolysis",
+        "source_locator": "p.1259, Analysis of biotransformed products; p.1262, Fig.5 caption",
+        "temperature": 55,
+        "ph": 6.5,
+        "reaction_volume_ul": 10000,
+        "buffer": {
+          "reagent": "sodium_phosphate",
+          "concentration_mm": 50
+        },
+        "rutin_mm": 20,
+        "dmso_percent": 5,
+        "enzyme_activity_mu_per_ml": 1200,
+        "enzyme_preparation_volume_ul": 200,
+        "rutin_stock_solvent": "methanol",
+        "methanol_carried_into_reaction_ul": null,
+        "timecourse_figure_duration_ms": 5400000,
+        "automatic_execution_ready": false,
+        "blockers": [
+          "R2_DMSO_5_VS_0_5",
+          "芦丁母液浓度和甲醇带入量未报告"
+        ]
+      },
+      "improved_conditions_paragraph": {
+        "source_locator": "p.1261, Production of isoquercitrin from rutin",
+        "temperature": 55,
+        "ph": 6.5,
+        "rutin_mm": 20,
+        "dmso_percent": 0.5,
+        "enzyme_activity_mu_per_ml": 1200,
+        "automatic_execution_ready": false,
+        "blockers": [
+          "R2_DMSO_5_VS_0_5"
+        ]
+      }
+    },
+    "post_reaction_step": "100度加热30分钟终止",
+    "quench": {
+      "source_locator": "p.1259, Analysis of biotransformed products by TLC and HPLC",
+      "method": "heat",
+      "temperature": 100,
+      "duration_ms": 1800000,
+      "scope": "取出的实际样品独立终止，不能据此停止主反应",
+      "workflow_timer_is_measured_temperature_curve": false
+    },
+    "pretreatment": [
+      {
+        "order": 1,
+        "type": "extraction",
+        "solvent": null,
+        "solvent_volume_ul": null,
+        "recovered_volume_ul": null,
+        "recovery_fraction": null
+      },
+      {
+        "order": 2,
+        "type": "freeze_dry",
+        "duration_ms": null,
+        "temperature": null,
+        "recovery_fraction": null
+      },
+      {
+        "order": 3,
+        "type": "methanol_reconstitution",
+        "solvent": "methanol",
+        "solvent_volume_ul": null,
+        "recovery_fraction": null
+      },
+      {
+        "order": 4,
+        "type": "filter_0_45um",
+        "pore_size_um": 0.45,
+        "recovered_volume_ul": null,
+        "recovery_fraction": null
+      }
+    ],
+    "pretreatment_source": "p.1259, Analysis of biotransformed products by TLC and HPLC",
+    "analytical_method": {
+      "source_locator": "p.1259, Analysis of biotransformed products by TLC and HPLC",
+      "column": {
+        "phase": "XTerra C18",
+        "length_mm": 250,
+        "internal_diameter_mm": 4.6,
+        "particle_um": 5
+      },
+      "column_temperature_c": 30,
+      "injection_volume_ul": 10,
+      "flow_ul_per_min": 500,
+      "detection_nm": 350,
+      "aqueous_phase": {
+        "reagent": "TFA_in_water",
+        "tfa_volume_percent": 0.1,
+        "ph": 2.5
+      },
+      "organic_phase": "acetonitrile",
+      "gradient": [
+        {
+          "from_ms": 0,
+          "to_ms": 1200000,
+          "organic_percent_from": 20,
+          "organic_percent_to": 40
+        },
+        {
+          "from_ms": 1200000,
+          "to_ms": 1800000,
+          "organic_percent_from": 40,
+          "organic_percent_to": 40
+        }
+      ],
+      "calibration": null,
+      "quantitative_blockers": [
+        "缺少实际标曲和信号",
+        "提取与复溶体积未报告",
+        "未知回收率不得默认为100%"
+      ]
+    },
+    "sampling_time_note": "正文另报告60 min和240 min结果，Fig.5展示90 min时间过程；这些是不同报告范围，不自动生成学生取样计划或观测曲线",
+    "workflow_verification": {
+      "review_basis": "user_supplied_local_full_text",
+      "reviewed_on": "2026-11-08",
+      "text_sha256_matches_existing_source": true,
+      "extraction_table_sha256": "ab905c67a028e7222e532dbd1980d2f8e520a84e630ef39779a2891159f3b3a7",
+      "pdf_render_verified_this_phase": false,
+      "verified_fields": [
+        "55°C、pH6.5、50mM磷酸钠、20mM芦丁、1.2U/mL=1200mU/mL",
+        "100°C/30min终止；提取→冻干→甲醇复溶→0.45μm过滤",
+        "Fig.5 10mL；HPLC 350nm"
+      ],
+      "unresolved_fields": [
+        "5%/0.5%DMSO原文冲突",
+        "各次取样体积、母液甲醇带入量",
+        "提取/回收/复溶体积、回收率及实测温度",
+        "原始数字信号、标曲"
+      ],
+      "interpretation_notes": [
+        "摘录表选择5%，本实现保留0.5%冲突并要求所选协议显式声明；不改成普遍耐受上限"
+      ]
+    }
+  },
+  "R3_Niu2024": {
+    "schema_version": 1,
+    "units": {
+      "temperature": "degC",
+      "volume": "uL",
+      "concentration": "mM",
+      "activity": "mU/mL",
+      "time": "ms",
+      "dmso_percent": "v/v_percent"
+    },
+    "execution_policy": {
+      "automatically_enforce": false,
+      "automatically_create_reagent_lots": false,
+      "automatically_generate_measurements": false,
+      "null_means": "missing_or_unresolved_not_zero",
+      "literature_setpoints_are_not_exclusive_allowed_values": true,
+      "temperature_tolerance_c": null,
+      "ph_tolerance": null
+    },
+    "source": {
+      "source_kind": "literature",
+      "source_document_type": "user_provided_full_text",
+      "title": "Combinatorial metabolic engineering of Bacillus subtilis enables the efficient biosynthesis of isoquercitrin from quercetin",
+      "doi": "10.1186/s12934-024-02390-5",
+      "url": "https://doi.org/10.1186/s12934-024-02390-5",
+      "user_text_file": "Combinatorial metabolic engineering of Bacillus subtilis enables the efficient biosynthesis of isoquercitrin from quercetin.txt",
+      "user_text_sha256": "dcaf05f58ef3dc6179add74a9d59b93dd7adbc3639f19c462834913d17d6d3f1",
+      "pdf_cross_checked": true
+    },
+    "route_modes": [
+      "R3_shake_flask",
+      "R3_fermenter"
+    ],
+    "mode": "全细胞转化",
+    "host": "Bacillus subtilis 168衍生工程菌",
+    "production_strain": "BS400G",
+    "production_strain_source": "pp.8-9, Reducing deglycosylation / pgi disruption; Fed-batch fermentation results",
+    "temperature": 37,
+    "ph": 7,
+    "max_dmso_percent": null,
+    "profile_selection_required": true,
+    "parameter_scope": {
+      "temperature": [
+        "R3_shake_flask",
+        "R3_fermenter"
+      ],
+      "ph": [
+        "R3_fermenter"
+      ],
+      "ph_not_automatically_applied_to": [
+        "R3_shake_flask"
+      ],
+      "dmso": "本文未给出该全细胞转化过程的DMSO上限"
+    },
+    "required_reagents": [
+      "相应工程菌细胞",
+      "槲皮素",
+      "对应培养基和碳源"
+    ],
+    "required_reagents_scope": "所选全细胞方案的完整实验组，不把裸B. subtilis 168当作BS400G",
+    "forbidden_reagents": [],
+    "forbidden_reagents_provenance": {
+      "source_kind": "literature",
+      "basis": "正文没有建立通用试剂禁用清单，空数组不表示任意组合均已验证"
+    },
+    "control_policy": {
+      "source_kind": "teaching_fixture",
+      "role": "no_cells",
+      "exempt_required_reagents": [
+        "相应工程菌细胞"
+      ],
+      "note": "无细胞对照不要求加入细胞或外加纯化双酶"
+    },
+    "profiles": {
+      "shake_flask": {
+        "route_mode": "R3_shake_flask",
+        "source_locator": "p.4, Strain cultivation",
+        "temperature": 37,
+        "ph": null,
+        "working_volume_ul": null,
+        "shaking_rpm": null,
+        "quercetin_addition_after_culture_start_ms": 43200000,
+        "tested_quercetin_loadings_g_per_l": [
+          6,
+          8,
+          10,
+          12
+        ],
+        "selected_quercetin_loading_g_per_l": null,
+        "medium_g_per_l": {
+          "tryptone": 6,
+          "yeast_extract": 12,
+          "ammonium_sulfate": 6,
+          "potassium_hydrogen_phosphate_trihydrate": 12.5,
+          "potassium_dihydrogen_phosphate": 2.5,
+          "magnesium_sulfate_heptahydrate": 1,
+          "glucose": 60
+        },
+        "missing_information": [
+          "摇瓶装液量",
+          "摇瓶转速",
+          "摇瓶pH控制设定",
+          "槲皮素投料物态和载体组成"
+        ]
+      },
+      "fermenter": {
+        "route_mode": "R3_fermenter",
+        "source_locator": "p.4, Fed-batch fermentation; pp.9-10, Fig.6",
+        "temperature": 37,
+        "ph": 7,
+        "reactor_capacity_ul": 1300000,
+        "initial_working_volume_ul": 700000,
+        "max_working_volume_ul": null,
+        "working_volume_note": "0.7 L为报告工作体积，不推定为设备最大工作上限",
+        "seed_lb_volume_ul": 30000,
+        "seed_culture_duration_ms": 43200000,
+        "inoculum_percent": 10,
+        "aeration_vvm": 1.5,
+        "dissolved_oxygen_saturation_percent": {
+          "operator": ">",
+          "value": 30
+        },
+        "agitation_rpm_range": [
+          600,
+          900
+        ],
+        "ph_control": {
+          "acid": {
+            "reagent": "H3PO4",
+            "reported_percent": 10,
+            "percent_basis": null
+          },
+          "base": {
+            "reagent": "NH3_H2O",
+            "reported_percent": 30,
+            "percent_basis": null
+          }
+        },
+        "feed_time_origin": "Fed-batch fermentation段落的生物反应器培养时间；与先行12 h种子培养分开",
+        "quercetin_feed": {
+          "times_ms": [
+            86400000,
+            172800000
+          ],
+          "reported_loading_range_g_per_l": [
+            10,
+            15
+          ],
+          "exact_loading_each_event_g_per_l": null,
+          "addition_volume_ul": null,
+          "reason": "原文以10-15 g/L范围表述，未逐次列明10或15的分配及实际移液体积"
+        },
+        "carbon_feed": {
+          "control_mode": "根据葡萄糖浓度调整，非固定时间点自动补料",
+          "methods_glucose_target_g_per_l": 20,
+          "results_glucose_description": "below 20 g/L",
+          "glucose_stock_g_per_l": 600,
+          "mixed_feed_fructose_g_per_l": 200,
+          "fixed_rate_ul_per_ms": null,
+          "scheduled_times_ms": null,
+          "glucose_observation_required": true,
+          "basal_carbon_percent_allocation": null,
+          "ambiguity": "培养基原文的3% glucose and fructose未明确两者比例；不自行各设为3%"
+        },
+        "missing_information": [
+          "最大工作体积",
+          "逐次补槲皮素的确切量与载体",
+          "实时碳源观测和补料流量",
+          "百分比酸碱试剂的浓度基准"
+        ]
+      }
+    },
+    "sample_stabilization": null,
+    "sample_pretreatment": null,
+    "sample_preparation_note": "正文中的冷乙腈/甲醇100+400 uL处理对应胞内UDP-Glc测定，不得套给异槲皮苷样品；离体酶活测定的甲醇终止也不作为全细胞样品通用规则",
+    "analytical_method": {
+      "analytes": [
+        "quercetin",
+        "isoquercitrin"
+      ],
+      "source_locator": "p.4, Metabolites extraction and quantification",
+      "instrument": "Agilent 1260",
+      "detection_nm": 254,
+      "column_temperature_c": 30,
+      "flow_ul_per_min": 1000,
+      "column": {
+        "phase": "Zorbax SB-C18",
+        "internal_diameter_mm": 4.6,
+        "particle_um": 5,
+        "length_mm": null
+      },
+      "column_length_reported_variants_mm": [
+        240,
+        250
+      ],
+      "column_length_status": "source_internal_conflict",
+      "aqueous_phase": {
+        "reagent": "boric_acid_in_water",
+        "reported_percent": 0.5,
+        "percent_basis": null
+      },
+      "organic_phase": "acetonitrile",
+      "elution_program": null,
+      "injection_volume_ul": null,
+      "injection_volume_note": "10 uL紧接糖分析方法，未明确归属异槲皮苷方法，不跨任务套用",
+      "calibration": null,
+      "quantitative_blockers": [
+        "样品稳定化和前处理未明确",
+        "异槲皮苷梯度与进样量不完整",
+        "柱长存在240/250 mm不一致",
+        "缺少实际标曲与信号"
+      ]
+    },
+    "workflow_verification": {
+      "review_basis": "user_supplied_local_full_text",
+      "reviewed_on": "2026-11-08",
+      "text_sha256_matches_existing_source": true,
+      "extraction_table_sha256": "ab905c67a028e7222e532dbd1980d2f8e520a84e630ef39779a2891159f3b3a7",
+      "pdf_render_verified_this_phase": false,
+      "verified_fields": [
+        "摇瓶37°C，培养12h后投槲皮素；6/8/10/12g/L为测试水平",
+        "发酵罐1.3L、初装0.7L，37°C/pH7，先行种子培养12h、10%接种，1.5vvm、DO>30%、600–900rpm",
+        "罐培养24/48h投10–15g/L槲皮素；碳源按观测调整速率"
+      ],
+      "unresolved_fields": [
+        "摇瓶装液量、pH、转速",
+        "每次确切投料体积/载体、细胞量、补糖流速",
+        "异槲皮苷样品稳定化及前处理",
+        "HPLC柱长240/250mm冲突、异槲皮苷进样量/梯度、原始信号和标曲"
+      ],
+      "interpretation_notes": [
+        "摇瓶培养12h与发酵罐先行种子12h分开计时；不得互相平移时轴",
+        "胞内UDP-Glc冷乙腈/甲醇处理不移用到异槲皮苷样品"
+      ]
+    }
+  }
+}

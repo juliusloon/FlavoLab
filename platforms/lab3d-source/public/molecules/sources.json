@@ -1,0 +1,53 @@
+{
+  "quercetin": {
+    "cid": 5280343,
+    "source": "https://pubchem.ncbi.nlm.nih.gov/compound/5280343",
+    "kind": "static-structure"
+  },
+  "isoquercitrin": {
+    "cid": 5280804,
+    "source": "https://pubchem.ncbi.nlm.nih.gov/compound/5280804",
+    "kind": "static-structure"
+  },
+  "rutin": {
+    "cid": 5280805,
+    "source": "https://pubchem.ncbi.nlm.nih.gov/compound/5280805",
+    "kind": "static-structure"
+  },
+  "protected-ketal": {
+    "source": "https://doi.org/10.1016/j.tet.2011.03.110",
+    "kind": "static-structure",
+    "startingStructureCID": 5280343,
+    "formula": "C28H18O7"
+  },
+  "protected-benzyl": {
+    "source": "https://doi.org/10.1016/j.tet.2011.03.110",
+    "kind": "static-structure",
+    "startingStructureCID": 5280343,
+    "formula": "C43H34O7"
+  },
+  "protected-ketal-benzyl": {
+    "source": "https://doi.org/10.1016/j.tet.2011.03.110",
+    "kind": "static-structure",
+    "startingStructureCID": 5280343,
+    "formula": "C35H24O7"
+  },
+  "hesperidin": {
+    "cid": 10621,
+    "formula": "C28H34O15",
+    "source": "https://pubchem.ncbi.nlm.nih.gov/compound/10621",
+    "kind": "static-structure"
+  },
+  "naringin": {
+    "cid": 442428,
+    "formula": "C27H32O14",
+    "source": "https://pubchem.ncbi.nlm.nih.gov/compound/442428",
+    "kind": "static-structure"
+  },
+  "pnprha": {
+    "cid": 3082141,
+    "formula": "C12H15NO7",
+    "source": "https://pubchem.ncbi.nlm.nih.gov/compound/3082141",
+    "kind": "static-structure"
+  }
+}

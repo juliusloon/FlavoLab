@@ -1,0 +1,29 @@
+#zone-explorer{position:fixed;inset:0;z-index:35;pointer-events:none;font:14px/1.45 system-ui,sans-serif;color:#21493e}
+#zone-explorer[hidden]{display:none}
+.zone-explorer-active #guide,.zone-explorer-active #object-hint{visibility:hidden;pointer-events:none}
+.zone-explorer-active #navigation{visibility:hidden}
+.zone-explorer-bar{position:absolute;top:18px;left:220px;right:18px;display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;padding:10px 12px;border-radius:12px;background:#f9fcf9f5;border:1px solid #c5d8cd;pointer-events:auto}
+.zone-explorer-bar strong{font-size:16px}.zone-explorer-bar span{font-size:12px;color:#527568}
+#zone-explorer button{font:inherit;color:#245d4c;background:#f9fcf9;border:1px solid #8fb7a3;border-radius:8px;padding:7px 10px;cursor:pointer}
+#zone-explorer button:disabled{opacity:.45;cursor:default}#zone-explorer button:focus-visible{outline:3px solid #e0ae48;outline-offset:3px}
+.zone-explorer-note{position:absolute;bottom:16px;left:230px;right:18px;margin:0;text-align:center;font-size:12px;background:#f6faf5ec;padding:8px;border-radius:8px}
+#zone-explorer .zone-object-label{position:fixed;transform:translate(-50%,-100%);max-width:190px;box-shadow:0 2px 10px #2346321c;pointer-events:auto;font-weight:600;background:#f9fcf5f5}
+#zone-explorer .zone-object-label[aria-pressed=true]{background:#256b52;color:white}
+.zone-explorer-info{position:fixed;box-sizing:border-box;padding:12px 14px;border:1px solid #b7cdbd;border-radius:10px;background:#fffff9f7;box-shadow:0 5px 20px #173e2824;pointer-events:auto;max-height:calc(100dvh - 160px);overflow:auto}
+.zone-explorer-info h3{font-size:16px;margin:0 0 7px}.zone-explorer-info p{margin:5px 0;font-size:13px}.zone-explorer-info button{margin:7px 5px 0 0}
+@media(max-width:650px){.zone-explorer-bar{left:12px;right:12px;top:65px;padding:7px;gap:5px}.zone-explorer-bar strong{font-size:14px}.zone-explorer-bar span{font-size:11px}.zone-explorer-bar button{font-size:12px!important;padding:5px!important}.zone-explorer-note{left:10px;right:10px;bottom:10px;font-size:11px}.zone-object-label{max-width:160px!important;font-size:12px!important}}
+@media(prefers-reduced-motion:reduce){#zone-explorer *{scroll-behavior:auto}}
+
+.portal-bench-overlay .zone-explorer-bar {
+  top: var(--overlay-hud-top, 78px);
+  left: var(--overlay-hud-left, 18px);
+  right: 16px;
+}
+.portal-bench-overlay .zone-explorer-note {
+  left: var(--overlay-hud-left, 18px);
+  right: 16px;
+  bottom: var(--overlay-hud-bottom, 84px);
+}
+.portal-bench-overlay .zone-explorer-info {
+  max-height: calc(100dvh - var(--overlay-hud-top, 78px) - var(--overlay-hud-bottom, 84px) - 64px);
+}

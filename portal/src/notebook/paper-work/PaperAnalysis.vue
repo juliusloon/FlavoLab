@@ -1,0 +1,14 @@
+<script setup>
+import {analysisReferenceValue,REFERENCE_LABEL} from '../../services/referenceAnswers.js'
+import { CALC_WHITELIST, compute } from '@lab/analysis-engine.js'
+const props = defineProps({ run: { type: Object, required: true }, source: { type: Object, required: true }, content: { type: Object, required: true }, catalog: { type: Object, required: true }, updateField: { type: Function, required: true }, onToFinal: { type: Function, default: null }, onSummarize: { type: Function, default: null } })
+const notebook = props.run.notebook, draft = notebook.analysisDraft
+const items = props.catalog.evidence.filter(x => x.source_id === props.source.source_id && x.usage === 'core')
+const chosen = items.find(x => x.evidence_id === draft.evidenceId) || items[0]
+const formulas = chosen ? CALC_WHITELIST.filter(x => x.evidenceIds.includes(chosen.evidence_id)) : []
+const formula = formulas.find(x => x.id === draft.calculationId)
+const result = formula ? compute(formula.id, Object.fromEntries(props.content.data_query.records.map(x => [x.id, x]))) : null
+</script>
+<template>
+  <section v-if="chosen" class="paper-analysis" @input.stop="updateField"><h4>整理本篇数据与分析</h4><p>{{REFERENCE_LABEL}}</p><p>先核对产物鉴定证据，再选择一项可计算的数据。系统整理来源与解释，你可以修改后写入报告。比较其他文献组时请保留组别，不要把它当作本次样品结果。</p><label class="field"><span>选择原文图表或方法</span><select data-paper-evidence><option v-for="item in items" :key="item.evidence_id" :value="item.evidence_id" :selected="item.evidence_id === chosen.evidence_id">{{ item.figure || item.kind }} {{ item.panel || '' }} · {{ item.evidence_id }}</option></select></label><p>{{ chosen.locator }} · {{ chosen.analysis_task }}</p><button class="text-button" data-paper-summarize @click.stop="onSummarize && onSummarize()">整理这项证据的已登记内容</button><form id="nb-analysis" :data-evidence="chosen.evidence_id"><label class="field"><span>文献数据与来源</span><textarea data-nb="analysis.extraction" rows="3" maxlength="8000" :value="analysisReferenceValue(notebook,chosen,'extraction')"></textarea></label><label class="field"><span>文献数据计算</span><select data-nb="analysis.calculationId"><option value="">不计算 / 说明缺失前提</option><option v-for="item in formulas" :key="item.id" :value="item.id" :selected="draft.calculationId === item.id">{{ item.title }}</option></select></label><p v-if="result" class="paper-calculation">{{ result.expression }}：{{ result.result === null ? '不可计算' : result.result + ' ' + result.unit }}。{{ result.note }}（文献派生计算）</p><label class="field"><span>解释与证据边界</span><textarea data-nb="analysis.interpretation" rows="3" maxlength="8000" :value="analysisReferenceValue(notebook,chosen,'interpretation')"></textarea></label><button class="button secondary" type="submit">写入这项分析</button></form><p>已写入 {{ notebook.analysis.entries.filter(x => x.sourceId === source.source_id).length }} 项；原文值不等于本次样品观测。</p><button class="button primary" data-action="nb-to-final" @click.stop="onToFinal && onToFinal()">完成本篇，继续下一篇 →</button></section>
+</template>

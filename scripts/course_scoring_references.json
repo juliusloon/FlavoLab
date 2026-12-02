@@ -1,0 +1,116 @@
+{
+  "catalogVersion": "course-5",
+  "tasks": {
+    "r1-a-map-standard": [
+      {
+        "metric": "glycosylationYield",
+        "label": "糖基化中间体分离收率",
+        "value": 54,
+        "unit": "%",
+        "source": "Bouktaib 2002 · 正文，化合物 6",
+        "precision": "reported"
+      },
+      {
+        "metric": "deprotectionYield",
+        "label": "脱保护后分离收率",
+        "value": 86,
+        "unit": "%",
+        "source": "Bouktaib 2002 · 正文，异槲皮素 3；非全路线总收率",
+        "precision": "reported"
+      },
+      {
+        "metric": "nmrAnomeric",
+        "label": "糖的异头氢 δ",
+        "value": 5.23,
+        "unit": "ppm",
+        "source": "Bouktaib 2002 · 注 32",
+        "precision": "reported"
+      },
+      {
+        "metric": "nmrCoupling",
+        "label": "异头氢偶合常数",
+        "value": 7.7,
+        "unit": "Hz",
+        "source": "Bouktaib 2002 · 注 32",
+        "precision": "reported"
+      },
+      {
+        "metric": "mass",
+        "label": "ESI-MS [M+H]⁺",
+        "value": 465,
+        "unit": "m/z",
+        "source": "Bouktaib 2002 · 注 32；非高分辨质谱",
+        "precision": "reported"
+      }
+    ],
+    "r1-b-standard": [
+      {
+        "metric": "isoquercitrin",
+        "label": "异槲皮苷得率",
+        "value": 9.6,
+        "unit": "%",
+        "source": "Wang 2011 · 图 2",
+        "precision": "reported",
+        "time": 1200
+      },
+      {
+        "metric": "quercetin",
+        "label": "槲皮素得率",
+        "value": 11.13,
+        "unit": "%",
+        "source": "Wang 2011 · 图 2",
+        "precision": "reported",
+        "time": 1200
+      }
+    ],
+    "r2-standard": [
+      {
+        "metric": "product",
+        "label": "异槲皮苷",
+        "value": 0.45,
+        "unit": "mM",
+        "source": "Pei 2019 · 表 2",
+        "precision": "reported",
+        "time": 30
+      }
+    ],
+    "r3-standard": [
+      {
+        "metric": "product",
+        "label": "异槲皮苷",
+        "value": 18.25,
+        "unit": "mM",
+        "source": "Zhang 2015 · 图 5 与正文",
+        "precision": "reported",
+        "time": 60
+      },
+      {
+        "metric": "yield",
+        "label": "目标产物摩尔得率",
+        "value": 91.25,
+        "unit": "%",
+        "source": "按初始 20 mM 芦丁换算",
+        "precision": "reported",
+        "time": 60
+      },
+      {
+        "metric": "product",
+        "label": "异槲皮苷",
+        "value": 19.87,
+        "unit": "mM",
+        "source": "Zhang 2015 · 图 5 与正文",
+        "precision": "reported",
+        "time": 240
+      },
+      {
+        "metric": "yield",
+        "label": "目标产物摩尔得率",
+        "value": 99.35,
+        "unit": "%",
+        "source": "按初始 20 mM 芦丁换算",
+        "precision": "reported",
+        "time": 240
+      }
+    ]
+  }
+}

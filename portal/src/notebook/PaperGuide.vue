@@ -1,0 +1,8 @@
+<script setup>
+import { paperGuideData } from './paperGuideData.js'
+const props = defineProps({ paper: { type: Object, required: true }, content: { type: Object, required: true } })
+const { card, result, controls, rt, note, methods, highlights } = paperGuideData(props.paper.route.id, props.content)
+</script>
+<template>
+  <div class="notebook-reading-guide"><details class="notebook-digest-toggle"><summary>论文简介与解读</summary><div class="notebook-digest-card"><h3>{{ paper.route.name }} · {{ paper.label }}</h3><p class="notebook-article-title">{{ paper.source?.source_path.split('/').at(-1).replace(/\.pdf$/i, '') || '' }}</p><p>{{ paper.one_line }}</p></div><div class="notebook-paper-digest notebook-digest-card" :data-paper-digest="paper.id"><h4>阅读重点</h4><p>{{ paper.reading_guide }}</p><ul><li v-for="point in highlights" :key="point">{{ point }}</li></ul><a :href="`./data.html?source=${paper.id}`" target="_blank" rel="noopener noreferrer">查看文献数据 ↗</a></div><section class="notebook-digest-card"><h4>研究结果</h4><dl><dt>反应方向</dt><dd>{{ card.direction }}</dd><dt>催化体系</dt><dd>{{ card.system }}</dd><dt>原文报告结果</dt><dd>{{ result }}</dd><dt>对照</dt><dd>{{ controls }}</dd></dl></section><section class="notebook-digest-card"><h4>文献方法与条件</h4><p><strong>{{ rt.paper }}</strong> · {{ rt.source }} · <a :href="`https://doi.org/${rt.doi}`" target="_blank" rel="noreferrer">DOI</a></p><p>{{ rt.principle }}</p><p>参考反应：{{ rt.volume }}；{{ rt.temp }} °C；{{ rt.duration }} {{ rt.unit }}。</p><p>{{ note }}</p><template v-for="[title, body] in methods" :key="title"><h5>{{ title }}</h5><p>{{ body }}</p></template><a :href="`./data.html?source=${paper.id}`" target="_blank" rel="noopener noreferrer">查看文献方法与来源 ↗</a></section></details></div>
+</template>

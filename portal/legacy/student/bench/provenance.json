@@ -1,0 +1,41 @@
+{
+  "source_id": "owner-v53-bench-20261026",
+  "archive_name": "FlavoGlycoLab_V5.3_.zip",
+  "archive_sha256": "39c64e4d84bae9c7095770247f9e62fb648d04405e2648670bc924a83911d837",
+  "authorization": "TASK-064 human_direct local integration",
+  "quality_status": "owner_supplied_candidate",
+  "review_status": "pending_teacher_review",
+  "rights_verified": false,
+  "license_status": "No separate license in supplied archive; no redistribution approval inferred",
+  "files": [
+    {
+      "source_locator": "dist/bench.css",
+      "source_sha256": "6a1a061317e203f6cd257a66c4f9c5b769410b7a49375cd5a0e83006c586ab4b"
+    },
+    {
+      "source_locator": "dist/bench.js",
+      "source_sha256": "6c3f1a54f7c3abc9254fc13b3be47e1d8316c95779fc644b208222bdb04b89d1"
+    },
+    {
+      "source_locator": "dist/engine.js",
+      "source_sha256": "122e6bd5d65c56b344bd7cca3743f79e9a2beb6ec4422ca7eb79fdc46c759936"
+    },
+    {
+      "source_locator": "dist/index.html",
+      "source_sha256": "cb9b76c32d075d2cdf8bded85a340424b8ba41e086368496afbd58fc2b2e59b0"
+    },
+    {
+      "source_locator": "dist/motion.js",
+      "source_sha256": "958d84a73f4a88a4478967cbd2f91bfdcd4286584926043cc0167d3163b11cee"
+    },
+    {
+      "source_locator": "dist/scene.js",
+      "source_sha256": "d5e7133a50dc94af8f1660257528bb9ab10a58011f382bac268ae97844f51dc8"
+    },
+    {
+      "source_locator": "dist/teaching.js",
+      "source_sha256": "55a6552978951092c47f8d8c290a38d3cf2c3e44eaaeed960ffc1a16f6940fbe"
+    }
+  ],
+  "derivation": "ES module exports, shadow-root UI and host-owned persistence; original archive unchanged. Method and numeric content from attachment, not independent scientific verification."
+}

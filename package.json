@@ -1,0 +1,19 @@
+{
+  "name": "flavoglycolab-development-checks",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/test_vue_content_loading.mjs tests/test_notebook_state.mjs tests/test_literature_analysis.mjs tests/test_scoring.mjs tests/test_workbench_state.mjs tests/test_quest_state.mjs tests/test_case_page.mjs tests/test_data_query.mjs tests/test_analysis_engine.mjs tests/test_navigation.mjs tests/test_v53_bench_engine.mjs tests/test_v53_bench_state.mjs tests/test_v53_bench_teaching.mjs",
+    "test:submission-browser": "node tests/test_submission_browser.mjs",
+    "test:case-route-browser": "node tests/test_case_route_browser.mjs",
+    "test:browser": "node tests/test_current_course_browser.mjs",
+    "test:pages-browser": "node tests/test_pages_browser.mjs",
+    "test:homepage-browser": "node tests/test_homepage_browser.mjs",
+    "test:data-browser": "node tests/test_data_page_browser.mjs",
+    "test:bench-browser": "node tests/test_v53_bench_browser.mjs",
+    "test:notebook-browser": "node tests/test_notebook_browser.mjs",
+    "test:scoring-browser": "node tests/test_scoring_browser.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.64.1"
+  }
+}

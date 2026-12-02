@@ -1,0 +1,14 @@
+<script setup>
+import PlanField from './PlanField.vue'
+const props = defineProps({ run: { type: Object, required: true }, content: { type: Object, required: true }, routeId: { type: String, required: true }, updateField: { type: Function, required: true } })
+const plan = props.run.notebook.plan
+const groups = props.content.notebook.condition_groups.filter(group => group.route === props.routeId)
+const benchGroups = new Set(['R1-STD', 'R2-STD', 'R3-FEED-4', 'R3-FEED-10'])
+</script>
+<template>
+  <section class="paper-plan" @input.stop="updateField"><h4>核对实验数据</h4><p>选择同一文献实验组，系统带入已登记的条件；请核对单位与冲突。取样是计划，尚不是实际操作。</p><label class="field"><span>文献实验组</span><select data-nb="plan.conditionGroupId"><option value="">请选择</option><option v-for="group in groups" :key="group.id" :value="group.id" :selected="plan.conditionGroupId === group.id">{{ group.label }} · {{ benchGroups.has(group.id) ? '可演练' : '研究设想' }}</option></select></label>
+    <div v-if="plan.conditionGroupId"><p v-if="!benchGroups.has(plan.conditionGroupId)">此实验组目前只支持作为研究设想，尚无对应器材演练；要完成本篇操作，请选择标注“可演练”的实验组。</p><p v-if="routeId === 'R2'">本计划先采用方法与图注中的 5% DMSO；正文另有 0.5% 的表述，冲突仍需复核。</p><p>预设探究：{{ plan.hypothesis }}</p><div class="paper-plan-grid"><PlanField :plan="plan" field="volume" label="反应体积" unit="mL" /><PlanField :plan="plan" field="concentration" :label="routeId === 'R3' ? '槲皮素投料浓度' : '底物浓度'" :unit="routeId === 'R3' ? 'g/L' : 'mmol/L'" /><PlanField :plan="plan" field="temperature" label="温度" unit="°C" /><PlanField :plan="plan" field="ph" label="pH" /><PlanField :plan="plan" field="duration" label="反应或培养时间" unit="min" /><PlanField :plan="plan" field="samples" label="计划取样时点" unit="min" /></div>
+      <label class="field"><span>计划对照</span><select data-nb="plan.control"><option value="">请选择对照</option><option v-for="[id, label] in [['negative','阴性对照'],['blank','空白对照'],['both','阴性与空白对照']]" :key="id" :value="id" :selected="plan.control === id">{{ label }}</option></select></label><details><summary>查看其余条件与修改说明</summary><div class="paper-plan-grid"><PlanField v-if="routeId === 'R1' || routeId === 'R2'" :plan="plan" :field="routeId === 'R1' ? 'ugtActivity' : 'enzymeActivity'" :label="routeId === 'R1' ? 'UGT 活性' : '水解酶活性'" unit="mU/mL" /><PlanField v-if="routeId === 'R1'" :plan="plan" field="susActivity" label="GmSUS 活性" unit="mU/mL" /><PlanField :plan="plan" field="dmso" label="DMSO" unit="%" /><PlanField :plan="plan" field="strain" label="菌株" /></div><label class="field"><span>已确认计划的修改原因</span><input id="nb-deviation" maxlength="2000"></label><p v-if="routeId === 'R2'">文献中 DMSO 0.5% 与 5% 存在冲突，请回原文核对；不会自动裁定。</p></details>
+    </div><p v-else>选择文献实验组后，可查看登记条件并填写计划。</p><button class="button primary" data-action="nb-confirm">{{ benchGroups.has(plan.conditionGroupId) ? '确认计划，进入操作台 →' : '保存研究设想 →' }}</button>
+  </section>
+</template>

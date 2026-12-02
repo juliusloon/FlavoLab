@@ -1,0 +1,2223 @@
+{
+  "catalogVersion": "course-5",
+  "compatibleCatalogVersions": [
+    "course-4",
+    "course-3"
+  ],
+  "studentInvestigations": {
+    "r1-a-map-standard": null,
+    "r1-b-standard": null,
+    "r1-b-acids": [
+      "p1",
+      "p25",
+      "p5"
+    ],
+    "r2-standard": null,
+    "r2-dose": [
+      "dose-60",
+      "dose-120",
+      "dose-240"
+    ],
+    "r2-extension-standard": null,
+    "r2-extension-feed": [
+      "feed-4",
+      "feed-8",
+      "feed-12"
+    ],
+    "r3-standard": null,
+    "r3-time": null
+  },
+  "routes": [
+    {
+      "id": "r1-a",
+      "label": "R1 化学糖基化",
+      "citation": "Bouktaib 等 2002 · 指定路线图与原文",
+      "doi": "10.1016/S0040-4039(02)01264-9",
+      "principle": "从槲皮素开始。依次完成保护、糖基化、脱保护和纯化，再用核磁鉴定产物。"
+    },
+    {
+      "id": "r1-b",
+      "label": "R2 化学水解",
+      "citation": "Wang 等 2011 · Fig. 2 和正文",
+      "doi": "10.5897/AJB10.2077",
+      "principle": "对比不同酸条件下芦丁水解的异槲皮苷和槲皮素得率。每组样品从配制到结果都用同一编号。"
+    },
+    {
+      "id": "r2",
+      "label": "R3 双酶糖基化",
+      "citation": "Pei 等，2019，Synergistic Catalysis of Glycosyltransferase and Sucrose Synthase to Produce Isoquercitrin",
+      "doi": "10.1007/s10600-019-02712-9",
+      "principle": "以槲皮素为受体，AtUGT78D2 催化糖基化，GmSUS 再生 UDP-葡萄糖。按文献 100 μL 标准体系完成配制、反应、终止和 HPLC 检测。",
+      "sourceId": "Pei2019"
+    },
+    {
+      "id": "r2-extension",
+      "label": "R3 拓展 · 工程菌全细胞转化",
+      "citation": "Niu 等，2024，Combinatorial metabolic engineering of Bacillus subtilis enables the efficient biosynthesis of isoquercitrin",
+      "doi": "10.1186/s12934-024-02390-5",
+      "principle": "培养 BS400G 工程菌，12 h 后加入槲皮素，由全细胞完成糖基化。摇瓶装液量、转速及检测细节采用明确标注的教学示意参数。",
+      "sourceId": "Niu2024"
+    },
+    {
+      "id": "r3",
+      "label": "R4 单酶水解",
+      "citation": "Zhang 等，2015，Biotransformation of rutin to isoquercitrin using recombinant α-L-rhamnosidase",
+      "doi": "10.1007/s10529-015-1792-6",
+      "principle": "利用 B. breve 来源重组 α-L-鼠李糖苷酶选择性水解芦丁，经独立加热终止、前处理和 HPLC 检测异槲皮苷。",
+      "sourceId": "Zhang2015"
+    }
+  ],
+  "tasks": [
+    {
+      "route": "r1-a",
+      "id": "r1-a-standard",
+      "title": "制备并鉴定异槲皮苷（2011 文献存档）",
+      "common": "从槲皮素开始，完成保护、糖基化和结构鉴定。",
+      "methodId": "kajjout-structure",
+      "samplingPlanId": "isolated-product",
+      "groups": [
+        {
+          "id": "position-3",
+          "label": "甲 · 二氯二苯甲烷保护",
+          "readings": [
+            {
+              "metric": "protection-0",
+              "label": "保护产物分离收率 1",
+              "unit": "%"
+            },
+            {
+              "metric": "yield-0",
+              "label": "糖基化分离收率",
+              "unit": "%"
+            },
+            {
+              "metric": "yield-1",
+              "label": "骨架再保护分离收率",
+              "unit": "%"
+            },
+            {
+              "metric": "yield-2",
+              "label": "糖去乙酰分离收率",
+              "unit": "%"
+            },
+            {
+              "metric": "yield-3",
+              "label": "骨架脱保护分离收率",
+              "unit": "%"
+            },
+            {
+              "metric": "nmrAnomeric",
+              "label": "糖的异头氢 δ",
+              "unit": "ppm"
+            },
+            {
+              "metric": "nmrCoupling",
+              "label": "异头氢偶合常数",
+              "unit": "Hz"
+            },
+            {
+              "metric": "mass",
+              "label": "高分辨质谱 [M+Na]⁺",
+              "unit": "m/z"
+            }
+          ]
+        }
+      ],
+      "mode": "standard",
+      "optional": false,
+      "teaching": null
+    },
+    {
+      "route": "r1-a",
+      "id": "r1-a-map-standard",
+      "title": "按路线图制备并鉴定异槲皮素",
+      "common": "槲皮素 → 选择性保护（180°C、5 min）→ 糖基化 → 脱保护。操作量未披露处仅作过程示意。",
+      "methodId": "bouktaib-structure",
+      "samplingPlanId": "isolated-product",
+      "groups": [
+        {
+          "id": "scheme-2002",
+          "label": "指定图示的异槲皮素制备分支",
+          "readings": [
+            {
+              "metric": "glycosylationYield",
+              "label": "糖基化中间体分离收率",
+              "unit": "%"
+            },
+            {
+              "metric": "deprotectionYield",
+              "label": "脱保护后分离收率",
+              "unit": "%"
+            },
+            {
+              "metric": "nmrAnomeric",
+              "label": "糖的异头氢 δ",
+              "unit": "ppm"
+            },
+            {
+              "metric": "nmrCoupling",
+              "label": "异头氢偶合常数",
+              "unit": "Hz"
+            },
+            {
+              "metric": "mass",
+              "label": "ESI-MS [M+H]⁺",
+              "unit": "m/z"
+            }
+          ]
+        }
+      ],
+      "mode": "standard",
+      "optional": false,
+      "operationRevision": 2,
+      "teaching": null
+    },
+    {
+      "route": "r1-a",
+      "id": "r1-a-compare",
+      "title": "保护策略与区域选择性",
+      "common": "从不同保护反应开始，分离并查看中间体鉴定记录，再预测和检验糖基连接位置。",
+      "methodId": "kajjout-structure",
+      "samplingPlanId": "isolated-product",
+      "groups": [
+        {
+          "id": "position-3",
+          "label": "甲 · 二氯二苯甲烷保护",
+          "readings": [
+            {
+              "metric": "protection-0",
+              "label": "保护产物分离收率 1",
+              "unit": "%"
+            },
+            {
+              "metric": "yield-0",
+              "label": "糖基化分离收率",
+              "unit": "%"
+            },
+            {
+              "metric": "yield-1",
+              "label": "骨架再保护分离收率",
+              "unit": "%"
+            },
+            {
+              "metric": "yield-2",
+              "label": "糖去乙酰分离收率",
+              "unit": "%"
+            },
+            {
+              "metric": "yield-3",
+              "label": "骨架脱保护分离收率",
+              "unit": "%"
+            },
+            {
+              "metric": "nmrAnomeric",
+              "label": "糖的异头氢 δ",
+              "unit": "ppm"
+            },
+            {
+              "metric": "nmrCoupling",
+              "label": "异头氢偶合常数",
+              "unit": "Hz"
+            },
+            {
+              "metric": "mass",
+              "label": "高分辨质谱 [M+Na]⁺",
+              "unit": "m/z"
+            }
+          ]
+        },
+        {
+          "id": "position-5",
+          "label": "乙 · 溴化苄与碳酸钾保护",
+          "readings": [
+            {
+              "metric": "protection-0",
+              "label": "保护产物分离收率 1",
+              "unit": "%"
+            },
+            {
+              "metric": "yield-0",
+              "label": "糖基化分离收率",
+              "unit": "%"
+            },
+            {
+              "metric": "yield-1",
+              "label": "糖去乙酰分离收率",
+              "unit": "%"
+            },
+            {
+              "metric": "yield-2",
+              "label": "骨架脱保护分离收率",
+              "unit": "%"
+            },
+            {
+              "metric": "nmrAnomeric",
+              "label": "糖的异头氢 δ",
+              "unit": "ppm"
+            },
+            {
+              "metric": "nmrCoupling",
+              "label": "异头氢偶合常数",
+              "unit": "Hz"
+            },
+            {
+              "metric": "mass",
+              "label": "高分辨质谱 [M+H]⁺",
+              "unit": "m/z"
+            }
+          ]
+        },
+        {
+          "id": "position-7",
+          "label": "丙 · 先缩酮反应，再苄基保护",
+          "readings": [
+            {
+              "metric": "protection-0",
+              "label": "保护产物分离收率 1",
+              "unit": "%"
+            },
+            {
+              "metric": "protection-1",
+              "label": "保护产物分离收率 2",
+              "unit": "%"
+            },
+            {
+              "metric": "yield-0",
+              "label": "糖基化分离收率",
+              "unit": "%"
+            },
+            {
+              "metric": "yield-1",
+              "label": "骨架再保护分离收率",
+              "unit": "%"
+            },
+            {
+              "metric": "yield-2",
+              "label": "糖去乙酰分离收率",
+              "unit": "%"
+            },
+            {
+              "metric": "yield-3",
+              "label": "骨架脱保护分离收率",
+              "unit": "%"
+            },
+            {
+              "metric": "nmrAnomeric",
+              "label": "糖的异头氢 δ",
+              "unit": "ppm"
+            },
+            {
+              "metric": "nmrCoupling",
+              "label": "异头氢偶合常数",
+              "unit": "Hz"
+            },
+            {
+              "metric": "mass",
+              "label": "高分辨质谱 [M+H]⁺",
+              "unit": "m/z"
+            }
+          ]
+        }
+      ],
+      "mode": "explore",
+      "optional": false,
+      "teaching": {
+        "purpose": "比较不同羟基保护方式对最终糖苷结构和分离收率的影响。",
+        "change": "槲皮素的羟基保护方式及相应的合成步骤。",
+        "same": "各组均以槲皮素为原料。中间体分离、称量与结构鉴定均保留独立记录。",
+        "operation": "各组按自己的顺序完成保护、糖基化、分离和脱保护；切换样品后保留原组进度。全部制备完成后分别配制核磁管。",
+        "result": "先判断各组是否得到目标结构，再比较各步分离收率；不同产物的路线不能只按收率高低推荐。",
+        "prompt": "哪些检测信号支持你的结构判断？哪一步损失较大？你推荐怎样进一步验证或改进？",
+        "structures": [
+          "quercetin"
+        ]
+      }
+    },
+    {
+      "route": "r1-b",
+      "id": "r1-b-standard",
+      "title": "用两套方法检测水解产物",
+      "common": "芦丁在 2.5% 磷酸条件下水解。",
+      "methodId": "wang-dual-hplc",
+      "samplingPlanId": "wang-20h",
+      "groups": [
+        {
+          "id": "p25",
+          "label": "2.5% 磷酸",
+          "readings": [
+            {
+              "metric": "isoquercitrin",
+              "label": "异槲皮苷得率",
+              "unit": "%",
+              "time": 1200
+            },
+            {
+              "metric": "quercetin",
+              "label": "槲皮素得率",
+              "unit": "%",
+              "time": 1200
+            }
+          ]
+        }
+      ],
+      "mode": "standard",
+      "optional": false,
+      "teaching": null
+    },
+    {
+      "route": "r1-b",
+      "id": "r1-b-acids",
+      "title": "为目标产物选择酸条件",
+      "common": "同一批芦丁，70°C、120 rpm、20 h。所有选定条件同时水浴，分别编号取样。",
+      "methodId": "wang-dual-hplc",
+      "samplingPlanId": "wang-20h",
+      "groups": [
+        {
+          "id": "s025",
+          "label": "0.25% 硫酸",
+          "readings": [
+            {
+              "metric": "isoquercitrin",
+              "label": "异槲皮苷得率",
+              "unit": "%",
+              "time": 1200
+            },
+            {
+              "metric": "quercetin",
+              "label": "槲皮素得率",
+              "unit": "%",
+              "time": 1200
+            }
+          ]
+        },
+        {
+          "id": "s05",
+          "label": "0.5% 硫酸",
+          "readings": [
+            {
+              "metric": "isoquercitrin",
+              "label": "异槲皮苷得率",
+              "unit": "%",
+              "time": 1200
+            },
+            {
+              "metric": "quercetin",
+              "label": "槲皮素得率",
+              "unit": "%",
+              "time": 1200
+            }
+          ]
+        },
+        {
+          "id": "s1",
+          "label": "1% 硫酸",
+          "readings": [
+            {
+              "metric": "isoquercitrin",
+              "label": "异槲皮苷得率",
+              "unit": "%",
+              "time": 1200
+            },
+            {
+              "metric": "quercetin",
+              "label": "槲皮素得率",
+              "unit": "%",
+              "time": 1200
+            }
+          ]
+        },
+        {
+          "id": "p25",
+          "label": "2.5% 磷酸",
+          "readings": [
+            {
+              "metric": "isoquercitrin",
+              "label": "异槲皮苷得率",
+              "unit": "%",
+              "time": 1200
+            },
+            {
+              "metric": "quercetin",
+              "label": "槲皮素得率",
+              "unit": "%",
+              "time": 1200
+            }
+          ]
+        },
+        {
+          "id": "h1",
+          "label": "1% 盐酸",
+          "readings": [
+            {
+              "metric": "isoquercitrin",
+              "label": "异槲皮苷得率",
+              "unit": "%",
+              "time": 1200
+            },
+            {
+              "metric": "quercetin",
+              "label": "槲皮素得率",
+              "unit": "%",
+              "time": 1200
+            }
+          ]
+        },
+        {
+          "id": "p01",
+          "label": "0.1% 磷酸",
+          "readings": [
+            {
+              "metric": "isoquercitrin",
+              "label": "异槲皮苷得率",
+              "unit": "%",
+              "time": 1200
+            },
+            {
+              "metric": "quercetin",
+              "label": "槲皮素得率",
+              "unit": "%",
+              "time": 1200
+            }
+          ]
+        },
+        {
+          "id": "p05",
+          "label": "0.5% 磷酸",
+          "readings": [
+            {
+              "metric": "isoquercitrin",
+              "label": "异槲皮苷得率",
+              "unit": "%",
+              "time": 1200
+            },
+            {
+              "metric": "quercetin",
+              "label": "槲皮素得率",
+              "unit": "%",
+              "time": 1200
+            }
+          ]
+        },
+        {
+          "id": "p1",
+          "label": "1% 磷酸",
+          "readings": [
+            {
+              "metric": "isoquercitrin",
+              "label": "异槲皮苷得率",
+              "unit": "%",
+              "time": 1200
+            },
+            {
+              "metric": "quercetin",
+              "label": "槲皮素得率",
+              "unit": "%",
+              "time": 1200
+            }
+          ]
+        },
+        {
+          "id": "p5",
+          "label": "5% 磷酸",
+          "readings": [
+            {
+              "metric": "isoquercitrin",
+              "label": "异槲皮苷得率",
+              "unit": "%",
+              "time": 1200
+            },
+            {
+              "metric": "quercetin",
+              "label": "槲皮素得率",
+              "unit": "%",
+              "time": 1200
+            }
+          ]
+        },
+        {
+          "id": "s25",
+          "label": "2.5% 硫酸",
+          "readings": [
+            {
+              "metric": "isoquercitrin",
+              "label": "异槲皮苷得率",
+              "unit": "%",
+              "time": 1200
+            },
+            {
+              "metric": "quercetin",
+              "label": "槲皮素得率",
+              "unit": "%",
+              "time": 1200
+            }
+          ]
+        },
+        {
+          "id": "s5",
+          "label": "5% 硫酸",
+          "readings": [
+            {
+              "metric": "isoquercitrin",
+              "label": "异槲皮苷得率",
+              "unit": "%",
+              "time": 1200
+            },
+            {
+              "metric": "quercetin",
+              "label": "槲皮素得率",
+              "unit": "%",
+              "time": 1200
+            }
+          ]
+        },
+        {
+          "id": "h01",
+          "label": "0.1% 盐酸",
+          "readings": [
+            {
+              "metric": "isoquercitrin",
+              "label": "异槲皮苷得率",
+              "unit": "%",
+              "time": 1200
+            },
+            {
+              "metric": "quercetin",
+              "label": "槲皮素得率",
+              "unit": "%",
+              "time": 1200
+            }
+          ]
+        },
+        {
+          "id": "h05",
+          "label": "0.5% 盐酸",
+          "readings": [
+            {
+              "metric": "isoquercitrin",
+              "label": "异槲皮苷得率",
+              "unit": "%",
+              "time": 1200
+            },
+            {
+              "metric": "quercetin",
+              "label": "槲皮素得率",
+              "unit": "%",
+              "time": 1200
+            }
+          ]
+        },
+        {
+          "id": "h25",
+          "label": "2.5% 盐酸",
+          "readings": [
+            {
+              "metric": "isoquercitrin",
+              "label": "异槲皮苷得率",
+              "unit": "%",
+              "time": 1200
+            },
+            {
+              "metric": "quercetin",
+              "label": "槲皮素得率",
+              "unit": "%",
+              "time": 1200
+            }
+          ]
+        },
+        {
+          "id": "h5",
+          "label": "5% 盐酸",
+          "readings": [
+            {
+              "metric": "isoquercitrin",
+              "label": "异槲皮苷得率",
+              "unit": "%",
+              "time": 1200
+            },
+            {
+              "metric": "quercetin",
+              "label": "槲皮素得率",
+              "unit": "%",
+              "time": 1200
+            }
+          ]
+        }
+      ],
+      "mode": "explore",
+      "optional": false,
+      "teaching": {
+        "purpose": "比较磷酸浓度对芦丁水解后两种产物分布的影响。",
+        "change": "磷酸标称浓度：1%、2.5% 或 5%。",
+        "same": "同一批芦丁，70°C、120 rpm、20 h；每组独立编号。",
+        "operation": "手动配制代表管，再简短展示其余管按各自酸条件配样；共同水浴、冷却、离心，两套 HPLC 方法分别检测同批样品。",
+        "result": "并列比较异槲皮苷与槲皮素得率。浓度相同的组比较酸种，同一种酸的组比较浓度。",
+        "prompt": "你希望保留糖苷还是继续水解？哪组读数支持这一选择？能否用本轮比较单独解释酸种的作用？",
+        "structures": [
+          "rutin"
+        ]
+      }
+    },
+    {
+      "route": "r2",
+      "id": "r2-standard",
+      "title": "完成一次双酶糖基化",
+      "common": "槲皮素、UDP、蔗糖和两种酶。35°C，30 min。",
+      "methodId": "pei-hplc",
+      "samplingPlanId": "pei-30min",
+      "groups": [
+        {
+          "id": "dose-120",
+          "label": "120 mU/mL",
+          "readings": [
+            {
+              "metric": "product",
+              "label": "异槲皮苷",
+              "unit": "mM",
+              "time": 30
+            }
+          ]
+        }
+      ],
+      "mode": "standard",
+      "optional": false,
+      "teaching": null
+    },
+    {
+      "route": "r2",
+      "id": "r2-synthase",
+      "title": "比较蔗糖合酶种类",
+      "common": "底物为槲皮素。共同条件沿用对应实验系列。",
+      "methodId": "pei-hplc",
+      "samplingPlanId": "pei-series-endpoint",
+      "groups": [
+        {
+          "id": "synthase-gmsus",
+          "label": "GmSUS",
+          "readings": [
+            {
+              "metric": "product",
+              "label": "异槲皮苷",
+              "unit": "mg/L",
+              "time": 30
+            }
+          ]
+        },
+        {
+          "id": "synthase-sus3",
+          "label": "SUS3",
+          "readings": [
+            {
+              "metric": "product",
+              "label": "异槲皮苷",
+              "unit": "mg/L",
+              "time": 30
+            }
+          ]
+        },
+        {
+          "id": "synthase-acsus",
+          "label": "AcSUS",
+          "readings": [
+            {
+              "metric": "product",
+              "label": "异槲皮苷",
+              "unit": "mg/L",
+              "time": 30
+            }
+          ]
+        }
+      ],
+      "mode": "explore",
+      "optional": true,
+      "teaching": {
+        "purpose": "比较三种蔗糖合酶在本系列糖基化反应中的表现。",
+        "change": "GmSUS、SUS3 或 AcSUS。",
+        "same": "固定本系列的底物、糖基转移酶和反应安排。",
+        "operation": "从加入蔗糖合酶开始；各管使用自己的酶液，不把不同酶当成同一瓶试剂。",
+        "result": "按同一系列的异槲皮苷质量浓度比较，保留 mg/L 单位。",
+        "prompt": "本系列中哪种蔗糖合酶对应较高产物浓度？这一比较的适用条件是什么？",
+        "structures": [
+          "quercetin"
+        ]
+      }
+    },
+    {
+      "route": "r2",
+      "id": "r2-dose",
+      "title": "比较再生酶用量",
+      "common": "底物为槲皮素。共同条件沿用对应实验系列。固定 AtUGT78D2 为 70 mU/mL。",
+      "methodId": "pei-hplc",
+      "samplingPlanId": "pei-30min",
+      "groups": [
+        {
+          "id": "dose-12",
+          "label": "12 mU/mL",
+          "readings": [
+            {
+              "metric": "product",
+              "label": "异槲皮苷",
+              "unit": "mM",
+              "time": 30
+            }
+          ]
+        },
+        {
+          "id": "dose-60",
+          "label": "60 mU/mL",
+          "readings": [
+            {
+              "metric": "product",
+              "label": "异槲皮苷",
+              "unit": "mM",
+              "time": 30
+            }
+          ]
+        },
+        {
+          "id": "dose-120",
+          "label": "120 mU/mL",
+          "readings": [
+            {
+              "metric": "product",
+              "label": "异槲皮苷",
+              "unit": "mM",
+              "time": 30
+            }
+          ]
+        },
+        {
+          "id": "dose-180",
+          "label": "180 mU/mL",
+          "readings": [
+            {
+              "metric": "product",
+              "label": "异槲皮苷",
+              "unit": "mM",
+              "time": 30
+            }
+          ]
+        },
+        {
+          "id": "dose-240",
+          "label": "240 mU/mL",
+          "readings": [
+            {
+              "metric": "product",
+              "label": "异槲皮苷",
+              "unit": "mM",
+              "time": 30
+            }
+          ]
+        }
+      ],
+      "mode": "explore",
+      "optional": false,
+      "teaching": {
+        "purpose": "考察增加蔗糖合酶 GmSUS 用量带来的产物增量。",
+        "change": "GmSUS 的名义酶活用量。",
+        "same": "槲皮素及共同试剂相同，AtUGT78D2 固定为 70 mU/mL；30 min 取样。",
+        "operation": "点击共同配液，简短展示各管的共同试剂加样，再从加入 GmSUS 开始，手动一管，其余管按各自用量简短批量加样，再共同恒温反应和检测。",
+        "result": "比较 30 min 异槲皮苷浓度和酶活投入的增加幅度。标准配方是参照，不是必须推荐的答案。",
+        "prompt": "与参照组相比，增加多少 GmSUS，得到多少产物增量？你的推荐更看重产物浓度还是酶活投入？",
+        "structures": [
+          "quercetin"
+        ]
+      }
+    },
+    {
+      "route": "r2",
+      "id": "r2-ugt",
+      "title": "比较糖基转移酶用量",
+      "common": "底物为槲皮素。共同条件沿用对应实验系列。固定 GmSUS 为 120 mU/mL。",
+      "methodId": "pei-hplc",
+      "samplingPlanId": "pei-30min",
+      "groups": [
+        {
+          "id": "ugt-7",
+          "label": "7 mU/mL",
+          "readings": [
+            {
+              "metric": "product",
+              "label": "异槲皮苷",
+              "unit": "mM",
+              "time": 30
+            }
+          ]
+        },
+        {
+          "id": "ugt-35",
+          "label": "35 mU/mL",
+          "readings": [
+            {
+              "metric": "product",
+              "label": "异槲皮苷",
+              "unit": "mM",
+              "time": 30
+            }
+          ]
+        },
+        {
+          "id": "ugt-70",
+          "label": "70 mU/mL",
+          "readings": [
+            {
+              "metric": "product",
+              "label": "异槲皮苷",
+              "unit": "mM",
+              "time": 30
+            }
+          ]
+        },
+        {
+          "id": "ugt-140",
+          "label": "140 mU/mL",
+          "readings": [
+            {
+              "metric": "product",
+              "label": "异槲皮苷",
+              "unit": "mM",
+              "time": 30
+            }
+          ]
+        },
+        {
+          "id": "ugt-350",
+          "label": "350 mU/mL",
+          "readings": [
+            {
+              "metric": "product",
+              "label": "异槲皮苷",
+              "unit": "mM",
+              "time": 30
+            }
+          ]
+        }
+      ],
+      "mode": "explore",
+      "optional": true,
+      "teaching": {
+        "purpose": "考察糖基转移酶 AtUGT78D2 用量对产物形成的影响。",
+        "change": "AtUGT78D2 的名义酶活用量。",
+        "same": "GmSUS 固定为 120 mU/mL，其余组分和 30 min 取样安排相同。",
+        "operation": "从加入 AtUGT78D2 开始，手动代表管，其余管按所选用量批量加入；随后按本系列共同配液、反应和检测。",
+        "result": "比较增加糖基转移酶后的产物增量，注意酶用量增加与产物增加是否成比例。",
+        "prompt": "哪两组最能支持你的判断？继续增加 AtUGT78D2 是否符合你的实验目标？",
+        "structures": [
+          "quercetin"
+        ]
+      }
+    },
+    {
+      "route": "r2",
+      "id": "r2-donor",
+      "title": "比较糖供体与再生酶",
+      "common": "各组均使用槲皮素与糖基转移酶 AtUGT78D2。按各组标签选择起始供体和再生酶。",
+      "methodId": "pei-table1-hplc",
+      "samplingPlanId": "pei-table1-early-and-final",
+      "groups": [
+        {
+          "id": "udp-glc-125-no-gmsus",
+          "label": "1.25 mM UDP-葡萄糖，不加 GmSUS",
+          "readings": [
+            {
+              "metric": "finalConversion",
+              "label": "终转化率",
+              "unit": "%"
+            },
+            {
+              "metric": "initialRate",
+              "label": "初速",
+              "unit": "mM/h"
+            }
+          ]
+        },
+        {
+          "id": "udp-glc-125-with-gmsus",
+          "label": "1.25 mM UDP-葡萄糖，加入 GmSUS",
+          "readings": [
+            {
+              "metric": "finalConversion",
+              "label": "终转化率",
+              "unit": "%"
+            },
+            {
+              "metric": "initialRate",
+              "label": "初速",
+              "unit": "mM/h"
+            }
+          ]
+        },
+        {
+          "id": "udp-025-with-gmsus",
+          "label": "0.25 mM UDP，加入蔗糖与 GmSUS",
+          "nextTask": "r2-dose",
+          "readings": [
+            {
+              "metric": "finalConversion",
+              "label": "终转化率",
+              "unit": "%"
+            },
+            {
+              "metric": "initialRate",
+              "label": "初速",
+              "unit": "mM/h"
+            }
+          ]
+        }
+      ],
+      "mode": "explore",
+      "optional": false,
+      "teaching": {
+        "purpose": "比较起始糖供体及蔗糖合酶再生体系对反应速度和终转化率的影响。",
+        "change": "UDP-葡萄糖或 UDP，以及是否加入 GmSUS 再生体系。",
+        "same": "底物为槲皮素，糖基转移酶为 AtUGT78D2；各组采用供体比较系列的配方。",
+        "operation": "从糖供体加入步骤开始，逐管使用标签指定的供体与酶；共同反应，按本系列安排取样、终止和检测。",
+        "result": "同时比较初速和终转化率。评价再生酶作用时，先比较起始 UDP-葡萄糖相同的两组。",
+        "prompt": "哪组反应更快？哪组最终转化更充分？这些证据支持你在什么目标下采用哪套供体体系？",
+        "structures": [
+          "quercetin"
+        ]
+      }
+    },
+    {
+      "route": "r2",
+      "id": "r2-temperature",
+      "title": "比较温度",
+      "common": "底物为槲皮素。共同条件沿用对应实验系列。",
+      "methodId": "pei-hplc",
+      "samplingPlanId": "pei-series-endpoint",
+      "groups": [
+        {
+          "id": "temp-25",
+          "label": "25°C",
+          "readings": [
+            {
+              "metric": "product",
+              "label": "异槲皮苷",
+              "unit": "mM"
+            }
+          ]
+        },
+        {
+          "id": "temp-30",
+          "label": "30°C",
+          "readings": [
+            {
+              "metric": "product",
+              "label": "异槲皮苷",
+              "unit": "mM"
+            }
+          ]
+        },
+        {
+          "id": "temp-35",
+          "label": "35°C",
+          "readings": [
+            {
+              "metric": "product",
+              "label": "异槲皮苷",
+              "unit": "mM"
+            }
+          ]
+        },
+        {
+          "id": "temp-40",
+          "label": "40°C",
+          "readings": [
+            {
+              "metric": "product",
+              "label": "异槲皮苷",
+              "unit": "mM"
+            }
+          ]
+        },
+        {
+          "id": "temp-45",
+          "label": "45°C",
+          "readings": [
+            {
+              "metric": "product",
+              "label": "异槲皮苷",
+              "unit": "mM"
+            }
+          ]
+        }
+      ],
+      "mode": "explore",
+      "optional": true,
+      "teaching": {
+        "purpose": "比较反应温度对双酶糖基化产物浓度的影响。",
+        "change": "反应温度。",
+        "same": "各组沿用温度比较系列的同一配方和取样安排。",
+        "operation": "样品已经按本系列配制。从设置温度开始，不同温度使用独立恒温设备，同时运行后取样检测。",
+        "result": "比较同一系列的产物浓度；单次终点读数不能单独证明酶的长期稳定性。",
+        "prompt": "哪档温度符合你的目标？若还要考虑长期酶稳定性，你需要增加什么证据？",
+        "structures": [
+          "quercetin"
+        ]
+      }
+    },
+    {
+      "route": "r2",
+      "id": "r2-buffer",
+      "title": "比较缓冲液与 pH",
+      "common": "底物为槲皮素。共同条件沿用对应实验系列。",
+      "methodId": "pei-hplc",
+      "samplingPlanId": "pei-series-endpoint",
+      "groups": [
+        {
+          "id": "phosphate-7",
+          "label": "磷酸盐 pH 7.0",
+          "readings": [
+            {
+              "metric": "product",
+              "label": "异槲皮苷",
+              "unit": "mM"
+            }
+          ]
+        },
+        {
+          "id": "phosphate-7.5",
+          "label": "磷酸盐 pH 7.5",
+          "readings": [
+            {
+              "metric": "product",
+              "label": "异槲皮苷",
+              "unit": "mM"
+            }
+          ]
+        },
+        {
+          "id": "phosphate-8",
+          "label": "磷酸盐 pH 8.0",
+          "readings": [
+            {
+              "metric": "product",
+              "label": "异槲皮苷",
+              "unit": "mM"
+            }
+          ]
+        },
+        {
+          "id": "tris-7",
+          "label": "Tris-HCl pH 7.0",
+          "readings": [
+            {
+              "metric": "product",
+              "label": "异槲皮苷",
+              "unit": "mM"
+            }
+          ]
+        },
+        {
+          "id": "tris-7.5",
+          "label": "Tris-HCl pH 7.5",
+          "readings": [
+            {
+              "metric": "product",
+              "label": "异槲皮苷",
+              "unit": "mM"
+            }
+          ]
+        },
+        {
+          "id": "tris-8",
+          "label": "Tris-HCl pH 8.0",
+          "readings": [
+            {
+              "metric": "product",
+              "label": "异槲皮苷",
+              "unit": "mM"
+            }
+          ]
+        },
+        {
+          "id": "tris-8.5",
+          "label": "Tris-HCl pH 8.5",
+          "readings": [
+            {
+              "metric": "product",
+              "label": "异槲皮苷",
+              "unit": "mM"
+            }
+          ]
+        },
+        {
+          "id": "tris-9",
+          "label": "Tris-HCl pH 9.0",
+          "readings": [
+            {
+              "metric": "product",
+              "label": "异槲皮苷",
+              "unit": "mM"
+            }
+          ]
+        }
+      ],
+      "mode": "explore",
+      "optional": true,
+      "teaching": {
+        "purpose": "比较缓冲液种类及 pH 对双酶反应的影响。",
+        "change": "磷酸盐或 Tris-HCl 缓冲液及其 pH。",
+        "same": "各组使用本系列规定的槲皮素、糖供体和两种酶。",
+        "operation": "从加入缓冲液开始。各管使用标签指定的缓冲液，再按本系列共同加入其余组分、反应和检测。",
+        "result": "同一种缓冲液内比较 pH；相同 pH 下比较缓冲液种类，避免把两种变化混为一个原因。",
+        "prompt": "你所选的比较能判断 pH 的影响，还是整套缓冲条件的影响？用哪两组读数说明？",
+        "structures": [
+          "quercetin"
+        ]
+      }
+    },
+    {
+      "route": "r2",
+      "id": "r2-solvent",
+      "title": "比较 DMSO 浓度",
+      "common": "底物为槲皮素。共同条件沿用对应实验系列。",
+      "methodId": "pei-hplc",
+      "samplingPlanId": "pei-series-endpoint",
+      "groups": [
+        {
+          "id": "dmso-1",
+          "label": "1% DMSO",
+          "readings": [
+            {
+              "metric": "product",
+              "label": "异槲皮苷",
+              "unit": "mM"
+            }
+          ]
+        },
+        {
+          "id": "dmso-2",
+          "label": "2% DMSO",
+          "readings": [
+            {
+              "metric": "product",
+              "label": "异槲皮苷",
+              "unit": "mM"
+            }
+          ]
+        },
+        {
+          "id": "dmso-3",
+          "label": "约 3% DMSO",
+          "readings": [
+            {
+              "metric": "product",
+              "label": "异槲皮苷",
+              "unit": "mM"
+            }
+          ]
+        },
+        {
+          "id": "dmso-10",
+          "label": "10% DMSO",
+          "readings": [
+            {
+              "metric": "product",
+              "label": "异槲皮苷",
+              "unit": "mM"
+            }
+          ]
+        },
+        {
+          "id": "dmso-15",
+          "label": "15% DMSO",
+          "readings": [
+            {
+              "metric": "product",
+              "label": "异槲皮苷",
+              "unit": "mM"
+            }
+          ]
+        },
+        {
+          "id": "dmso-20",
+          "label": "20% DMSO",
+          "readings": [
+            {
+              "metric": "product",
+              "label": "异槲皮苷",
+              "unit": "mM"
+            }
+          ]
+        }
+      ],
+      "mode": "explore",
+      "optional": true,
+      "teaching": {
+        "purpose": "比较 DMSO 比例对双酶反应产物浓度的影响。",
+        "change": "体系中 DMSO 的体积分数。",
+        "same": "其余试剂和检测安排采用 DMSO 比较系列的条件。",
+        "operation": "从加入不同量 DMSO 开始，各管分别加样，保持各组规定的终体积，再共同反应检测。",
+        "result": "比较产物浓度随 DMSO 比例的变化，不把终点差异直接归因于某一种未经测定的机制。",
+        "prompt": "哪个范围符合你的目标？仅凭本轮读数，能否区分底物溶解与酶活变化的影响？",
+        "structures": [
+          "quercetin"
+        ]
+      }
+    },
+    {
+      "route": "r2",
+      "id": "r2-substrate",
+      "title": "比较槲皮素投料量",
+      "common": "底物为槲皮素。共同条件沿用对应实验系列。",
+      "methodId": "pei-hplc",
+      "samplingPlanId": "pei-series-endpoint",
+      "groups": [
+        {
+          "id": "quercetin-0.1",
+          "label": "0.1 mM",
+          "readings": [
+            {
+              "metric": "product",
+              "label": "异槲皮苷",
+              "unit": "mM"
+            }
+          ]
+        },
+        {
+          "id": "quercetin-0.5",
+          "label": "0.5 mM",
+          "readings": [
+            {
+              "metric": "product",
+              "label": "异槲皮苷",
+              "unit": "mM"
+            }
+          ]
+        },
+        {
+          "id": "quercetin-1",
+          "label": "1 mM",
+          "readings": [
+            {
+              "metric": "product",
+              "label": "异槲皮苷",
+              "unit": "mM"
+            }
+          ]
+        },
+        {
+          "id": "quercetin-1.5",
+          "label": "1.5 mM",
+          "readings": [
+            {
+              "metric": "product",
+              "label": "异槲皮苷",
+              "unit": "mM"
+            }
+          ]
+        },
+        {
+          "id": "quercetin-2",
+          "label": "2 mM",
+          "readings": [
+            {
+              "metric": "product",
+              "label": "异槲皮苷",
+              "unit": "mM"
+            }
+          ]
+        },
+        {
+          "id": "quercetin-3",
+          "label": "3 mM",
+          "readings": [
+            {
+              "metric": "product",
+              "label": "异槲皮苷",
+              "unit": "mM"
+            }
+          ]
+        },
+        {
+          "id": "quercetin-5",
+          "label": "5 mM",
+          "readings": [
+            {
+              "metric": "product",
+              "label": "异槲皮苷",
+              "unit": "mM"
+            }
+          ]
+        }
+      ],
+      "mode": "explore",
+      "optional": true,
+      "teaching": {
+        "purpose": "比较槲皮素投料浓度与产物形成之间的关系。",
+        "change": "槲皮素起始浓度。",
+        "same": "其余条件采用底物浓度比较系列的配方。",
+        "operation": "从加入槲皮素开始；各管按标签加入对应量，其他组分按本系列保持一致。",
+        "result": "比较产物浓度是否随投料持续增加；没有对应数据时不另行计算或编造转化率。",
+        "prompt": "增加槲皮素是否一直提高产物浓度？哪几组支持你的推荐及其适用范围？",
+        "structures": [
+          "quercetin"
+        ]
+      }
+    },
+    {
+      "route": "r2",
+      "id": "r2-fed",
+      "title": "16 h 分批加料演示",
+      "common": "独立 1 mL 配方，35°C、150 rpm，500 mM 蔗糖、8% DMSO。",
+      "methodId": "pei-hplc",
+      "samplingPlanId": "pei-fed16h",
+      "groups": [
+        {
+          "id": "fed-16h",
+          "label": "16 h 分批加料",
+          "readings": [
+            {
+              "metric": "product",
+              "label": "异槲皮苷",
+              "unit": "g/L"
+            },
+            {
+              "metric": "conversion",
+              "label": "摩尔转化率",
+              "unit": "%"
+            }
+          ]
+        }
+      ],
+      "mode": "explore",
+      "optional": true,
+      "teaching": {
+        "purpose": "观察按时补加槲皮素和酶如何构成一次连续转化过程。",
+        "change": "按本任务既定时点补加底物或两种酶。",
+        "same": "独立 1 mL 分批加料配方，35°C、150 rpm；不与其他系列拼接。",
+        "operation": "保留一支反应容器和一条时间轴，展示一次代表加料，再简短推进同类操作，保留每次加料记录。",
+        "result": "分析 16 h 终点产物与摩尔转化率，并对应加料记录；没有数据的中间时点不生成产量。",
+        "prompt": "本次过程与一次性投料有哪些操作差别？终点数据能支持什么，尚不能支持什么？",
+        "structures": [
+          "quercetin"
+        ]
+      }
+    },
+    {
+      "route": "r2-extension",
+      "id": "r2-extension-standard",
+      "title": "摇瓶投料与检测",
+      "common": "BS400G，加入 8 g/L 槲皮素。",
+      "methodId": "niu-hplc",
+      "samplingPlanId": "niu-48h",
+      "groups": [
+        {
+          "id": "feed-8",
+          "label": "8 g/L 槲皮素",
+          "readings": [
+            {
+              "metric": "product",
+              "label": "异槲皮苷",
+              "unit": "g/L",
+              "time": 2880
+            },
+            {
+              "metric": "residual",
+              "label": "剩余槲皮素",
+              "unit": "g/L",
+              "time": 2880
+            },
+            {
+              "metric": "molarShare",
+              "label": "异槲皮苷摩尔占比",
+              "unit": "%",
+              "time": 2880
+            }
+          ]
+        }
+      ],
+      "mode": "standard",
+      "optional": false,
+      "teaching": null
+    },
+    {
+      "route": "r2-extension",
+      "id": "r2-extension-strains",
+      "title": "比较预配菌株",
+      "common": "用原研究的同系列样品比较异槲皮苷。",
+      "methodId": "niu-hplc",
+      "samplingPlanId": "niu-strain-endpoint",
+      "groups": [
+        {
+          "id": "strain-BS221G",
+          "label": "BS221G 对照",
+          "readings": [
+            {
+              "metric": "product",
+              "label": "异槲皮苷",
+              "unit": "g/L"
+            }
+          ]
+        },
+        {
+          "id": "strain-BS300G",
+          "label": "BS300G",
+          "readings": [
+            {
+              "metric": "product",
+              "label": "异槲皮苷",
+              "unit": "g/L"
+            }
+          ]
+        },
+        {
+          "id": "strain-BS301G",
+          "label": "BS301G",
+          "readings": [
+            {
+              "metric": "product",
+              "label": "异槲皮苷",
+              "unit": "g/L"
+            }
+          ]
+        },
+        {
+          "id": "strain-BS302G",
+          "label": "BS302G",
+          "readings": [
+            {
+              "metric": "product",
+              "label": "异槲皮苷",
+              "unit": "g/L"
+            }
+          ]
+        },
+        {
+          "id": "strain-BS303G",
+          "label": "BS303G",
+          "readings": [
+            {
+              "metric": "product",
+              "label": "异槲皮苷",
+              "unit": "g/L"
+            }
+          ]
+        },
+        {
+          "id": "strain-BS304G",
+          "label": "BS304G",
+          "readings": [
+            {
+              "metric": "product",
+              "label": "异槲皮苷",
+              "unit": "g/L"
+            }
+          ]
+        },
+        {
+          "id": "strain-BS305G",
+          "label": "BS305G",
+          "readings": [
+            {
+              "metric": "product",
+              "label": "异槲皮苷",
+              "unit": "g/L"
+            }
+          ]
+        },
+        {
+          "id": "strain-BS306G",
+          "label": "BS306G",
+          "readings": [
+            {
+              "metric": "product",
+              "label": "异槲皮苷",
+              "unit": "g/L"
+            }
+          ]
+        }
+      ],
+      "mode": "explore",
+      "optional": false,
+      "teaching": {
+        "purpose": "比较同一研究系列中预配工程菌株的产物形成能力。",
+        "change": "所选预配菌株。",
+        "same": "使用原菌株比较系列的培养与终点安排，不混入另一套投料实验。",
+        "operation": "从接种不同种子液开始，每个摇瓶保留菌株标签，批量接种后共同培养、取样和检测。",
+        "result": "仅在本系列内比较异槲皮苷浓度，不能把较高产量直接归结为未经本轮单独测量的酶活变化。",
+        "prompt": "哪株在本系列中产物浓度较高？要解释菌株差异的原因，还需要哪些测量？",
+        "structures": [
+          "quercetin"
+        ]
+      }
+    },
+    {
+      "route": "r2-extension",
+      "id": "r2-extension-strain-pair",
+      "title": "比较 BS306G 与 BS400G",
+      "common": "两株使用原研究的比较条件。",
+      "methodId": "niu-hplc",
+      "samplingPlanId": "niu-strain-endpoint",
+      "groups": [
+        {
+          "id": "strain-BS306G",
+          "label": "BS306G",
+          "readings": [
+            {
+              "metric": "product",
+              "label": "异槲皮苷",
+              "unit": "g/L"
+            }
+          ]
+        },
+        {
+          "id": "strain-BS400G",
+          "label": "BS400G",
+          "nextTask": "r2-extension-feed",
+          "readings": [
+            {
+              "metric": "product",
+              "label": "异槲皮苷",
+              "unit": "g/L"
+            }
+          ]
+        }
+      ],
+      "mode": "explore",
+      "optional": false,
+      "teaching": {
+        "purpose": "比较 BS306G 与 BS400G 在对应比较条件下的产物浓度。",
+        "change": "预配菌株 BS306G 或 BS400G。",
+        "same": "沿用这组菌株对比的培养与检测条件。",
+        "operation": "分别接种两株种子液，两只摇瓶共同培养并保持独立编号，统一取样检测。",
+        "result": "并列比较两株产物浓度，并说明这一结论适用的培养条件。",
+        "prompt": "这组读数支持选择哪株？能否据此推断所有投料水平下的表现？",
+        "structures": [
+          "quercetin"
+        ]
+      }
+    },
+    {
+      "route": "r2-extension",
+      "id": "r2-extension-feed",
+      "title": "为 BS400G 选择投料量",
+      "common": "固定预配 BS400G，比较终点产物和剩余底物。",
+      "methodId": "niu-hplc",
+      "samplingPlanId": "niu-48h",
+      "groups": [
+        {
+          "id": "feed-4",
+          "label": "4 g/L 槲皮素",
+          "readings": [
+            {
+              "metric": "product",
+              "label": "异槲皮苷",
+              "unit": "g/L",
+              "time": 2880
+            },
+            {
+              "metric": "residual",
+              "label": "剩余槲皮素",
+              "unit": "g/L",
+              "time": 2880
+            },
+            {
+              "metric": "molarShare",
+              "label": "异槲皮苷摩尔占比",
+              "unit": "%",
+              "time": 2880
+            }
+          ]
+        },
+        {
+          "id": "feed-6",
+          "label": "6 g/L 槲皮素",
+          "readings": [
+            {
+              "metric": "product",
+              "label": "异槲皮苷",
+              "unit": "g/L",
+              "time": 2880
+            },
+            {
+              "metric": "residual",
+              "label": "剩余槲皮素",
+              "unit": "g/L",
+              "time": 2880
+            },
+            {
+              "metric": "molarShare",
+              "label": "异槲皮苷摩尔占比",
+              "unit": "%",
+              "time": 2880
+            }
+          ]
+        },
+        {
+          "id": "feed-8",
+          "label": "8 g/L 槲皮素",
+          "readings": [
+            {
+              "metric": "product",
+              "label": "异槲皮苷",
+              "unit": "g/L",
+              "time": 2880
+            },
+            {
+              "metric": "residual",
+              "label": "剩余槲皮素",
+              "unit": "g/L",
+              "time": 2880
+            },
+            {
+              "metric": "molarShare",
+              "label": "异槲皮苷摩尔占比",
+              "unit": "%",
+              "time": 2880
+            }
+          ]
+        },
+        {
+          "id": "feed-10",
+          "label": "10 g/L 槲皮素",
+          "readings": [
+            {
+              "metric": "product",
+              "label": "异槲皮苷",
+              "unit": "g/L",
+              "time": 2880
+            },
+            {
+              "metric": "residual",
+              "label": "剩余槲皮素",
+              "unit": "g/L",
+              "time": 2880
+            },
+            {
+              "metric": "molarShare",
+              "label": "异槲皮苷摩尔占比",
+              "unit": "%",
+              "time": 2880
+            }
+          ]
+        },
+        {
+          "id": "feed-12",
+          "label": "12 g/L 槲皮素",
+          "readings": [
+            {
+              "metric": "product",
+              "label": "异槲皮苷",
+              "unit": "g/L",
+              "time": 2880
+            },
+            {
+              "metric": "residual",
+              "label": "剩余槲皮素",
+              "unit": "g/L",
+              "time": 2880
+            },
+            {
+              "metric": "molarShare",
+              "label": "异槲皮苷摩尔占比",
+              "unit": "%",
+              "time": 2880
+            }
+          ]
+        }
+      ],
+      "mode": "explore",
+      "optional": false,
+      "teaching": {
+        "purpose": "比较增加槲皮素投料后，产物形成和剩余底物的变化。",
+        "change": "BS400G 摇瓶中的槲皮素投料量。",
+        "same": "预配 BS400G，同一投料比较系列，48 h 终点。",
+        "operation": "从加入槲皮素开始。每只摇瓶加入各自质量的固体，简短展示批量投料，再共同培养、取样和检测。",
+        "result": "同时比较异槲皮苷浓度、剩余槲皮素和对应摩尔占比，不能只看产物浓度最高的一档。",
+        "prompt": "增加投料换来了多少产物，又留下多少槲皮素？你的推荐更适合哪种目标？",
+        "structures": [
+          "quercetin"
+        ]
+      }
+    },
+    {
+      "route": "r3",
+      "id": "r3-standard",
+      "title": "芦丁水解与取样",
+      "common": "加入 α-L-鼠李糖苷酶，按时取样、终止和检测。",
+      "methodId": "zhang-hplc",
+      "samplingPlanId": "zhang-60-240",
+      "groups": [
+        {
+          "id": "rutin-time",
+          "label": "芦丁水解，55°C、pH 6.5",
+          "readings": [
+            {
+              "metric": "product",
+              "label": "异槲皮苷",
+              "unit": "mM",
+              "time": 60
+            },
+            {
+              "metric": "yield",
+              "label": "目标产物摩尔得率",
+              "unit": "%",
+              "time": 60
+            },
+            {
+              "metric": "product",
+              "label": "异槲皮苷",
+              "unit": "mM",
+              "time": 240
+            },
+            {
+              "metric": "yield",
+              "label": "目标产物摩尔得率",
+              "unit": "%",
+              "time": 240
+            }
+          ]
+        }
+      ],
+      "mode": "standard",
+      "optional": false,
+      "teaching": null
+    },
+    {
+      "route": "r3",
+      "id": "r3-time",
+      "title": "选择芦丁水解终点",
+      "common": "20 mM 芦丁，55°C、pH 6.5。比较 60 与 240 min。",
+      "methodId": "zhang-hplc",
+      "samplingPlanId": "zhang-60-240",
+      "groups": [
+        {
+          "id": "rutin-time",
+          "label": "芦丁水解，55°C、pH 6.5",
+          "readings": [
+            {
+              "metric": "product",
+              "label": "异槲皮苷",
+              "unit": "mM",
+              "time": 60
+            },
+            {
+              "metric": "yield",
+              "label": "目标产物摩尔得率",
+              "unit": "%",
+              "time": 60
+            },
+            {
+              "metric": "product",
+              "label": "异槲皮苷",
+              "unit": "mM",
+              "time": 240
+            },
+            {
+              "metric": "yield",
+              "label": "目标产物摩尔得率",
+              "unit": "%",
+              "time": 240
+            }
+          ]
+        }
+      ],
+      "mode": "explore",
+      "optional": false,
+      "teaching": {
+        "purpose": "比较延长芦丁水解时间带来的产物增量，选择合适的取样终点。",
+        "change": "同一反应中的取样时间：60 min 与 240 min。",
+        "same": "20 mM 芦丁、α-L-鼠李糖苷酶、55°C、pH 6.5。",
+        "operation": "一支主反应容器继续反应；60 min、240 min 样品分别取出、独立终止和检测，不重复从头配制两次实验。",
+        "result": "比较两个时点的异槲皮苷浓度与增加的等待时间；不默认反应越久越值得采用。",
+        "prompt": "从 60 min 延长到 240 min，产物增加多少？这是否值得增加等待时间？请说明适用目标。",
+        "structures": [
+          "rutin"
+        ]
+      }
+    },
+    {
+      "route": "r3",
+      "id": "r3-scope",
+      "title": "比较不同底物",
+      "common": "三种底物各 5 mM，使用同一种 α-L-鼠李糖苷酶。",
+      "methodId": "zhang-rhamnose",
+      "samplingPlanId": "zhang-series-endpoint",
+      "groups": [
+        {
+          "id": "scope-rutin",
+          "label": "芦丁",
+          "readings": [
+            {
+              "metric": "activity",
+              "label": "鼠李糖释放比例",
+              "unit": "%"
+            }
+          ]
+        },
+        {
+          "id": "scope-hesperidin",
+          "label": "橙皮苷",
+          "readings": [
+            {
+              "metric": "activity",
+              "label": "鼠李糖释放比例",
+              "unit": "%"
+            }
+          ]
+        },
+        {
+          "id": "scope-naringin",
+          "label": "柚皮苷",
+          "readings": [
+            {
+              "metric": "activity",
+              "label": "鼠李糖释放比例",
+              "unit": "%"
+            }
+          ]
+        }
+      ],
+      "mode": "explore",
+      "optional": true,
+      "teaching": {
+        "purpose": "比较 α-L-鼠李糖苷酶对不同糖苷底物的水解表现。",
+        "change": "芦丁、橙皮苷或柚皮苷。",
+        "same": "同一种 α-L-鼠李糖苷酶，各底物 5 mM、pH 6.5、5% DMSO、55°C、120 min。",
+        "operation": "每管装入自己的底物溶液和同一种酶，批量加样后共同反应，分别测定鼠李糖释放比例。",
+        "result": "比较鼠李糖释放比例。不同底物的水解产物不同，不能全部按异槲皮苷产量解释。",
+        "prompt": "本酶对哪些底物释放鼠李糖较充分？这一结果能说明什么，不能说明什么？",
+        "structures": [
+          "rutin",
+          "hesperidin",
+          "naringin"
+        ]
+      }
+    },
+    {
+      "route": "r3",
+      "id": "r3-zhang-ph",
+      "title": "比较 pH 对酶活的影响",
+      "common": "用 pNP-Rha 测酶活，检测对硝基苯酚。",
+      "methodId": "zhang-405nm",
+      "samplingPlanId": "zhang-series-endpoint",
+      "groups": [
+        {
+          "id": "zhang-ph-5.5",
+          "label": "pH 5.5",
+          "readings": [
+            {
+              "metric": "activity",
+              "label": "相对酶活",
+              "unit": "%"
+            }
+          ]
+        },
+        {
+          "id": "zhang-ph-6",
+          "label": "pH 6.0",
+          "readings": [
+            {
+              "metric": "activity",
+              "label": "相对酶活",
+              "unit": "%"
+            }
+          ]
+        },
+        {
+          "id": "zhang-ph-6.5",
+          "label": "pH 6.5",
+          "readings": [
+            {
+              "metric": "activity",
+              "label": "相对酶活",
+              "unit": "%"
+            }
+          ]
+        },
+        {
+          "id": "zhang-ph-7",
+          "label": "pH 7.0",
+          "readings": [
+            {
+              "metric": "activity",
+              "label": "相对酶活",
+              "unit": "%"
+            }
+          ]
+        },
+        {
+          "id": "zhang-ph-3",
+          "label": "pH 3",
+          "readings": [
+            {
+              "metric": "activity",
+              "label": "相对酶活",
+              "unit": "%"
+            }
+          ]
+        },
+        {
+          "id": "zhang-ph-3.5",
+          "label": "pH 3.5",
+          "readings": [
+            {
+              "metric": "activity",
+              "label": "相对酶活",
+              "unit": "%"
+            }
+          ]
+        },
+        {
+          "id": "zhang-ph-4",
+          "label": "pH 4",
+          "readings": [
+            {
+              "metric": "activity",
+              "label": "相对酶活",
+              "unit": "%"
+            }
+          ]
+        },
+        {
+          "id": "zhang-ph-4.5",
+          "label": "pH 4.5",
+          "readings": [
+            {
+              "metric": "activity",
+              "label": "相对酶活",
+              "unit": "%"
+            }
+          ]
+        },
+        {
+          "id": "zhang-ph-5",
+          "label": "pH 5",
+          "readings": [
+            {
+              "metric": "activity",
+              "label": "相对酶活",
+              "unit": "%"
+            }
+          ]
+        },
+        {
+          "id": "zhang-ph-7.5",
+          "label": "pH 7.5",
+          "readings": [
+            {
+              "metric": "activity",
+              "label": "相对酶活",
+              "unit": "%"
+            }
+          ]
+        },
+        {
+          "id": "zhang-ph-8",
+          "label": "pH 8",
+          "readings": [
+            {
+              "metric": "activity",
+              "label": "相对酶活",
+              "unit": "%"
+            }
+          ]
+        },
+        {
+          "id": "zhang-ph-8.5",
+          "label": "pH 8.5",
+          "readings": [
+            {
+              "metric": "activity",
+              "label": "相对酶活",
+              "unit": "%"
+            }
+          ]
+        },
+        {
+          "id": "zhang-ph-9",
+          "label": "pH 9",
+          "readings": [
+            {
+              "metric": "activity",
+              "label": "相对酶活",
+              "unit": "%"
+            }
+          ]
+        }
+      ],
+      "mode": "explore",
+      "optional": true,
+      "teaching": {
+        "purpose": "比较 pH 对 α-L-鼠李糖苷酶显色底物水解活性的影响。",
+        "change": "显色反应的 pH。",
+        "same": "同一种酶和显色底物对硝基苯基 α-L-鼠李糖苷（pNP-Rha），采用 pH 活性系列条件。",
+        "operation": "各管使用相应缓冲条件和同一种显色底物，反应后逐组用对应配方空白校正，405 nm 测量。",
+        "result": "比较相对酶活，不把该结果当作芦丁转化率或异槲皮苷浓度。",
+        "prompt": "哪些 pH 下相对酶活较高？要用于芦丁制备，还需怎样的验证？",
+        "structures": [
+          "pnprha"
+        ]
+      }
+    },
+    {
+      "route": "r3",
+      "id": "r3-zhang-temp",
+      "title": "比较温度对酶活的影响",
+      "common": "用 pNP-Rha 测酶活，检测对硝基苯酚。",
+      "methodId": "zhang-405nm",
+      "samplingPlanId": "zhang-series-endpoint",
+      "groups": [
+        {
+          "id": "zhang-temp-20",
+          "label": "20°C",
+          "readings": [
+            {
+              "metric": "activity",
+              "label": "相对酶活",
+              "unit": "%"
+            }
+          ]
+        },
+        {
+          "id": "zhang-temp-25",
+          "label": "25°C",
+          "readings": [
+            {
+              "metric": "activity",
+              "label": "相对酶活",
+              "unit": "%"
+            }
+          ]
+        },
+        {
+          "id": "zhang-temp-30",
+          "label": "30°C",
+          "readings": [
+            {
+              "metric": "activity",
+              "label": "相对酶活",
+              "unit": "%"
+            }
+          ]
+        },
+        {
+          "id": "zhang-temp-35",
+          "label": "35°C",
+          "readings": [
+            {
+              "metric": "activity",
+              "label": "相对酶活",
+              "unit": "%"
+            }
+          ]
+        },
+        {
+          "id": "zhang-temp-40",
+          "label": "40°C",
+          "readings": [
+            {
+              "metric": "activity",
+              "label": "相对酶活",
+              "unit": "%"
+            }
+          ]
+        },
+        {
+          "id": "zhang-temp-45",
+          "label": "45°C",
+          "readings": [
+            {
+              "metric": "activity",
+              "label": "相对酶活",
+              "unit": "%"
+            }
+          ]
+        },
+        {
+          "id": "zhang-temp-50",
+          "label": "50°C",
+          "readings": [
+            {
+              "metric": "activity",
+              "label": "相对酶活",
+              "unit": "%"
+            }
+          ]
+        },
+        {
+          "id": "zhang-temp-55",
+          "label": "55°C",
+          "readings": [
+            {
+              "metric": "activity",
+              "label": "相对酶活",
+              "unit": "%"
+            }
+          ]
+        },
+        {
+          "id": "zhang-temp-60",
+          "label": "60°C",
+          "readings": [
+            {
+              "metric": "activity",
+              "label": "相对酶活",
+              "unit": "%"
+            }
+          ]
+        },
+        {
+          "id": "zhang-temp-65",
+          "label": "65°C",
+          "readings": [
+            {
+              "metric": "activity",
+              "label": "相对酶活",
+              "unit": "%"
+            }
+          ]
+        },
+        {
+          "id": "zhang-temp-70",
+          "label": "70°C",
+          "readings": [
+            {
+              "metric": "activity",
+              "label": "相对酶活",
+              "unit": "%"
+            }
+          ]
+        },
+        {
+          "id": "zhang-temp-75",
+          "label": "75°C",
+          "readings": [
+            {
+              "metric": "activity",
+              "label": "相对酶活",
+              "unit": "%"
+            }
+          ]
+        },
+        {
+          "id": "zhang-temp-80",
+          "label": "80°C",
+          "readings": [
+            {
+              "metric": "activity",
+              "label": "相对酶活",
+              "unit": "%"
+            }
+          ]
+        }
+      ],
+      "mode": "explore",
+      "optional": true,
+      "teaching": {
+        "purpose": "比较温度对 α-L-鼠李糖苷酶显色底物水解活性的影响。",
+        "change": "显色反应温度。",
+        "same": "同一种酶和显色底物 pNP-Rha，采用温度活性系列条件。",
+        "operation": "各组在自己的温度条件下反应，再按本系列方法，用相应空白进行 405 nm 检测。",
+        "result": "比较相对酶活随温度的变化；这不是长期保温后的残余酶活，也不是芦丁转化率。",
+        "prompt": "哪些温度下相对酶活较高？仅凭这一结果能否判断长期反应稳定性？",
+        "structures": [
+          "pnprha"
+        ]
+      }
+    }
+  ]
+}
