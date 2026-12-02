@@ -60,9 +60,20 @@ try {
   await desktop.goto(new URL('lab/', base).href)
   await desktop.waitForURL(url => url.hash === '#/experiments' && url.pathname === base.pathname)
   await tasks.waitFor()
+  await desktop.goto(new URL('#/experiments?view=literature', base).href)
+  const pdfs = desktop.locator('.course-literature-card a', { hasText: /阅读.* PDF/ })
+  await pdfs.first().waitFor()
+  assert.ok(await pdfs.count() >= 5)
+  for (const link of await pdfs.all()) {
+    const url = new URL(await link.getAttribute('href'), base)
+    assert.equal(url.origin, base.origin)
+    const response = await desktop.request.head(url.href)
+    assert.equal(response.status(), 200, url.pathname)
+    assert.match(response.headers()['content-type'], /application\/pdf/)
+  }
   await openHome({ width: 390, height: 844 }, 'mobile')
   assert.deepEqual(failures, [])
-  console.log('Desktop and mobile home, course selection, 3D plan, and compatibility route passed.')
+  console.log('Desktop and mobile home, course selection, 3D plan, compatibility route, and literature PDFs passed.')
 } finally {
   await browser.close()
 }

@@ -22,7 +22,7 @@ const loading = ref(false)
 const loadError = ref('')
 const chosenRun = ref('')
 const activeReader = ref(null)
-const previewOnly = ref(false)
+const fullTextUnavailable = ref(false)
 let requestedAnchor
 const context = computed(() => {
   storageRevision.value
@@ -38,6 +38,10 @@ const papers = computed(() => (catalog.value?.routes || []).map(route => {
   })
   return {...paper,questions}
 }))
+const previewOnly = computed(() => {
+  const paper = papers.value.find(item => item.sourceId === selected.value)
+  return Boolean(paper?.guideUrl && (!paper.url || fullTextUnavailable.value))
+})
 const paperOrder = ['r1-a', 'r1-b', 'r2', 'r3', 'r2-extension']
 const tabs = computed(() => [
   { id: 'report', label: '实验报告', short: '报告' }, { id: 'compare', label: '路线比较', short: '比较' },
@@ -80,7 +84,7 @@ watch(() => dock.notebookOpen, open => {
   document.getElementById('notebook-launcher')?.setAttribute('aria-expanded', 'true')
   ensureCatalog()
 })
-watch(selected, () => { previewOnly.value = false; requestedAnchor = null; activeReader.value = null })
+watch(selected, () => { fullTextUnavailable.value = false; requestedAnchor = null; activeReader.value = null })
 watch(tabs, values => {
   if (!values.some(tab => tab.id === selected.value)) selected.value = 'report'
 })
@@ -395,7 +399,7 @@ function printReport() {
           <p v-else>选择一项跨路线比较任务后，可在这里查看相应路线与已保存的结论。</p>
         </section>
         <section v-for="paper in papers" :key="paper.id" :id="'course-book-page-'+(paper.sourceId||paper.id)" role="tabpanel" class="notebook-paper" :aria-labelledby="'course-book-tab-'+(paper.sourceId||paper.id)" :hidden="selected !== (paper.sourceId||paper.id)">
-          <PaperReader v-if="selected===paper.sourceId && dock.notebookOpen" :key="previewOnly ? paper.guideUrl : paper.sourceId" :ref="setPaperReader" :id="paper.sourceId" :url="previewOnly ? paper.guideUrl : paper.url" :label="notebookRouteName(paper.id) + (previewOnly ? ' 教学导读' : '')" :state="tabState" @unavailable="code => { if (paper.guideUrl && [401, 403, 404].includes(code)) previewOnly = true }" />
+          <PaperReader v-if="selected===paper.sourceId && dock.notebookOpen" :key="previewOnly ? paper.guideUrl : paper.sourceId" :ref="setPaperReader" :id="paper.sourceId" :url="previewOnly ? paper.guideUrl : paper.url" :label="notebookRouteName(paper.id) + (previewOnly ? ' 教学导读' : '')" :state="tabState" @unavailable="code => { if (paper.guideUrl && [401, 403, 404].includes(code)) fullTextUnavailable = true }" />
           <div v-if="selected===paper.sourceId" class="notebook-writing guided-paper">
             <h2>{{ notebookRouteName(paper.id) }} · 文献笔记</h2><p class="guide-citation">{{ paper.citation }} <a v-if="paper.originalUrl" :href="paper.originalUrl" target="_blank" rel="noopener">出版方</a><span v-if="paper.license"> · {{ paper.license }}</span></p>
             <p v-if="previewOnly" class="guide-locator">左侧为两页教学导读。下方定位按钮同时保留原论文的页码。<a :href="paper.originalUrl" target="_blank" rel="noopener">通过出版方阅读原文 ↗</a></p>

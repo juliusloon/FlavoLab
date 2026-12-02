@@ -5,7 +5,7 @@
 当前源码基线在服务器 `/home/ljx/FlavoGlycoLab-Vue` 的本地 Git。对于已有此服务器路径访问权限的开发者，可将代码克隆到新的工作位置。
 
 ```bash
-git clone /home/ljx/FlavoGlycoLab-Vue
+git clone --no-local /home/ljx/FlavoGlycoLab-Vue
 cd FlavoGlycoLab-Vue
 ```
 

@@ -48,7 +48,8 @@ TASK-004仅修订本地老师汇报的表达并验证显示，不新增业务模
 | src/flavoglycolab/experiment/ | 教师审定的条件与数值 | D1仿真状态、取样与结果反馈 | scaffold | 无经准入观测不得合成数值 |
 | src/flavoglycolab/teaching/ | 课程步骤、案例与人工教学决议 | 学习进程、评分依据、教学指导 | scaffold | 24步仍属规划 |
 | src/flavoglycolab/platform/ | 访问鉴权与审定内容 | 学生/教师服务与审计接口 | scaffold | 未实现公开服务 |
-| frontend/student/ | 公开结构表示、非数值候选路线、学生方案、明确标识的Qwen回复 | 分子/三案例、六阶段主线探究、LYW v5六界面×4步、文献报告值/三路线结论视图、本地记录与导出 | active LAN prototype，TASK-018/019/020 | 不读取私有证据、不生成真实观测/正式成绩；AI不修改学生正文或方案 |
+| portal/src/、portal/legacy/student/ | 公开结构、课程目录、学生方案、同源接口 | 课程、记录本、兼容跳转、三维实验宿主 | active | 学生端不读取私有研究池；区分文献、练习和真实观测 |
+| platforms/lab3d-source/ | 本项目内模型、目录和操作规则 | 3D 场景、操作日志和 protocol 3 交接 | active | 三维资产从本项目内构建 |
 | scripts/serve_lab.py | student资产、项目内私有模型配置、限定问题/上下文 | 资产服务、health与tutor同源API | active bounded service，TASK-012 | 固定上游/模型；服务端保密；无文件/命令/审批工具 |
 | frontend/teacher/ | 权限控制后的审核界面 | 审核与教学监控 | scaffold | 教师身份真实性另行验证 |
 
@@ -91,7 +92,7 @@ TASK-004仅修订本地老师汇报的表达并验证显示，不新增业务模
 | 五路线全部缺陷修复章程、状态台账与审计基线 | docs/tasks/TASK-096-five-route-defect-repair.md；TASK-096-five-route-repair.register.json；docs/reports/task096-baseline/ | 本地归档；提交另授权 | 章程规定范围与验收，JSON 唯一记录关闭状态，原审计证据只读；55 项中9项关闭、其余持续执行，REPORT-096 记录真实进展 |
 | 历史学习工具到当前课程的导航 | portal/src/components/shell/LegacyCourseBridge.vue；portal/legacy/student/current-course-bridge.js | 随现有源码，提交另授权 | 只提供说明和当前任务链接；Vue由pageHost/NotebookLayout挂载，历史工具由app/paper-notebook挂载；不写学习状态、不伪造旧三篇完成 |
 | 关键词解释与SPA重扫 | portal/legacy/student/flavo-keyword-tips.js；portal/tests/keyword-tips.browser.mjs | 原有授权沿用，提交另授权 | 单一解释/图片源；自身DOM标记期间断开观察，合并外部更新，保持人工输入；A6由Vue延迟导入同一源码，保留旧URL兼容镜像与重复加载保护 |
-| 学生端运行源码、历史对照与 Vue 页面 | portal/（src/、legacy/student/；dist 为构建产物） | yes（构建产物除外） | TASK-089；外壳及共享模块位于 legacy/student；/lab/ 为历史对照；3D 同源托管，逆合成独立运行 |
+| 学生端运行源码与兼容入口 | portal/（src/、legacy/student/；dist 为构建产物） | yes（构建产物除外） | 根路径使用 Vue，旧 /lab/ 跳转至当前课程；3D 同源托管，逆合成独立运行 |
 | 路线图页面派生版及来源 | portal/legacy/student/assets/figures/route_map_v2.svg、同目录 README.md | 本地 | TASK-083：只移除审核门槛文案；原 v1 字节保留，派生指纹与来源记录在 README |
 | V5.3操作台输入来源/指纹与待审许可 | portal/legacy/student/bench/provenance.json | 待公开再分发审查 | TASK-064；唯一登记附件SHA、原定位、派生方式及rights_verified=false，不修改附件原件 |
 | 器材操作、场景、动画与方法面板 | portal/legacy/student/bench/（除provenance.json） | 本地融合，提交另授权 | TASK-064/067；原生DOM组件，template.js布局、panels.js器材视图、bench.js事件、scene.js/motion.js场景与动画、bench.css局部外观；state.js校验/重置run.benchV53，不产生真实观测 |
@@ -207,7 +208,7 @@ ADR保存跨任务长期选择与复审条件，不能替代执行授权或事�
 
 所有者明确指令“三篇PDF也要公开”。`data/raw/literature/`中的三个已提交PDF按`metadata/public_sources.json`登记的精确路径及SHA（导出脚本的`PUBLIC_PDFS`兼容读取）公开；其余raw/derived/private仍不公开。这是human_direct范围决定，出版方rights_verified=false，不追认为教师审定或全数据授权，PDF不适用本项目原创代码/文档许可。原件不改，原案例表仍脱敏。
 
-`metadata/public_sources.json`自TASK-013起是三篇PDF路径/SHA例外的唯一登记，`PUBLIC_PDFS`兼容读取该文件。当前main直接同步public/main，scripts/publish.py仅保留普通push兼容入口；temp/public-repository已不作为日常依赖。
+`metadata/public_sources.json`自TASK-013起是三篇PDF路径/SHA例外的唯一登记，`PUBLIC_PDFS`兼容读取该文件。该阶段原仓库推送与旧公开导出记录见历史 TASK；当前 Vue Git 入口见协作说明。
 
 ## TASK-010学生网站骨架（2026-10-19）
 

@@ -2,6 +2,7 @@
 import importlib.util
 import http.client
 import json
+from contextlib import closing
 from pathlib import Path
 import threading
 import unittest
@@ -186,9 +187,16 @@ class LabTests(unittest.TestCase):
         evaluation={'task_id':'01','eval_id':'xreal-1','submission':{'note':'自己的比较想法'}}
         payload={'kind':'evaluate','evaluation':evaluation}
         self.assertEqual(self.request('POST','/api/tutor',payload,{'X-Real-IP':'10.70.160.21'})[0],429)
-        with patch.object(lab,'query_model_text',return_value=(json.dumps({'rubric_hits':[]}),'test-model')):
-            status,b,_=self.request('POST','/api/tutor',{'kind':'evaluate','evaluation':{**evaluation,'eval_id':'xreal-2'}},{'X-Real-IP':'10.70.160.22'})
-        self.assertEqual(status,200);self.assertEqual(json.loads(b)['mode'],'model')
+        with closing(http.client.HTTPConnection('127.0.0.1', self.port, timeout=5)) as connection:
+            with patch.object(lab,'query_model_text',return_value=(json.dumps({'rubric_hits':[]}),'test-model')):
+                body=json.dumps({'kind':'evaluate','evaluation':{**evaluation,'eval_id':'xreal-2'}})
+                connection.request('POST','/api/tutor',body,{'Content-Type':'application/json','X-Real-IP':'10.70.160.22'})
+                response=connection.getresponse()
+                self.assertEqual(response.status,200)
+                self.assertEqual(json.loads(response.read())['mode'],'model')
+            # The next request on this connection follows the previous handler's cleanup.
+            connection.request('GET','/api/health')
+            connection.getresponse().read()
         self.assertEqual(len(self.server.eval_recent['10.70.160.22']),1)
         self.assertNotIn('10.70.160.22',self.server.eval_inflight)
     def test_read_config_mtime_cache_and_error_semantics(self):
