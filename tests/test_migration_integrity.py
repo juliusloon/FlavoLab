@@ -33,7 +33,7 @@ class MigrationIntegrityTest(unittest.TestCase):
                 self.assertTrue(p.is_file())
                 self.assertEqual(digest(p),row["sha256"])
 
-    @unittest.skipUnless(os.environ.get("FLAVOGLYCOLAB_TEST_RESEARCH") == "1",
+    @unittest.skipUnless(os.environ.get("FLAVOLAB_TEST_RESEARCH", os.environ.get("FLAVOGLYCOLAB_TEST_RESEARCH")) == "1",
                          "SQLite是可选研究资产；显式启用research检查")
     def test_sqlite_index_local_read_only_integrity(self):
         p=ROOT/"data/derived/v3/index.sqlite"
@@ -48,7 +48,7 @@ class MigrationIntegrityTest(unittest.TestCase):
 
     def test_active_paths_are_local_only(self):
         files=["README.md","pyproject.toml","metadata/active.json",
-               "src/flavoglycolab/evidence/catalog.py","data/registries/case_admission.csv",
+               "src/flavolab/evidence/catalog.py","data/registries/case_admission.csv",
                "data/registries/source_registry.csv"]
         banned=["/home/ljx/FlavoRetro","/home/ljx/retro_synthesis",
                 "import flavoretro", "from flavoretro"]

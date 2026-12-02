@@ -33,18 +33,18 @@ class GovernanceContractTest(unittest.TestCase):
         self.assertEqual(numbers,list(range(1,numbers[-1]+1)))
 
     def test_active_project_identity(self):
-        expected=("FlavoGlycoLab","flavoglycolab")
+        expected=("FlavoLab","flavolab")
         self.assertIn(expected[0],(ROOT/"PROJECT.md").read_text(encoding="utf-8"))
         self.assertIn(expected[0],(ROOT/"README.md").read_text(encoding="utf-8"))
         pyproject=(ROOT/"pyproject.toml").read_text(encoding="utf-8")
-        self.assertIn('name = "flavoglycolab"',pyproject)
-        self.assertIn("flavoglycolab.evidence.catalog:main",pyproject)
-        self.assertTrue((ROOT/"src/flavoglycolab/evidence/catalog.py").exists())
+        self.assertIn('name = "flavolab"',pyproject)
+        self.assertIn("flavolab.evidence.catalog:main",pyproject)
+        self.assertTrue((ROOT/"src/flavolab/evidence/catalog.py").exists())
         self.assertFalse((ROOT/"src/futurehealth").exists())
 
     def test_active_code_does_not_import_prior_repos(self):
         paths=[ROOT/"pyproject.toml",ROOT/"metadata/active.json"]
-        paths+=list((ROOT/"src/flavoglycolab").rglob("*.py"))
+        paths+=list((ROOT/"src/flavolab").rglob("*.py"))
         for path in paths:
             body=path.read_text(encoding="utf-8")
             for needle in ("/home/ljx/FutureHealth", "/home/ljx/FlavoRetro",

@@ -26,7 +26,7 @@
 .literature-chart{margin:24px 0;padding:18px;background:#fff9;border-radius:12px}.literature-chart figcaption{font-weight:650}.literature-chart svg{width:100%;height:auto;display:block}.literature-chart text{font:14px system-ui;fill:#294e42}.results-block table{border-collapse:collapse;width:100%}.results-block td,.results-block th{padding:8px;border-bottom:1px solid #d5dfce;text-align:left}.results-block details{padding:14px;background:#edf0df}.results-block summary{cursor:pointer}
 @media(max-width:600px){#zones{top:122px;bottom:auto;left:15px;right:auto}#zones button{font-size:10px;padding:5px 10px}#operation-panel{top:161px}.literature-chart{padding:5px}}
 
-/* P5 皮肤：覆盖层配色与 FlavoGlycoLab 平台 token 对齐（teal #176b5b 系；记录本保留纸张质感） */
+/* P5 皮肤：覆盖层配色与 FlavoLab 平台 token 对齐（teal #176b5b 系；记录本保留纸张质感） */
 :root{color:#17352f;background:#f6f8f8}
 .brand-logo{background:#176b5b}
 #route-label{color:#105044;background:#eaf4efb8}

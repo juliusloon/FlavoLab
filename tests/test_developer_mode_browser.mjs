@@ -11,7 +11,7 @@ try {
   page.on('console',m=>{if(m.type()==='error'&&!m.text().includes('net::ERR_ABORTED'))errors.push(m.text());});
   await page.route('**/api/health',r=>r.fulfill({json:{configured:false}}));
   await page.goto(base);await page.locator('.home-page').waitFor();
-  ok((await page.title()).includes('FlavoGlycoLab'),'page identity');
+  ok((await page.title()).includes('FlavoLab'),'page identity');
   ok(await page.locator('.home-stages [aria-disabled=true]').count()===5,'normal mode initially locked');
   await page.locator('main [data-action=new]').click();await page.locator('#confirm-dialog [value=confirm]').click();
   await page.locator('.intro-act[data-act="1"]').waitFor();

@@ -15,7 +15,7 @@ try{for(const [width,height] of [[1536,960],[1280,720],[900,800],[390,844]]){
  await p.route('**/api/health',r=>r.fulfill({json:{configured:false}}));
  await p.route('**/api/tutor',r=>r.fulfill({json:{mode:'model',answer:'已保存的章节批注：请核对同组来源。'}}));
  await p.goto(url+'#/intro/1');await p.locator('[data-action=intro-next]').click();await p.locator('[data-action=intro-next]').click();await p.locator('[data-action=intro-enter]').click();await p.locator('.nb-entry').waitFor();
- ok(`${width} identity and meaningful main scene`,(await p.title()).includes('FlavoGlycoLab')&&(await p.locator('main').innerText()).includes('实验计划'));
+ ok(`${width} identity and meaningful main scene`,(await p.title()).includes('FlavoLab')&&(await p.locator('main').innerText()).includes('实验计划'));
  ok(`${width} main has no duplicate report`,await p.locator('main [data-nb]').count()===0);
  const hash=p.url();await p.locator('#notebook-launcher').click();await p.locator('#notebook-page-report').waitFor();
  ok(`${width} icon opens modal without navigation`,await p.locator('#paper-notebook').evaluate(el=>el.matches(':modal'))&&p.url()===hash);

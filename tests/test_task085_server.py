@@ -45,7 +45,7 @@ class FullPortServerTests(unittest.TestCase):
         self.assertIn('configured', json.loads(health))
         _, headers, case = self.get('/case.html')
         self.assertIn('text/html', headers.get_content_type())
-        self.assertIn(b'FlavoGlycoLab', case)
+        self.assertIn(b'FlavoLab', case)
         _, _, molecule = self.get('/assets/molecules/isoquercitrin-2d.svg')
         self.assertIn(b'<svg', molecule)
 

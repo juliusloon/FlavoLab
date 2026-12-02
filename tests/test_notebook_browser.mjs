@@ -23,7 +23,7 @@ try{
   await p.route('**/api/health',r=>r.fulfill({json:{configured:true}}));
   let unavailable=false;
   await p.route('**/api/tutor',r=>{const v=r.request().postDataJSON();return r.fulfill({json:unavailable?{mode:'eval_unparsed'}:v.section==='grade'?{mode:'model',reportFingerprint:v.reportFingerprint,grading:{ratio:1,reason:'受控语义要点完整',hitCount:2,criteriaCount:2}}:{mode:'model',answer:'已关联当前问题；请补充同组来源定位并保留原文冲突。'}});});
-  await p.goto(url+'#/intro/1');await p.locator('[data-action=intro-next]').waitFor();ok(`${width} ${route} page identity`,(await p.title()).includes('FlavoGlycoLab'));
+  await p.goto(url+'#/intro/1');await p.locator('[data-action=intro-next]').waitFor();ok(`${width} ${route} page identity`,(await p.title()).includes('FlavoLab'));
   ok('no retired intro choices',await p.locator('.intro-choice').count()===0);
   await p.locator('[data-action=intro-next]').click();await p.locator('[data-action=intro-next]').click();await p.locator('[data-action=intro-enter]').click();await p.locator('[data-notebook=report]').click();await p.locator('.experiment-notebook').waitFor();
   ok('seven blank preview sections',await p.locator('section.nb-section').count()===7&&await p.locator('[data-nb="sections.purpose"]').inputValue()==='');

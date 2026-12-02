@@ -1,8 +1,12 @@
-# FlavoGlycoLab 当前状态
+# FlavoLab 当前状态
+
+## 2026-12-02 · TASK-131 品牌与工作路径
+
+平台现行名称为 **FlavoLab**，工作区在 `/home/ljx/FlavoLab`，本地 Git 主线为 `main`。后端由 `flavolab-portal.service` 常驻，课程仍通过 8766 访问，80 和 8769 提供同一站点。浏览器记录、既有评阅协议和现行数据随原配置继续使用。见 [REPORT-131](docs/reports/REPORT-131-flavolab-rename.md)。
 
 ## 2026-12-02 · TASK-130 Vue 工作区闭合
 
-服务器现行 FlavoGlycoLab 源码由 `/home/ljx/FlavoGlycoLab-Vue` 的本地 Git `main` 管理。干净检出可重建门户与三维。public 为日常默认，research 在本工作区已可显式启用。受限研究包与 21 份历史归档的唯一活跃位置及操作分别见[协作说明](docs/operations/collaboration.md)和[归档索引](docs/operations/historical-archives.md)。
+本轮建立了本地 Git `main` 基线，干净检出可重建门户与三维。public 为日常默认，research 在本工作区已可显式启用。受限研究包与 21 份历史归档的唯一活跃位置及操作分别见[协作说明](docs/operations/collaboration.md)和[归档索引](docs/operations/historical-archives.md)。
 
 原版、`-integrated`、`-final`、`-archive` 四个旧目录已按所有者指令直接移除，8768 已退役。现行 Vue 由 8766、8769 和 80 提供。线上逆合成和实时导师继续使用独立服务。三类科学、教学和发布状态按原登记保留。见 [REPORT-130](docs/reports/REPORT-130-vue-workspace-consolidation.md)。
 
@@ -146,7 +150,7 @@
 
 截至 2026-11-16，TASK-095 部分完成：已按用户指定总体路线图更新现有 8769 项目的首页、知识引导、任务、全屏三维实验和结果比较。R1 完整专业 SOP、氢解实体动画及全部模型穷举穿模验收仍未完成，不能据本轮界面验收声称已补齐。
 
-- 唯一推荐入口：**http://10.70.160.64:8769/**；仓库 `/home/ljx/FlavoGlycoLab-Vue`。保留原项目名、首页球棍分子和原三幕页面风格。
+- 当时的验收入口为 **http://10.70.160.64:8769/**，使用当时的 Vue 工作目录。保留原项目名、首页球棍分子和原三幕页面风格。
 - 首页去重；三幕引导接入四主一拓展可点击路线图。活动编号为 R1 化学糖基化、R2 化学水解、R3 双酶糖基化、R3 拓展工程菌、R4 单酶水解。Niu 2024 工程菌为枯草芽孢杆菌。
 - 主探究：R1/R3 加糖比较、R2/R4 去糖比较。按任务选择相关实验，不要求五条都做；工程菌与路线内条件探究选做。逆向分子设计尚未接入，只保留缺口。
 - 三维默认填满视口，支持浏览器全屏与退出；按需原理不会重建场景。修复共同准备反复定位、部分窗口适配、烧瓶标签及微量管/大管的管架适配，加入高温装置示意和通风橱板件镜头避障。

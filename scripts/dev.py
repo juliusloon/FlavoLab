@@ -13,7 +13,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src'))
-from flavoglycolab.evidence.catalog import EvidenceCatalog, configure_console
+from flavolab.evidence.catalog import EvidenceCatalog, configure_console
 
 
 def doctor(profile='public'):
@@ -62,7 +62,7 @@ def main():
     if args.command == 'check':
         env = os.environ.copy()
         env['PYTHONUTF8'] = '1'
-        env['FLAVOGLYCOLAB_TEST_RESEARCH'] = '1' if args.profile == 'research' else '0'
+        env['FLAVOLAB_TEST_RESEARCH'] = '1' if args.profile == 'research' else '0'
         result = subprocess.run([sys.executable, '-m', 'unittest', 'discover', '-s', 'tests', '-v'], cwd=ROOT, env=env)
         if result.returncode:
             return result.returncode

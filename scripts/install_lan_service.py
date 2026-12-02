@@ -7,8 +7,8 @@ import subprocess
 
 
 ROOT = Path(__file__).resolve().parents[1]
-UNIT_NAME = "flavoglycolab-lan.service"
-MARKER = "# Managed by FlavoGlycoLab scripts/install_lan_service.py"
+UNIT_NAME = "flavolab-lan.service"
+MARKER = "# Managed by FlavoLab scripts/install_lan_service.py"
 
 
 def systemctl(*arguments, check=True):
@@ -44,7 +44,7 @@ def main():
     workspace = str(ROOT).replace("%", "%%")
     if "\n" in workspace or "\r" in workspace:
         raise SystemExit("项目路径含换行，未安装服务。")
-    unit = (ROOT / "ops/systemd/flavoglycolab-lan.service.in").read_text().replace("@WORKSPACE@", workspace)
+    unit = (ROOT / "ops/systemd/flavolab-lan.service.in").read_text().replace("@WORKSPACE@", workspace)
     changed = existing != unit
     if changed:
         destination.parent.mkdir(parents=True, exist_ok=True)

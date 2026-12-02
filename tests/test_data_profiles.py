@@ -11,7 +11,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src'))
-from flavoglycolab.evidence.catalog import DataUnavailable, EvidenceCatalog
+from flavolab.evidence.catalog import DataUnavailable, EvidenceCatalog
 
 
 class ProfileTests(unittest.TestCase):
@@ -80,7 +80,7 @@ class ProfileTests(unittest.TestCase):
         commands = [
             [sys.executable, str(ROOT / 'scripts/dev.py'), 'doctor'],
             [sys.executable, str(ROOT / 'scripts/research_bundle.py'), '--help'],
-            [sys.executable, '-m', 'flavoglycolab.evidence.catalog', '--workspace', str(self.root)],
+            [sys.executable, '-m', 'flavolab.evidence.catalog', '--workspace', str(self.root)],
         ]
         for command in commands:
             result = subprocess.run(command, cwd=ROOT, env=env, capture_output=True)

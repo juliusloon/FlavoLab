@@ -175,7 +175,7 @@ function render(moveFocus = false) {
   // TASK-026: 评价在途时禁用该任务提交按钮，防止双击重复评价。
   if (pendingEval && pendingEval.taskId === activeTask) { const submit = main.querySelector('.learning-form button[type="submit"]'); if (submit) submit.disabled = true; }
   updateSiteNavigation(view === 'workbench' ? 'bench' : view);
-  document.title = `FlavoGlycoLab · ${{ home: '实验总览', records: '实验记录', papers: '论文对照', locked: '尚未解锁', unknown: '页面未找到' }[view] || `${STAGES[run.stage]}${activeTask ? ` · 任务 ${activeTask}` : ''}`}`;
+  document.title = `FlavoLab · ${{ home: '实验总览', records: '实验记录', papers: '论文对照', locked: '尚未解锁', unknown: '页面未找到' }[view] || `${STAGES[run.stage]}${activeTask ? ` · 任务 ${activeTask}` : ''}`}`;
   renderTutor(); attachMolecule(version);
   if (learning && hasBenchStage(run)&&main.querySelector('#bench-host')) benchController = mountBenchWorkspace(main.querySelector('#bench-host'), run, {
     panel: activeTask ? 'learning' : 'equipment', reducedMotion, plan:run.scoringVersion==='notebook-100-v1'?run.plan:null,
@@ -687,8 +687,8 @@ function click(event) {
     if (action === 'back') goStage(Math.max(0, state.current.stage - 1));
     if (action === 'analysis') { goStage(4); selectedSample = state.current.samples[0]?.id ?? ''; }
     if (action === 'workbench') { view = 'workbench'; activeTask = null; page = { kind: 'stage', stage: state.current.stage }; }
-    if (action === 'export-json') { const payload = exportPayload(state); if (loadWarning) { try { payload.unreadableLocalBackup = localStorage.getItem(STORAGE_KEY); } catch { } } download('FlavoGlycoLab-实验记录.json', JSON.stringify(payload, null, 2), 'application/json'); }
-    if (action === 'export-md') download('FlavoGlycoLab-实验记录.md', markdownRecord(state.current), 'text/markdown;charset=utf-8');
+    if (action === 'export-json') { const payload = exportPayload(state); if (loadWarning) { try { payload.unreadableLocalBackup = localStorage.getItem(STORAGE_KEY); } catch { } } download('FlavoLab-实验记录.json', JSON.stringify(payload, null, 2), 'application/json'); }
+    if (action === 'export-md') download('FlavoLab-实验记录.md', markdownRecord(state.current), 'text/markdown;charset=utf-8');
     if (action === 'reload') location.reload();
     if (action === 'redo') redoDialog.showModal();
   });
@@ -1054,10 +1054,10 @@ function handleNotebookAction(action){
  if(action==='nb-upgrade'){const old=copy(run);state.records=[{...old,id:old.id+'-legacy-'+Date.now(),savedAt:new Date().toISOString(),teacher_approved:false},...state.records].slice(0,12);state.current=freshRun();state.current.paperNotes=copy(old.paperNotes||{});if(old.notebook?.reportInfo)state.current.notebook.reportInfo=copy(old.notebook.reportInfo);state.current.exploration={step:4,papers:[]};save();if(location.hash==='#/notebook'){render();notebook?.open('report');}else location.hash='/notebook';return;}
  if(action==='nb-resources'){notebook?.open('compare');return;}
  if(action==='intro-next'){const next=Math.min(3,(page.act||1)+1);run.exploration={...(run.exploration||{}),step:Math.max(introProgress(run).step,next)};save();location.hash=`/intro/${next}`;return;}
- if(action==='nb-export-report'){download('FlavoGlycoLab-实验报告.md',reportMarkdown(run,content),'text/markdown;charset=utf-8');return;}
+ if(action==='nb-export-report'){download('FlavoLab-实验报告.md',reportMarkdown(run,content),'text/markdown;charset=utf-8');return;}
  if(action==='nb-print'){document.querySelector('.nb-print-view')?.remove();const article=document.createElement('article');article.className='nb-print-view';article.innerHTML=reportPrintView(run,content);document.body.append(article);window.print();return;}
  if(action==='nb-grade-cancel'){notebookGradeController?.abort();return;}
- if(action==='nb-review-export'){download('FlavoGlycoLab-离线评阅包.json',JSON.stringify({...NB.notebookReviewPackage(n,run),scoring:scoreRun(run)},null,2),'application/json');return;}
+ if(action==='nb-review-export'){download('FlavoLab-离线评阅包.json',JSON.stringify({...NB.notebookReviewPackage(n,run),scoring:scoreRun(run)},null,2),'application/json');return;}
  if(action==='nb-grade'){gradeNotebook();return;}
  guard(()=>{
   if(action==='nb-confirm'){confirmNotebookPlan(run,content);n.execution=null;notebook?.close();view='workbench';activeTask=null;page={kind:'stage',stage:run.stage};toast(run.planCapability==='instrument'?'预习版本已冻结，按计划开始实际器材演练。':'研究设想已保存，进入文献分析；该条件暂无器材执行映射。');}

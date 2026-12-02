@@ -628,7 +628,7 @@ class PrecompressedServingTests(unittest.TestCase):
         self.portal=root/'portal';(self.portal/'assets').mkdir(parents=True)
         self.lab3d=root/'lab3d';(self.lab3d/'assets').mkdir(parents=True);(self.lab3d/'models').mkdir()
         self.student=root/'student';(self.student/'content').mkdir(parents=True)
-        self.js=b'// fixture bundle\n'+b'const x=" flavoglycolab ";'*80
+        self.js=b'// fixture bundle\n'+b'const x=" flavolab ";'*80
         self.glb=b'glTF'+bytes(range(256))*4
         self.files={
             self.portal/'index.html':b'<!doctype html><html><body>portal</body></html>',

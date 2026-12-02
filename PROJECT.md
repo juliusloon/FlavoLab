@@ -1,7 +1,7 @@
-# FlavoGlycoLab 项目
+# FlavoLab 项目
 
 中文名：**黄酮糖苷智能生物制造虚拟实验室**。
-英文名：FlavoGlycoLab。
+英文名：FlavoLab。
 主题：**AI赋能健康相关黄酮糖苷的酶法合成与生物制造虚拟仿真实验**。
 
 ## 长期目标

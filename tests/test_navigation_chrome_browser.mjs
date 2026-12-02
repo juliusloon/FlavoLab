@@ -42,7 +42,7 @@ try {
   await page.route('**/api/health',r=>r.fulfill({json:{configured:false}}));
   await page.goto(base+'#/intro/1');await page.locator('.intro-act').waitFor();
   ok(`${route}: normal page defaults expanded`,!await page.locator('.workspace').evaluate(el=>el.classList.contains('sidebar-collapsed')));
-  ok(`${route}: title and visible content`,(await page.title()).includes('FlavoGlycoLab')&&(await page.locator('main').innerText()).includes('异槲皮苷'));
+  ok(`${route}: title and visible content`,(await page.title()).includes('FlavoLab')&&(await page.locator('main').innerText()).includes('异槲皮苷'));
   ok(`${route}: more divider removed`,await page.locator('#workspace-more').evaluate(el=>getComputedStyle(el).borderLeftStyle==='none'));
   const [book,tutor]=await Promise.all([box(page,'#notebook-launcher'),box(page,'#tutor-launcher')]);
   ok(`${route}: notebook is left of tutor on same baseline`,book.right<tutor.left&&closeEnough(book.bottom,tutor.bottom));

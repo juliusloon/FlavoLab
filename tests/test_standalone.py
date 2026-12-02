@@ -1,4 +1,4 @@
-"""FlavoGlycoLab own data contracts: no external checkout required."""
+"""FlavoLab own data contracts: no external checkout required."""
 import csv
 import os
 from pathlib import Path
@@ -7,7 +7,7 @@ import sys
 import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from flavoglycolab.evidence.catalog import EvidenceCatalog
+from flavolab.evidence.catalog import EvidenceCatalog
 
 
 class StandaloneCatalogTest(unittest.TestCase):
@@ -66,7 +66,7 @@ class StandaloneCatalogTest(unittest.TestCase):
                                                              "data/private/")) and p not in allowed])
 
 
-@unittest.skipUnless(os.environ.get("FLAVOGLYCOLAB_TEST_RESEARCH") == "1",
+@unittest.skipUnless(os.environ.get("FLAVOLAB_TEST_RESEARCH", os.environ.get("FLAVOGLYCOLAB_TEST_RESEARCH")) == "1",
                      "可选研究资产检查；使用python scripts/dev.py check --profile research显式启用")
 class ResearchCatalogTest(unittest.TestCase):
     def test_research_manifest_and_record_count(self):

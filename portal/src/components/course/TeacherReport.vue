@@ -89,7 +89,7 @@ function printReport() {
       </div>
       <article ref="paper" class="teacher-paper" aria-label="教师阅览稿">
         <header class="teacher-cover">
-          <p class="teacher-kicker">FlavoGlycoLab · 教师阅览稿</p>
+          <p class="teacher-kicker">FlavoLab · 教师阅览稿</p>
           <h1>{{ report.title }}</h1><p>{{ report.route }} · {{ report.completed ? '已完成实验' : '实验草稿' }}</p>
           <dl class="teacher-meta">
             <div v-if="studentName"><dt>姓名</dt><dd>{{ studentName }}</dd></div>

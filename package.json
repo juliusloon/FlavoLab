@@ -1,5 +1,5 @@
 {
-  "name": "flavoglycolab-development-checks",
+  "name": "flavolab-development-checks",
   "private": true,
   "scripts": {
     "test": "node --test tests/test_vue_content_loading.mjs tests/test_notebook_state.mjs tests/test_literature_analysis.mjs tests/test_scoring.mjs tests/test_workbench_state.mjs tests/test_quest_state.mjs tests/test_case_page.mjs tests/test_data_query.mjs tests/test_analysis_engine.mjs tests/test_navigation.mjs tests/test_v53_bench_engine.mjs tests/test_v53_bench_state.mjs tests/test_v53_bench_teaching.mjs",

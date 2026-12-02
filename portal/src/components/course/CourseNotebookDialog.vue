@@ -272,7 +272,7 @@ function collectReport() {
   scratch.remove()
   return text
 }
-function exportReport() { downloadNotebookFile('FlavoGlycoLab-实验报告.txt', collectReport(), 'text/plain;charset=utf-8') }
+function exportReport() { downloadNotebookFile('FlavoLab-实验报告.txt', collectReport(), 'text/plain;charset=utf-8') }
 function submitReport() {
   const run = reportRow.value?.run
   const hasConclusion = note('conclusion').trim() || (usesWorkflowGrade(run) && run.conclusion?.reason?.trim())
@@ -285,7 +285,7 @@ function submitReport() {
 }
 function downloadSubmission() {
   const document = submission.value
-  if (document) downloadNotebookFile(`FlavoGlycoLab-评阅包-${document.runId}-v${document.version}.json`, JSON.stringify(document, null, 2), 'application/json')
+  if (document) downloadNotebookFile(`FlavoLab-评阅包-${document.runId}-v${document.version}.json`, JSON.stringify(document, null, 2), 'application/json')
 }
 function printReport() {
   if (document.querySelector('body > .nb-print-view')) return
@@ -309,7 +309,7 @@ function printReport() {
         <section id="course-book-page-report" role="tabpanel" aria-labelledby="course-book-tab-report" class="course-report" :hidden="selected !== 'report'">
           <div class="nb-report-reader" tabindex="0" aria-label="报告正文">
             <article class="nb-report-paper">
-              <header class="report-running-head"><span>FlavoGlycoLab</span><span>实验记录本</span></header>
+              <header class="report-running-head"><span>FlavoLab</span><span>实验记录本</span></header>
               <h1>实验报告</h1><p>{{ title }}</p><p v-if="reportRow"><small>实验编号 {{ reportRow.run.plan.runId }}</small></p>
               <section v-for="[id, label] in toc" :id="'course-book-section-'+id" :key="id" class="nb-section">
                 <h2>{{ label }}</h2>

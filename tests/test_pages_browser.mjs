@@ -19,7 +19,7 @@ async function currentPage(page,label,active){
   if(linked)check(`${label}: current entry is ${active}`,await current.first().getAttribute('data-site-page')===active);
 }
 async function identity(page,label,active){
-  check(`${label}: page identity and meaningful content`,((await page.title()).includes('FlavoGlycoLab')||active==='data'&&(await page.title())==='数据查询')&&(await page.locator('main h1').count())>0);
+  check(`${label}: page identity and meaningful content`,((await page.title()).includes('FlavoLab')||active==='data'&&(await page.title())==='数据查询')&&(await page.locator('main h1').count())>0);
   check(`${label}: no top site header and one bottom control bar`,await page.locator('[data-site-header],.fg-site-header').count()===0&&await page.locator('.fg-site-controls').count()===1&&await page.locator('.fg-site-controls').evaluate(el=>getComputedStyle(el).position==='fixed'&&el.getBoundingClientRect().left===16&&el.getBoundingClientRect().bottom<=innerHeight-15));
   check(`${label}: title and more replace the old navigation row`,await page.locator('.fg-site-controls > #nav-home').count()===1&&await page.locator('.fg-site-controls > #workspace-more').count()===1&&await page.locator('.fg-site-nav,[aria-label*="面包屑"],[aria-label*="breadcrumb"],.breadcrumb').count()===0);
   check(`${label}: more is an accessible icon-only button`,await page.locator('#workspace-more').evaluate(el=>el.textContent===''&&el.getAttribute('aria-label')==='更多'&&el.querySelectorAll('svg.icon[aria-hidden="true"]').length===1));
@@ -112,7 +112,7 @@ for(const width of [1440,900,375]){
   page.on('request',req=>{if(/^https?:/.test(req.url())&&new URL(req.url()).origin!==new URL(base).origin)externals.push(req.url());});
   await page.route('**/api/health',r=>r.fulfill({json:{configured:false}}));
   await page.goto(base);await page.locator('main h1').waitFor();
-  check(`${width}: homepage has the new main identity`, (await page.title()).includes('FlavoGlycoLab') && await page.getByRole('heading', {
+  check(`${width}: homepage has the new main identity`, (await page.title()).includes('FlavoLab') && await page.getByRole('heading', {
     name: ' 智能算法驱动的药物逆合成路线设计与虚拟仿真合成实验'}).isVisible());
   check(`${width}: homepage hides floating controls`,!await page.locator('.fg-site-controls').isVisible()&&!await page.locator('#notebook-launcher').isVisible()&&!await page.locator('#tutor-launcher').isVisible());
   check(`${width}: overview uses its reading class and drops developer cards`,await page.locator('.workspace.fg-reading-page').count()===1&&await page.locator('main .fg-resource').count()===0&&await page.getByRole('heading',{name:'资料与证据'}).count()===0);

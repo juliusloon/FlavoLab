@@ -1,6 +1,6 @@
-# Managed by FlavoGlycoLab scripts/install_lan_service.py
+# Managed by FlavoLab scripts/install_lan_service.py
 [Unit]
-Description=FlavoGlycoLab LAN interactive workbench
+Description=FlavoLab LAN interactive workbench
 After=network.target
 StartLimitIntervalSec=60
 StartLimitBurst=5

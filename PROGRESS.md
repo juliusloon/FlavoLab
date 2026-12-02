@@ -1,3 +1,7 @@
+## 2026-12-02 · TASK-131 FlavoLab 更名
+
+完成平台品牌、软件包和引用更新，工作区迁至 `/home/ljx/FlavoLab`。线上课程及同源集成已复测，更名前的浏览器实验记录可续接。见 [REPORT-131](docs/reports/REPORT-131-flavolab-rename.md)。
+
 ## 2026-12-02 · TASK-130 Vue 工作区闭合与旧副本退役
 
 完成现行 Git 基线、公开及研究回归、研究包和冷归档本地化。四个旧目录已移除，8768 已退役，现行站点复测可用。见 [REPORT-130](docs/reports/REPORT-130-vue-workspace-consolidation.md)。
@@ -120,7 +124,7 @@
 
 > TASK-083（2026-11-15）：Vue 门户、外链与无导师审核门槛已实现；旧实验区全面 Vue 迁移和 3D 整体导入未完成。验证及失败见同号报告。
 
-# FlavoGlycoLab 里程碑与阻断
+# FlavoLab 里程碑与阻断
 
 - 2026-11-13：[TASK-082](docs/tasks/TASK-082-platform-integration-homepage.md)部分完成分子首页、3D外部入口及FlavoRetro本机运行；台体/记录集成与受限服务的安全访问仍未完成，见[REPORT-082](docs/reports/REPORT-082-platform-integration-homepage.md)。
 

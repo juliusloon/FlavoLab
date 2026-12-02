@@ -1,4 +1,4 @@
-# FlavoGlycoLab 路线
+# FlavoLab 路线
 
 > 规划基线：2026-10-15。路线定义依赖和决策门，不构成任务授权；已实现事实仅见STATE.md，历史验收见REPORT。双轨并行方向由项目所有者在2026-10-15讨论中选择；TASK-006已获human_direct授权，主机清点与基线已验收；后续建设不自动启动。
 > 规划依据：[2026可行性调研完整报告](docs/research/FlavoRetro_FutureHealth_Feasibility_20261015.md)。报告中的研究建议、外部政策和本地规划须区别对待。

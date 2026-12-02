@@ -114,7 +114,7 @@ class EvidenceCatalog:
         if any(r["admission_status"] != "pending_teacher_review" or
                r["human_review_status"] != "not_performed" for r in cases):
             raise ValueError("Teaching case admission requires real review")
-        result = {"workspace": str(self.root), "project": "FlavoGlycoLab", "profile": self.profile,
+        result = {"workspace": str(self.root), "project": "FlavoLab", "profile": self.profile,
                   "resource_version": self.active["resource_version"],
                   "records_available": records is not None,
                   "record_count": len(records) if records is not None else None,

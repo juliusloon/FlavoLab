@@ -194,7 +194,7 @@ export function createImmersiveScene(canvas: HTMLCanvasElement, callbacks: Callb
     box(room,'base-cabinet',.84,.70,.76,x,.36,0,0xc3d7d0)
     for(const y of [.25,.49,.67]) box(room,'drawer-handle',.21,.014,.018,x,y,.39,0x577971)
   }
-  const wallSign=screen(room,'room-label',1.45,.35,new THREE.Vector3(1.3,1.4,-1.93));textFor('room-label','FLAVOGLYCOLAB\n糖基化与生物转化实验室')
+  const wallSign=screen(room,'room-label',1.45,.35,new THREE.Vector3(1.3,1.4,-1.93));textFor('room-label','FlavoLab\n糖基化与生物转化实验室')
   wallSign.userData.guidanceOnly=true
   // Blender-authored room detail is optional during loading, never required for business state.
   new GLTFLoader().load(import.meta.env.BASE_URL+'models/laboratory-detail.glb',gltf=>{

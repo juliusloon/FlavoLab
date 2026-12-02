@@ -37,7 +37,7 @@ class IntegratedServerTests(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertIn(b'<script', root)
         _, _, original = self.get('/lab/')
-        self.assertIn(b'FlavoGlycoLab', original)
+        self.assertIn(b'FlavoLab', original)
         self.assertIn(b'src="/course-entry.js"', original)
         self.assertIn(b'href="/#/experiments"', original)
         self.assertNotEqual(root, original)

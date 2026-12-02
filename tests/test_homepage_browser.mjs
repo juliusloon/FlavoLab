@@ -14,7 +14,7 @@ try {
   p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!m.text().includes('net::ERR_ABORTED'))errors.push(m.text());});
   await p.route('**/api/health',r=>r.fulfill({json:{configured:false}}));
   await p.goto(base);await p.locator('.home-page').waitFor();
-  ok(`${width}: page identity`,(await p.title()).includes('FlavoGlycoLab')&&(await p.locator('h1').textContent()).includes('虚拟实验室'));
+  ok(`${width}: page identity`,(await p.title()).includes('FlavoLab')&&(await p.locator('h1').textContent()).includes('虚拟实验室'));
   ok(`${width}: six phases`,JSON.stringify(await p.locator('.home-stages strong').allTextContents())===JSON.stringify(['预习与路线','体系配制','设备设置','操作与取样','文献数据分析','最终实验报告']));
   ok(`${width}: start precedes resume`,await p.locator('main [data-action=new]').evaluate(el=>Boolean(el.compareDocumentPosition(document.querySelector('.home-actions a')) & Node.DOCUMENT_POSITION_FOLLOWING)));
   ok(`${width}: molecule and candidate boundaries`,await p.locator('[data-identity]').count()===5&&(await p.locator('.home-flow').first().innerText()).includes('计算候选')&&(await p.locator('.home-feature-list').innerText()).includes('3D 实验台'));

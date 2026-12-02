@@ -13,7 +13,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src'))
-from flavoglycolab.evidence.catalog import EvidenceCatalog, configure_console, sha256_file
+from flavolab.evidence.catalog import EvidenceCatalog, configure_console, sha256_file
 
 MANIFEST = 'bundle-manifest.json'
 
@@ -171,7 +171,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest='command', required=True)
     export = sub.add_parser('export', help='提供方在数据齐全的本地工作区生成包，不自动发送')
-    export.add_argument('--output', type=Path, default=Path('temp/flavoglycolab-research-v3.tar.gz'))
+    export.add_argument('--output', type=Path, default=Path('temp/flavolab-research-v3.tar.gz'))
     load = sub.add_parser('import', help='接收方离线导入')
     load.add_argument('bundle', type=Path)
     load.add_argument('--sha256', required=True, help='由提供方另行给出的整包SHA256')

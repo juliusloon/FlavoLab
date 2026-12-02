@@ -1,4 +1,4 @@
-# FlavoGlycoLab Vue
+# FlavoLab
 
 黄酮糖苷智能生物制造虚拟实验室。课程覆盖目标分子结构、四条主路线和一项工程菌拓展、三维操作演练、文献阅读、两组主探究与课程评阅。Vue 门户在 `/`，三维实验台通过同源 `/lab3d/` 提供。
 
@@ -17,7 +17,7 @@ python scripts/dev.py
 
 打开 <http://127.0.0.1:8767/>。若端口已占用，添加 `--port 18767`。旧地址 `/lab/` 跳转到当前课程。三维源码在 `platforms/lab3d-source/`，门户在 `portal/`。两者的 `dist/` 由构建生成。
 
-要进行 Vite 开发，在本机后端运行期间使用 `npm --prefix portal run dev`。默认代理到 `8767`，可用环境变量 `FLAVOGLYCOLAB_BACKEND_URL` 指定其他后端。线上 `/retro/` 由代理接入独立 FlavoRetro 服务。实时 AI 导师使用单独的模型配置。
+要进行 Vite 开发，在本机后端运行期间使用 `npm --prefix portal run dev`。默认代理到 `8767`，可用环境变量 `FLAVOLAB_BACKEND_URL` 指定其他后端。线上 `/retro/` 由代理接入独立 FlavoRetro 服务。实时 AI 导师使用单独的模型配置。
 
 ## 项目与数据
 

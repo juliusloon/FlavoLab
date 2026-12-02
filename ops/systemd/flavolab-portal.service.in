@@ -1,7 +1,7 @@
 # Managed for TASK-113: Vue 门户后端常驻托管（回环 8767，边缘为 flc-proxy nginx）
 # 模板占位符：@WORKSPACE@ = 仓库绝对路径；@PYTHON@ = 解释器绝对路径。
 [Unit]
-Description=FlavoGlycoLab Vue portal backend (loopback 8767, behind flc-proxy nginx)
+Description=FlavoLab Vue portal backend (loopback 8767, behind flc-proxy nginx)
 After=network.target
 StartLimitIntervalSec=60
 StartLimitBurst=5

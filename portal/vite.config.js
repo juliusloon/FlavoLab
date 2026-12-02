@@ -2,7 +2,7 @@ import { fileURLToPath, URL } from 'node:url'
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 
-const backend = process.env.FLAVOGLYCOLAB_BACKEND_URL || 'http://127.0.0.1:8767'
+const backend = process.env.FLAVOLAB_BACKEND_URL || process.env.FLAVOGLYCOLAB_BACKEND_URL || 'http://127.0.0.1:8767'
 const proxy = { target: backend, changeOrigin: false }
 
 export default defineConfig({

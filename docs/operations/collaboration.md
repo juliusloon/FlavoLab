@@ -2,11 +2,11 @@
 
 ## 获取代码与启动
 
-当前源码基线在服务器 `/home/ljx/FlavoGlycoLab-Vue` 的本地 Git。对于已有此服务器路径访问权限的开发者，可将代码克隆到新的工作位置。
+当前源码基线在服务器 `/home/ljx/FlavoLab` 的本地 Git。对于已有此服务器路径访问权限的开发者，可将代码克隆到新的工作位置。
 
 ```bash
-git clone --no-local /home/ljx/FlavoGlycoLab-Vue
-cd FlavoGlycoLab-Vue
+git clone --no-local /home/ljx/FlavoLab
+cd FlavoLab
 ```
 
 其他环境使用同一 Git 基线的获准交接副本。按 [README 的本机运行步骤](../../README.md#本机运行)安装和构建门户、3D。使用 Python 3.10+ 和 Node.js 22.12+。本地构建使用自带的模型、图片和文献导读。线上已授权的 R1 全文教学副本在部署机本地保留；干净克隆可用教学导读。
@@ -23,16 +23,18 @@ python scripts/dev.py check
 npm --prefix platforms/lab3d-source test
 ```
 
+如需安装证据查询命令，执行 `python -m pip install -e .`，再使用 `flavolab-evidence --workspace . --verify-sources`。
+
 `doctor` 核对已登记的公开文献和运行源码。`check` 运行默认回归，明确跳过三项可选研究检查。全量研究资产的验证见下节。
 
 浏览器回归先启动已构建的站点，再执行 `npx playwright install chromium` 和 `npm run test:browser`。默认地址是 `http://127.0.0.1:8767/`。可通过 `FRONTEND_URL` 指向本机其他端口。桌面与手机首页、课程模式、同源 3D 和历史跳转均可在无模型配置的副本中验证。
 
 ## 可选研究包
 
-服务器本地受限包位于 `data/private/research/flavoglycolab-research-v3.tar.gz`。同目录的 `.sha256` 保存原提供方校验值。获得权限的协作者通过内部渠道得到包和校验值后，在自己的仓库根目录显式执行：
+服务器本地受限包位于 `data/private/research/flavolab-research-v3.tar.gz`。同目录的 `.sha256` 保存原提供方校验值。获得权限的协作者通过内部渠道得到包和校验值后，在自己的仓库根目录显式执行：
 
 ```bash
-python scripts/research_bundle.py import data/private/research/flavoglycolab-research-v3.tar.gz --sha256 <提供方的SHA256>
+python scripts/research_bundle.py import data/private/research/flavolab-research-v3.tar.gz --sha256 <提供方的SHA256>
 python scripts/dev.py evidence --profile research
 python scripts/dev.py check --profile research
 ```

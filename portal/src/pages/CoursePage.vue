@@ -165,11 +165,11 @@ function selectComparisonRun(id,event){
 function exportRecord(){
  safe(()=>{const data=screen.value==='compare'?{task:comparison.value,experiments:workspaceRecords.value}:record.value
  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),link=document.createElement('a'),href=URL.createObjectURL(blob)
- link.href=href;link.download='FlavoGlycoLab-'+(caseId.value||runId.value||'records')+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(href),1000)
+ link.href=href;link.download='FlavoLab-'+(caseId.value||runId.value||'records')+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(href),1000)
  })
 }
 function exportPriorArchive(){
- safe(()=>{const archive=priorArchive();if(archive)downloadNotebookFile('FlavoGlycoLab-此前学习存档.json',archive,'application/json')})
+ safe(()=>{const archive=priorArchive();if(archive)downloadNotebookFile('FlavoLab-此前学习存档.json',archive,'application/json')})
 }
 function retrySave(){if(pending.value)acceptResult(pending.value)}
 function post(data){frame.value?.contentWindow?.postMessage({source:'fgl-host',version:3,runId:runId.value,...data},location.origin)}
@@ -248,7 +248,7 @@ async function loadPage(){
   }
   chooseTask();loadNotes()
   compareNotes.value={...comparisonReference(comparison.value?.kind),...comparison.value?.notes}
-  document.title='FlavoGlycoLab · '+screenTitles[screen.value]
+  document.title='FlavoLab · '+screenTitles[screen.value]
  }catch(e){if(current===pathVersion)error.value=e.message}finally{if(current===pathVersion)loading.value=false}
 }
 watch(()=>props.page.path,loadPage,{immediate:true})

@@ -31,6 +31,7 @@ async function openHome(viewport, label) {
   assert.equal(response.status(), 200)
   const title = page.locator('h1#home-title')
   await title.waitFor()
+  assert.match(await page.title(), /^FlavoLab(?: ·|$)/)
   assert.match((await title.textContent()).replace(/\s+/g, ''), /智能算法驱动的药物逆合成路线设计/)
   if (output) await page.screenshot({ path: join(output, `${label}.png`) })
   await page.getByRole('button', { name: '开始学习', exact: true }).click()
@@ -56,6 +57,18 @@ try {
   assert.ok(lab)
   assert.equal(new URL(lab.url()).origin, base.origin)
   await lab.waitForFunction(() => Boolean(window.studentLabDebug?.getCourse()?.plan))
+  assert.match(await lab.title(), /^FlavoLab ·/)
+  const runId = new URL(lab.url()).searchParams.get('session')
+  assert.ok(runId)
+  assert.equal(await desktop.evaluate(id => {
+    const record = localStorage.getItem('flavoglycolab.course.host.v1.' + id)
+    return JSON.parse(record)?.plan?.runId
+  }, runId), runId)
+  await desktop.reload()
+  await desktop.frameLocator('.course-bench iframe').locator('canvas').waitFor({ timeout: 45_000 })
+  const restored = desktop.frames().find(frame => new URL(frame.url()).searchParams.get('session') === runId)
+  assert.ok(restored)
+  await restored.waitForFunction(() => Boolean(window.studentLabDebug?.getCourse()?.plan))
 
   await desktop.goto(new URL('lab/', base).href)
   await desktop.waitForURL(url => url.hash === '#/experiments' && url.pathname === base.pathname)
@@ -73,7 +86,7 @@ try {
   }
   await openHome({ width: 390, height: 844 }, 'mobile')
   assert.deepEqual(failures, [])
-  console.log('Desktop and mobile home, course selection, 3D plan, compatibility route, and literature PDFs passed.')
+  console.log('FlavoLab desktop and mobile branding, 3D plan and storage continuity, compatibility route, and literature PDFs passed.')
 } finally {
   await browser.close()
 }

@@ -10,7 +10,7 @@ try{for(const [width,height] of [[1536,960],[390,844]]){
  const ctx=await browser.newContext({viewport:{width,height},reducedMotion:'reduce',hasTouch:width<600}),p=await ctx.newPage();p.setDefaultTimeout(15000);
  p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!m.text().includes('net::ERR_ABORTED'))errors.push(m.text());});
  await p.goto(url+'#/intro/1');await p.locator('[data-action=intro-next]').click();await p.locator('[data-action=intro-next]').click();await p.locator('[data-action=intro-enter]').click();
- ok(`${width} page identity and four preparation steps`,(await p.title()).includes('FlavoGlycoLab')&&await p.locator('.preparation-steps li').count()===4);
+ ok(`${width} page identity and four preparation steps`,(await p.title()).includes('FlavoLab')&&await p.locator('.preparation-steps li').count()===4);
  ok(`${width} expanded example explains real review and plan actions`,await p.locator('.preparation-example').evaluate(el=>el.open)&&(await p.locator('.preparation-example').innerText()).includes('请导师审查原文')&&(await p.locator('.preparation-example').innerText()).includes('可演练')&&await p.locator('.preparation-example li').count()===6);
  ok(`${width} routes and duplicated shortcuts are removed`,await p.locator('.guided-intro-cards,main [data-notebook=compare],main [data-notebook=Pei2019],main [data-notebook=Zhang2015],main [data-notebook=Niu2024]').count()===0&&await p.locator('main [data-notebook=report]').count()===1);
  await p.screenshot({path:`${out}/preparation-${width}.png`});

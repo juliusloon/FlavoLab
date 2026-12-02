@@ -1,10 +1,10 @@
-# FlavoGlycoLab 当前架构与工件责任表
+# FlavoLab 当前架构与工件责任表
 
 本文件是当前职责与工件归属规范。当前已实现与计划内容必须分开；不存在的接口不被描述成已运行。
 
 ## 当前运行基线
 
-Vue 门户源码归 `portal/src/`，共用资产与兼容跳转归 `portal/legacy/student/`，三维源码归 `platforms/lab3d-source/`。Python 提供本地前端和有限 API。线上由同源代理调用独立 FlavoRetro，实时导师由独立模型端点提供。详见 [现行运维](docs/operations/lan-site.md) 与 [协作入口](docs/operations/collaboration.md)。
+Vue 门户源码归 `portal/src/`，共用资产与兼容跳转归 `portal/legacy/student/`，三维源码归 `platforms/lab3d-source/`。Python 提供本地前端和有限 API。线上由同源代理调用独立 FlavoRetro，实时导师由独立模型端点提供。详见 [现行运维](docs/operations/lan-site.md) 与 [协作入口](docs/operations/collaboration.md)。 浏览器存储键、既有报告和交接包的类型标识属于持久化协议，按原版本读取。
 
 ## 历史基线
 日期：2026-10-21（TASK-018/019/020更新）。TASK-001实现自包含历史证据池和标准库读取器，TASK-002建设命名与治理；TASK-003对照进展并建立独立公开代码快照。真实数据驱动的课程仿真、正式成绩认证、师生身份和公众教学发布未实现；TASK-012在既有LAN托管上重建六阶段交互工作台，并接入服务器端Qwen辅导。所有路径相对于本项目根目录，受限私有原件不进入公开Git。
@@ -43,11 +43,11 @@ TASK-004仅修订本地老师汇报的表达并验证显示，不新增业务模
 
 | 所有者/模块 | 输入 | 输出 | 当前状态 | 约束 |
 | --- | --- | --- | --- | --- |
-| src/flavoglycolab/evidence/ | 默认data/registries及公开来源，research显式读取data/derived/v3/records.json，metadata/active.json | 只读记录/来源登记、SHA核验与候选状态 | active local read-only | 不计算产率；拒绝工作区外路径 |
-| src/flavoglycolab/chemistry/ | 候选分子、结构与原始文献 | 结构身份、糖连接/反应方向/角色校验 | scaffold | 需来源证据与人工复核 |
-| src/flavoglycolab/experiment/ | 教师审定的条件与数值 | D1仿真状态、取样与结果反馈 | scaffold | 无经准入观测不得合成数值 |
-| src/flavoglycolab/teaching/ | 课程步骤、案例与人工教学决议 | 学习进程、评分依据、教学指导 | scaffold | 24步仍属规划 |
-| src/flavoglycolab/platform/ | 访问鉴权与审定内容 | 学生/教师服务与审计接口 | scaffold | 未实现公开服务 |
+| src/flavolab/evidence/ | 默认data/registries及公开来源，research显式读取data/derived/v3/records.json，metadata/active.json | 只读记录/来源登记、SHA核验与候选状态 | active local read-only | 不计算产率；拒绝工作区外路径 |
+| src/flavolab/chemistry/ | 候选分子、结构与原始文献 | 结构身份、糖连接/反应方向/角色校验 | scaffold | 需来源证据与人工复核 |
+| src/flavolab/experiment/ | 教师审定的条件与数值 | D1仿真状态、取样与结果反馈 | scaffold | 无经准入观测不得合成数值 |
+| src/flavolab/teaching/ | 课程步骤、案例与人工教学决议 | 学习进程、评分依据、教学指导 | scaffold | 24步仍属规划 |
+| src/flavolab/platform/ | 访问鉴权与审定内容 | 学生/教师服务与审计接口 | scaffold | 未实现公开服务 |
 | portal/src/、portal/legacy/student/ | 公开结构、课程目录、学生方案、同源接口 | 课程、记录本、兼容跳转、三维实验宿主 | active | 学生端不读取私有研究池；区分文献、练习和真实观测 |
 | platforms/lab3d-source/ | 本项目内模型、目录和操作规则 | 3D 场景、操作日志和 protocol 3 交接 | active | 三维资产从本项目内构建 |
 | scripts/serve_lab.py | student资产、项目内私有模型配置、限定问题/上下文 | 资产服务、health与tutor同源API | active bounded service，TASK-012 | 固定上游/模型；服务端保密；无文件/命令/审批工具 |
@@ -124,7 +124,7 @@ TASK-004仅修订本地老师汇报的表达并验证显示，不新增业务模
 | 来源原件/外部模型 | data/raw/legacy/ | no | local restricted |
 | 派生候选记录与SQLite | data/derived/v3/ | no | local candidate |
 | 私有教师待审候选 | data/private/review_candidates/ | no | local pending |
-| 证据读取API | src/flavoglycolab/evidence/catalog.py | yes | active |
+| 证据读取API | src/flavolab/evidence/catalog.py | yes | active |
 | 分子结构审核包 | docs/cases/isoquercitrin/ | yes | draft, not approved |
 | 24步课程 | docs/curriculum/ | yes | scaffold |
 | 背景研究（非状态/政策真值） | docs/research/ | yes | reference only |
@@ -167,7 +167,7 @@ TASK-004仅修订本地老师汇报的表达并验证显示，不新增业务模
 | 模型服务私有配置 | data/private/runtime/tutor.json | no | 0600；服务器端读取，不暴露给student或导出Git |
 | TASK-012验收证据 | temp/task-012/ | no | 概念、截图、真实模型探针、测试、保护与部署检查；保留审计 |
 | TASK-010验收证据 | temp/task-010/ | no | 概念/渲染图、比对表、浏览器/治理日志与保护SHA，仅本次工程证据 |
-| LAN运行配置 | ops/systemd/flavoglycolab-lan.service.in | yes | 模板唯一维护，安装至当前账户systemd/user；仅student，8766，重启/开机启动配置 |
+| LAN运行配置 | ops/systemd/flavolab-lan.service.in | yes | 模板唯一维护，安装至当前账户systemd/user；仅student，8766，重启/开机启动配置 |
 | LAN安装器 | scripts/install_lan_service.py | yes | 幂等安装，仅管理本项目同名服务，校验资产/端口/单元 |
 | LAN入口与运维 | docs/operations/lan-site.md | yes | 唯一活跃地址/启停/日志/回滚说明；LAN原型，不是公众教学发布 |
 | TASK-011验收证据 | temp/task-011/ | no | HTTP/浏览器/重启/治理/保护SHA；不覆盖TASK-010历史证据 |

@@ -13,7 +13,7 @@ if npm is None:
 subprocess.run([npm, 'run', 'build'], cwd=SOURCE, check=True)
 link = ('<nav aria-label="主平台导航" style="padding:10px 18px;background:#f2f8f5;'
         'font:14px system-ui,sans-serif"><a href="/#/home" target="_top" '
-        'style="color:#176b5b">← 返回 FlavoGlycoLab 平台</a></nav>')
+        'style="color:#176b5b">← 返回 FlavoLab 平台</a></nav>')
 for name in ('design.html', 'results.html'):
     target = SOURCE / 'dist' / name
     html = target.read_text(encoding='utf-8')

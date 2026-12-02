@@ -1,4 +1,4 @@
-# 许可范围（FlavoGlycoLab）
+# 许可范围（FlavoLab）
 
 沿用所有者 2026-09-21 决定的分层许可（同 FlavoRetro / CondRxnBench）：代码、项目原创文档、数据三层分别处理。
 

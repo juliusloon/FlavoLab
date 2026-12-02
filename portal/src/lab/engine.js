@@ -257,7 +257,7 @@ function render(moveFocus = false) {
   // TASK-026: 评价在途时禁用该任务提交按钮，防止双击重复评价。
   if (pendingEval && pendingEval.taskId === activeTask) { const submit = main.querySelector('.learning-form button[type="submit"]'); if (submit) submit.disabled = true; }
   updateSiteNavigation(view === 'workbench' && !courseShell ? 'bench' : view);
-  document.title = `FlavoGlycoLab · ${{ home: '实验总览', records: '实验记录', papers: '论文对照', locked: '尚未解锁', unknown: '页面未找到' }[view] || `${STAGES[run.stage]}${activeTask ? ` · 任务 ${activeTask}` : ''}`}`;
+  document.title = `FlavoLab · ${{ home: '实验总览', records: '实验记录', papers: '论文对照', locked: '尚未解锁', unknown: '页面未找到' }[view] || `${STAGES[run.stage]}${activeTask ? ` · 任务 ${activeTask}` : ''}`}`;
   renderTutor(); attachMolecule(version);
   bindInquiryTools(main, {
     onDraftNote(note) {
@@ -613,7 +613,7 @@ export function goStageWorkspace() {
   replayIntro = false; activeTask = null; view = 'workbench'; introShowAct = null; page = { kind: 'stage', stage: state.current.stage }; render(true);
 }
 export function openNotebookTab(id) { if(!notebookLauncher.disabled) notebook?.open(id); }
-export function exportReport() { download('FlavoGlycoLab-实验报告.md', reportMarkdown(state.current, content), 'text/markdown;charset=utf-8'); }
+export function exportReport() { download('FlavoLab-实验报告.md', reportMarkdown(state.current, content), 'text/markdown;charset=utf-8'); }
 export function printReport() {
   document.querySelector('.nb-print-view')?.remove(); const article = document.createElement('article'); article.className = 'nb-print-view'; article.innerHTML = reportPrintView(state.current, content); document.body.append(article); window.print();
 }
@@ -638,8 +638,8 @@ export function askPaperHint(section) {
 }
 export function showRetroPapers() { showEvidence(); }
 export function exportRetroPacket() { const value = state.current.retroImport; if (validImportRecord(value)) download('FlavoRetro-handoff.json', JSON.stringify(value.packet, null, 2), 'application/json'); }
-export function exportRecordJson() { const payload = exportPayload(state); if (loadWarning) { try { payload.unreadableLocalBackup = localStorage.getItem(STORAGE_KEY); } catch { } } download('FlavoGlycoLab-实验记录.json', JSON.stringify(payload, null, 2), 'application/json'); }
-export function exportRecordMd() { download('FlavoGlycoLab-实验记录.md', markdownRecord(state.current), 'text/markdown;charset=utf-8'); }
+export function exportRecordJson() { const payload = exportPayload(state); if (loadWarning) { try { payload.unreadableLocalBackup = localStorage.getItem(STORAGE_KEY); } catch { } } download('FlavoLab-实验记录.json', JSON.stringify(payload, null, 2), 'application/json'); }
+export function exportRecordMd() { download('FlavoLab-实验记录.md', markdownRecord(state.current), 'text/markdown;charset=utf-8'); }
 export function goWorkbench() { guard(() => { view = 'workbench'; activeTask = null; page = { kind: 'stage', stage: state.current.stage }; }); }
 export function benchContinue() {
   if (developerMode) { goStage(Math.min(4, state.current.stage + 1)); return; }
@@ -824,8 +824,8 @@ function click(event) {
     if (action === 'back') goStage(Math.max(0, state.current.stage - 1));
     if (action === 'analysis') { goStage(4); selectedSample = state.current.samples[0]?.id ?? ''; }
     if (action === 'workbench') { view = 'workbench'; activeTask = null; page = { kind: 'stage', stage: state.current.stage }; }
-    if (action === 'export-json') { const payload = exportPayload(state); if (loadWarning) { try { payload.unreadableLocalBackup = localStorage.getItem(STORAGE_KEY); } catch { } } download('FlavoGlycoLab-实验记录.json', JSON.stringify(payload, null, 2), 'application/json'); }
-    if (action === 'export-md') download('FlavoGlycoLab-实验记录.md', markdownRecord(state.current), 'text/markdown;charset=utf-8');
+    if (action === 'export-json') { const payload = exportPayload(state); if (loadWarning) { try { payload.unreadableLocalBackup = localStorage.getItem(STORAGE_KEY); } catch { } } download('FlavoLab-实验记录.json', JSON.stringify(payload, null, 2), 'application/json'); }
+    if (action === 'export-md') download('FlavoLab-实验记录.md', markdownRecord(state.current), 'text/markdown;charset=utf-8');
     if (action === 'reload') location.reload();
     if (action === 'redo') redoDialog.showModal();
   });
@@ -1177,10 +1177,10 @@ function handleNotebookAction(action){
   location.hash=act===2?'/experiments?view=retro&from=intro':`/intro/${next}`;
   return;
  }
- if(action==='nb-export-report'){download('FlavoGlycoLab-实验报告.md',reportMarkdown(run,content),'text/markdown;charset=utf-8');return;}
+ if(action==='nb-export-report'){download('FlavoLab-实验报告.md',reportMarkdown(run,content),'text/markdown;charset=utf-8');return;}
  if(action==='nb-print'){document.querySelector('.nb-print-view')?.remove();const article=document.createElement('article');article.className='nb-print-view';article.innerHTML=reportPrintView(run,content);document.body.append(article);window.print();return;}
  if(action==='nb-grade-cancel'){notebookGradeController?.abort();return;}
- if(action==='nb-review-export'){download('FlavoGlycoLab-离线评阅包.json',JSON.stringify({...NB.notebookReviewPackage(n,run),scoring:scoreRun(run)},null,2),'application/json');return;}
+ if(action==='nb-review-export'){download('FlavoLab-离线评阅包.json',JSON.stringify({...NB.notebookReviewPackage(n,run),scoring:scoreRun(run)},null,2),'application/json');return;}
  if(action==='nb-grade'){gradeNotebook();return;}
  guard(()=>{
   if(action==='nb-confirm'){confirmNotebookPlan(run,content);n.execution=null;notebook?.close();view='workbench';activeTask=null;page={kind:'stage',stage:run.stage};toast(run.planCapability==='instrument'?'预习版本已冻结，按计划开始实际器材演练。':'研究设想已保存，进入文献分析；该条件暂无器材执行映射。');}

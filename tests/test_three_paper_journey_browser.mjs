@@ -28,7 +28,7 @@ try{
     return route.fulfill({json:{mode:'model',accepted:reviewMode!=='reject',source_id:record?.source_id,source_sha256:record?.source_sha256,pages:[1],evidence:request.excerpt,answer:reviewMode==='reject'?'受控拒绝':'受控通过'}});
   });
   await p.goto(url+'#/intro/1');await p.locator('[data-action=intro-next]').click();await p.locator('[data-action=intro-next]').click();await p.locator('[data-action=intro-enter]').click();
-  ok(`${width} page identity and notebook entry`,(await p.title()).includes('FlavoGlycoLab')&&await p.locator('main [data-notebook=report]').count()===1);
+  ok(`${width} page identity and notebook entry`,(await p.title()).includes('FlavoLab')&&await p.locator('main [data-notebook=report]').count()===1);
   await p.locator('#notebook-launcher').click();await p.locator('#notebook-page-report').waitFor();
   ok(`${width} report begins with purpose and registered source sections`,(await p.locator('#nb-purpose').innerText()).includes('比较')&&await p.locator('.guided-report-locked').count()===0&&(await p.locator('#nb-principle').innerText()).includes('Pei 等 · 2019'));
   ok(`${width} report explains comparison progress without review gates`,(await p.locator('#nb-final').innerText()).includes('完成三篇的操作与文献数据分析'));

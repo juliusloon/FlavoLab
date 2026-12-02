@@ -1,4 +1,4 @@
-# FlavoGlycoLab Agent 执行规则
+# FlavoLab Agent 执行规则
 
 ## 适用范围
 本仓库建设“黄酮糖苷智能生物制造虚拟实验室”：基于经核验的真实文献/反应/结构证据，设计酶法合成与生物制造的教学虚拟实验。现阶段是可审计的候选证据基础；不是已验收的教学模拟器。
@@ -36,7 +36,7 @@ UNDERSTAND → SPECIFY → APPROVE → EXECUTE → VERIFY → REPORT → UPDATE 
 - 活动运行和验证只读取本项目内部相对路径；不得依赖其它工作区，历史迁移证据除外。
 
 ## 文件责任
-- src/flavoglycolab：本项目代码，evidence 是当前唯一 active 子包。
+- src/flavolab：本项目代码，evidence 是当前唯一 active 子包。
 - data/registries、metadata：许可/来源/案例登记与活跃的相对路径配置。
 - data/raw、data/derived、data/private：本地私有来源、衍生和待审核候选，不进入公开 Git。
 - docs/tasks、docs/reports、docs/adr：事前合同、事后事实与长期决定，使用各目录的 TEMPLATE.md。
@@ -51,4 +51,4 @@ UNDERSTAND → SPECIFY → APPROVE → EXECUTE → VERIFY → REPORT → UPDATE 
 
 ## TASK-013协作数据规则（2026-10-20）
 
-默认运行/测试使用public配置，不能要求成员访问所有者服务器或以私有数据为日常开发前置。显式research缺失或损坏必须报错；不编造替代实验。三项研究资产测试仅在FLAVOGLYCOLAB_TEST_RESEARCH=1时启用，不能按文件存在与否静默跳过。研究包117项证据＋4项派生只做权限允许的内部离线交接，不入公共Git，不含五项旧模型、private或密钥。操作唯一入口docs/operations/collaboration.md，规范docs/data-governance.md；研究证据和公众发布的边界独立；教师或导师审核不再作为使用流程门槛。
+默认运行/测试使用public配置，不能要求成员访问所有者服务器或以私有数据为日常开发前置。显式research缺失或损坏必须报错；不编造替代实验。三项研究资产测试仅在FLAVOLAB_TEST_RESEARCH=1时启用，不能按文件存在与否静默跳过。研究包117项证据＋4项派生只做权限允许的内部离线交接，不入公共Git，不含五项旧模型、private或密钥。操作唯一入口docs/operations/collaboration.md，规范docs/data-governance.md；研究证据和公众发布的边界独立；教师或导师审核不再作为使用流程门槛。

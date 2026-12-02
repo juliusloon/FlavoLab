@@ -13,7 +13,7 @@ const current=p=>p.evaluate(key=>JSON.parse(localStorage.getItem(key)).current,S
 async function waitAct(p,act){await p.locator(`.intro-act[data-act="${act}"]`).waitFor();}
 async function waitReady(p){await p.waitForFunction(()=>document.querySelector('[data-intro-assembly]')?.dataset.ready==='true');}
 async function checkPage(p,name){
- ok(`${name} identity`,(await p.title()).includes('FlavoGlycoLab'));
+ ok(`${name} identity`,(await p.title()).includes('FlavoLab'));
  ok(`${name} meaningful content`,(await p.locator('main').innerText()).trim().length>30);
  ok(`${name} no framework overlay`,await p.locator('vite-error-overlay,nextjs-portal').count()===0);
  ok(`${name} no horizontal overflow`,await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
