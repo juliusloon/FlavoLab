@@ -223,10 +223,10 @@ class LabTests(unittest.TestCase):
         payload={'kind':'paper_review','route':'R1','section':'principle','excerpt':excerpt}
         with patch.object(lab,'query_model_text',return_value=(json.dumps({'accepted':True,'evidence':excerpt}),'mock-model')):
             status,body,_=self.request('POST','/api/tutor',payload)
-        result=json.loads(body);self.assertEqual(status,200);self.assertTrue(result['accepted']);self.assertEqual(result['source_id'],'Pei2019');self.assertIn(1,result['pages']);self.assertFalse(result['teacher_approved'])
+        result=json.loads(body);self.assertEqual(status,200,body.decode('utf-8',errors='replace'));self.assertTrue(result['accepted']);self.assertEqual(result['source_id'],'Pei2019');self.assertIn(1,result['pages']);self.assertFalse(result['teacher_approved'])
         with patch.object(lab,'query_model_text') as model:
             status,body,_=self.request('POST','/api/tutor',{**payload,'route':'R2'})
-        self.assertEqual(status,200);self.assertEqual(json.loads(body)['mode'],'not_found');model.assert_not_called()
+        self.assertEqual(status,200,body.decode('utf-8',errors='replace'));self.assertEqual(json.loads(body)['mode'],'not_found');model.assert_not_called()
         with patch.object(lab,'query_model_text',return_value=(json.dumps({'accepted':True,'evidence':excerpt,'steps':[excerpt[:52],'invented experimental step',excerpt[:52]]}),'mock-model')):
             _,body,_=self.request('POST','/api/tutor',{**payload,'section':'scheme'})
         steps=json.loads(body)['steps'];self.assertEqual(len(steps),1);self.assertIn(steps[0],excerpt);self.assertEqual(lab.normalize_paper_text(steps[0]),lab.normalize_paper_text(excerpt[:52]))
@@ -238,7 +238,7 @@ class LabTests(unittest.TestCase):
         payload={'kind':'paper_review','route':'R1','section':'scheme','excerpt':excerpt}
         with patch.object(lab,'query_model_text',return_value=(json.dumps({'accepted':False,'evidence':''}),'mock-model')):
             status,body,_=self.request('POST','/api/tutor',payload)
-        self.assertEqual(status,200);self.assertFalse(json.loads(body)['accepted'])
+        self.assertEqual(status,200,body.decode('utf-8',errors='replace'));self.assertFalse(json.loads(body)['accepted'])
         with patch.object(lab,'query_model_text',side_effect=URLError('private upstream')):
             status,body,_=self.request('POST','/api/tutor',payload)
         self.assertEqual(status,502);self.assertNotIn(b'private upstream',body)
@@ -252,7 +252,7 @@ class LabTests(unittest.TestCase):
         answer=json.dumps({'accepted':True,'evidence':excerpt.replace('\n',' '),'steps':[]})
         with patch.object(lab,'query_model_text',side_effect=[('invalid JSON','mock-model'),(answer,'mock-model')]) as model:
             status,body,_=self.request('POST','/api/tutor',payload)
-        result=json.loads(body);self.assertEqual(status,200);self.assertTrue(result['accepted']);self.assertIn(result['evidence'],excerpt);self.assertEqual(model.call_count,2)
+        result=json.loads(body);self.assertEqual(status,200,body.decode('utf-8',errors='replace'));self.assertTrue(result['accepted']);self.assertIn(result['evidence'],excerpt);self.assertEqual(model.call_count,2)
         self.assertIsNone(lab.recover_excerpt_span(excerpt,'Arabidopsis glycosyltransferase produced a fabricated catalyst'))
     def test_global_pages_keep_frame_ancestors_none(self):
         _,_,h=self.request('GET','/')

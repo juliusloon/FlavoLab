@@ -29,6 +29,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: 安装 Poppler（Ubuntu）
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils
+      - name: 安装 Poppler（macOS）
+        if: runner.os == 'macOS'
+        run: brew list --versions poppler || brew install poppler
+      - name: 检查 PDF 文本提取器
+        run: pdftotext -v
       - name: 构建 Vue 门户和三维实验台
         run: |
           npm --prefix platforms/lab3d-source ci
