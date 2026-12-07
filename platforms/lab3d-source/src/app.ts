@@ -1,6 +1,5 @@
 import {getInteractionDiagnostics} from './interaction/interactionDiagnostics.ts'
 import {getLiquidDiagnostics} from './scene/liquidDiagnostics.ts'
-// Application composition only. Scene geometry and camera ownership stay in main.ts.
 import type { SceneAdapter } from './lab/sceneAdapter.ts'
 import type { WorkbenchContext, ReagentLot } from './lab/types.ts'
 import { createLabStore } from './lab/store.ts'
@@ -11,7 +10,7 @@ import { mountPracticalHud } from './ui/practicalHud.ts'
 
 export function createLabApplication(sceneAdapter:SceneAdapter, viewport:HTMLElement = document.createElement('main')){
   let storage:LocalStoragePort|null=null
-  try{storage=window.localStorage}catch{/* Browser policies can deny storage; downloads still work. */}
+  try{storage=window.localStorage}catch{/* 浏览器策略可能拒绝存储；下载仍可用。 */}
   const saved=readLocalLab(storage)
   const store=createLabStore(saved.restored?.accepted?{initialState:saved.raw}:{reagentLots:createTeachingReagentLots()})
   if(!store.getSnapshot().runs.length)store.createRun('R1_standard')
@@ -34,8 +33,8 @@ export function createLabApplication(sceneAdapter:SceneAdapter, viewport:HTMLEle
     dispose(){
       if(disposed)return
       disposed=true
-      // Flush visible monotonic time before saving. Restore always pauses instead
-      // of charging the wall time between this flush and the next page load.
+      // 保存前先结算可见的单调时间。恢复时始终暂停，
+      // 不会把本次结算到下次页面加载之间的墙钟时间计入。
       scheduler.tick()
       persistence.saveNow()
       window.clearInterval(timer);document.removeEventListener('visibilitychange',visibility)

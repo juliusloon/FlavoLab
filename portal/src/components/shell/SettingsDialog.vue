@@ -1,6 +1,3 @@
-<script setup>
-</script>
-
 <template>
   <dialog id="settings-dialog" aria-labelledby="settings-title">
     <header class="dialog-heading">

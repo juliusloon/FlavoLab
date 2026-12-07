@@ -6,8 +6,6 @@ import {updateReadingDraft,acceptPaperReview,updatePlan} from '../portal/legacy/
 import {scoreRun,scoringMarkdown} from '../portal/legacy/student/scoring.js';
 import {scoreSummary,scoringView} from '../portal/legacy/student/views/scoring.js';
 import {notebookView,reportMarkdown,reportPrintView,notebookMarkdown} from '../portal/legacy/student/experiment-notebook.js';
-import {overviewPage} from '../portal/legacy/student/views/pages.js';
-import {freshRun} from '../portal/legacy/student/lab-state.js';
 
 const content=JSON.parse(fs.readFileSync(new URL('../portal/legacy/student/content/demo-content.json',import.meta.url),'utf8'));
 const source=route=>content.sources.find(s=>s.source_id===content.routes.find(r=>r.id===route).source_id);
@@ -42,11 +40,6 @@ test('editing an excerpt archives its optional AI audit without affecting progre
   assert.throws(()=>acceptPaperReview(n,'principle',{mode:'unparsed',accepted:true,source_id:'Pei2019',source_sha256:source('R1').source_sha256,pages:[1],evidence:excerpt}));
   assert.throws(()=>acceptPaperReview(n,'principle',{mode:'model',accepted:true,source_id:'Pei2019',source_sha256:source('R1').source_sha256,pages:[1],evidence:excerpt,steps:['A fabricated operation that does not occur in the source.']}));
   assert.equal(n.reading.principle.review,null);
-});
-test('overview uses local progress and the confirmed 3D destination',()=>{
-  const html=overviewPage(freshRun(),content,'#/home');
-  assert.match(html,/http:\/\/10\.70\.160\.64:5177\//);assert.doesNotMatch(html,/10\.70\.160\.64:8768/);
-  assert.match(html,/三篇文献实验已完成 0 \/ 3 篇/);
 });
 test('R3 report renders unknown plan values without appending units',()=>{
   const state=freshState(),run=state.current;selectRoute(run,'R3');

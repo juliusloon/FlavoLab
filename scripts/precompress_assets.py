@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""TASK-121: 构建期为静态资产生成 gzip -9 .gz 兄弟文件，供 serve_lab 协商直供。
+"""构建期为静态资产生成 gzip -9 .gz 兄弟文件，供 serve_lab 协商直供。
 
 范围：portal/dist/assets（递归）、platforms/lab3d-source/dist 的 assets/、models/
 与根文件、portal/legacy/student（递归）。仅 {.js,.css,.json,.svg,.html,.glb}；
@@ -26,7 +26,7 @@ def _eligible(path: Path) -> bool:
 
 
 def collect_targets(root: Path):
-    """ Yield (label, path) for every compressible asset under the serving roots."""
+    """遍历各服务根下可压缩资产，产出 (标签, 路径)。"""
     portal_assets = root / 'portal/dist/assets'
     if portal_assets.is_dir():
         for p in sorted(portal_assets.rglob('*')):
@@ -53,7 +53,7 @@ def collect_targets(root: Path):
 
 
 def compress_one(src: Path) -> str:
-    """Return 'skipped' when a fresh nonempty .gz exists, else 'compressed'."""
+    """新鲜且非空的 .gz 存在时返回 'skipped'，否则压缩并返回 'compressed'。"""
     gz = src.with_name(src.name + '.gz')
     src_stat = src.stat()
     try:

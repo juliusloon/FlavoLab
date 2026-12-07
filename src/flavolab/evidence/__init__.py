@@ -1,1 +1,1 @@
-"""Local candidate evidence, distinct from teacher-approved simulation data."""
+"""本地候选证据，与教师审定的模拟数据相区分。"""

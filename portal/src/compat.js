@@ -1,5 +1,5 @@
 // 旧内核 webview 兼容垫片：仅在本机缺失时定义，现代浏览器零行为变化。
-// 背景见 docs/reports/REPORT-109-old-webview-compat.md（钉钉 UWS 内核缺 Chrome 93/97 运行时 API）。
+// 背景：钉钉 UWS 等旧内核缺少 Chrome 93/97 引入的运行时 API。
 const def = (target, name, value) => {
   if (name in target) return;
   Object.defineProperty(target, name, { value, writable: true, configurable: true });

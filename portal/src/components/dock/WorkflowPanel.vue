@@ -9,7 +9,7 @@ import { dock } from '../../stores/dock.js'
 const NOTEBOOK_STAGES = ['预习与路线', '体系配制', '设备设置', '操作与取样', '文献数据分析', '最终实验报告']
 
 const summary = computed(() => {
-  dock.revision
+  dock.revision // 读取以建立响应式依赖（引擎更新时递增 revision）
   const run = dock.run
   if (!run) return null
   const s = scoreRun(run)
@@ -17,7 +17,7 @@ const summary = computed(() => {
   return s
 })
 const stages = computed(() => {
-  dock.revision
+  dock.revision // 读取以建立响应式依赖（引擎更新时递增 revision）
   const run = dock.run
   if (!run) return []
   const names = run.scoringVersion === 'notebook-100-v1' ? NOTEBOOK_STAGES : STAGES

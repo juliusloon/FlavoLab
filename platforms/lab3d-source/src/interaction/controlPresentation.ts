@@ -4,7 +4,7 @@ import type {InSceneIntent,InSceneView,SceneCommand} from './inSceneTypes.ts'
 import type {PresentedControl} from './presentationPort.ts'
 import {guideDisabledReason,guideVolumeText,presentedControlLabel} from '../ui/language.ts'
 
-/** One render-independent list for 3D hit targets and equivalent text buttons. */
+/** 与渲染无关的统一列表，供 3D 命中目标与等效文本按钮共用。 */
 export function getPresentedControls(view:InSceneView,page=0):PresentedControl[]{
  if(!view.enabled)return[]
  const result:PresentedControl[]=[],editing=['assembling','configuring'].includes(view.phase)
@@ -24,11 +24,14 @@ export function getPresentedControls(view:InSceneView,page=0):PresentedControl[]
  add('device-start','启动恒温设备','equipment',command('start'),view.phase==='ready','请先通过各组启动审核。')
  add('device-pause','暂停／继续实验','equipment',command('pause'),view.phase==='running','请先完成准备并启动实验。')
  if(view.routeMode==='R3_fermenter')for(const kind of ['ph','rpm'] as const)for(const direction of [-1,1]){
-  const value=(kind==='ph'?view.ph??6.5:view.rpm??300)+direction*(kind==='ph'?.1:25)
+  const value=(kind==='ph'?view.ph??6.5:view.rpm??300)+direction*(kind==='ph'?0.1:25)
   add('equivalent-'+kind+'-'+direction,(kind==='ph'?'pH':'转速')+(direction>0?'＋':'−'),'equipment',{kind,value,contextKey:view.contextKey},editing&&value>=(kind==='ph'?6:100)&&value<=(kind==='ph'?8:1200),'请在配制阶段核对设备的可调范围。')
  }
  add('hplc-inject','进样并核对分析资格','hplc',command('inject'),view.samples.some(s=>s.id===view.selectedSampleId&&s.location==='hplc'),'请先按编号交接处理完成的样品。')
- for(let i=0;i<3;i++){const id='R3_peristaltic_pump_'+i;add('pump-'+i,'启动蠕动泵','feed-system',command('pump',{pumpId:id}),view.duePumpId===id,'当前没有与此泵及本组对应的到期补料任务。')}
+ for(let i=0;i<3;i++){
+  const id='R3_peristaltic_pump_'+i
+  add('pump-'+i,'启动蠕动泵','feed-system',command('pump',{pumpId:id}),view.duePumpId===id,'当前没有与此泵及本组对应的到期补料任务。')
+ }
  if(editing){
   const owner=view.selectedEntity==='tip-box'?'tip-box':'pipette'
   if((view.preparation?.tool??'micropipette')==='micropipette')add('pipette-tip',view.tipAttached?'更换枪头':'装枪头',owner,{kind:'tip',command:view.tipAttached?'replace':'attach',contextKey:view.contextKey},!view.pending,'请先排液或弃液，再更换枪头。')
@@ -64,7 +67,10 @@ export function getPresentedControls(view:InSceneView,page=0):PresentedControl[]
    popup('reaction-mix','混匀',command('mix'))
    popup('reaction-place','放入当前设备',command('place'))
    popup('reaction-audit','检查启动',command('audit'))
-   if(view.routeMode==='R2_hydrolysis'){popup('scheme-5','5%方案',command('scheme',{percent:5}));popup('scheme-05','0.5%方案',command('scheme',{percent:.5}))}
+   if(view.routeMode==='R2_hydrolysis'){
+    popup('scheme-5','5%方案',command('scheme',{percent:5}))
+    popup('scheme-05','0.5%方案',command('scheme',{percent:0.5}))
+   }
   }
   if(view.phase==='running'){
    for(const volumeUl of [10,20,100])popup('collect-'+volumeUl,'取样 '+guideVolumeText(volumeUl),command('sample',{volumeUl}))
@@ -84,12 +90,12 @@ export function getPresentedControls(view:InSceneView,page=0):PresentedControl[]
   if(['quenched','processing'].includes(sample.status)&&sample.nextStep)popup('process-next','记录'+({extraction:'提取',freeze_dry:'冻干',methanol_reconstitution:'甲醇复溶',filter_0_45um:'0.45μm过滤',custom_processing:'前处理'})[sample.nextStep],command('process',{sampleId:sample.id,stepType:sample.nextStep}))
   if(sample.location==='hplc')popup('sample-inject','进样并核对分析资格',command('inject',{sampleId:sample.id}))
  }
- // Keep page in the presentation API so native and text refreshes share the same context.
+ // 在呈现 API 中保留 page 参数，使原生与文本刷新共享同一上下文。
  void page
  return result
 }
 
-/** The task card resolves the same command and guard as the model control. */
+/** 任务卡与模型控件解析同一命令与同一守卫。 */
 export function presentGuideControls(guide:GuideState,view:InSceneView):GuideState{
  const action=guide.primaryAction
  if(!action||!view.enabled)return guide
@@ -100,8 +106,8 @@ export function presentGuideControls(guide:GuideState,view:InSceneView):GuideSta
  return {...guide,primaryAction:{...action,label:control.label,enabled:action.enabled&&control.enabled,disabledReason:!control.enabled?control.reason:action.disabledReason,intent:{kind:'scene',intent:control.intent}}}
 }
 
-/** Only called from a classified body click, never a drag/control/selection notification. */
+/** 仅由归类后的本体点击调用，绝不来自拖动／控件／选择通知。 */
 export function pipetteBodyPickIntent(_view:InSceneView,_guided:boolean):Extract<InSceneIntent,{kind:'tip'}>|null{
- // A body click selects apparatus; only its explicit cap/tip/control action changes preparation.
+ // 本体点击只选中器材；只有明确的盖／枪头／控件动作才改变准备状态。
  return null
 }

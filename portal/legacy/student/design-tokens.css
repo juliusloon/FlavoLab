@@ -39,7 +39,7 @@
   --fg-response-width: 360px;
   --fg-workspace-top: 24px;
   --fg-workspace-bottom: 144px;
-  /* Compatibility names for existing teaching views; no second palette. */
+  /* 兼容既有教学视图的别名；不引入第二套色板。 */
   --ink: var(--fg-color-text); --muted: var(--fg-color-muted);
   --teal: var(--fg-color-accent); --deep: var(--fg-color-accent-hover);
   --green: var(--fg-color-accent); --green-dark: var(--fg-color-accent-hover);

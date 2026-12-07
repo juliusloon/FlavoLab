@@ -1,8 +1,7 @@
 import { reactive } from 'vue'
 
-// Reactive view of the workspace side docks (workflow stages, mainline
-// quests, bench step rail). The engine writes into this store; the dock
-// components render it declaratively.
+// 工作台侧栏（流程阶段、主线任务、实验台步骤栏）的响应式视图。
+// 引擎写入本 store，dock 组件以声明方式渲染。
 export const dock = reactive({
   run: null,
   content: null,

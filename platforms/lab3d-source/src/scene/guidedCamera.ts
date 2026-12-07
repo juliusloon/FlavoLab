@@ -4,7 +4,7 @@ import type {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {fitOperationCamera} from './operationFraming.ts'
 import type {CameraSafeArea} from './cameraBounds.ts'
 export interface CameraPose {position:THREE.Vector3;target:THREE.Vector3;zoom:number}
-/** The only animated camera writer. All arbiter modes share this same Tween group. */
+/** 唯一的动画相机写入者；所有仲裁模式共用同一 Tween 组。 */
 export function createGuidedCamera(camera:THREE.PerspectiveCamera,controls:OrbitControls){
  const group=new Group()
  let time=0,paused=false,disposed=false,tween:Tween<{t:number}>|null=null,savedDamping:boolean|null=null
@@ -26,7 +26,7 @@ export function createGuidedCamera(camera:THREE.PerspectiveCamera,controls:Orbit
   const apply=()=>{
    camera.position.lerpVectors(from.position,destination,state.t);controls.target.lerpVectors(from.target,target,state.t)
    camera.zoom=THREE.MathUtils.lerp(from.zoom,next.zoom,state.t)
-   camera.near=Math.min(.01,Math.max(.001,camera.position.distanceTo(controls.target)*.015))
+   camera.near=Math.min(0.01,Math.max(0.001,camera.position.distanceTo(controls.target)*0.015))
    camera.lookAt(controls.target);camera.updateProjectionMatrix();camera.updateMatrixWorld()
   }
   if(options.reducedMotion){state.t=1;apply();release();options.onArrive?.();return true}
@@ -36,7 +36,7 @@ export function createGuidedCamera(camera:THREE.PerspectiveCamera,controls:Orbit
  function fly(objects:readonly THREE.Object3D[],options:{automatic:boolean;reducedMotion:boolean;direction?:THREE.Vector3;durationMs?:number;safeArea?:CameraSafeArea;onArrive?():void}):boolean{
   if(disposed||!objects.length||options.automatic&&paused)return false
   if(!options.automatic)paused=false
-  const scratch=camera.clone(),fit=fitOperationCamera(scratch,objects,options.direction??new THREE.Vector3(1,.65,1.3),options.safeArea)
+  const scratch=camera.clone(),fit=fitOperationCamera(scratch,objects,options.direction??new THREE.Vector3(1,0.65,1.3),options.safeArea)
   if(!fit)return false
   const same=previous.length===objects.length&&previous.every((o,i)=>o===objects[i])&&destination.distanceToSquared(scratch.position)<1e-8&&target.distanceToSquared(fit.target)<1e-8
   if(same&&(tween?.isPlaying()||camera.position.distanceToSquared(destination)<1e-6&&controls.target.distanceToSquared(target)<1e-6))return false
@@ -51,7 +51,7 @@ export function createGuidedCamera(camera:THREE.PerspectiveCamera,controls:Orbit
  }
  return{fly,flyPose,getPose,stop,zoomBy,framingDistance:()=>destination.distanceTo(target),pause(){paused=true;stop()},isPaused:()=>paused,isFlying:()=>tween?.isPlaying()??false,
   updateControls(){if(!disposed&&!tween?.isPlaying())controls.update()},
-  update(delta:number){if(!disposed&&Number.isFinite(delta)&&delta>=0){time+=Math.min(delta,.25)*1000;group.update(time)}},
+  update(delta:number){if(!disposed&&Number.isFinite(delta)&&delta>=0){time+=Math.min(delta,0.25)*1000;group.update(time)}},
   dispose(){stop();disposed=true;group.removeAll()},
  }
 }

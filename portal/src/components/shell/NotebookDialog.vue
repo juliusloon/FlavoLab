@@ -1,6 +1,5 @@
 <script setup>
-// Static shell for the experiment notebook dialog; the engine mounts
-// mountPaperNotebook into this element at boot.
+// 引擎启动时把 mountPaperNotebook 挂载到这个元素上。
 </script>
 
 <template>

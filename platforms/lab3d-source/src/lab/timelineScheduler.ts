@@ -1,7 +1,7 @@
 import { createOperationId } from './ids.ts'
 import type { LabStore, ValidationIssue } from './types.ts'
 
-// Inject monotonic now(); application owns timers and document visibility.
+// 注入单调 now()；定时器与页面可见性由应用层持有。
 export function createTimelineScheduler(store: LabStore, now: () => number) {
   const baselines = new Map<string, number>()
   const sampleBaselines = new Map<string, number>()
@@ -29,7 +29,7 @@ export function createTimelineScheduler(store: LabStore, now: () => number) {
       const run = store.getSnapshot().runs.find(r => r.id === clock.runId)
       if (run?.phase !== 'running') continue
       store.dispatch({
-        id: createOperationId('scheduler-background-'+run.id), type: 'timeline.control',
+        id: createOperationId('scheduler-background-' + run.id), type: 'timeline.control',
         runId: run.id, expectedRevision: run.revision,
         payload: { command: 'pause', reason: '页面进入后台已暂停；返回后请手动继续，后台时间不补算' },
       })
@@ -40,7 +40,7 @@ export function createTimelineScheduler(store: LabStore, now: () => number) {
       if (sample.processingClock.status !== 'running') continue
       const run = store.getSnapshot().runs.find(r => r.id === sample.runId)!
       store.dispatch({
-        id: createOperationId('sample-background-'+sample.id), type: 'sample.control',
+        id: createOperationId('sample-background-' + sample.id), type: 'sample.control',
         runId: run.id, expectedRevision: run.revision,
         payload: { sampleId: sample.id, command: 'pause', reason: '后台已暂停样品独立时钟；返回后手动继续' },
       })
@@ -50,7 +50,11 @@ export function createTimelineScheduler(store: LabStore, now: () => number) {
     if (disposed || insideTick) return []
     insideTick = true
     try {
-      if (hidden) { pauseForBackground(); pauseSamplesForBackground(); return [] }
+      if (hidden) {
+        pauseForBackground()
+        pauseSamplesForBackground()
+        return []
+      }
       const time = now()
       if (!Number.isFinite(time)) return [{ ruleId: 'timeline.monotonic_clock_invalid', severity: 'block', message: '单调时钟无效。' }]
       const issues: ValidationIssue[] = []
@@ -75,10 +79,12 @@ export function createTimelineScheduler(store: LabStore, now: () => number) {
       return issues
     } finally { insideTick = false }
   }
-  const synchronizeAll = (): void => { synchronize(); synchronizeSamples() }
+  const synchronizeAll = (): void => {
+    synchronize()
+    synchronizeSamples()
+  }
   const unsubscribe = store.subscribe(synchronizeAll)
-  // Before speed/pause/operation changes, flush the last sub-tick interval.
-  // Updating the wall baseline before emitting avoids reentrant double charging.
+  // 倍率/暂停/操作变更前先结算上一子区间；先更新墙钟基线再派发，避免重入导致重复计时。
   const unsubscribeBeforeDispatch = store.subscribeBeforeDispatch(() => { tick() })
   synchronizeAll()
   return {
@@ -87,10 +93,17 @@ export function createTimelineScheduler(store: LabStore, now: () => number) {
       if (disposed || hidden === value) return
       if (value) tick()
       hidden = value
-      baselines.clear(); sampleBaselines.clear()
+      baselines.clear()
+      sampleBaselines.clear()
       if (hidden) tick()
       else synchronizeAll()
     },
-    dispose(): void { disposed = true; unsubscribe(); unsubscribeBeforeDispatch(); baselines.clear(); sampleBaselines.clear() },
+    dispose(): void {
+      disposed = true
+      unsubscribe()
+      unsubscribeBeforeDispatch()
+      baselines.clear()
+      sampleBaselines.clear()
+    },
   }
 }

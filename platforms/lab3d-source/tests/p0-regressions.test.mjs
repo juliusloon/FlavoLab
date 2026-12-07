@@ -103,11 +103,11 @@ test('P0-C equivalent controls start collapsed and guided/free action regions ar
  const f=fixture(),html=renderTaskCard(f.guide(),{groupLabel:'完整组',teachingPlan:true,controls:[{id:'sample',label:'取样',enabled:true,intent:{kind:'command',command:'sample'}}]})
  const equivalent=html.match(/<details class="guide-equivalent-controls"[^>]*>/)?.[0];assert.ok(equivalent);assert.doesNotMatch(equivalent,/\\sopen(?:[\\s=>]|$)/)
  const hud=readFileSync(new URL('../src/ui/practicalHud.ts',import.meta.url),'utf8')
- assert.match(hud,/oldActions.hidden=guideEnabled;oldActions.inert=guideEnabled/)
- assert.match(hud,/routeButtons.hidden=false;routeButtons.inert=false/)
+ assert.match(hud,/oldActions\.hidden\s*=\s*guideEnabled\s+oldActions\.inert\s*=\s*guideEnabled/)
+ assert.match(hud,/routeButtons\.hidden\s*=\s*false\s+routeButtons\.inert\s*=\s*false/)
  assert.ok(!hud.includes("put('[data-task]'"))
  const css=readFileSync(new URL('../src/ui/practicalHud.css',import.meta.url),'utf8')
- assert.doesNotMatch(css,/grid-template-rows:[^;}]*\b(?:210|235)px/);assert.match(css,/#scene-viewport\{min-height:280px\}/)
+ assert.doesNotMatch(css,/grid-template-rows:[^;}]*\b(?:210|235)px/);assert.match(css,/#scene-viewport\s*\{\s*min-height:\s*280px/)
 })
 
 test('P0-F real accepted addition reaches the original liquid target through intermediate visual frames',()=>{

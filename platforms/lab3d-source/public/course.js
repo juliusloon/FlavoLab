@@ -1,10 +1,7 @@
-import {readInquiry,attachInquiry,renderInquiry} from './inquiry.js'
+import {readInquiry,attachInquiry,renderInquiry,eachPrefixedKey} from './inquiry.js'
 const root=document.querySelector('#course')
 const params=new URLSearchParams(location.search)
-const catalog=await fetch('./course-catalog.json').then(response=>{
-  if(!response.ok)throw Error('实验目录未载入')
-  return response.json()
-}).catch(()=>null)
+const catalog=await fetch('./course-catalog.json').then(response=>response.ok?response.json():null).catch(()=>null)
 if(!catalog){
   root.innerHTML='<header><h1>实验目录加载失败</h1></header><p><button type="button">重新加载</button></p>'
   root.querySelector('button').onclick=()=>location.reload()
@@ -24,13 +21,13 @@ const comparisonRoutes={glycosylation:['r1-a','r2'],hydrolysis:['r1-b','r3'],bio
 const operationStart={'r1-a-compare':'从不同保护反应开始。点击按钮领取各组槲皮素后，各组分别制备、分离和鉴定中间体。','r1-b-acids':'从配入各组酸液开始，共同水浴后处理全部所选样品。','r2-dose':'先点击共同配液，查看各管已加入的试剂与体积。随后手动加入本组 GmSUS，其余组按各自用量批量加入。','r2-donor':'从加入糖供体开始，各组采用供体比较系列的完整配方。','r2-extension-feed':'点击按钮展示共同培养与转化前准备，再手动加入本组槲皮素，其余组按标签批量投料。','r2-extension-strains':'共同培养基已准备，从接种所选菌株开始。','r2-extension-strain-pair':'共同培养基已准备，从分别接种两株种子液开始。'}
 function records(){
  const list=[]
- try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k?.startsWith('flavoglycolab.course.host.v1.')){try{const x=JSON.parse(localStorage.getItem(k));if(x?.plan)list.push(x)}catch{/* preserve valid records when one old entry is damaged */}}}}catch{}
+ try{eachPrefixedKey('flavoglycolab.course.host.v1.',storedKey=>{try{const x=JSON.parse(localStorage.getItem(storedKey));if(x?.plan)list.push(x)}catch{/* 单条旧记录损坏时保留其余有效记录 */}})}catch{}
  return list.sort((a,b)=>String(b.updatedAt||'').localeCompare(String(a.updatedAt||'')))
 }
 const standardRecord=route=>records().find(record=>record.result&&record.plan.routeId===route&&record.plan.mode==='standard'&&record.plan.catalogVersion===catalogVersion)
 
-const escape=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[char])
-const option=(value,label,selected)=>'<option value="'+escape(value)+'"'+(value===selected?' selected':'')+'>'+escape(label)+'</option>'
+const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[char])
+const option=(value,label,selected)=>'<option value="'+escapeHtml(value)+'"'+(value===selected?' selected':'')+'>'+escapeHtml(label)+'</option>'
 const runLink=(page,id)=>'./'+page+'.html?run='+encodeURIComponent(id)
 const moleculeName={rutin:'芦丁',quercetin:'槲皮素',hesperidin:'橙皮苷',naringin:'柚皮苷',pnprha:'对硝基苯基 α-L-鼠李糖苷','protected-ketal':'3′、4′ 位缩酮保护的槲皮素','protected-benzyl':'3、7、3′、4′ 位苄基保护的槲皮素','protected-ketal-benzyl':'3′、4′ 位缩酮保护且 3 位苄基保护的槲皮素'}
 function comparisonNote(task,groups){
@@ -65,7 +62,7 @@ function design(){
   const prior=queryRun?read(queryRun):(!params.has('task')&&!params.has('route')?read(lastRun):null)
   let task=lookup(params.get('task'))||lookup(prior?.plan.taskId)||lookup('r1-a-standard')
   if(!tasks.some(t=>t.id===task.id)&&!prior)task=tasks.find(t=>t.route===task.route&&t.mode==='standard')
-  if(task.route!==selectedRoute&&!prior)task=tasks.find(t=>t.route===selectedRoute&&!t.optional&&t.mode==='standard')||task
+  if(task.route!==selectedRoute&&!prior)task=tasks.find(t=>t.route===selectedRoute&&t.mode==='standard')||task
   let checked=new Set(prior?.plan.groups.map(g=>g.conditionId)??(task.mode==='standard'||task.id==='r3-time'?[task.groups[0].id]:[]))
   let representative=prior?.plan.groups.find(g=>g.sampleId===prior?.plan.representativeSampleId)?.conditionId
   let metric=prior?.plan.goal?.metric||''
@@ -78,27 +75,26 @@ function design(){
     const teaching=task.teaching
     const explanation=teaching?.purpose??task.common
     if(!metrics.some(r=>r.metric===metric))metric=metrics[0]?.metric||''
-    const goalMarkup=standard?'':task.id==='r3-time'?'<fieldset><legend>本轮要判断什么</legend><p>'+escape(teaching.result)+'</p><p>比较 60 min 和 240 min 的异槲皮苷浓度与等待时间。</p><details><summary>有浓度要求时填写（选填）</summary><label>所需异槲皮苷浓度（mM）<input name="minimum" type="number" step="any" value="'+escape(minimum)+'"></label></details></fieldset>':structureTask?'<fieldset><legend>本轮要判断什么</legend><p>先分离并查看保护产物的鉴定记录，再判断哪些羟基仍可反应，预测并检验糖基连接位置。</p></fieldset>':
-      '<fieldset><legend>本轮要判断什么</legend><p>'+escape(teaching?.result||task.title)+'</p>'+
-      (metrics.length===1?'<p>本轮比较 '+escape(metrics[0].label)+'（'+escape(metrics[0].unit)+'）。各组按同一取样安排测定。</p>':'<p>'+escape(task.route==='r1-b'?'同时观察异槲皮苷得率与槲皮素得率，判断目标糖苷的保留及进一步水解。':task.route==='r2-extension'?'同时观察异槲皮苷浓度和剩余槲皮素；摩尔占比用于辅助解释产物分布。':'按本任务规定的检测指标比较各组。')+'</p>')+
-      '<details><summary>按达标要求作选择</summary><label>需要达到的值'+(metrics[0]?'（'+escape(metrics.find(r=>r.metric===metric)?.unit)+'）':'')+
-      '<input name="minimum" type="number" step="any" value="'+escape(minimum)+'"></label></details></fieldset>'
-    if(!metrics.some(r=>r.metric===metric))metric=metrics[0]?.metric||''
+    const goalMarkup=standard?'':task.id==='r3-time'?'<fieldset><legend>本轮要判断什么</legend><p>'+escapeHtml(teaching.result)+'</p><p>比较 60 min 和 240 min 的异槲皮苷浓度与等待时间。</p><details><summary>有浓度要求时填写（选填）</summary><label>所需异槲皮苷浓度（mM）<input name="minimum" type="number" step="any" value="'+escapeHtml(minimum)+'"></label></details></fieldset>':structureTask?'<fieldset><legend>本轮要判断什么</legend><p>先分离并查看保护产物的鉴定记录，再判断哪些羟基仍可反应，预测并检验糖基连接位置。</p></fieldset>':
+      '<fieldset><legend>本轮要判断什么</legend><p>'+escapeHtml(teaching?.result||task.title)+'</p>'+
+      (metrics.length===1?'<p>本轮比较 '+escapeHtml(metrics[0].label)+'（'+escapeHtml(metrics[0].unit)+'）。各组按同一取样安排测定。</p>':'<p>'+escapeHtml(task.route==='r1-b'?'同时观察异槲皮苷得率与槲皮素得率，判断目标糖苷的保留及进一步水解。':task.route==='r2-extension'?'同时观察异槲皮苷浓度和剩余槲皮素；摩尔占比用于辅助解释产物分布。':'按本任务规定的检测指标比较各组。')+'</p>')+
+      '<details><summary>按达标要求作选择</summary><label>需要达到的值'+(metrics[0]?'（'+escapeHtml(metrics.find(r=>r.metric===metric)?.unit)+'）':'')+
+      '<input name="minimum" type="number" step="any" value="'+escapeHtml(minimum)+'"></label></details></fieldset>'
     const available=task.groups.filter(g=>checked.has(g.id))
     const module=moduleFor(task.route),sameRoute=tasks.filter(t=>t.route===task.route)
     const reusable=task.id==='r3-time'?standardRecord('r3'):null
     if(!available.some(g=>g.id===representative))representative=available[0]?.id
-    root.innerHTML='<header><p>异槲皮苷智造实验室 · 三维实验</p><h1>实验准备</h1><p>四条主路线与工程菌拓展。先完成所需标准实验，再从改变条件的操作开展探究。</p></header><p><a href="./design.html">选择跨路线比较任务</a>'+(params.get('inquiry')?' · <a href="./design.html?inquiry='+escape(params.get('inquiry'))+'">返回本次比较进度</a>':'')+'</p>'+ 
+    root.innerHTML='<header><p>异槲皮苷智造实验室 · 三维实验</p><h1>实验准备</h1><p>四条主路线与工程菌拓展。先完成所需标准实验，再从改变条件的操作开展探究。</p></header><p><a href="./design.html">选择跨路线比较任务</a>'+(params.get('inquiry')?' · <a href="./design.html?inquiry='+escapeHtml(params.get('inquiry'))+'">返回本次比较进度</a>':'')+'</p>'+
       (prior&&(prior.result||prior.plan.catalogVersion===catalogVersion)?'<p><a href="'+(prior.result?runLink('results',prior.plan.runId):runLink('design',prior.plan.runId)+'&bench=1')+'">'+(prior.result?'查看上次结果':'继续上次实验')+'</a></p>':'')+
-      '<form><nav class="module-picker" aria-label="实验分类">'+modules.map(item=>'<button type="button" data-module-pick="'+item.id+'" aria-pressed="'+(item.id===module.id)+'">'+escape(item.title)+'<small>'+item.routes.map(id=>escape(routes.find(route=>route.id===id)?.label.replace(/^R[1-4](?:-[AB])?\s*/,''))).join(' / ')+'</small></button>').join('')+'</nav><div class="grid"><label>实验分支<select name="route">'+routes.filter(route=>module.routes.includes(route.id)).map(route=>option(route.id,route.label,task.route)).join('')+'</select></label>'+
-      '<label>本次任务<select name="task">'+sameRoute.filter(t=>!t.optional).map(t=>option(t.id,(t.mode==='standard'?'标准实验 · ':'探究 · ')+t.title,task.id)).join('')+(sameRoute.some(t=>t.optional)?'<optgroup label="更多条件实验与选修">'+sameRoute.filter(t=>t.optional).map(t=>option(t.id,t.title,task.id)).join('')+'</optgroup>':'')+'</select></label></div>'+
-      '<section class="card"><h2>'+(standard?'本次实验':'为什么做这轮实验')+'</h2><p>'+escape(standard?task.common:explanation)+'</p><details><summary>查看底物结构</summary>'+
-      (teaching?.structures??[task.route==='r1-b'||task.route==='r3'?'rutin':'quercetin']).map(id=>'<figure class="substrate-structure"><img class="figure" src="./molecules/'+escape(id)+'.svg" alt="'+escape(moleculeName[id]||id)+'"><figcaption>'+escape(moleculeName[id]||id)+'</figcaption></figure>').join('')+'</details></section>'+goalMarkup+
-      (standard?'':'<section class="card"><h2>从哪里开始</h2><p>'+escape(operationStart[task.id]||teaching?.operation)+'</p><h2>各组相同</h2><p>'+escape(teaching?.same||task.common)+'</p><p>仅手动操作你指定的一组。其他选中样品也在实验台上，批量完成同类操作后一起继续。</p></section>')+
+      '<form><nav class="module-picker" aria-label="实验分类">'+modules.map(item=>'<button type="button" data-module-pick="'+item.id+'" aria-pressed="'+(item.id===module.id)+'">'+escapeHtml(item.title)+'<small>'+item.routes.map(id=>escapeHtml(routes.find(route=>route.id===id)?.label.replace(/^R[1-4](?:-[AB])?\s*/,''))).join(' / ')+'</small></button>').join('')+'</nav><div class="grid"><label>实验分支<select name="route">'+routes.filter(route=>module.routes.includes(route.id)).map(route=>option(route.id,route.label,task.route)).join('')+'</select></label>'+
+      '<label>本次任务<select name="task">'+sameRoute.filter(t=>!t.optional).map(t=>option(t.id,(t.mode==='standard'?'标准实验 · ':'探究 · ')+t.title,task.id)).join('')+'</select></label></div>'+
+      '<section class="card"><h2>'+(standard?'本次实验':'为什么做这轮实验')+'</h2><p>'+escapeHtml(standard?task.common:explanation)+'</p><details><summary>查看底物结构</summary>'+
+      (teaching?.structures??[task.route==='r1-b'||task.route==='r3'?'rutin':'quercetin']).map(id=>'<figure class="substrate-structure"><img class="figure" src="./molecules/'+escapeHtml(id)+'.svg" alt="'+escapeHtml(moleculeName[id]||id)+'"><figcaption>'+escapeHtml(moleculeName[id]||id)+'</figcaption></figure>').join('')+'</details></section>'+goalMarkup+
+      (standard?'':'<section class="card"><h2>从哪里开始</h2><p>'+escapeHtml(operationStart[task.id]||teaching?.operation)+'</p><h2>各组相同</h2><p>'+escapeHtml(teaching?.same||task.common)+'</p><p>仅手动操作你指定的一组。其他选中样品也在实验台上，批量完成同类操作后一起继续。</p></section>')+
       (reusable?'<section class="card reuse-record"><h2>已有这两个时点的检测结果</h2><p>标准实验已取得 60 min 与 240 min 的结果，可直接比较产物增量和等待时间，无需重新配液。</p><a class="action-link" href="'+runLink('results',reusable.plan.runId)+'&analysis=time">使用已有结果选择反应终点</a></section>':'')+
-      (task.id==='r3-time'?'<section class="card"><h2>本轮取样安排</h2><p>'+escape(teaching.operation)+'</p><p>起始样品已准备好。保留主反应，分别收集 60 min 和 240 min 样品。</p></section>':standard?'<section class="card"><h2>实验内容</h2><p>'+escape(task.groups[0].label)+'</p><p>按提示完成制备、反应、样品处理和检测，保存本次实验结果。</p></section>':'<fieldset><legend>选择本轮实验组</legend>'+(teaching?'<p>本轮改变：'+escape(teaching.change)+'</p>':'')+task.groups.map(g=>'<label class="option"><input name="group" type="checkbox" '+(g.id==='dmso-3'?'disabled ':'')+'value="'+escape(g.id)+'"'+(checked.has(g.id)?' checked':'')+'> '+escape(g.label)+(g.id==='dmso-3'?'（读图参考，不用于新配样）':'')+'</label>').join('')+'</fieldset>'+
+      (task.id==='r3-time'?'<section class="card"><h2>本轮取样安排</h2><p>'+escapeHtml(teaching.operation)+'</p><p>起始样品已准备好。保留主反应，分别收集 60 min 和 240 min 样品。</p></section>':standard?'<section class="card"><h2>实验内容</h2><p>'+escapeHtml(task.groups[0].label)+'</p><p>按提示完成制备、反应、样品处理和检测，保存本次实验结果。</p></section>':'<fieldset><legend>选择本轮实验组</legend>'+(teaching?'<p>本轮改变：'+escapeHtml(teaching.change)+'</p>':'')+task.groups.map(g=>'<label class="option"><input name="group" type="checkbox" '+(g.id==='dmso-3'?'disabled ':'')+'value="'+escapeHtml(g.id)+'"'+(checked.has(g.id)?' checked':'')+'> '+escapeHtml(g.label)+(g.id==='dmso-3'?'（读图参考，不用于新配样）':'')+'</label>').join('')+'</fieldset>'+
       '<section class="card"><h2>开做前看一眼</h2><p>已选 '+available.length+' 组。'+(available.length===1?'这组可以说明该配方的结果。':'')+'</p>'+
-      (comparisonNote(task,available)?'<p class="comparison-note">'+escape(comparisonNote(task,available))+'</p>':'')+
+      (comparisonNote(task,available)?'<p class="comparison-note">'+escapeHtml(comparisonNote(task,available))+'</p>':'')+
       (available.length>1?'<label>手动操作哪一组 <select name="representative">'+available.map(g=>option(g.id,g.label,representative)).join('')+'</select></label>':available.length?'<p>按提示操作本组样品。</p>':'<p>先选至少一组。</p>')+'</section>')+
       '<p role="status" class="status"></p><div class="actions"><button class="primary" type="submit"'+(!available.length?' disabled':'')+'>开始实验</button></div></form>'
   }
@@ -112,11 +108,10 @@ function design(){
   root.addEventListener('change',event=>{
     const {name,value}=event.target
     if(name==='minimum'){minimum=value;return}
-    if(name==='metric'){metric=value;minimum=''}
     if(name==='representative'){representative=value;return}
     if(name==='group'){event.target.checked?checked.add(value):checked.delete(value)}
     if(name==='route'||name==='task'){
-      task=name==='task'?lookup(value):tasks.find(t=>t.route===value&&t.mode==='standard'&&!t.optional)
+      task=name==='task'?lookup(value):tasks.find(t=>t.route===value&&t.mode==='standard')
       checked=new Set(task.mode==='standard'||task.id==='r3-time'?[task.groups[0].id]:[]);representative=undefined;metric='';minimum=''
     }
     render()
@@ -202,17 +197,15 @@ function results(){
   const metrics=Array.from(new Map(result.samples.flatMap(s=>s.readings).map(r=>[r.metric+':'+(r.time??''),r])).entries())
   const standardReferences=[]
   try{
-    for(let i=0;i<localStorage.length;i++){
-      const storedKey=localStorage.key(i)
-      if(!storedKey?.startsWith('flavoglycolab.course.host.v1.'))continue
+    eachPrefixedKey('flavoglycolab.course.host.v1.',storedKey=>{
       const saved=JSON.parse(localStorage.getItem(storedKey))
       if(!saved?.result||saved.plan.mode!=='standard'||saved.plan.runId===plan.runId||
-         saved.plan.routeId!==plan.routeId||saved.plan.methodId!==plan.methodId||saved.plan.samplingPlanId!==plan.samplingPlanId)continue
+         saved.plan.routeId!==plan.routeId||saved.plan.methodId!==plan.methodId||saved.plan.samplingPlanId!==plan.samplingPlanId)return
       for(const sample of saved.result.samples){
         if(task?.groups.some(group=>group.id===sample.conditionId))
           standardReferences.push({...sample,sourceRun:saved.plan.runId})
       }
-    }
+    })
   }catch{}
   const analysisHint=task?.teaching?.result??'记录本次反应和检测结果。'
   const hasIdentity=result.samples.some(sample=>sample.identity)
@@ -224,8 +217,8 @@ function results(){
     const r=sample.readings.find(r=>r.metric+':'+(r.time??'')===id)
     if(!r)return '未提供'
     const identifier=sample.sampleId+':'+id
-    return '<button type="button" data-evidence="'+escape(identifier)+'" aria-pressed="'+evidence.has(identifier)+'">'+
-      (r.precision==='read-from-figure'?'约 ':'')+escape(r.value)+'</button>'
+    return '<button type="button" data-evidence="'+escapeHtml(identifier)+'" aria-pressed="'+evidence.has(identifier)+'">'+
+      (r.precision==='read-from-figure'?'约 ':'')+escapeHtml(r.value)+'</button>'
   }
   const timeLabel=time=>!time?'':time>=720&&time%60===0?(time/60)+' h · ':time+' min · '
   const chart=metrics.filter(([,r])=>r.metric===plan.goal?.metric)
@@ -235,9 +228,9 @@ function results(){
   }))
   const selectedNote=comparisonNote(task,result.samples)
   const maximum=Math.max(0,...chartRows.map(r=>r.value))
-  const chartMarkup=chartRows.length>1&&maximum>0?'<figure class="comparison"><figcaption>'+escape(expectedReading.label)+'对比</figcaption><ol>'+
-    chartRows.map(r=>'<li><span>'+escape(r.label)+'</span><meter min="0" max="'+maximum+'" value="'+r.value+'"></meter><span>'+
-      (r.precision==='read-from-figure'?'约 ':'')+escape(r.value+' '+r.unit)+'</span></li>').join('')+'</ol></figure>':''
+  const chartMarkup=chartRows.length>1&&maximum>0?'<figure class="comparison"><figcaption>'+escapeHtml(expectedReading.label)+'对比</figcaption><ol>'+
+    chartRows.map(r=>'<li><span>'+escapeHtml(r.label)+'</span><meter min="0" max="'+maximum+'" value="'+r.value+'"></meter><span>'+
+      (r.precision==='read-from-figure'?'约 ':'')+escapeHtml(r.value+' '+r.unit)+'</span></li>').join('')+'</ol></figure>':''
   const doseComparison=task?.id==='r2-dose'?(()=>{
     const base=result.samples.find(sample=>sample.conditionId==='dose-120')??standardReferences.find(sample=>sample.conditionId==='dose-120')
     const top=result.samples.find(sample=>sample.conditionId==='dose-240')
@@ -245,35 +238,35 @@ function results(){
     const b=base.readings.find(r=>r.metric==='product'),t=top.readings.find(r=>r.metric==='product')
     if(!b||!t)return ''
     const gain=Number((t.value-b.value).toFixed(3)),increase=Number((100*gain/b.value).toFixed(1))
-    return '<section class="card"><h2>怎样理解增加再生酶用量</h2><p>同一系列中，GmSUS 从 120 增至 240 mU/mL，用量增加 100%；30 min 异槲皮苷由 '+escape(b.value)+' 增至 '+escape(t.value)+' mM，增加 '+gain+' mM（约 '+increase+'%）。</p><p>先判断你更看重较高的产物浓度，还是较少的酶活投入，再引用读数推荐条件。标准实验采用的配方可以作为参照；本轮不要求得到相同选择。</p><p>仅凭这组终点读数，不能判断差异是否显著，也不能直接计算生产成本。</p></section>'
+    return '<section class="card"><h2>怎样理解增加再生酶用量</h2><p>同一系列中，GmSUS 从 120 增至 240 mU/mL，用量增加 100%；30 min 异槲皮苷由 '+escapeHtml(b.value)+' 增至 '+escapeHtml(t.value)+' mM，增加 '+gain+' mM（约 '+increase+'%）。</p><p>先判断你更看重较高的产物浓度，还是较少的酶活投入，再引用读数推荐条件。标准实验采用的配方可以作为参照；本轮不要求得到相同选择。</p><p>仅凭这组终点读数，不能判断差异是否显著，也不能直接计算生产成本。</p></section>'
   })():''
   const comparisonId=plan.context?.comparisonId||comparisonFor(plan.routeId)
   const related=(comparisonRoutes[comparisonId]||[]).filter(id=>id!==plan.routeId)
   const inquiry=readInquiry(plan.context?.inquiryId)
-  const continuation=(inquiry?'<section class="card"><h2>继续本次跨路线比较</h2><p>本轮条件、检测结果与路线内探究记录均保留在本次任务中。</p><a class="action-link" href="./design.html?inquiry='+escape(inquiry.id)+'">查看待完成的实验</a><a class="action-link" href="./results.html?inquiry='+escape(inquiry.id)+'">比较制备方案</a><a class="action-link" href="./design.html?route='+plan.routeId+'&inquiry='+escape(inquiry.id)+'&from='+plan.runId+'">继续本路线探究</a></section>':'')+'<section class="card"><h2>下一步</h2><div class="actions">'+(inquiry?[]:related).map(id=>{
+  const continuation=(inquiry?'<section class="card"><h2>继续本次跨路线比较</h2><p>本轮条件、检测结果与路线内探究记录均保留在本次任务中。</p><a class="action-link" href="./design.html?inquiry='+escapeHtml(inquiry.id)+'">查看待完成的实验</a><a class="action-link" href="./results.html?inquiry='+escapeHtml(inquiry.id)+'">比较制备方案</a><a class="action-link" href="./design.html?route='+plan.routeId+'&inquiry='+escapeHtml(inquiry.id)+'&from='+plan.runId+'">继续本路线探究</a></section>':'')+'<section class="card"><h2>下一步</h2><div class="actions">'+(inquiry?[]:related).map(id=>{
     const other=standardRecord(id),label=routes.find(route=>route.id===id)?.label||id
-    return '<a class="action-link" href="'+(other?runLink('results',other.plan.runId):'./design.html?route='+encodeURIComponent(id)+'&comparison='+encodeURIComponent(comparisonId))+'">'+(other?'查看':'继续 ')+escape(label)+(other?'的标准实验结果':'')+'</a>'
+    return '<a class="action-link" href="'+(other?runLink('results',other.plan.runId):'./design.html?route='+encodeURIComponent(id)+'&comparison='+encodeURIComponent(comparisonId))+'">'+(other?'查看':'继续 ')+escapeHtml(label)+(other?'的标准实验结果':'')+'</a>'
   }).join('')+'<a class="action-link" href="./design.html?route='+encodeURIComponent(plan.routeId)+'&from='+encodeURIComponent(plan.runId)+'">返回本路线选择探究</a><a href="./design.html">返回实验准备</a></div><p>跨路线比较时，先确认目标产物，再分别解释分离收率、反应液浓度和反应时间。不同口径的数值不直接排名。</p></section>'
-  const preparation=result.samplePreparation?.length?'<details class="card"><summary>查看制备与分离记录</summary>'+result.samplePreparation.map(batch=>'<h3>'+escape(batch.batchId)+'</h3><ol>'+batch.entries.map(entry=>'<li>'+entry.materials.map(escape).join(' · ')+'</li>').join('')+'</ol>').join('')+'</details>':''
+  const preparation=result.samplePreparation?.length?'<details class="card"><summary>查看制备与分离记录</summary>'+result.samplePreparation.map(batch=>'<h3>'+escapeHtml(batch.batchId)+'</h3><ol>'+batch.entries.map(entry=>'<li>'+entry.materials.map(escapeHtml).join(' · ')+'</li>').join('')+'</ol>').join('')+'</details>':''
   const timeComparison=task?.id==='r3-time'?(()=>{
     const values=result.samples[0]?.readings.filter(reading=>reading.metric==='product')??[]
     const early=values.find(reading=>reading.time===60),late=values.find(reading=>reading.time===240)
     if(!early||!late)return ''
     const gain=Number((late.value-early.value).toFixed(3)),increase=Number((gain/early.value*100).toFixed(1))
-    return '<section class="card"><h2>延长反应带来了多少变化</h2><p>反应由 60 min 延长至 240 min，增加等待 180 min。异槲皮苷由 '+early.value+' 增至 '+late.value+' mM，增加 '+gain+' mM（约 '+increase+'%）。</p><p>结合所需浓度、产物增量和等待时间选择终点，并说明适用目标。</p></section>'
+    return '<section class="card"><h2>延长反应带来了多少变化</h2><p>反应由 60 min 延长至 240 min，增加等待 180 min。异槲皮苷由 '+escapeHtml(early.value)+' 增至 '+escapeHtml(late.value)+' mM，增加 '+gain+' mM（约 '+increase+'%）。</p><p>结合所需浓度、产物增量和等待时间选择终点，并说明适用目标。</p></section>'
   })():''
-  root.innerHTML='<header><p><a href="./design.html?route='+encodeURIComponent(plan.routeId)+'">返回实验设计</a></p><h1>'+escape(task?.mode==='explore'?task.title+' · 结果':'标准实验结果')+'</h1><p>'+escape(task?.title||'实验记录')+' · '+result.samples.length+' 组</p>'+(analysisTime?'<p>沿用已完成标准实验的检测记录，本次进行终点选择分析，没有新增反应样品。</p>':'')+'</header>'+ 
-    '<section class="card"><h2>条件和读数</h2><p>'+escape(goalText)+'点击读数，把它加入你的证据。</p>'+(selectedNote?'<p class="comparison-note">'+escape(selectedNote)+'</p>':'')+'<div class="table-wrap"><table><thead><tr><th scope="col">样品</th>'+(hasIdentity?'<th scope="col">鉴定结果</th>':'')+metrics.map(([,r])=>'<th scope="col">'+escape(timeLabel(r.time)+r.label+'（'+r.unit+'）')+'</th>').join('')+
-    '</tr></thead><tbody>'+result.samples.map(sample=>'<tr><th scope="row">'+escape(sample.sampleId+' · '+sample.label)+'</th>'+(hasIdentity?'<td>'+escape(sample.identity)+(sample.operation==='manual'&&sample.prediction?'<br><small>实验前预测 '+escape(sample.prediction)+'</small>':'')+'</td>':'')+metrics.map(([id])=>'<td>'+cell(sample,id)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'+chartMarkup+'</section>'+doseComparison+timeComparison+preparation+
+  root.innerHTML='<header><p><a href="./design.html?route='+encodeURIComponent(plan.routeId)+'">返回实验设计</a></p><h1>'+escapeHtml(task?.mode==='explore'?task.title+' · 结果':'标准实验结果')+'</h1><p>'+escapeHtml(task?.title||'实验记录')+' · '+result.samples.length+' 组</p>'+(analysisTime?'<p>沿用已完成标准实验的检测记录，本次进行终点选择分析，没有新增反应样品。</p>':'')+'</header>'+
+    '<section class="card"><h2>条件和读数</h2><p>'+escapeHtml(goalText)+'点击读数，把它加入你的证据。</p>'+(selectedNote?'<p class="comparison-note">'+escapeHtml(selectedNote)+'</p>':'')+'<div class="table-wrap"><table><thead><tr><th scope="col">样品</th>'+(hasIdentity?'<th scope="col">鉴定结果</th>':'')+metrics.map(([,r])=>'<th scope="col">'+escapeHtml(timeLabel(r.time)+r.label+'（'+r.unit+'）')+'</th>').join('')+
+    '</tr></thead><tbody>'+result.samples.map(sample=>'<tr><th scope="row">'+escapeHtml(sample.sampleId+' · '+sample.label)+'</th>'+(hasIdentity?'<td>'+escapeHtml(sample.identity)+(sample.operation==='manual'&&sample.prediction?'<br><small>实验前预测 '+escapeHtml(sample.prediction)+'</small>':'')+'</td>':'')+metrics.map(([id])=>'<td>'+cell(sample,id)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'+chartMarkup+'</section>'+doseComparison+timeComparison+preparation+
     (standardReferences.length?'<details class="card"><summary>查看本人可比的标准实验记录</summary>'+standardReferences.map(sample=>
-      '<p>'+escape(sample.label)+' · 原轮次 '+escape(sample.sourceRun)+'</p><ul>'+sample.readings.map(reading=>
-      '<li>'+escape(reading.label+' '+reading.value+' '+reading.unit)+'</li>').join('')+'</ul>').join('')+'</details>':'')+
-    '<form><fieldset><legend>'+(standard?'记录本次实验':'根据读数作出判断')+'</legend><p>'+escape(standard?'本次操作和检测读数已保存。可以补充观察，随后保存实验报告。':task?.teaching?.prompt??(result.samples.length===1?'这套配方得到了什么结果？':'哪一组符合你设定的目标？'))+'</p>'+
-    (standard||task?.id==='r3-time'?'<input type="hidden" name="choice" value="'+escape(result.samples[0].conditionId)+'">':'<label>我推荐 <select name="choice"><option value="">请选择</option>'+result.samples.map(g=>option(g.conditionId,g.label,initial.choice)).join('')+option('none','本轮没有达到目标的组',initial.choice)+'</select></label>')+
+      '<p>'+escapeHtml(sample.label)+' · 原轮次 '+escapeHtml(sample.sourceRun)+'</p><ul>'+sample.readings.map(reading=>
+      '<li>'+escapeHtml(reading.label+' '+reading.value+' '+reading.unit)+'</li>').join('')+'</ul>').join('')+'</details>':'')+
+    '<form><fieldset><legend>'+(standard?'记录本次实验':'根据读数作出判断')+'</legend><p>'+escapeHtml(standard?'本次操作和检测读数已保存。可以补充观察，随后保存实验报告。':task?.teaching?.prompt??(result.samples.length===1?'这套配方得到了什么结果？':'哪一组符合你设定的目标？'))+'</p>'+
+    (standard||task?.id==='r3-time'?'<input type="hidden" name="choice" value="'+escapeHtml(result.samples[0].conditionId)+'">':'<label>我推荐 <select name="choice"><option value="">请选择</option>'+result.samples.map(g=>option(g.conditionId,g.label,initial.choice)).join('')+option('none','本轮没有达到目标的组',initial.choice)+'</select></label>')+
     (task?.id==='r3-time'?'<p><label>选择反应终点 <select name="endpoint">'+option('','请选择',String(initial.endpoint??''))+option('60','60 min',String(initial.endpoint??''))+option('240','240 min',String(initial.endpoint??''))+option('neither','两个时点都未达到目标',String(initial.endpoint??''))+'</select></label></p>':'')+
-    (standard?'':'<p>'+escape(analysisHint)+'</p>')+'<p><label>'+(standard?'观察与备注（选填）':'我的判断及适用条件')+' <textarea name="conclusion" '+(standard?'':'required')+' placeholder="'+(standard?'可记录反应现象或操作中需要注意的地方。':'我推荐……；与……相比，读数由……变为……；这一选择适用于……。')+'">'+escape(initial.text)+'</textarea></label></p></fieldset>'+
+    (standard?'':'<p>'+escapeHtml(analysisHint)+'</p>')+'<p><label>'+(standard?'观察与备注（选填）':'我的判断及适用条件')+' <textarea name="conclusion" '+(standard?'':'required')+' placeholder="'+(standard?'可记录反应现象或操作中需要注意的地方。':'我推荐……；与……相比，读数由……变为……；这一选择适用于……。')+'">'+escapeHtml(initial.text)+'</textarea></label></p></fieldset>'+
     '<p role="status" class="status"></p><div class="actions"><button class="primary">'+(standard?'保存实验报告':'提交结论')+'</button><button type="button" id="export-report"'+(conclusion?'':' hidden')+'>导出实验报告</button><span id="next-task"></span></div></form>'+
-    continuation+(result.figures?.length?'<section class="card"><h2>补充图谱与结构参照</h2><p>以下保留原研究的样品与时点；本轮实际选择的条件和读数见上表。</p>'+result.figures.map(figure=>'<details><summary>'+escape(figure.title)+'</summary><a href="'+escape(figure.asset)+'" target="_blank" rel="noopener"><img class="figure" src="'+escape(figure.asset)+'" alt="'+escape(figure.title)+'"></a></details>').join('')+'</section>':'')
+    continuation+(result.figures?.length?'<section class="card"><h2>补充图谱与结构参照</h2><p>以下保留原研究的样品与时点；本轮实际选择的条件和读数见上表。</p>'+result.figures.map(figure=>'<details><summary>'+escapeHtml(figure.title)+'</summary><a href="'+escapeHtml(figure.asset)+'" target="_blank" rel="noopener"><img class="figure" src="'+escapeHtml(figure.asset)+'" alt="'+escapeHtml(figure.title)+'"></a></details>').join('')+'</section>':'')
   root.addEventListener('click',event=>{
     const button=event.target.closest('[data-evidence]')
     if(!button)return
@@ -283,10 +276,10 @@ function results(){
   })
   function afterSave(choice){
     const next=lookup(task?.groups.find(group=>group.id===choice)?.nextTask)
-    root.querySelector('#next-task').innerHTML=next?'<a href="./design.html?task='+encodeURIComponent(next.id)+'">'+escape(next.title)+'</a>':''
+    root.querySelector('#next-task').innerHTML=next?'<a href="./design.html?task='+encodeURIComponent(next.id)+'">'+escapeHtml(next.title)+'</a>':''
   }
   const supplementary=document.createElement('details');supplementary.className='card';supplementary.innerHTML='<summary>原研究中的其他条件与数据（补充阅读）</summary><p>保留各独立系列的条件、检测方法和数值口径；不把不同系列拼成一套配方，也不要求逐项重复操作。</p><div data-supplement>展开后加载…</div>';root.append(supplementary)
-  supplementary.addEventListener('toggle',async()=>{if(!supplementary.open||supplementary.dataset.loaded)return;const box=supplementary.querySelector('[data-supplement]');try{const data=await fetch('./course-supplement.json').then(r=>{if(!r.ok)throw Error();return r.json()});box.innerHTML=data.filter(item=>item.route===plan.routeId).map(item=>'<details><summary>'+escape(item.title)+'</summary><p>'+escape(item.common)+'</p>'+item.groups.map(group=>'<h3>'+escape(group.label)+'</h3><ul>'+group.readings.map(reading=>'<li>'+escape(reading.label+'：'+(reading.precision==='read-from-figure'?'约 ':'')+reading.value+' '+reading.unit+(reading.time?'；'+reading.time+' min':'')+'。来源：'+reading.source)+'</li>').join('')+'</ul>').join('')+'</details>').join('');supplementary.dataset.loaded='true'}catch{box.textContent='补充数据加载失败，收起后可重试。'}})
+  supplementary.addEventListener('toggle',async()=>{if(!supplementary.open||supplementary.dataset.loaded)return;const box=supplementary.querySelector('[data-supplement]');try{const data=await fetch('./course-supplement.json').then(r=>{if(!r.ok)throw Error();return r.json()});box.innerHTML=data.filter(item=>item.route===plan.routeId).map(item=>'<details><summary>'+escapeHtml(item.title)+'</summary><p>'+escapeHtml(item.common)+'</p>'+item.groups.map(group=>'<h3>'+escapeHtml(group.label)+'</h3><ul>'+group.readings.map(reading=>'<li>'+escapeHtml(reading.label+'：'+(reading.precision==='read-from-figure'?'约 ':'')+reading.value+' '+reading.unit+(reading.time?'；'+reading.time+' min':'')+'。来源：'+reading.source)+'</li>').join('')+'</ul>').join('')+'</details>').join('');supplementary.dataset.loaded='true'}catch{box.textContent='补充数据加载失败，收起后可重试。'}})
   const exportButton=root.querySelector('#export-report')
   exportButton.onclick=()=>{
     const saved=read(plan.runId)
@@ -309,7 +302,9 @@ function results(){
     afterSave(choice)
   })
 }
-if(!queryRun&&((params.has('inquiry')&&!params.has('route')&&!params.has('task'))||root.dataset.page!=='results'&&!params.has('route')&&!params.has('task')&&!params.has('bench')))renderInquiry({root,params,routes,read,escape,report:root.dataset.page==='results'})
+const inquiryEntry=params.has('inquiry')&&!params.has('route')&&!params.has('task')
+const designEntry=root.dataset.page!=='results'&&!params.has('route')&&!params.has('task')&&!params.has('bench')
+if(!queryRun&&(inquiryEntry||designEntry))renderInquiry({root,params,routes,read,escape:escapeHtml,report:root.dataset.page==='results'})
 else if(root.dataset.page==='results')results()
 else if(params.get('bench')==='1')bench()
 else design()

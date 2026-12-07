@@ -1,5 +1,5 @@
 <script setup>
-import {legacyRouteCode,legacyRouteText} from '../services/routeDisplay.js'
+import { legacyRouteCode, legacyRouteText } from '../services/routeDisplay.js'
 
 import { ref, onMounted, onBeforeUnmount } from 'vue'
 import NotebookPlanSummary from '../components/bench/NotebookPlanSummary.vue'
@@ -31,7 +31,7 @@ const props = defineProps({
 
 const run = props.state.current
 const route = E.routes[run.route]
-// The portal's R1/R2/R3 identify papers, while 5177 uses different route IDs.
+// portal 的 R1/R2/R3 标识论文路线，而 5177 平台使用不同的路线 ID。
 const route5177 = { R1: 'r2', R2: 'r3', R3: 'r2-extension' }[run.route]
 const labUrl = `./lab3d/design.html?route=${encodeURIComponent(route5177 || 'r2')}`
 const notebookMode = run.scoringVersion === 'notebook-100-v1'
@@ -39,8 +39,6 @@ const learningHtml = notebookMode ? '' : benchLessonHtml(run, props.content, pro
 const planHtml = notebookMode ? '' : benchPlanHtml(run, props.content)
 const actionLabel = benchActionLabel(run)
 const showLearningTab = run.scoringVersion !== 'notebook-100-v1'
-
-// The controller is attached and disposed with this component.
 </script>
 
 <template>
@@ -94,9 +92,6 @@ const showLearningTab = run.scoringVersion !== 'notebook-100-v1'
 
 <style scoped>
 .integrated-bench { display: flex; flex-direction: column; gap: 8px; }
-.bench3d-switcher { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; font-size: 14px; }
-.bench3d-switcher span { flex: 1 1 280px; }
-.bench3d-switcher a { color: #176b5b; }
 .bench3d-frame { display: block; flex: 1 1 auto; width: 100%; min-height: 480px; border: 1px solid #d9e6df; border-radius: 12px; background: white; }
 @media (max-width: 900px) { .bench3d-frame { height: 75vh; } }
 </style>

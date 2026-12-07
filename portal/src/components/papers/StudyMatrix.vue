@@ -1,5 +1,5 @@
 <script setup>
-import {legacyRouteCode,legacyRouteText} from '../../services/routeDisplay.js'
+import { legacyRouteCode, legacyRouteText } from '../../services/routeDisplay.js'
 
 import RouteDiagram from './RouteDiagram.vue'
 import PaperView from './PaperView.vue'

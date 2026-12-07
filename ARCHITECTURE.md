@@ -6,6 +6,8 @@
 
 Vue 门户源码归 `portal/src/`，共用资产与兼容跳转归 `portal/legacy/student/`，三维源码归 `platforms/lab3d-source/`。Python 提供本地前端和有限 API。线上由同源代理调用独立 FlavoRetro，实时导师由独立模型端点提供。详见 [现行运维](docs/operations/lan-site.md) 与 [协作入口](docs/operations/collaboration.md)。 浏览器存储键、既有报告和交接包的类型标识属于持久化协议，按原版本读取。
 
+TASK-132 清理职责：Vue 的 `portal/src/lab/engine.js` 是当前编排入口，已退出入口链的旧 SPA、旧案例/数据/组件页面脚本与专属渲染器退役。四个旧 HTML 和 `course-entry.js` 只负责转入当前课程；`/lab/` 不是独立旧实现，不能作为默认双实现 parity 基线。仍在 Vue 中使用的 legacy 状态、评分、工作台、PDF 与样式保持原职责。三维当前入口为 `student/app.ts`，备用 `app.ts` 使用 `practicalHud`；旧表单 `ui/workbench.ts` 与六个专属面板退役，`literatureReference`、`timelinePanel`、`language` 及共享实验规则保留。历史 TASK 章节描述当时实现，不覆盖本节当前职责；实际验证见 REPORT-132。
+
 ## 历史基线
 日期：2026-10-21（TASK-018/019/020更新）。TASK-001实现自包含历史证据池和标准库读取器，TASK-002建设命名与治理；TASK-003对照进展并建立独立公开代码快照。真实数据驱动的课程仿真、正式成绩认证、师生身份和公众教学发布未实现；TASK-012在既有LAN托管上重建六阶段交互工作台，并接入服务器端Qwen辅导。所有路径相对于本项目根目录，受限私有原件不进入公开Git。
 
@@ -63,20 +65,20 @@ TASK-004仅修订本地老师汇报的表达并验证显示，不新增业务模
 
 三种状态不得通过一份工程测试合并为“Ready”。
 
-## TASK-085 Vue 架构下的完整前端（取代 TASK-083 临时门户）
+## TASK-085 Vue 架构下的完整前端（历史里程碑）
 
 `portal/` 是 Vue 3/Vite 入口的唯一源码；构建期插件把 `frontend/student/index.html` 的 `<body>` 用 `@vue/compiler-dom`（`whitespace: 'preserve'`）预编译为外壳渲染函数，`App.vue` 以 `<Teleport to="body">` 挂到根组件，挂载后动态导入 `@lab/app.js` 启动原有渲染与状态引擎。`frontend/student/` 仍是 UI 与交互引擎的唯一真源；`portal/dist/` 由 `scripts/serve_lab.py` 同源提供。`/lab/` 为同一应用的兼容镜像（同源同存储）。Vue 模板管线不逐字节保留空白（单空格化），渲染结果与原页面像素级一致，parity 由 `tests/test_task085_parity.mjs` 守护。独立 FlavoRetro 和 3D 服务仅通过链接跳转，运行数据不跨源自动同步。历史记录与源文件只读，取消导师审核门槛不等于将历史审核状态改为通过。
 
 
-## TASK-086 组件化改造（进行中）
+## TASK-086 组件化改造（历史里程碑）
 
 `portal/src/lab/engine.js` 是冻结时点 `frontend/student/app.js` 的逐字副本，差异仅限 `TASK-086 SEAM` 标记块（外部视图派发与 returnControl 跳过）；`portal/src/lab/pageHost.js` 在引擎每次 render() 时重建对应 SFC。页面组件在 `portal/src/pages/`，功能子组件在 `portal/src/components/<feature>/`，规范见 TASK-086。已完成：pages/ 下全部 9 个页面（records/home/papers/notebook/intro/routeSelect/task/bench/stage/analysis）+ components/shell/ 外壳 5 组件；引擎副本 render 派发链退役（保留 locked/unknown 与 practice-100 残余）。组件化验收由 `tests/test_task086_components.mjs` 与 `tests/test_task085_parity.mjs` 双重守护；归一化规则（空白折叠、icon 尾空格、`<!---->`、selected 属性顺序）在两个测试中保持一致。
 
-## TASK-089：学生端归入 portal（2026-11-16）
+## TASK-089：学生端归入 portal（2026-11-16，历史路径迁移）
 
 `portal/` 是学生端唯一运行源码目录：`portal/legacy/student/` 保存原学生端模块、外壳、样式与资产，Vue 页面与 `portal/src/lab/engine.js` 通过 `@lab` 复用；构建插件从该目录读取外壳。`scripts/serve_lab.py` 从同一目录提供数据、静态资产和 `/lab/` 历史对照；根路径使用 `portal/dist/`。TASK-088 后两者首页有意不同。`frontend/teacher/` 仍为未实现预留，不属于学生端运行依赖。原学生端文件按字节迁移；科学来源和审核状态不变。以下历史 TASK 叙述中的旧路径保留为历史记录，以本节为当前路径准则。
 
-## TASK-090：Vue 重构进行中（2026-11-16）
+## TASK-090：Vue 重构（2026-11-16，历史里程碑）
 
 活动外壳由 `portal/src/components/shell/LabShell.vue` 持有，不再从历史 HTML 构建；`portal/src/services/content.js` 读取并核对公开目录，`App.vue` 管理加载及失败呈现后启动过渡引擎。`portal/src/stores/workspace.js` 以浅层响应式引用持有活动工作区；`pageHost.js` 使用 Vue 同步渲染，首页、记录页及论文对照保留组件实例。`portal/src/stores/tutor.js` 与 `portal/src/stores/dock.js` 分别驱动 `TutorPanel.vue` 和 `WorkflowPanel.vue`/`QuestPanel.vue`；器材步骤轨暂以 `dock.benchHtml` 过渡。`portal/src/lab/engine.js` 保留路由、状态与请求等业务规则，以导出的具名函数经 props 供 Vue 组件调用；全局事件委托仅服务 `/lab/` 历史参照与已被 hydrate 覆盖的旧练习视图。器材工作台为独立生命周期模块。TASK-090 完整迁移已完成。`portal/legacy/student/` 继续是 `/lab/` 历史对照，原文件未修改。
 
@@ -84,13 +86,15 @@ TASK-004仅修订本地老师汇报的表达并验证显示，不新增业务模
 
 | 类别/职责 | 唯一权威文件或目录 | Git | 状态 |
 | --- | --- | --- | --- |
+| 完整链路展示版PPT | docs/presentations/20261205/ | 本地材料，Git忽略 | TASK-143：26页介绍、实际渲染PDF、备注、图源与文献核对。用Mpro和异槲皮苷连到现行虚拟实验与自动化展陈构想。此目录不参与运行或发布。 |
+| 新版项目介绍PPT与本地交付 | docs/presentations/20261203/ | 本地材料，Git忽略 | TASK-140：22页可编辑PPTX、实际渲染PDF、页面预览、生成/验证脚本和逐页来源。旧课件负责目录，申报书负责教学设计，当前实现按仓库核对；原架构PNG完整保留，文稿不作为科学或发布状态真值。 |
 | 教学平台、三维实验室与 FlavoRetro 开发架构图 | [核心架构 SVG](docs/design/教学平台-三维实验室-FlavoRetro-核心开发架构.svg)、[PNG 预览](docs/design/教学平台-三维实验室-FlavoRetro-核心开发架构-预览.png)、[开发详图](docs/design/教学平台-三维实验室-FlavoRetro-开发架构.svg) | 本地图稿 | TASK-119 展示版只保留三系统核心模块和通信。TASK-118 详图记录工作台、独立 MCTS、资源与运行记录及课程交接。部署以 NGINX 配置和 TASK-117 为准。 |
 | 课程共享界面与三维嵌入导航 | portal/src/components/shell/LabShell.vue、SiteControls.vue、portal/src/components/course/CourseProgress.vue、CourseLiterature.vue 与 CourseLiteratureDialog.vue、portal/src/course-shell.css；platforms/lab3d-source/src/student/courseBridge.ts | 本地源码 | 门户投影当前课程环节并复用设置及导师入口。限定 protocol 3 嵌入会话将地图和保存退出命令交回三维应用，三维会话与器材认识仍由原应用持有。文献弹窗与完整页共用三维课程目录。TASK-103 由宿主提供全视口画布和悬浮控件的位置，三维 hudLayout 与器材认识在该视口中为控件留出操作空间。 |
 | 五文献逆合成教学入口 | portal/src/pages/CoursePage.vue 的 retro 视图、portal/src/services/retroCourse.js、scripts/serve_lab.py 根页 CSP | 本地源码 | 课程嵌入同源 `/retro/` 的 FlavoRetro 完整工作台，实验由 CoursePage 标准入口打开。计算、历史和文献说明归 FlavoRetro。TASK-098 由 Vue 引导动作衔接第二幕与 retro，再回第三幕路线总览，沿用原导入进度字段。 |
 | 8766 站点入口与 FlavoRetro 同源反代 | ops/nginx/flc-proxy.conf | 部署配置 | TASK-117。NGINX 在 8766、80 和 8769 提供同源 `/retro/`，把请求转交独立 8877 HTTP 服务。边缘层适配页面、脚本和静态示例清单的 URL，实际部署与回滚见 `docs/operations/lan-site.md`。 |
 | 只读区域器材认识 | platforms/lab3d-source/src/student/zoneInventory.ts；zoneExplorer.ts；zoneExplorer.css | 随现有源码，提交另授权 | 前者维护非数值说明与路线清单，后两者只绘制/拾取现有模型的外观副本；不拥有实验、配方、测量或完成状态 |
 | 五路线全部缺陷修复章程、状态台账与审计基线 | docs/tasks/TASK-096-five-route-defect-repair.md；TASK-096-five-route-repair.register.json；docs/reports/task096-baseline/ | 本地归档；提交另授权 | 章程规定范围与验收，JSON 唯一记录关闭状态，原审计证据只读；55 项中9项关闭、其余持续执行，REPORT-096 记录真实进展 |
-| 历史学习工具到当前课程的导航 | portal/src/components/shell/LegacyCourseBridge.vue；portal/legacy/student/current-course-bridge.js | 随现有源码，提交另授权 | 只提供说明和当前任务链接；Vue由pageHost/NotebookLayout挂载，历史工具由app/paper-notebook挂载；不写学习状态、不伪造旧三篇完成 |
+| 历史学习工具到当前课程的导航 | portal/src/components/shell/LegacyCourseBridge.vue；portal/legacy/student/current-course-bridge.js | 随现有源码，提交另授权 | 只提供说明和当前任务链接；Vue由pageHost/NotebookLayout挂载，旧HTML由course-entry转入课程；旧app/paper-notebook已退役，不写学习状态、不伪造旧三篇完成 |
 | 关键词解释与SPA重扫 | portal/legacy/student/flavo-keyword-tips.js；portal/tests/keyword-tips.browser.mjs | 原有授权沿用，提交另授权 | 单一解释/图片源；自身DOM标记期间断开观察，合并外部更新，保持人工输入；A6由Vue延迟导入同一源码，保留旧URL兼容镜像与重复加载保护 |
 | 学生端运行源码与兼容入口 | portal/（src/、legacy/student/；dist 为构建产物） | yes（构建产物除外） | 根路径使用 Vue，旧 /lab/ 跳转至当前课程；3D 同源托管，逆合成独立运行 |
 | 路线图页面派生版及来源 | portal/legacy/student/assets/figures/route_map_v2.svg、同目录 README.md | 本地 | TASK-083：只移除审核门槛文案；原 v1 字节保留，派生指纹与来源记录在 README |
@@ -98,7 +102,7 @@ TASK-004仅修订本地老师汇报的表达并验证显示，不新增业务模
 | 器材操作、场景、动画与方法面板 | portal/legacy/student/bench/（除provenance.json） | 本地融合，提交另授权 | TASK-064/067；原生DOM组件，template.js布局、panels.js器材视图、bench.js事件、scene.js/motion.js场景与动画、bench.css局部外观；state.js校验/重置run.benchV53，不产生真实观测 |
 | 器材与现有六阶段的适配 | portal/legacy/student/bench-workspace.js、bench-workspace.css | 本地融合 | TASK-067/068/072/073；第2–4阶段原生三栏、共享尺寸与配色；同一组步骤按钮原位扩展、编号固定，点击仅定位；中栏场景/状态延至Logo底边，桌面右栏底边距两入口顶边16px；无第二套学习真值 |
 | 5177 三维实验室来源与同源构建 | platforms/lab3d-source/、scripts/build_lab3d.py；platforms/lab3d-dist-reference/ 为发布参考 | 源码本地；第三方权利待核；dist 忽略 | TASK-093：Vue 操作区同源嵌入，三维记录独立，不自动改写门户进度；构建步骤见 docs/operations/collaboration.md |
-| 软著登记草稿及源清单 | docs/copyright/ | 本地草稿 | TASK-093：三维仓库权属待确认，源清单暂不计入该仓库 |
+| 软著材料、源码清单与排版核验 | docs/copyright/README.md、三份现行DOCX、source-manifest.json；validation/task-142/（源程序）、validation/task-136/（说明书及申请表） | 本地材料，Git忽略 | TASK-142源程序60页采用Word自动折行，逐段保留原始源码；源代码.docx是源程序.docx的同字节交付名。源码文件、行数、选择及哈希以source-manifest.json为准。说明书21页与申请表4页沿用原字节。原附件、文字稿及各阶段材料保留于既有archive/和updates-2026-12-03/；工程清点不代替权属确认。 |
 | 长期项目目标 | PROJECT.md | yes | active |
 | 实体/依赖责任 | ARCHITECTURE.md | yes | active |
 | 最新可证状态 | STATE.md | yes | active |
@@ -142,20 +146,20 @@ TASK-004仅修订本地老师汇报的表达并验证显示，不新增业务模
 | 工作台工程守卫 | tests/test_workbench_state.mjs、tests/test_workbench_browser.mjs、tests/test_lab_server.py | yes | 流程/持久化/API/浏览器；旧test_frontend_scaffold.mjs转入当前测试，历史验收保留 |
 | 工作台产品设计 | docs/design/workbench.md | yes | 六阶段交互、24步需求映射、实时AI职责与真实仿真后续依赖 |
 | 页面/界面规范 | docs/design/interface-system.md | yes | TASK-037；页面矩阵、访问/续接、token、组件调用与验收唯一规范 |
-| 实验首页 | portal/legacy/student/views/pages.js、portal/legacy/student/homepage.css | yes | TASK-071；总览展示六阶段、报告、特色与新建/续接/记录/设置；首页隐藏悬浮入口，状态与访问门禁沿用既有模块 |
-| 开发阶段预览 | portal/legacy/student/components.js、components.css、app.js、navigation.js、views/pages.js、views/workbench.js；tests/test_developer_mode_browser.mjs | yes | TASK-079（部分）；仅当前页面会话的内存副本，不写入实验存档；仅放行阶段导航，不伪造实验/来源审核。 |
+| 实验首页 | portal/src/pages/HomePage.vue、components/home/HomeHero.vue | yes | 当前封面、新建/续接、结构查看与设置入口；TASK-132清理未用派生，保留既有props和回调。 |
+| 开发阶段预览 | portal/src/lab/engine.js、portal/src/components/notebook/DevPreviewEntry.vue、portal/legacy/student/navigation.js；tests/test_developer_mode_browser.mjs | yes | 仅当前页面会话的内存副本，不写入实验存档；仅放行阶段导航，不伪造实验/来源审核。 |
 | 页面路由/续接 | portal/legacy/student/navigation.js | yes | TASK-037；解析独立地址、调用既有门禁；last-page仅为界面偏好，不复制完成状态 |
 | 共享界面组件 | portal/legacy/student/components.js、components.css、design-tokens.css | yes | TASK-037/039；单行页头、共享设置及二级开发入口、标题、按钮、字段、面板、状态、空状态、返回与分栏的唯一维护位置 |
-| 总览与不可访问页面 | portal/legacy/student/views/pages.js | yes | TASK-037/039；已有内容/学习状态的只读投影，不再重复学习页导航 |
-| 可操作组件展示 | portal/legacy/student/components.html、components-page.js | yes | TASK-037；生产组件示例，演示数据只在页面内存中使用 |
-| 页面导航工程守卫 | tests/test_navigation.mjs、tests/test_pages_browser.mjs | yes | TASK-037；直达/返回/刷新/续接、锁定页、共享外观、案例/数据/组件跨页验收 |
+| 总览与不可访问页面 | portal/src/pages/HomePage.vue、LockedPage.vue、UnknownPage.vue | yes | 已有内容/学习状态的只读投影；原views/pages.js退役。 |
+| 旧组件地址兼容 | portal/legacy/student/components.html、course-entry.js | yes | 转往当前课程；旧components-page.js展示脚本退役。 |
+| 页面导航与兼容桥接守卫 | tests/test_navigation.mjs、tests/test_pages_browser.mjs、tests/test_current_course_browser.mjs | yes | 路由与访问规则、现行页面前进/返回/刷新、旧笔记可读，以及旧独立地址转入 Vue 课程。 |
 | 三幕导入与平台入口工程守卫 | tests/test_intro_journey_browser.mjs | yes | TASK-076；三幕叙事、入口门禁、报告进入笔记本动画、减少动态效果、旧地址与视口检查；不作为教学审定 |
 | 导入用空白报告首屏缩略图 | portal/legacy/student/assets/intro/blank-report-first-page.png | yes | TASK-077；从全新空白报告界面截取的原创UI快照，不含学生记录或第三方原件；报告正文仍由experiment-notebook.js维护 |
 | 左下站点控件与导航折叠 | portal/legacy/student/components.js、components.css及现有四HTML挂载点 | yes，TASK-045/046/061/072 | 展开时标题、更多及收起按钮；点击Logo确认返回总览。收起时Logo展开侧栏，隐藏历程和更多；原生dialog/焦点恢复；sidebarToggle/syncSidebarPanels仅维护展示，旧mountSiteHeader函数名兼容 |
 | 导航组折叠偏好 | localStorage键flavoglycolab.sidebar.v1 | no | 单一collapsed布尔值，兼容读取旧quests/workflow双布尔偏好，存储失败可继续使用；不属于学习记录/解锁/导出真值，不依赖Paperico运行资产 |
 | 原创装置示意 | portal/legacy/student/assets/lab-bench.png | yes | imagegen生成装置场景，非实验原件/数据 |
 | 合成难点页文献原图及派生定位 | portal/legacy/student/assets/literature/，sources.json唯一登记原图定位/裁取与SHA | yes，TASK-044 human_direct限本页选图展示 | 三篇既有公开PDF各一图/分面；保留原作者/出版方权利，rights_verified=false、pending_teacher_review；demo-content.json仅为图文展示投影，不复制科学准入真值 |
-| 论文笔记本呈现 | portal/legacy/student/paper-notebook.js、paper-notebook.css及index.html挂载点 | yes，TASK-047/050/078 | 五页原生dialog：报告、三篇对照和三篇PDF；文献页折叠解读，投影逐段任务、导师审查和旧阅读笔记，不维护第二份学习状态 |
+| 论文笔记本呈现 | portal/src/components/shell/NotebookDialog.vue、portal/src/components/course/CourseNotebookDialog.vue、portal/legacy/student/paper-notebook.css | yes | 当前Vue对话框与旧笔记兼容呈现；paper-notebook.js原生渲染器退役，不维护第二份学习状态。 |
 | 论文纯内容阅读 | portal/legacy/student/paper-pdf-reader.js、vendor/pdfjs/及provenance.json | yes，TASK-050；第三方Apache-2.0 | 固定5.4.624，本地worker/canvas/文本层、白底原页、懒渲染/尺寸/回收；同源三PDF原件只读，不改后端，不复制来源准入真值 |
 | 三篇实验草稿及逐节摘录 | lab-state.js、notebook-state.js | 随现有本机存档和导出，不入Git | TASK-078；逐路线保存计划、器材动作、分析及导师初审；run为当前路线，journeyRuns保存其他路线；原始来源与观测不虚构。 |
 | 文献摘录审查 | scripts/serve_lab.py的同源导师接口 | yes | TASK-078；使用已登记PDF核验摘录来源并由既有模型作章节相关性初审；缺少来源/文本提取工具/模型时拒绝解锁，不代表教师审定。 |
@@ -163,7 +167,7 @@ TASK-004仅修订本地老师汇报的表达并验证显示，不新增业务模
 | 学生论文笔记 | lab-state.js的run.paperNotes | 随现有localStorage/快照/导出，不入Git | 三个source_id各最多8000字符，仅学生自述；旧记录迁移/校验，换路线保留、新实验清空，不作为通过/观测；ADR0009 |
 | 浏览器练习记录 | localStorage键flavoglycolab.workbench.v1 | no | 当前源的用户方案/操作/AI对话；最多12快照；不是教师记录真值 |
 | 共通学习与显式路线选择 | lab-state.js、learning-state.js、quest-state.js；[ADR0011](docs/adr/0011-common-learning-before-route-selection.md) | yes，TASK-059 | route初始null，caseFlowVersion=2标记格式；01—03共通，04及以后按路线；未确认改选保留共通记录/04草稿/首次独立历史，后续依赖失效；旧存档区分默认与显式选择 |
-| 案例与路线四任务呈现 | views/inquiry.js、styles.css、app.js；paper-notebook.js/CSS | yes，TASK-059/061 | 01实验目标，02画布内资料卡/来源，03卡片只打开笔记本及系统对照，04路线决策；内容复用demo-content.json，不另存科学或学习真值；总结单入口进入guided配置阶段。063由styles.css维护右卡内容高度/最大可用高度、底边衔接笔记本入口16px、导师不挤压布局及窄屏流式回退；app.js/index.html管理导师面板和单一启动按钮的原生popover及对话框焦点范围，论文解读/证据区排版与指定删减仍归paper-notebook.js/CSS |
+| 历史案例与路线任务兼容呈现 | portal/src/pages/TaskPage.vue、IntroPage.vue、portal/src/lab/engine.js；portal/legacy/student/views/inquiry.js、styles.css、paper-notebook.css | yes | 保留既有任务与状态兼容；内容复用demo-content.json，不另存科学或学习真值。当前课程入口归CoursePage，旧app/paper-notebook专属渲染器退役。 |
 | 模型服务私有配置 | data/private/runtime/tutor.json | no | 0600；服务器端读取，不暴露给student或导出Git |
 | TASK-012验收证据 | temp/task-012/ | no | 概念、截图、真实模型探针、测试、保护与部署检查；保留审计 |
 | TASK-010验收证据 | temp/task-010/ | no | 概念/渲染图、比对表、浏览器/治理日志与保护SHA，仅本次工程证据 |
@@ -174,6 +178,8 @@ TASK-004仅修订本地老师汇报的表达并验证显示，不新增业务模
 | 迁移只读审计 | migrations/ | yes | frozen provenance (see notes) |
 | 历史核心文件快照 | reference/flavoretro-snapshot/ | mixed | reference only, never runtime |
 | 自动测试 | tests/ | yes | active engineering |
+| TASK-133 界面精修合同与事实 | docs/tasks/TASK-133-audited-ui-refinements.md；docs/reports/REPORT-133-audited-ui-refinements.md | yes | 沿用现有课程/记录本/导师职责，维护显式原文定位、课程位置与标题、原理信息归属和局部请求反馈；不新增持久化状态或科学真值。 |
+| TASK-132 冗余清理合同与事实 | docs/tasks/TASK-132-audited-clutter-cleanup.md；docs/reports/REPORT-132-audited-clutter-cleanup.md | yes | 用户human_direct授权的代码/测试清理；报告记录最终范围、保留职责、实际验证和偏差，不作为科学或发布验收。 |
 | 公开代码快照导出 | scripts/export_public_repository.py | yes | 从已提交树排除明确本地保留项并报告路径/原因；副本撤下未授权数值，不改本地原表 |
 | 旧公开检出/过程暂存 | temp/public-repository/、temp/task-009/ | no | 旧检出非必需；归档bundle/原树与过程证据本地保留 |
 | 原研究案例登记副本 | data/private/research-history-20261018/case_admission.csv | no | 原SHA保全，只读历史证据；当前tracked案例表为公开脱敏表示 |

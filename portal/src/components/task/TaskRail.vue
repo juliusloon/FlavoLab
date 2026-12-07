@@ -1,9 +1,8 @@
 <script setup>
-// Port of the legacy `<aside class="task-rail">…</aside>` inside
-// `taskView(run, c, id, evalInfo)` from views/inquiry.js. The learning-form
-// submission, accept-score / ask-* actions and pager stay delegated to the
-// engine, so data-action / id / name attributes are preserved verbatim.
-import {TASK_REFERENCES,REFERENCE_LABEL} from '../../services/referenceAnswers.js'
+// 移植自旧版 views/inquiry.js 中 taskView(run, c, id, evalInfo) 内的
+// <aside class="task-rail">…</aside>。学习表单提交、accept-score / ask-* 动作
+// 与翻页仍委托给引擎处理，因此 data-action / id / name 属性须逐字保留。
+import { TASK_REFERENCES, REFERENCE_LABEL } from '../../services/referenceAnswers.js'
 import { taskScoreView } from '@lab/views/scoring.js'
 import { innerOf } from './legacyHtml.js'
 import EvalPanel from './EvalPanel.vue'

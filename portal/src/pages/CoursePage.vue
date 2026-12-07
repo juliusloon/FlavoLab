@@ -1,6 +1,6 @@
 <script setup>
 import { computed, onMounted, onBeforeUnmount, ref, watch, watchEffect } from 'vue'
-import {routeReference,comparisonReference,REFERENCE_LABEL} from '../services/referenceAnswers.js'
+import { routeReference, comparisonReference, REFERENCE_LABEL } from '../services/referenceAnswers.js'
 import RouteMap from '../components/course/RouteMap.vue'
 import RoutePrinciple from '../components/course/RoutePrinciple.vue'
 import CourseLiterature from '../components/course/CourseLiterature.vue'
@@ -15,81 +15,81 @@ import { loadCourseCatalog, ROUTES, COMPARISONS, routeFor, records, readRun, wri
 
 import { downloadNotebookFile, priorArchive } from '../services/courseNotebook.js'
 
-const props=defineProps({page:{type:Object,required:true}})
-const catalog=ref(null),loading=ref(true),error=ref(''),notice=ref(''),revision=ref(0)
-const screen=ref('tasks'),routeId=ref('r1-a'),taskId=ref(''),caseId=ref(''),runId=ref(''),analysisTime=ref(false)
-const portfolioReviewId=ref('')
-const checked=ref([]),manual=ref(''),frame=ref(null),benchStatus=ref('正在载入实验台…'),loaded=ref(false),pending=ref(null)
-const notes=ref({purpose:'',choice:'',reason:'',limit:'',evidence:[]}),compareNotes=ref({prediction:'',conclusion:'',evidence:[],focus:'structure'})
-const nativeFullscreen=ref(false),hostNavigation=ref(false),principleOpen=ref(false),taskMode=ref('compare')
-let timer,disposed=false,pathVersion=0
-function fullscreenChanged(){nativeFullscreen.value=Boolean(document.fullscreenElement)}
-async function toggleFullscreen(){try{if(document.fullscreenElement)await document.exitFullscreen();else await document.body.requestFullscreen()}catch{notice.value='当前浏览器未允许全屏，实验台仍占满页面；可用浏览器 F11。'}}
-function exitBenchFullscreen(){
- if(document.fullscreenElement===document.body)void document.exitFullscreen().catch(()=>{})
+const props = defineProps({ page: { type: Object, required: true } })
+const catalog = ref(null), loading = ref(true), error = ref(''), notice = ref(''), revision = ref(0)
+const screen = ref('tasks'), routeId = ref('r1-a'), taskId = ref(''), caseId = ref(''), runId = ref(''), analysisTime = ref(false)
+const portfolioReviewId = ref('')
+const checked = ref([]), manual = ref(''), frame = ref(null), benchStatus = ref('正在载入实验台…'), loaded = ref(false), pending = ref(null)
+const notes = ref({ purpose: '', choice: '', reason: '', limit: '', evidence: [] }), compareNotes = ref({ prediction: '', conclusion: '', evidence: [], focus: 'structure' })
+const nativeFullscreen = ref(false), hostNavigation = ref(false), principleOpen = ref(false), taskMode = ref('compare')
+let timer, disposed = false, pathVersion = 0
+function fullscreenChanged() { nativeFullscreen.value = Boolean(document.fullscreenElement) }
+async function toggleFullscreen() { try { if (document.fullscreenElement) await document.exitFullscreen(); else await document.body.requestFullscreen() } catch { notice.value = '当前浏览器未允许全屏，实验台仍占满页面；可用浏览器 F11。' } }
+function exitBenchFullscreen() {
+ if (document.fullscreenElement === document.body) void document.exitFullscreen().catch(() => {})
 }
-watch(screen,value=>{
- document.body.classList.toggle('fg-course-bench',value==='bench')
- principleOpen.value=false
- if(value!=='bench')exitBenchFullscreen()
+watch(screen, value => {
+ document.body.classList.toggle('fg-course-bench', value === 'bench')
+ principleOpen.value = false
+ if (value !== 'bench') exitBenchFullscreen()
 })
-const route=computed(()=>routeFor(routeId.value)||ROUTES[0])
-const allRecords=computed(()=>{revision.value;return records()})
-const record=computed(()=>{revision.value;return runId.value?readRun(runId.value):null})
-const comparison=computed(()=>{revision.value;return caseId.value?comparisonById(caseId.value):null})
-const definition=computed(()=>COMPARISONS.find(c=>c.id===comparison.value?.kind))
-const taskOptions=computed(()=>catalog.value?tasksFor(catalog.value,routeId.value):[])
-const task=computed(()=>taskOptions.value.find(t=>t.id===(analysisTime.value?'r3-time':taskId.value)))
-const selectedGroups=computed(()=>task.value?.groups.filter(g=>checked.value.includes(g.id))||[])
-const columns=computed(()=>record.value?.result?resultColumns(record.value.result):[])
-const workspaceRecords=computed(()=>comparison.value?allRecords.value.filter(r=>comparison.value.runIds.includes(r.plan.runId)):[])
-const primaryRoutes=ROUTES.filter(r=>r.id!=='r2-extension')
-const readyStandard=id=>catalog.value&&standardFor(catalog.value,id)
-const caseRuns=id=>workspaceRecords.value.filter(r=>r.plan.routeId===id)
-const chosenRuns=computed(()=>definition.value?.routes.map(id=>{
- const done=caseRuns(id).filter(r=>currentStandard(r,catalog.value))
- return done.find(r=>r.plan.runId===comparison.value?.selected?.[id])||done[0]||null
-})||[])
-const pairComplete=computed(()=>chosenRuns.value.length===2&&chosenRuns.value.every(Boolean))
-const timeLabel=t=>t==null?'':(t>=720&&t%60===0?t/60+' h':t+' min')+' · '
-const taskTitle=id=>catalog.value?.tasks.find(t=>t.id===id)?.title||id
-const routeTitle=id=>{const r=routeFor(id);return r?r.code+' '+r.name:id}
-const resultRows=computed(()=>record.value?.result?.samples.flatMap(s=>s.readings.filter(r=>['product','isoquercitrin','quercetin'].includes(r.metric)).map(r=>({sample:s,...r})))||[])
-const comparableRows=computed(()=>{const rs=resultRows.value;if(rs.length<2||new Set(rs.map(r=>r.unit)).size!==1)return [];return rs})
-const maximum=computed(()=>Math.max(0,...comparableRows.value.map(r=>r.value)))
-const doseDelta=computed(()=>{
- if(record.value?.plan.taskId!=='r2-dose')return null
- const ss=record.value.result?.samples||[],a=ss.find(s=>s.conditionId==='dose-120')?.readings.find(r=>r.metric==='product'),b=ss.find(s=>s.conditionId==='dose-240')?.readings.find(r=>r.metric==='product')
- return a&&b&&a.value>0?((b.value-a.value)/a.value*100).toFixed(1):null
+const route = computed(() => routeFor(routeId.value) || ROUTES[0])
+const allRecords = computed(() => { revision.value; return records() })
+const record = computed(() => { revision.value; return runId.value ? readRun(runId.value) : null })
+const comparison = computed(() => { revision.value; return caseId.value ? comparisonById(caseId.value) : null })
+const definition = computed(() => COMPARISONS.find(c => c.id === comparison.value?.kind))
+const taskOptions = computed(() => catalog.value ? tasksFor(catalog.value, routeId.value) : [])
+const task = computed(() => taskOptions.value.find(t => t.id === (analysisTime.value ? 'r3-time' : taskId.value)))
+const selectedGroups = computed(() => task.value?.groups.filter(g => checked.value.includes(g.id)) || [])
+const columns = computed(() => record.value?.result ? resultColumns(record.value.result) : [])
+const workspaceRecords = computed(() => comparison.value ? allRecords.value.filter(r => comparison.value.runIds.includes(r.plan.runId)) : [])
+const primaryRoutes = ROUTES.filter(r => r.id !== 'r2-extension')
+const readyStandard = id => catalog.value && standardFor(catalog.value, id)
+const caseRuns = id => workspaceRecords.value.filter(r => r.plan.routeId === id)
+const chosenRuns = computed(() => definition.value?.routes.map(id => {
+ const done = caseRuns(id).filter(r => currentStandard(r, catalog.value))
+ return done.find(r => r.plan.runId === comparison.value?.selected?.[id]) || done[0] || null
+}) || [])
+const pairComplete = computed(() => chosenRuns.value.length === 2 && chosenRuns.value.every(Boolean))
+const timeLabel = t => t == null ? '' : (t >= 720 && t % 60 === 0 ? t / 60 + ' h' : t + ' min') + ' · '
+const taskTitle = id => catalog.value?.tasks.find(t => t.id === id)?.title || id
+const routeTitle = id => { const r = routeFor(id); return r ? r.code + ' ' + r.name : id }
+const resultRows = computed(() => record.value?.result?.samples.flatMap(s => s.readings.filter(r => ['product', 'isoquercitrin', 'quercetin'].includes(r.metric)).map(r => ({ sample: s, ...r }))) || [])
+const comparableRows = computed(() => { const rs = resultRows.value; if (rs.length < 2 || new Set(rs.map(r => r.unit)).size !== 1) return []; return rs })
+const maximum = computed(() => Math.max(0, ...comparableRows.value.map(r => r.value)))
+const doseDelta = computed(() => {
+ if (record.value?.plan.taskId !== 'r2-dose') return null
+ const ss = record.value.result?.samples || [], a = ss.find(s => s.conditionId === 'dose-120')?.readings.find(r => r.metric === 'product'), b = ss.find(s => s.conditionId === 'dose-240')?.readings.find(r => r.metric === 'product')
+ return a && b && a.value > 0 ? ((b.value - a.value) / a.value * 100).toFixed(1) : null
 })
-const workflowAnalysis=computed(()=>!analysisTime.value && usesWorkflowGrade(record.value))
-const confirmedGrade=computed(()=>gradeOf(runId.value).data?.final)
-const loadNotes=()=>{
- const r=record.value
- const initial=workflowAnalysis.value ? {reason:'',evidence:[]} : routeReference(r?.plan.routeId,r?.result)
- notes.value={...initial,...(analysisTime.value?r?.analyses?.time:r?.conclusion)}
+const workflowAnalysis = computed(() => !analysisTime.value && usesWorkflowGrade(record.value))
+const confirmedGrade = computed(() => gradeOf(runId.value).data?.final)
+const loadNotes = () => {
+ const r = record.value
+ const initial = workflowAnalysis.value ? { reason: '', evidence: [] } : routeReference(r?.plan.routeId, r?.result)
+ notes.value = { ...initial, ...(analysisTime.value ? r?.analyses?.time : r?.conclusion) }
 }
-const selectedReading=computed(()=>{
- const key=notes.value.evidence?.[0]
- if(!key)return ''
- for(const sample of record.value?.result?.samples||[]){
-  const selected=sample.readings.find(reading=>readingKey(sample,reading)===key)
-  if(selected)return `${sample.sampleId} · ${selected.label} · ${timeLabel(selected.time)}${readingText(selected)}`
+const selectedReading = computed(() => {
+ const key = notes.value.evidence?.[0]
+ if (!key) return ''
+ for (const sample of record.value?.result?.samples || []) {
+  const selected = sample.readings.find(reading => readingKey(sample, reading) === key)
+  if (selected) return `${sample.sampleId} · ${selected.label} · ${timeLabel(selected.time)}${readingText(selected)}`
  }
  return ''
 })
-const comparisonEvidence=computed(()=>chosenRuns.value.flatMap(run=>run?.result.samples.flatMap(sample=>
- sample.readings.filter(reading=>compareNotes.value.evidence.includes(run.plan.runId+'/'+readingKey(sample,reading)))
-  .map(reading=>`${routeTitle(run.plan.routeId)} · ${sample.sampleId} · ${timeLabel(reading.time)}${reading.label} · ${readingText(reading)}`))||[]).join('\n'))
-function url(view,extra={}){const carryCase=caseId.value&&(!extra.route||!definition.value||definition.value.routes.includes(extra.route));const p=new URLSearchParams({view,...(carryCase?{case:caseId.value}:{}),...extra});return '#/experiments?'+p}
-function go(view,extra={}){location.hash=url(view,extra)}
-function openReport(id){dock.notebookRunId=id;dock.notebookOpen=true}
-const screenTitles = {tasks:'实验任务',prepare:'实验准备',bench:'3D 实验台',results:'结果与分析',compare:'路线比较',history:'实验记录',literature:'文献资料',retro:'逆合成演练'}
+const comparisonEvidence = computed(() => chosenRuns.value.flatMap(run => run?.result.samples.flatMap(sample =>
+ sample.readings.filter(reading => compareNotes.value.evidence.includes(run.plan.runId + '/' + readingKey(sample, reading)))
+  .map(reading => `${routeTitle(run.plan.routeId)} · ${sample.sampleId} · ${timeLabel(reading.time)}${reading.label} · ${readingText(reading)}`)) || []).join('\n'))
+function url(view, extra = {}) { const carryCase = caseId.value && (!extra.route || !definition.value || definition.value.routes.includes(extra.route)); const p = new URLSearchParams({ view, ...(carryCase ? { case: caseId.value } : {}), ...extra }); return '#/experiments?' + p }
+function go(view, extra = {}) { location.hash = url(view, extra) }
+function openReport(id) { dock.notebookRunId = id; dock.notebookOpen = true }
+const screenTitles = { tasks: '实验任务', prepare: '实验准备', bench: '3D 实验台', results: '结果与分析', compare: '路线比较', history: '实验记录', literature: '文献资料', retro: '逆合成演练' }
 watchEffect(() => {
  const r = record.value
  const id = r?.plan.routeId || (screen.value === 'prepare' ? routeId.value : '')
  const routeName = id ? routeTitle(id) : ''
- const stage = {prepare:2,bench:3,results:4}[screen.value] ?? 0
+ const stage = { prepare: 2, bench: 3, results: 4 }[screen.value] ?? 0
  dock.course = {
   runId: runId.value, caseId: caseId.value, routeId: id,
   planPreview: screen.value === 'prepare' && task.value ? { common: task.value.common, groups: selectedGroups.value.map(group => group.label) } : null,
@@ -97,164 +97,164 @@ watchEffect(() => {
   sourceId: catalog.value?.routes.find(item => item.id === id)?.sourceId,
   taskTitle: id && taskId.value ? taskTitle(taskId.value) : '',
   operation: screen.value === 'bench' ? r?.progress?.stage : '',
-  prepare: id ? url('prepare', {route:id, ...(r ? {run:r.plan.runId} : {})}) : null,
-  results: r?.result ? url('results', {run:r.plan.runId}) : null,
+  prepare: id ? url('prepare', { route: id, ...(r ? { run: r.plan.runId } : {}) }) : null,
+  results: r?.result ? url('results', { run: r.plan.runId }) : null,
   hostNavigation: hostNavigation.value, ready: loaded.value,
-  openZone: zone => post({type:'fgl:zone', zone}),
+  openZone: zone => post({ type: 'fgl:zone', zone }),
   saveAndExit: () => {
-   if (pending.value) { error.value='结果尚未保存，请先重试保存。'; return }
-   post({type:'fgl:save-and-exit'})
+   if (pending.value) { error.value = '结果尚未保存，请先重试保存。'; return }
+   post({ type: 'fgl:save-and-exit' })
   },
  }
 })
-function safe(action){error.value='';notice.value='';try{return action()}catch(e){error.value=e.message;return null}}
-function startComparison(kind){safe(()=>{const c=createComparison(kind);revision.value++;location.hash='#/experiments?view=compare&case='+encodeURIComponent(c.id)})}
-function openRoute(id){go('prepare',{route:id})}
-function useExisting(id){safe(()=>{const r=readyStandard(id);if(!r)throw Error('本路线还没有已完成的标准实验。');attachRun(caseId.value,r.plan.runId);revision.value++;notice.value='已加入本次比较，可查看结果或继续另一条路线。'})}
-function openResult(r,extra={}){go('results',{run:r.plan.runId,...extra})}
-function chooseTask(){
- const t=task.value;if(!t)return
- checked.value=t.mode==='standard'?[t.groups[0].id]:t.groups.slice(0,Math.min(3,t.groups.length)).map(g=>g.id)
- manual.value=checked.value.includes('dose-120')?'dose-120':checked.value[0]||''
+function safe(action) { error.value = ''; notice.value = ''; try { return action() } catch (e) { error.value = e.message; return null } }
+function startComparison(kind) { safe(() => { const c = createComparison(kind); revision.value++; location.hash = '#/experiments?view=compare&case=' + encodeURIComponent(c.id) }) }
+function openRoute(id) { go('prepare', { route: id }) }
+function useExisting(id) { safe(() => { const r = readyStandard(id); if (!r) throw Error('本路线还没有已完成的标准实验。'); attachRun(caseId.value, r.plan.runId); revision.value++; notice.value = '已加入本次比较，可查看结果或继续另一条路线。' }) }
+function openResult(r, extra = {}) { go('results', { run: r.plan.runId, ...extra }) }
+function chooseTask() {
+ const t = task.value; if (!t) return
+ checked.value = t.mode === 'standard' ? [t.groups[0].id] : t.groups.slice(0, Math.min(3, t.groups.length)).map(g => g.id)
+ manual.value = checked.value.includes('dose-120') ? 'dose-120' : checked.value[0] || ''
 }
-watch(checked,()=>{if(!checked.value.includes(manual.value))manual.value=checked.value[0]||''})
-function changeTask(){safe(()=>{if(task.value?.mode==='explore'&&(!readyStandard(routeId.value)||(comparison.value&&!pairComplete.value))){taskId.value=taskOptions.value.find(t=>t.mode==='standard').id;chooseTask();throw Error('先完成本路线标准实验，再从变化步骤开展探究。')}chooseTask()})}
-function start(){
- safe(()=>{
-  if(task.value?.id==='r3-time'){const r=readyStandard('r3');if(!r)throw Error('先完成单酶水解标准实验，取得时间序列。');openResult(r,{analysis:'time'});return}
-  const plan=createPlan(catalog.value,taskId.value,checked.value,manual.value,comparison.value)
-  const draft=writeRun({plan,grading:newGrade(plan),createdAt:new Date().toISOString()})
-  try{attachRun(caseId.value,plan.runId)}catch(e){notice.value='实验已保存，可在实验记录中找到。';throw e}
-  void syncGrade(draft);revision.value++;go('bench',{run:draft.plan.runId})
+watch(checked, () => { if (!checked.value.includes(manual.value)) manual.value = checked.value[0] || '' })
+function changeTask() { safe(() => { if (task.value?.mode === 'explore' && (!readyStandard(routeId.value) || (comparison.value && !pairComplete.value))) { taskId.value = taskOptions.value.find(t => t.mode === 'standard').id; chooseTask(); throw Error('先完成本路线标准实验，再从变化步骤开展探究。') } chooseTask() }) }
+function start() {
+ safe(() => {
+  if (task.value?.id === 'r3-time') { const r = readyStandard('r3'); if (!r) throw Error('先完成单酶水解标准实验，取得时间序列。'); openResult(r, { analysis: 'time' }); return }
+  const plan = createPlan(catalog.value, taskId.value, checked.value, manual.value, comparison.value)
+  const draft = writeRun({ plan, grading: newGrade(plan), createdAt: new Date().toISOString() })
+  try { attachRun(caseId.value, plan.runId) } catch (e) { notice.value = '实验已保存，可在实验记录中找到。'; throw e }
+  void syncGrade(draft); revision.value++; go('bench', { run: draft.plan.runId })
  })
 }
-function explore(t){
- safe(()=>{if(comparison.value&&!pairComplete.value)throw Error('先完成本次比较的两条标准实验，再深入路线内探究。');if(!readyStandard(t.route))throw Error('先完成本路线标准实验。');if(t.id==='r3-time'){openResult(readyStandard('r3'),{analysis:'time'});return}go('prepare',{route:t.route,task:t.id})})
+function explore(t) {
+ safe(() => { if (comparison.value && !pairComplete.value) throw Error('先完成本次比较的两条标准实验，再深入路线内探究。'); if (!readyStandard(t.route)) throw Error('先完成本路线标准实验。'); if (t.id === 'r3-time') { openResult(readyStandard('r3'), { analysis: 'time' }); return } go('prepare', { route: t.route, task: t.id }) })
 }
-function saveNotes(){safe(()=>{
- if(!record.value?.result)throw Error('完成检测后再保存分析。')
- if(workflowAnalysis.value && confirmedGrade.value)throw Error('本轮评分已确认。')
- if(workflowAnalysis.value && notes.value.reason.trim() && !selectedReading.value)throw Error('先从结果表选一条读数作为依据。')
- const value={...notes.value,savedAt:new Date().toISOString()},r=readRun(runId.value)
- const saved=analysisTime.value
-  ? writeRun({...r,analyses:{...r.analyses,time:value}})
-  : writeRun({...r,conclusion:value})
- if(workflowAnalysis.value)void syncGrade(saved,{refresh:true})
- revision.value++;notice.value='本次判断已保存于当前浏览器。'
+function saveNotes() { safe(() => {
+ if (!record.value?.result) throw Error('完成检测后再保存分析。')
+ if (workflowAnalysis.value && confirmedGrade.value) throw Error('本轮评分已确认。')
+ if (workflowAnalysis.value && notes.value.reason.trim() && !selectedReading.value) throw Error('先从结果表选一条读数作为依据。')
+ const value = { ...notes.value, savedAt: new Date().toISOString() }, r = readRun(runId.value)
+ const saved = analysisTime.value
+  ? writeRun({ ...r, analyses: { ...r.analyses, time: value } })
+  : writeRun({ ...r, conclusion: value })
+ if (workflowAnalysis.value) void syncGrade(saved, { refresh: true })
+ revision.value++; notice.value = '本次判断已保存于当前浏览器。'
 })}
-function toggleEvidence(s,r){
- if(workflowAnalysis.value && confirmedGrade.value)return
- const key=readingKey(s,r),ev=notes.value.evidence
- notes.value.evidence=ev.includes(key)?ev.filter(x=>x!==key):workflowAnalysis.value?[key]:[...ev,key]
+function toggleEvidence(s, r) {
+ if (workflowAnalysis.value && confirmedGrade.value) return
+ const key = readingKey(s, r), ev = notes.value.evidence
+ notes.value.evidence = ev.includes(key) ? ev.filter(x => x !== key) : workflowAnalysis.value ? [key] : [...ev, key]
 }
-function toggleCompareEvidence(r,s,reading){
- const key=r.plan.runId+'/'+readingKey(s,reading),ev=compareNotes.value.evidence||[]
- compareNotes.value.evidence=ev.includes(key)?ev.filter(x=>x!==key):[...ev,key]
+function toggleCompareEvidence(r, s, reading) {
+ const key = r.plan.runId + '/' + readingKey(s, reading), ev = compareNotes.value.evidence || []
+ compareNotes.value.evidence = ev.includes(key) ? ev.filter(x => x !== key) : [...ev, key]
 }
-function saveComparison(){safe(()=>{
- if(!pairComplete.value)throw Error('先完成本次比较所需的两条标准实验。')
- if(!compareNotes.value.conclusion.trim())throw Error('请先写下本组比较结论。')
- const reviewRunIds=chosenRuns.value.map(run=>run.plan.runId)
- const evidence=compareNotes.value.evidence.filter(key=>reviewRunIds.some(id=>key.startsWith(id+'/')))
- updateComparison(caseId.value,{notes:{...compareNotes.value,evidence,reviewRunIds,savedAt:new Date().toISOString()}})
- revision.value++;notice.value='路线比较已保存；你可以继续深入感兴趣的路线。'
+function saveComparison() { safe(() => {
+ if (!pairComplete.value) throw Error('先完成本次比较所需的两条标准实验。')
+ if (!compareNotes.value.conclusion.trim()) throw Error('请先写下本组比较结论。')
+ const reviewRunIds = chosenRuns.value.map(run => run.plan.runId)
+ const evidence = compareNotes.value.evidence.filter(key => reviewRunIds.some(id => key.startsWith(id + '/')))
+ updateComparison(caseId.value, { notes: { ...compareNotes.value, evidence, reviewRunIds, savedAt: new Date().toISOString() } })
+ revision.value++; notice.value = '路线比较已保存；你可以继续深入感兴趣的路线。'
 })}
-function selectComparisonRun(id,event){
- safe(()=>{updateComparison(caseId.value,{selected:{...comparison.value.selected,[id]:event.target.value}});revision.value++})
+function selectComparisonRun(id, event) {
+ safe(() => { updateComparison(caseId.value, { selected: { ...comparison.value.selected, [id]: event.target.value } }); revision.value++ })
 }
-function exportRecord(){
- safe(()=>{const data=screen.value==='compare'?{task:comparison.value,experiments:workspaceRecords.value}:record.value
- const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),link=document.createElement('a'),href=URL.createObjectURL(blob)
- link.href=href;link.download='FlavoLab-'+(caseId.value||runId.value||'records')+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(href),1000)
+function exportRecord() {
+ safe(() => {
+  const data = screen.value === 'compare' ? { task: comparison.value, experiments: workspaceRecords.value } : record.value
+  downloadNotebookFile('FlavoLab-' + (caseId.value || runId.value || 'records') + '.json', JSON.stringify(data, null, 2), 'application/json')
  })
 }
-function exportPriorArchive(){
- safe(()=>{const archive=priorArchive();if(archive)downloadNotebookFile('FlavoLab-此前学习存档.json',archive,'application/json')})
+function exportPriorArchive() {
+ safe(() => { const archive = priorArchive(); if (archive) downloadNotebookFile('FlavoLab-此前学习存档.json', archive, 'application/json') })
 }
-function retrySave(){if(pending.value)acceptResult(pending.value)}
-function post(data){frame.value?.contentWindow?.postMessage({source:'fgl-host',version:3,runId:runId.value,...data},location.origin)}
-function sendBenchLayout(){
- const bounds=frame.value?.getBoundingClientRect()
- const toolbar=document.querySelector('.course-bench-top')?.getBoundingClientRect()
- const rail=document.querySelector('.course-progress')?.getBoundingClientRect()
- const footer=document.querySelector('.fg-site-controls')?.getBoundingClientRect()
- if(!bounds?.height||!toolbar||!rail||!footer)return
- const gap=12
- post({type:'fgl:layout',insets:{
-  top:Math.ceil(toolbar.bottom-bounds.top+gap),
-  bottom:Math.ceil(bounds.bottom-footer.top+gap),
-  left:matchMedia('(max-width: 760px)').matches?gap:Math.ceil(rail.right-bounds.left+gap),
- }})
+function retrySave() { if (pending.value) acceptResult(pending.value) }
+function post(data) { frame.value?.contentWindow?.postMessage({ source: 'fgl-host', version: 3, runId: runId.value, ...data }, location.origin) }
+function sendBenchLayout() {
+ const bounds = frame.value?.getBoundingClientRect()
+ const toolbar = document.querySelector('.course-bench-top')?.getBoundingClientRect()
+ const rail = document.querySelector('.course-progress')?.getBoundingClientRect()
+ const footer = document.querySelector('.fg-site-controls')?.getBoundingClientRect()
+ if (!bounds?.height || !toolbar || !rail || !footer) return
+ const gap = 12
+ post({ type: 'fgl:layout', insets: {
+  top: Math.ceil(toolbar.bottom - bounds.top + gap),
+  bottom: Math.ceil(bounds.bottom - footer.top + gap),
+  left: matchMedia('(max-width: 760px)').matches ? gap : Math.ceil(rail.right - bounds.left + gap),
+ } })
 }
-watch(frame,(node,previous,onCleanup)=>{
- if(!node)return
- const observer=new ResizeObserver(sendBenchLayout)
+watch(frame, (node, previous, onCleanup) => {
+ if (!node) return
+ const observer = new ResizeObserver(sendBenchLayout)
  observer.observe(node)
- document.querySelectorAll('.course-bench-top,.course-progress,.fg-site-controls').forEach(el=>observer.observe(el))
- onCleanup(()=>observer.disconnect())
-},{flush:'post'})
-function acceptResult(data){
- pending.value=data
- safe(()=>{
-  const saved=readRun(runId.value);validateResult(saved.plan,data,catalog.value)
-  const completed=writeRun({...saved,result:data,completedAt:new Date().toISOString()})
+ document.querySelectorAll('.course-bench-top,.course-progress,.fg-site-controls').forEach(el => observer.observe(el))
+ onCleanup(() => observer.disconnect())
+}, { flush: 'post' })
+function acceptResult(data) {
+ pending.value = data
+ safe(() => {
+  const saved = readRun(runId.value); validateResult(saved.plan, data, catalog.value)
+  const completed = writeRun({ ...saved, result: data, completedAt: new Date().toISOString() })
   void syncGrade(completed)
-  post({type:'fgl:saved',completionId:data.completionId})
-  pending.value=null;revision.value++;go('results',{run:runId.value})
+  post({ type: 'fgl:saved', completionId: data.completionId })
+  pending.value = null; revision.value++; go('results', { run: runId.value })
  })
 }
-function message(event){
- const d=event.data
- if(screen.value!=='bench'||event.origin!==location.origin||event.source!==frame.value?.contentWindow||d?.source!=='fgl-lab3d'||d.version!==3||d.runId!==runId.value)return
- if(d.type==='fgl:ready'){
+function message(event) {
+ const d = event.data
+ if (screen.value !== 'bench' || event.origin !== location.origin || event.source !== frame.value?.contentWindow || d?.source !== 'fgl-lab3d' || d.version !== 3 || d.runId !== runId.value) return
+ if (d.type === 'fgl:ready') {
   clearTimeout(timer)
-  hostNavigation.value=d.hostNavigation===true
-  if(d.catalogVersion!==catalog.value?.catalogVersion||!compatiblePlan(catalog.value,record.value?.plan)||!d.routes?.includes(record.value?.plan.routeId)){error.value='实验台与方案版本不一致。请返回实验准备重新确认。';return}
+  hostNavigation.value = d.hostNavigation === true
+  if (d.catalogVersion !== catalog.value?.catalogVersion || !compatiblePlan(catalog.value, record.value?.plan) || !d.routes?.includes(record.value?.plan.routeId)) { error.value = '实验台与方案版本不一致。请返回实验准备重新确认。'; return }
   sendBenchLayout()
-  post({...record.value.plan,type:'fgl:load-run'})
- }else if(d.type==='fgl:run-loaded'){
-  loaded.value=true;benchStatus.value='方案已载入，请按实验台提示操作。'
- }else if(d.type==='fgl:progress'){
-  benchStatus.value=d.saved?'已保存 · '+(d.stage||'实验进行中'):'实验进度尚未保存，请保留页面。'
-  safe(()=>{const r=readRun(runId.value);if(r&&!r.result){writeRun({...r,progress:{revision:d.revision,stage:d.stage,saved:d.saved,finishedGroups:d.finishedGroups,totalGroups:d.totalGroups}});revision.value++}})
- }else if(d.type==='fgl:complete')acceptResult(d)
- else if(d.type==='fgl:error'){clearTimeout(timer);error.value=d.message||'实验台未能加载，请保留记录后重试。'}
- else if(d.type==='fgl:exit'){if(pending.value){error.value='结果尚未保存，请重试保存后返回。';return}go('prepare',{route:record.value.plan.routeId,run:runId.value})}
- else if(d.type==='fgl:exit-blocked'){error.value='当前操作尚未保存，请重试保存并返回。'}
+  post({ ...record.value.plan, type: 'fgl:load-run' })
+ } else if (d.type === 'fgl:run-loaded') {
+  loaded.value = true; benchStatus.value = '方案已载入，请按实验台提示操作。'
+ } else if (d.type === 'fgl:progress') {
+  benchStatus.value = d.saved ? '已保存 · ' + (d.stage || '实验进行中') : '实验进度尚未保存，请保留页面。'
+  safe(() => { const r = readRun(runId.value); if (r && !r.result) { writeRun({ ...r, progress: { revision: d.revision, stage: d.stage, saved: d.saved, finishedGroups: d.finishedGroups, totalGroups: d.totalGroups } }); revision.value++ } })
+ } else if (d.type === 'fgl:complete') acceptResult(d)
+ else if (d.type === 'fgl:error') { clearTimeout(timer); error.value = d.message || '实验台未能加载，请保留记录后重试。' }
+ else if (d.type === 'fgl:exit') { if (pending.value) { error.value = '结果尚未保存，请重试保存后返回。'; return } go('prepare', { route: record.value.plan.routeId, run: runId.value }) }
+ else if (d.type === 'fgl:exit-blocked') { error.value = '当前操作尚未保存，请重试保存并返回。' }
 }
-function frameLoaded(){if(loaded.value)return;post({type:'fgl:request-ready'});clearTimeout(timer);timer=setTimeout(()=>{if(!loaded.value)error.value='实验台加载时间较长。可重新载入，已保存的样品状态会继续保留。'},20000)}
-function reloadBench(){if(!frame.value)return;loaded.value=false;error.value='';frame.value.src=frame.value.src}
-async function loadPage(){
- const current=++pathVersion;clearTimeout(timer);error.value='';notice.value='';pending.value=null;loaded.value=false
- try{
-  if(!catalog.value){loading.value=true;const data=await loadCourseCatalog();if(disposed||current!==pathVersion)return;catalog.value=data}
-  const p=new URLSearchParams(props.page.path.split('?')[1]||'')
-  const nextScreen=Object.hasOwn(screenTitles,p.get('view'))?p.get('view'):'tasks'
-  if(nextScreen!=='bench'||runId.value!==(p.get('run')||''))hostNavigation.value=false
-  screen.value=nextScreen
-  portfolioReviewId.value=nextScreen==='history' ? p.get('review') || '' : ''
-  if(nextScreen==='bench')benchStatus.value='正在载入实验台…'
-  routeId.value=routeFor(p.get('route'))?p.get('route'):'r1-a';caseId.value=p.get('case')||'';runId.value=p.get('run')||'';analysisTime.value=p.get('analysis')==='time'
+function frameLoaded() { if (loaded.value) return; post({ type: 'fgl:request-ready' }); clearTimeout(timer); timer = setTimeout(() => { if (!loaded.value) error.value = '实验台加载时间较长。可重新载入，已保存的样品状态会继续保留。' }, 20000) }
+function reloadBench() { if (!frame.value) return; loaded.value = false; error.value = ''; frame.value.src = frame.value.src }
+async function loadPage() {
+ const current = ++pathVersion; clearTimeout(timer); error.value = ''; notice.value = ''; pending.value = null; loaded.value = false
+ const p = new URLSearchParams(props.page.path.split('?')[1] || '')
+ const nextScreen = Object.hasOwn(screenTitles, p.get('view')) ? p.get('view') : 'tasks'
+ document.title = 'FlavoLab · ' + screenTitles[nextScreen]
+ try {
+  if (!catalog.value) { loading.value = true; const data = await loadCourseCatalog(); if (disposed || current !== pathVersion) return; catalog.value = data }
+  if (nextScreen !== 'bench' || runId.value !== (p.get('run') || '')) hostNavigation.value = false
+  screen.value = nextScreen
+  portfolioReviewId.value = nextScreen === 'history' ? p.get('review') || '' : ''
+  if (nextScreen === 'bench') benchStatus.value = '正在载入实验台…'
+  routeId.value = routeFor(p.get('route')) ? p.get('route') : 'r1-a'; caseId.value = p.get('case') || ''; runId.value = p.get('run') || ''; analysisTime.value = p.get('analysis') === 'time'
   revision.value++
-  if(caseId.value&&!comparison.value)throw Error('找不到本次比较任务。请返回任务页，原实验记录仍保留。')
-  if(['bench','results'].includes(screen.value)&&!record.value)throw Error('找不到这次实验。请从实验记录继续。')
-  if(record.value){routeId.value=record.value.plan.routeId;taskId.value=record.value.plan.taskId;if(record.value.plan.context?.inquiryId&&!caseId.value){caseId.value=comparisonById(record.value.plan.context.inquiryId)?record.value.plan.context.inquiryId:''}
-   if(screen.value==='bench'&&record.value.result){go('results',{run:runId.value});return}
-   if(screen.value==='bench'&&!compatiblePlan(catalog.value,record.value.plan))throw Error('这是旧版本实验记录，仍可查看已有结果；新实验请使用当前任务。')
-  }else taskId.value=taskOptions.value.some(t=>t.id===p.get('task'))?p.get('task'):taskOptions.value.find(t=>t.mode==='standard')?.id||''
-  if(!record.value&&task.value?.mode==='explore'&&(!readyStandard(routeId.value)||(comparison.value&&!pairComplete.value))){
-   taskId.value=taskOptions.value.find(t=>t.mode==='standard')?.id||''
-   notice.value=comparison.value?'先完成本次比较的两条标准实验，再深入路线内探究。':'先完成本路线标准实验，再从变化步骤开展探究。'
+  if (caseId.value && !comparison.value) throw Error('找不到本次比较任务。请返回任务页，原实验记录仍保留。')
+  if (['bench', 'results'].includes(screen.value) && !record.value) throw Error('找不到这次实验。请从实验记录继续。')
+  if (record.value) { routeId.value = record.value.plan.routeId; taskId.value = record.value.plan.taskId; if (record.value.plan.context?.inquiryId && !caseId.value) { caseId.value = comparisonById(record.value.plan.context.inquiryId) ? record.value.plan.context.inquiryId : '' }
+   if (screen.value === 'bench' && record.value.result) { go('results', { run: runId.value }); return }
+   if (screen.value === 'bench' && !compatiblePlan(catalog.value, record.value.plan)) throw Error('这是旧版本实验记录，仍可查看已有结果；新实验请使用当前任务。')
+  } else taskId.value = taskOptions.value.some(t => t.id === p.get('task')) ? p.get('task') : taskOptions.value.find(t => t.mode === 'standard')?.id || ''
+  if (!record.value && task.value?.mode === 'explore' && (!readyStandard(routeId.value) || (comparison.value && !pairComplete.value))) {
+   taskId.value = taskOptions.value.find(t => t.mode === 'standard')?.id || ''
+   notice.value = comparison.value ? '先完成本次比较的两条标准实验，再深入路线内探究。' : '先完成本路线标准实验，再从变化步骤开展探究。'
   }
-  chooseTask();loadNotes()
-  compareNotes.value={...comparisonReference(comparison.value?.kind),...comparison.value?.notes}
-  document.title='FlavoLab · '+screenTitles[screen.value]
- }catch(e){if(current===pathVersion)error.value=e.message}finally{if(current===pathVersion)loading.value=false}
+  chooseTask(); loadNotes()
+  compareNotes.value = { ...comparisonReference(comparison.value?.kind), ...comparison.value?.notes }
+ } catch (e) { if (current === pathVersion) error.value = e.message } finally { if (current === pathVersion) loading.value = false }
 }
-watch(()=>props.page.path,loadPage,{immediate:true})
-watch([screen,record],([view,run])=>{if(view==='results'&&run?.result)void syncGrade(run)})
-onMounted(()=>{window.addEventListener('message',message);document.addEventListener('fullscreenchange',fullscreenChanged)})
-onBeforeUnmount(()=>{disposed=true;dock.course=null;exitBenchFullscreen();clearTimeout(timer);window.removeEventListener('message',message);document.removeEventListener('fullscreenchange',fullscreenChanged);document.body.classList.remove('fg-course-bench')})
+watch(() => props.page.path, loadPage, { immediate: true })
+watch([screen, record], ([view, run]) => { if (view === 'results' && run?.result) void syncGrade(run) })
+onMounted(() => { window.addEventListener('message', message); document.addEventListener('fullscreenchange', fullscreenChanged) })
+onBeforeUnmount(() => { disposed = true; dock.course = null; exitBenchFullscreen(); clearTimeout(timer); window.removeEventListener('message', message); document.removeEventListener('fullscreenchange', fullscreenChanged); document.body.classList.remove('fg-course-bench') })
 </script>
 
 <template>
@@ -350,8 +350,7 @@ onBeforeUnmount(()=>{disposed=true;dock.course=null;exitBenchFullscreen();clearT
         reference="先选一个想比较的路线差异，再说要观察哪类操作或证据。可在结果出来后修订。"
         :evidence="definition.title" />
       <button class="button secondary" @click="safe(()=>{updateComparison(caseId,{notes:{...compareNotes}});notice='初步判断已保存。';revision++})">保存初步判断</button></details>
-    <div class="course-pair-grid"><article v-for="(id,index) in definition.routes" :key="id" class="course-card"><h2>{{routeTitle(id)}}</h2><p>{{routeFor(id).principle}}</p><template v-if="chosenRuns[index]"><p class="course-complete">已完成标准实验</p><a class="button secondary" :href="url('results',{run:chosenRuns[index].plan.runId})">查看实验结果</a><label v-if="caseRuns(id).filter(r=>currentStandard(r,catalog)).length>1" class="course-field">用于比较的实验<select :value="chosenRuns[index].plan.runId" @change="selectComparisonRun(id,$event)"><option v-for="r in caseRuns(id).filter(r=>currentStandard(r,catalog))" :key="r.plan.runId" :value="r.plan.runId">{{new Date(r.updatedAt).toLocaleString()}}</option></select></label></template><template v-else><p>完成本路线的标准实验，取得对应证据。</p><a v-if="caseRuns(id).some(r=>!r.result)" class="button primary" :href="url('bench',{run:caseRuns(id).find(r=>!r.result).plan.runId})">继续本次实验</a><a v-else class="button primary" :href="url('prepare',{route:id})">准备本路线实验</a><button v-if="readyStandard(id)" class="button secondary" @click="useExisting(id)">采用已完成的标准实验</button></template></article></div>
-    <section class="comparison-methods"><h2>两种方法分别怎样实现目标？</h2><div class="course-pair-grid"><article v-for="id in definition.routes" :key="id"><h3>{{routeTitle(id)}}</h3><p>{{routeFor(id).principle}}</p><details><summary>查看结构变化与判断依据</summary><RoutePrinciple :route-id="id" /></details></article></div></section>
+    <div class="course-pair-grid"><article v-for="(id,index) in definition.routes" :key="id" class="course-card"><h2>{{routeTitle(id)}}</h2><p>{{routeFor(id).principle}}</p><details><summary>查看结构变化与判断依据</summary><RoutePrinciple :route-id="id" /></details><template v-if="chosenRuns[index]"><p class="course-complete">已完成标准实验</p><a class="button secondary" :href="url('results',{run:chosenRuns[index].plan.runId})">查看实验结果</a><label v-if="caseRuns(id).filter(r=>currentStandard(r,catalog)).length>1" class="course-field">用于比较的实验<select :value="chosenRuns[index].plan.runId" @change="selectComparisonRun(id,$event)"><option v-for="r in caseRuns(id).filter(r=>currentStandard(r,catalog))" :key="r.plan.runId" :value="r.plan.runId">{{new Date(r.updatedAt).toLocaleString()}}</option></select></label></template><template v-else><p>完成本路线的标准实验，取得对应证据。</p><a v-if="caseRuns(id).some(r=>!r.result)" class="button primary" :href="url('bench',{run:caseRuns(id).find(r=>!r.result).plan.runId})">继续本次实验</a><a v-else class="button primary" :href="url('prepare',{route:id})">准备本路线实验</a><button v-if="readyStandard(id)" class="button secondary" @click="useExisting(id)">采用已完成的标准实验</button></template></article></div>
     <template v-if="pairComplete">
      <div class="course-message">两条路线来自各自文献体系。保留原配方、时间与计量口径，比较已取得的证据；不能把不同指标直接换算成统一效率排名。</div>
      <div class="course-pair-grid"><section v-for="r in chosenRuns" :key="r.plan.runId" class="course-card"><h2>{{routeTitle(r.plan.routeId)}}</h2><p>{{catalog.tasks.find(t=>t.id===r.plan.taskId)?.common}}</p><article v-for="s in r.result.samples" :key="s.sampleId"><h3>{{s.sampleId}} · {{s.label}}</h3><p v-if="s.identity">{{s.identity}}</p><div class="course-evidence-list"><button v-for="(reading,i) in s.readings" :key="i" class="course-reading" :aria-pressed="compareNotes.evidence.includes(r.plan.runId+'/'+readingKey(s,reading))" @click="toggleCompareEvidence(r,s,reading)">{{timeLabel(reading.time)}}{{reading.label}}：{{readingText(reading)}}</button></div></article><p v-if="r.plan.routeId==='r1-a'">单步分离收率的起算原料不同，不能直接与酶反应终点浓度排序。</p><a :href="url('results',{run:r.plan.runId})">查看完整记录与图谱依据</a></section></div>
@@ -384,56 +383,118 @@ onBeforeUnmount(()=>{disposed=true;dock.course=null;exitBenchFullscreen();clearT
 </template>
 
 <style scoped>
-.course-journey.course-journey-retro{height:100%;max-width:none;position:relative}
-.course-journey-retro .course-retro{position:absolute;inset:0 0 calc(-1 * var(--course-tools-space)) 0;max-width:none}
-.course-retro-frame{display:block;width:100%;height:100%;border:0;background:#f8faf7}
-@media(max-width:760px){
- .course-journey.course-journey-retro{height:auto}
- .course-journey-retro .course-retro{position:static}
- .course-journey-retro .course-retro-frame{height:calc(100dvh - 160px)}
+.course-journey.course-journey-retro { height: 100%; max-width: none; position: relative }
+.course-journey-retro .course-retro { position: absolute; inset: 0 0 calc(-1 * var(--course-tools-space)) 0; max-width: none }
+.course-retro-frame { display: block; width: 100%; height: 100%; border: 0; background: #f8faf7 }
+@media (max-width: 760px) {
+ .course-journey.course-journey-retro { height: auto }
+ .course-journey-retro .course-retro { position: static }
+ .course-journey-retro .course-retro-frame { height: calc(100dvh - 160px) }
 }
-.course-task-toolbar{display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid #d6e0d8;padding-bottom:10px;margin:15px 0 25px}.course-task-toolbar>span{font-size:11px;color:#87948c}.task-mode{display:flex;gap:20px}.task-mode button{border:0;border-bottom:2px solid transparent;padding:10px 0;background:none;color:#708177;font:inherit;font-size:14px;cursor:pointer}.task-mode button[aria-pressed=true]{color:#246c53;border-bottom-color:#246c53}.course-comparison-options{margin:22px 0 36px}.course-comparison-options article{border-left:2px solid #729786;padding:0 22px}.comparison-index{font-size:11px;color:#7c9183;letter-spacing:.08em}.course-comparison-options h2{font-size:19px!important;line-height:1.6;margin:8px 0!important}.course-comparison-options .button{margin-top:10px}.course-task-heading{margin-top:10px}.comparison-methods{border-top:1px solid #d4e0d8;margin-top:28px;padding-top:8px}.comparison-methods article{padding:12px 0}.course-journey.course-journey-bench{height:100%;max-width:none}
-.course-journey-bench>.course-message{position:absolute;z-index:5;inset:26% 16px auto;width:min(600px,calc(100% - 32px));margin:0 auto}
-.course-bench{position:absolute;inset:0;background:#dce5e3}
-.course-bench iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
-.course-bench-top{position:absolute;z-index:1;top:16px;right:var(--fg-page-gutter);max-width:calc(100% - var(--course-rail) - 48px);min-height:48px;padding:6px 10px 6px 12px;border:1px solid var(--line);border-radius:14px;background:#f8faf7f5;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:space-between;gap:12px}
-.course-bench-top strong{font-size:14px}
-.bench-task-name{font-size:12px;color:#647b6e;margin-left:12px}
-.course-bench-top p{font-size:11px;color:#537164;margin:2px 0}
-.bench-tools{display:flex;gap:8px;flex:none}
-.bench-tools button{font-size:12px;white-space:nowrap}
-.bench-principle{position:absolute;right:var(--fg-page-gutter);top:88px;width:min(560px,calc(100% - 32px));max-height:calc(100% - 88px - var(--course-tools-space));overflow:auto;background:#fafcf9;border:1px solid #c9d9cd;border-radius:14px;box-shadow:0 14px 45px #203e3524;padding:20px;z-index:4}
-@media(max-width:1024px){.bench-task-name{display:none}}
-@media(max-width:760px){
- .course-bench-top{top:66px;left:var(--fg-page-gutter);max-width:none;gap:6px}
- .course-bench-top strong,.bench-tools button{font-size:12px}
- .bench-principle{top:138px;max-height:calc(100% - 138px - var(--course-tools-space))}
+.course-task-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; border-bottom: 1px solid #d6e0d8; padding-bottom: 10px; margin: 15px 0 25px }
+.course-task-toolbar > span { font-size: 11px; color: #87948c }
+.task-mode { display: flex; gap: 20px }
+.task-mode button { border: 0; border-bottom: 2px solid transparent; padding: 10px 0; background: none; color: #708177; font: inherit; font-size: 14px; cursor: pointer }
+.task-mode button[aria-pressed=true] { color: #246c53; border-bottom-color: #246c53 }
+.course-comparison-options { margin: 22px 0 36px }
+.course-comparison-options article { border-left: 2px solid #729786; padding: 0 22px }
+.comparison-index { font-size: 11px; color: #7c9183; letter-spacing: 0.08em }
+.course-comparison-options h2 { font-size: 19px !important; line-height: 1.6; margin: 8px 0 !important }
+.course-comparison-options .button { margin-top: 10px }
+.course-task-heading { margin-top: 10px }
+.course-journey.course-journey-bench { height: 100%; max-width: none }
+.course-journey-bench > .course-message { position: absolute; z-index: 5; inset: 26% 16px auto; width: min(600px, calc(100% - 32px)); margin: 0 auto }
+.course-bench { position: absolute; inset: 0; background: #dce5e3 }
+.course-bench iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block }
+.course-bench-top { position: absolute; z-index: 1; top: 16px; right: var(--fg-page-gutter); max-width: calc(100% - var(--course-rail) - 48px); min-height: 48px; padding: 6px 10px 6px 12px; border: 1px solid var(--line); border-radius: 14px; background: #f8faf7f5; box-shadow: var(--shadow); display: flex; align-items: center; justify-content: space-between; gap: 12px }
+.course-bench-top strong { font-size: 14px }
+.bench-task-name { font-size: 12px; color: #647b6e; margin-left: 12px }
+.course-bench-top p { font-size: 11px; color: #537164; margin: 2px 0 }
+.bench-tools { display: flex; gap: 8px; flex: none }
+.bench-tools button { font-size: 12px; white-space: nowrap }
+.bench-principle { position: absolute; right: var(--fg-page-gutter); top: 88px; width: min(560px, calc(100% - 32px)); max-height: calc(100% - 88px - var(--course-tools-space)); overflow: auto; background: #fafcf9; border: 1px solid #c9d9cd; border-radius: 14px; box-shadow: 0 14px 45px #203e3524; padding: 20px; z-index: 4 }
+@media (max-width: 1024px) {
+ .bench-task-name { display: none }
 }
-.bench-principle>button{float:right}
-.bench-principle>p{font-size:12px;color:#6c8376}
-@media(max-width:700px){
- .course-task-toolbar{align-items:flex-start;flex-direction:column;gap:8px}
- .course-comparison-options{gap:25px}
+@media (max-width: 760px) {
+ .course-bench-top { top: 66px; left: var(--fg-page-gutter); max-width: none; gap: 6px }
+ .course-bench-top strong, .bench-tools button { font-size: 12px }
+ .bench-principle { top: 138px; max-height: calc(100% - 138px - var(--course-tools-space)) }
+}
+.bench-principle > button { float: right }
+.bench-principle > p { font-size: 12px; color: #6c8376 }
+@media (max-width: 700px) {
+ .course-task-toolbar { align-items: flex-start; flex-direction: column; gap: 8px }
+ .course-comparison-options { gap: 25px }
 }
 
-.course-journey{max-width:1260px;margin:0 auto;color:var(--fg-text,#203f35)}
-.course-body{max-width:1080px;margin:0 auto}.course-heading{margin-bottom:24px}.course-heading h1{font-size:28px;margin:7px 0 12px}.course-heading p{color:#4e695c;line-height:1.8}
-.course-result-heading{display:grid;grid-template-columns:minmax(0,1fr) minmax(188px,222px);grid-template-rows:auto 1fr;gap:0 28px;align-items:start}
-.course-result-heading .course-result-title{grid-area:1/1}.course-result-title p{margin:0}
-.course-result-heading .result-grade{grid-area:1/2/3/3;align-self:center}
-.course-result-context{margin:0}
-@media(max-width:760px){.course-result-heading{display:flex;flex-direction:column;align-items:stretch;gap:12px}.course-result-heading .result-grade{align-self:stretch}.course-result-heading h1{margin-bottom:0}}
-.course-body h2{font-size:20px;margin:22px 0 13px}.course-body h3{font-size:17px;margin:0 0 10px}.course-body p{line-height:1.8;margin:8px 0}
-.course-target{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;background:#eaf3ed;padding:18px 22px;border-radius:12px;margin:18px 0}
-.course-target p{margin:2px 0}.course-card{background:#fff;border:1px solid #d9e6de;border-radius:12px;padding:20px;margin:16px 0;min-width:0}.course-card h2:first-child{margin-top:0}.course-card .button{margin:8px 8px 0 0}
-.course-card-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.course-card-head span,.course-muted{font-size:13px;color:#577466}
-.course-pair-grid,.course-route-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.course-pair-grid .course-card,.course-route-grid .course-card{margin:0}
-.course-route-grid{margin:16px 0 24px}.course-knowledge{margin:18px 0}.course-journey summary{cursor:pointer;color:#236c51}.course-journey details>p{margin-top:12px}
-.course-molecules{display:grid;grid-template-columns:1fr 1fr;gap:15px}.course-molecules img{width:100%;max-height:280px;object-fit:contain;background:white}.course-molecules figure{margin:18px 0}.course-structure{display:block;max-width:420px;width:100%;max-height:300px;object-fit:contain;background:white}
-.course-field{display:flex;flex-direction:column;gap:7px;margin:18px 0;max-width:850px}.course-field input,.course-field select,.course-field textarea,.course-card>textarea{width:100%;min-width:0;border:1px solid #b5cdc0;border-radius:7px;background:#fff;padding:10px 12px;color:#203f35;font:inherit}.course-journey textarea{min-height:90px;width:100%;resize:vertical;box-sizing:border-box}.course-check{display:flex;gap:10px;align-items:center;margin:12px 0}.course-check input{width:18px;height:18px}.course-journey fieldset{border:1px solid #c5d8cc;border-radius:10px;padding:16px 20px}.course-journey legend{font-weight:600;padding:0 6px}
-.course-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:24px 0}.course-message{padding:14px 18px;background:#e6f1e9;border-left:3px solid #378267;margin:16px 0;line-height:1.8}.course-message.error{background:#fff0e7;border-left-color:#b26737}.course-message .button{margin:8px}.course-complete{color:#1e7454;font-weight:600}
-.course-table-wrap{overflow-x:auto;margin:20px 0}.course-table{border-collapse:collapse;width:100%;font-size:14px}.course-table caption{text-align:left;padding-bottom:12px}.course-table th,.course-table td{border-bottom:1px solid #dbe6df;padding:12px 10px;text-align:left;white-space:normal;min-width:120px}.course-table th:first-child{min-width:170px}
-.course-reading{border:1px solid #bed4c7;background:white;color:#205c45;padding:8px 11px;border-radius:7px;font:inherit;cursor:pointer;text-align:left}.course-reading[aria-pressed=true]{background:#dcefe2;border-color:#398360;box-shadow:inset 0 0 0 1px #398360}.course-evidence-list{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
-.course-bar{display:grid;grid-template-columns:minmax(150px,1fr) 2fr auto;gap:14px;align-items:center;margin:13px 0;font-size:14px}.course-bar meter{width:100%;accent-color:#34835f}.course-card figure{margin:20px 0}.course-card figure img{display:block;max-width:100%;max-height:650px;object-fit:contain;background:white}.course-card figcaption{font-size:13px;color:#607768;margin-top:10px}
-@media(max-width:760px){.course-pair-grid,.course-route-grid,.course-molecules{grid-template-columns:1fr}.course-body h1{font-size:24px}.course-card{padding:16px}.course-target{padding:16px}.course-bar{grid-template-columns:1fr auto}.course-bar meter{grid-row:2;grid-column:1/-1}.course-journey .button{white-space:normal}}
+.course-journey { max-width: 1260px; margin: 0 auto; color: var(--fg-text, #203f35) }
+.course-body { max-width: 1080px; margin: 0 auto }
+.course-heading { margin-bottom: 24px }
+.course-heading h1 { font-size: 28px; margin: 7px 0 12px }
+.course-heading p { color: #4e695c; line-height: 1.8 }
+.course-result-heading { display: grid; grid-template-columns: minmax(0, 1fr) minmax(188px, 222px); grid-template-rows: auto 1fr; gap: 0 28px; align-items: start }
+.course-result-heading .course-result-title { grid-area: 1/1 }
+.course-result-title p { margin: 0 }
+.course-result-heading .result-grade { grid-area: 1/2/3/3; align-self: center }
+.course-result-context { margin: 0 }
+@media (max-width: 760px) {
+ .course-result-heading { display: flex; flex-direction: column; align-items: stretch; gap: 12px }
+ .course-result-heading .result-grade { align-self: stretch }
+ .course-result-heading h1 { margin-bottom: 0 }
+}
+.course-body h2 { font-size: 20px; margin: 22px 0 13px }
+.course-body h3 { font-size: 17px; margin: 0 0 10px }
+.course-body p { line-height: 1.8; margin: 8px 0 }
+.course-target { display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; background: #eaf3ed; padding: 18px 22px; border-radius: 12px; margin: 18px 0 }
+.course-target p { margin: 2px 0 }
+.course-card { background: #fff; border: 1px solid #d9e6de; border-radius: 12px; padding: 20px; margin: 16px 0; min-width: 0 }
+.course-card h2:first-child { margin-top: 0 }
+.course-card .button { margin: 8px 8px 0 0 }
+.course-card-head { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap }
+.course-card-head span, .course-muted { font-size: 13px; color: #577466 }
+.course-pair-grid, .course-route-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px }
+.course-pair-grid .course-card, .course-route-grid .course-card { margin: 0 }
+.course-route-grid { margin: 16px 0 24px }
+.course-knowledge { margin: 18px 0 }
+.course-journey summary { cursor: pointer; color: #236c51 }
+.course-journey details > p { margin-top: 12px }
+.course-molecules { display: grid; grid-template-columns: 1fr 1fr; gap: 15px }
+.course-molecules img { width: 100%; max-height: 280px; object-fit: contain; background: white }
+.course-molecules figure { margin: 18px 0 }
+.course-structure { display: block; max-width: 420px; width: 100%; max-height: 300px; object-fit: contain; background: white }
+.course-field { display: flex; flex-direction: column; gap: 7px; margin: 18px 0; max-width: 850px }
+.course-field input, .course-field select, .course-field textarea, .course-card > textarea { width: 100%; min-width: 0; border: 1px solid #b5cdc0; border-radius: 7px; background: #fff; padding: 10px 12px; color: #203f35; font: inherit }
+.course-journey textarea { min-height: 90px; width: 100%; resize: vertical; box-sizing: border-box }
+.course-check { display: flex; gap: 10px; align-items: center; margin: 12px 0 }
+.course-check input { width: 18px; height: 18px }
+.course-journey fieldset { border: 1px solid #c5d8cc; border-radius: 10px; padding: 16px 20px }
+.course-journey legend { font-weight: 600; padding: 0 6px }
+.course-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 24px 0 }
+.course-message { padding: 14px 18px; background: #e6f1e9; border-left: 3px solid #378267; margin: 16px 0; line-height: 1.8 }
+.course-message.error { background: #fff0e7; border-left-color: #b26737 }
+.course-message .button { margin: 8px }
+.course-complete { color: #1e7454; font-weight: 600 }
+.course-table-wrap { overflow-x: auto; margin: 20px 0 }
+.course-table { border-collapse: collapse; width: 100%; font-size: 14px }
+.course-table caption { text-align: left; padding-bottom: 12px }
+.course-table th, .course-table td { border-bottom: 1px solid #dbe6df; padding: 12px 10px; text-align: left; white-space: normal; min-width: 120px }
+.course-table th:first-child { min-width: 170px }
+.course-reading { border: 1px solid #bed4c7; background: white; color: #205c45; padding: 8px 11px; border-radius: 7px; font: inherit; cursor: pointer; text-align: left }
+.course-reading[aria-pressed=true] { background: #dcefe2; border-color: #398360; box-shadow: inset 0 0 0 1px #398360 }
+.course-evidence-list { display: flex; flex-direction: column; align-items: flex-start; gap: 8px }
+.course-bar { display: grid; grid-template-columns: minmax(150px, 1fr) 2fr auto; gap: 14px; align-items: center; margin: 13px 0; font-size: 14px }
+.course-bar meter { width: 100%; accent-color: #34835f }
+.course-card figure { margin: 20px 0 }
+.course-card figure img { display: block; max-width: 100%; max-height: 650px; object-fit: contain; background: white }
+.course-card figcaption { font-size: 13px; color: #607768; margin-top: 10px }
+@media (max-width: 760px) {
+ .course-pair-grid, .course-route-grid, .course-molecules { grid-template-columns: 1fr }
+ .course-body h1 { font-size: 24px }
+ .course-card { padding: 16px }
+ .course-target { padding: 16px }
+ .course-bar { grid-template-columns: 1fr auto }
+ .course-bar meter { grid-row: 2; grid-column: 1/-1 }
+ .course-journey .button { white-space: normal }
+}
 </style>

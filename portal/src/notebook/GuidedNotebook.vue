@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import { journeyRoute, journeyRouteComplete } from '@lab/lab-state.js'
 import GuidedBlock from './GuidedBlock.vue'
+import { calcText as calc } from './calcText.js'
 const props = defineProps({ run: { type: Object, required: true }, content: { type: Object, required: true }, updateField: { type: Function, required: true }, onExportReport: { type: Function, default: null }, onPrint: { type: Function, default: null }, onSubmit: { type: Function, default: null }, onToFinal: { type: Function, default: null }, onOpenTab: { type: Function, default: null } })
 function anchor(id, event) {
   event.preventDefault()
@@ -16,7 +17,6 @@ const entries = computed(() => c.routes.map(r => {
   const values = journeyRoute(run.value, r.id)?.notebook.analysis.entries.filter(x => x.sourceId === r.source_id) || []
   return values.find(x => x.calculationReceipt) || values.at(-1)
 }))
-const calc = x => `公式：${x.expression}\n代入：${x.substituted}\n结果：${x.result === null ? '无法计算' : x.result + ' ' + x.unit}。${x.note || ''}`
 const links = [['purpose','实验目的与内容'],['principle','1 实验原理'],['scheme','2 实验方案'],['results','3 实验结果与处理分析'],['final','4 三篇实验比较与结论'],['references','参考文献']]
 </script>
 <template>

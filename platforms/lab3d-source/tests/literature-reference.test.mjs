@@ -1,8 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import rules from '../src/config/literature_rules.json' with {type:'json'}
+import { getSopDefinition } from '../src/lab/sopDefinitions.ts'
 import { getLiteratureReference, renderLiteratureReference } from '../src/ui/literatureReference.ts'
-import { stateLabel, valueReason, issueText, manualText } from '../src/ui/language.ts'
+import { stateLabel, valueReason, issueText, manualText, substanceLabel } from '../src/ui/language.ts'
 
 const row=(mode,id)=>getLiteratureReference(mode).rows.find(r=>r.id===id)?.value
 test('reference conditions distinguish R1 standard, fed-batch and temperature optimization',()=>{
@@ -22,6 +23,7 @@ test('R2 source conflict stays explicit instead of becoming an invented hard thr
   assert.match(row('R2_hydrolysis','quench'),/100 °C，30 min/)
 })
 test('R3 shake flask never inherits fermenter pH and missing conditions stay missing',()=>{
+  assert.equal(getSopDefinition('R3_shake_flask').ph,null)
   assert.equal(row('R3_shake_flask','ph'),'—（文献未明确）')
   assert.equal(row('R3_fermenter','ph'),'7')
   assert.equal(row('R3_fermenter','volume'),'700 mL')
@@ -46,6 +48,8 @@ test('display translations preserve machine state and original quality issue',()
   assert.deepEqual(issue,before)
   assert.equal(stateLabel('waiting_action'),'等待操作')
   assert.equal(stateLabel('teaching_fixture'),'教学示例数据')
+  assert.equal(substanceLabel('phosphate'),'磷酸盐')
+  assert.equal(substanceLabel('rutin'),'芦丁')
   const source={value:null,reasonCodes:['analysis.dependency_changed']}
   assert.match(valueReason(source),/重新计算/)
   assert.equal(source.value,null)

@@ -1,5 +1,5 @@
 <script setup>
-// Legacy practice-version entry (scoringVersion !== 'notebook-100-v1').
+// 旧练习版入口（scoringVersion !== 'notebook-100-v1'）。
 </script>
 
 <template>

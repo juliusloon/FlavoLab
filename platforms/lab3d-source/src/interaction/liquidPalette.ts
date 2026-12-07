@@ -16,16 +16,17 @@ export function tipFillFraction(volumeUl:number|undefined,scaleUl:number|undefin
  if(volumeUl===undefined||scaleUl===undefined||!Number.isFinite(volumeUl)||!Number.isFinite(scaleUl)||volumeUl<0||scaleUl<=0)return null
  return Math.max(0,Math.min(1,volumeUl/scaleUl))
 }
-/** Weighted teaching swatch from cumulative input records, never chemical color prediction. */
+/** 由累计加入记录加权得到的教学色样，绝非化学颜色预测。 */
 export function mixedTeachingColor(inputs:readonly {color:string;volumeUl:number}[],fallback:string=liquidPalette.buffer):string{
  const valid=inputs.filter(i=>Number.isFinite(i.volumeUl)&&i.volumeUl>0)
  const total=valid.reduce((s,i)=>s+i.volumeUl,0)
  if(!total)return fallback
  const color=new THREE.Color(0,0,0)
  for(const input of valid)color.add(new THREE.Color(input.color).multiplyScalar(input.volumeUl/total))
- // Keep a contrasting teaching swatch, never an optical/chemical mixing prediction.
- const hsl={h:0,s:0,l:0};color.getHSL(hsl)
- color.setHSL(hsl.h,Math.max(.6,hsl.s),Math.min(.45,hsl.l))
+ // 保持有对比度的教学色样，绝非光学／化学混色预测。
+ const hsl={h:0,s:0,l:0}
+ color.getHSL(hsl)
+ color.setHSL(hsl.h,Math.max(0.6,hsl.s),Math.min(0.45,hsl.l))
  return '#'+color.getHexString()
 }
 

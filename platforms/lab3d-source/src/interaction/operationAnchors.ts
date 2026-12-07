@@ -7,18 +7,22 @@ function coordinates(value:unknown):value is {x:number;y:number;z:number}{
 export function operationAnchor(object:THREE.Object3D,name:AnchorName):THREE.Vector3 {
  object.updateWorldMatrix(true,true)
  const data:unknown=object.userData.operationAnchors
- if(data&&typeof data==='object'&&name in data){const value=(data as Record<string,unknown>)[name];if(coordinates(value))return object.localToWorld(new THREE.Vector3(value.x,value.y,value.z))}
+ if(data&&typeof data==='object'&&name in data){
+  const value=(data as Record<string,unknown>)[name]
+  if(coordinates(value))return object.localToWorld(new THREE.Vector3(value.x,value.y,value.z))
+ }
  const box=renderedCameraBounds([object]),point=box.isEmpty()?object.getWorldPosition(new THREE.Vector3()):box.getCenter(new THREE.Vector3())
  if(!box.isEmpty())point.y=name==='tip'?box.min.y:box.max.y
  return point
 }
 export function localToolTip(object:THREE.Object3D):THREE.Vector3{
  const value:unknown=object.userData.operationAnchors?.tip
- return coordinates(value)?new THREE.Vector3(value.x,value.y,value.z):new THREE.Vector3(0,-.038,0)
+ return coordinates(value)?new THREE.Vector3(value.x,value.y,value.z):new THREE.Vector3(0,-0.038,0)
 }
-/** Translate a proxy so its actual tip (not its bounding-box centre) reaches the world anchor. */
+/** 平移代理，使其真实尖端（而非包围盒中心）到达世界锚点。 */
 export function snapToolToAnchor(proxy:THREE.Object3D,localAnchor:THREE.Vector3,world:THREE.Vector3):void {
- const parent=proxy.parent;if(!parent)return
+ const parent=proxy.parent
+ if(!parent)return
  parent.updateWorldMatrix(true,false)
  const offset=localAnchor.clone().multiply(proxy.scale).applyQuaternion(proxy.quaternion)
  proxy.position.copy(parent.worldToLocal(world.clone()).sub(offset))

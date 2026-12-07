@@ -79,18 +79,25 @@
 .paper-digest-preview{padding:16px;border:1px solid var(--line);border-radius:12px}
 .paper-digest-preview h3{font-size:var(--fg-text-lg);margin:0 0 8px}
 .paper-digest-preview p{font-size:var(--fg-text-base);color:var(--muted);margin-bottom:12px;line-height:1.85}
-@media(max-width:1000px){.notebook-paper{grid-template-columns:minmax(0,1fr) minmax(240px,.85fr)}.notebook-writing{padding:24px 18px}}
+@media(max-width:1000px){.notebook-paper{grid-template-columns:minmax(0,1fr) minmax(240px,0.85fr)}.notebook-writing{padding:24px 18px}}
 @media(max-width:620px){
  #paper-notebook{width:calc(100% - 16px);height:calc(100dvh - 24px);max-height:none}
- .notebook-layout{grid-template-columns:42px minmax(0,1fr)}.notebook-tabs{padding:18px 0;gap:10px}
+ .notebook-layout{grid-template-columns:42px minmax(0,1fr)}
+ .notebook-tabs{padding:18px 0;gap:10px}
  .notebook-tabs button{height:44px;padding:9px}
- .notebook-tabs .icon{width:20px;height:20px}.notebook-pages{border-radius:12px}.notebook-close{top:10px;right:10px}
- .notebook-paper{display:block}.notebook-reader{height:60dvh;min-height:300px}
- .notebook-pdf-content{padding:34px 14px 24px}.notebook-pdf-status,.notebook-pdf-recovery{margin:16px 14px}
- .notebook-writing{padding:16px;overflow:visible}.notebook-note{min-height:250px}#notebook-page-compare{padding:24px 12px}
+ .notebook-tabs .icon{width:20px;height:20px}
+ .notebook-pages{border-radius:12px}
+ .notebook-close{top:10px;right:10px}
+ .notebook-paper{display:block}
+ .notebook-reader{height:60dvh;min-height:300px}
+ .notebook-pdf-content{padding:34px 14px 24px}
+ .notebook-pdf-status,.notebook-pdf-recovery{margin:16px 14px}
+ .notebook-writing{padding:16px;overflow:visible}
+ .notebook-note{min-height:250px}
+ #notebook-page-compare{padding:24px 12px}
 }
 
-/* Route comparison and paper interpretation share the notebook. */
+/* 路线对照与论文解读共用笔记本。 */
 .notebook-condition-comparison{margin:36px 0 16px;font-size:var(--fg-text-base);line-height:1.85}
 .notebook-condition-comparison h3{font-size:var(--fg-text-lg);margin-bottom:12px}
 .notebook-condition-comparison>p{color:var(--muted);margin:12px 0}
@@ -111,13 +118,15 @@
 .notebook-research-evidence ul{display:grid;gap:10px;margin:0;padding-left:22px}
 .notebook-research-evidence li::marker{color:var(--teal)}
 
-/* TASK-080: notebook cards and comparison hierarchy. */
+/* 笔记本卡片与对照层级。 */
 .notebook-reading-guide .notebook-digest-toggle,.notebook-personal-notes{margin:0;padding:16px;border:0;border-radius:14px;background:#f2f7f3}
 .notebook-digest-toggle>summary,.notebook-personal-notes>summary{color:var(--ink);font-size:16px}
 .notebook-digest-card{margin:14px 0 0;padding:16px;border:0;border-radius:11px;background:#fff;line-height:1.75}
 .notebook-digest-card h3,.notebook-digest-card h4{margin:0 0 10px;font-size:15px;color:var(--ink)}
 .notebook-digest-card p,.notebook-digest-card ul{margin:8px 0;color:var(--muted)}
-.notebook-digest-card dl{margin:0}.notebook-digest-card dt{font-weight:650;color:var(--ink);margin-top:12px}.notebook-digest-card dd{margin:4px 0;color:var(--muted)}
+.notebook-digest-card dl{margin:0}
+.notebook-digest-card dt{font-weight:650;color:var(--ink);margin-top:12px}
+.notebook-digest-card dd{margin:4px 0;color:var(--muted)}
 .notebook-personal-notes .notebook-note{margin-top:14px;padding:14px;border-radius:10px;background:#fff;min-height:0}
 .notebook-personal-notes .notebook-note textarea{min-height:150px}
 #notebook-page-compare .study-tabs{border:0;gap:8px;margin:0 0 18px;padding:0}
@@ -134,14 +143,16 @@
 @media(max-width:620px){.notebook-reading-guide .notebook-digest-toggle,.notebook-personal-notes{padding:14px}}
 .notebook-digest-card h5{margin:14px 0 4px;font-size:14px;color:var(--teal)}
 
-/* TASK-081: keep both comparison views under one consistent heading. */
+/* 两个对照视图共用一致的标题。 */
 .notebook-comparison-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:10px 44px 0 0;margin-bottom:20px}
 .notebook-comparison-heading h2{font-size:var(--fg-text-lg);margin:0}
 #notebook-page-compare .notebook-comparison-heading .study-tabs{margin:0;justify-content:flex-end}
 @media(max-width:620px){.notebook-comparison-heading{padding-right:32px;align-items:flex-start;gap:12px}.notebook-comparison-heading h2{line-height:1.4}#notebook-page-compare .notebook-comparison-heading .study-tabs{justify-content:flex-start}}
 
-/* TASK-096: old learning tools remain readable; the current course is always reachable. */
+/* 旧学习工具保持可读；当前课程始终可达。 */
 .historical-course-bridge{flex:none;border-bottom:1px solid var(--line,#d6e2dc);padding:12px 0 16px;margin-bottom:20px;color:var(--ink,#203f35)}
-.historical-course-bridge strong{font-size:14px}.historical-course-bridge p{font-size:12px;line-height:1.7;margin:4px 0}.historical-course-bridge a{color:var(--teal,#176b5b);text-underline-offset:4px}
+.historical-course-bridge strong{font-size:14px}
+.historical-course-bridge p{font-size:12px;line-height:1.7;margin:4px 0}
+.historical-course-bridge a{color:var(--teal,#176b5b);text-underline-offset:4px}
 #paper-notebook>.historical-course-bridge-compact{margin:0 48px 10px 52px;padding:10px 14px;background:var(--white,#fff);border-radius:10px}
 @media(max-width:700px){#paper-notebook>.historical-course-bridge-compact{margin-left:42px;margin-right:36px}.historical-course-bridge-compact p{font-size:11px}}

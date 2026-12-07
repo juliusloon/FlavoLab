@@ -76,7 +76,7 @@ test('H1 sample drop qualification is read-only and raw R2 samples cannot bypass
 test('H2 explicit closeup frames original renderable objects without a synthetic table patch',()=>{
  const scene=new T.Scene(),bench=new T.Mesh(new T.BoxGeometry(1,.04,.7)),gun=new T.Group();bench.name='lab_bench';bench.position.y=.76;scene.add(bench,gun)
  const body=new T.Mesh(new T.BoxGeometry(.03,.18,.03));body.position.y=.88;body.name='pipette_1';gun.add(body)
- const position=body.position.clone(),close=createContextCloseup(scene,id=>id==='pipette'?gun:null),objects=close.objects('pipette','R1_standard')
+ const position=body.position.clone(),close=createContextCloseup(id=>id==='pipette'?gun:null),objects=close.objects('pipette')
  assert.equal(objects[0],body);assert.equal(objects.length,1);assert.equal(scene.getObjectByName('closeup_context_bounds'),undefined);assert.deepEqual(body.position,position)
  close.dispose()
 })

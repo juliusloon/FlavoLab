@@ -1,6 +1,6 @@
 import {TASK_REFERENCES} from '../services/referenceAnswers.js';
 import { createWorkspaceStore } from '../stores/workspace.js';
-import {notebookView,notebookMarkdown,reportMarkdown,reportPrintView} from '@lab/experiment-notebook.js';
+import {notebookView,reportMarkdown,reportPrintView} from '@lab/experiment-notebook.js';
 import * as NB from '@lab/notebook-state.js';
 import {scoreRun} from '@lab/scoring.js';
 import { taskScoreView } from '@lab/views/scoring.js';
@@ -17,7 +17,7 @@ import { bindTaskNarrative, IDENTITY_MODELS, identityDetail } from '@lab/views/i
 import { compute, CALC_WHITELIST, comparePlanToRecord } from '@lab/analysis-engine.js';
 import { bindInquiryTools } from '@lab/views/inquiry-tools.js';
 import { mountMolecule } from '@lab/molecule-viewer.js';
-import { updateSiteNavigation, syncSidebarPanels, setBenchSidebarMode, bindReturnNavigation, pageHeader } from '@lab/components.js';
+import { updateSiteNavigation, syncSidebarPanels, setBenchSidebarMode, bindReturnNavigation } from '@lab/components.js';
 import { parsePage, pageAccess, resumePage, LAST_PAGE_KEY } from '@lab/navigation.js';
 import { pageHost } from './pageHost.js';
 import { analysisBlocks } from '../services/analysisBlocks.js';
@@ -182,8 +182,7 @@ async function attachMolecule(version) {
     sourceHost.append(source);
   } catch { toast('三维结构暂不可用，可继续查看案例与身份说明。', true); }
 }
-// TASK-086 SEAM: which Vue page (if any) owns #main-content for this render.
-// Must mirror the legacy dispatch chain order in render() exactly.
+// Select the Vue page that owns #main-content for this render.
 function pageKey() {
   const run = state.current;
   if (view === 'course') return 'course';
@@ -214,10 +213,8 @@ function render(moveFocus = false) {
   if (activeTask && ((!developerMode && !canOpenTask(run, content, activeTask)) || !content.learning.steps.some(t => t.id === activeTask && t.stage === run.stage))) activeTask = null;
   molecule?.destroy(); molecule = null; highlighted = false; const version = ++renderVersion;
   refreshDocks();
-  // TASK-086 SEAM: views migrated to Vue SFCs render through the page host;
-  // the rebuild below mirrors the legacy `main.innerHTML = ...` replacement.
-  // Dispatch keys: top-level views use their own name; workbench sub-views use
-  // the pageKey() scheme. Unmigrated keys fall through to the legacy chain.
+  // Vue page components own the content area. The page host clears it when a
+  // transient state has no matching page component.
   const key = pageKey();
   benchLegacyVisible = false;
   dock.benchHtml = '';
@@ -257,7 +254,7 @@ function render(moveFocus = false) {
   // TASK-026: 评价在途时禁用该任务提交按钮，防止双击重复评价。
   if (pendingEval && pendingEval.taskId === activeTask) { const submit = main.querySelector('.learning-form button[type="submit"]'); if (submit) submit.disabled = true; }
   updateSiteNavigation(view === 'workbench' && !courseShell ? 'bench' : view);
-  document.title = `FlavoLab · ${{ home: '实验总览', records: '实验记录', papers: '论文对照', locked: '尚未解锁', unknown: '页面未找到' }[view] || `${STAGES[run.stage]}${activeTask ? ` · 任务 ${activeTask}` : ''}`}`;
+  if (view !== 'course') document.title = `FlavoLab · ${{ home: '实验总览', records: '实验记录', papers: '论文对照', locked: '尚未解锁', unknown: '页面未找到' }[view] || `${STAGES[run.stage]}${activeTask ? ` · 任务 ${activeTask}` : ''}`}`;
   renderTutor(); attachMolecule(version);
   bindInquiryTools(main, {
     onDraftNote(note) {

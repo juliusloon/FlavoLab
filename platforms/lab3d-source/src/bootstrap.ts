@@ -1,4 +1,4 @@
-// Keep module-loading/startup failures visible instead of leaving a blank canvas.
+// 让模块加载/启动失败可见，避免留下空白画布。
 const loading = document.querySelector<HTMLElement>('#app')
 if (loading) loading.textContent = '正在加载实验工作台…'
 

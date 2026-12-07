@@ -1,6 +1,7 @@
 import type { ActionEnvelope, ContainerLedger, DeepReadonly, LabSnapshot, ReagentLot, WorkbenchContext } from '../lab/types.ts'
 import { previewAddition } from '../lab/ledger.ts'
 import { selectableLots, validateSopAddition, rolesForLot } from '../lab/sop.ts'
+import { isEditingPhase } from '../lab/guards.ts'
 
 export interface PresetAddition { volumeUl: number; enabled: boolean; reason: string; action: ActionEnvelope | null }
 export function primaryContainer(snapshot: DeepReadonly<LabSnapshot>, context: WorkbenchContext) {
@@ -35,7 +36,7 @@ export function createAdditionPresets(snapshot: DeepReadonly<LabSnapshot>, conte
   return volumes.map(volumeUl => {
     let reason = ''
     if (!run || !container || !lot) reason = '请先开启已确认方案的实验。'
-    else if (!['assembling', 'configuring'].includes(run.phase)) reason = '当前阶段不能直接加样，请按任务指引操作。'
+    else if (!isEditingPhase(run.phase)) reason = '当前阶段不能直接加样，请按任务指引操作。'
     else {
       const issues = validateSopAddition(snapshot, run.id, container.id, lot.id, volumeUl)
       const preview = previewAddition(structuredClone(container) as ContainerLedger, structuredClone(lot) as ReagentLot, volumeUl, snapshot.ledgerPolicies[container.id])

@@ -6,7 +6,7 @@ export interface InstrumentRig {
   setDisplay?(temperature:number|null,running:boolean):void
 }
 export function createInstrumentFeedback(rig:InstrumentRig){
-  const motion=rig.animationNode??rig.tray,amplitude=rig.motionAmplitudeM??.0012
+  const motion=rig.animationNode??rig.tray,amplitude=rig.motionAmplitudeM??0.0012
   const trayRest=motion.position.clone(),homeParent=rig.vessel.parent,homePosition=rig.vessel.position.clone(),homeQuaternion=rig.vessel.quaternion.clone()
   let placed=false,running=false,time=0,placing=1
   const doorOpenAngle=rig.door?rig.door.rotation.y:0
@@ -27,12 +27,12 @@ export function createInstrumentFeedback(rig:InstrumentRig){
   return{setState,isBusy:()=>placing<1,settle(){placing=1;if(placed)rig.vessel.position.copy(rig.mount)},
     update(deltaSeconds:number){
       if(!Number.isFinite(deltaSeconds)||deltaSeconds<0)return
-      time+=Math.min(deltaSeconds,.1)
-      if(placing<1){placing=Math.min(1,placing+Math.min(deltaSeconds,.1)/.65);rig.vessel.position.lerpVectors(placeFrom,rig.mount,placing*placing*(3-2*placing));rig.vessel.position.y+=Math.sin(placing*Math.PI)*.035}
-      // 1.2 mm visual orbital motion at world scale; no housing transform is written.
+      time+=Math.min(deltaSeconds,0.1)
+      if(placing<1){placing=Math.min(1,placing+Math.min(deltaSeconds,0.1)/0.65);rig.vessel.position.lerpVectors(placeFrom,rig.mount,THREE.MathUtils.smoothstep(placing,0,1));rig.vessel.position.y+=Math.sin(placing*Math.PI)*0.035}
+      // 世界尺度下 1.2 mm 的视觉轨道运动；不写入外壳变换。
       if(running){motion.position.x=trayRest.x+Math.sin(time*Math.PI*12)*amplitude;motion.position.z=trayRest.z+Math.cos(time*Math.PI*12)*amplitude}
       else motion.position.copy(trayRest)
-      if(rig.door){const target=running?1:0;doorT+=(target-doorT)*Math.min(1,deltaSeconds*4);if(Math.abs(target-doorT)<.01)doorT=target;rig.door.rotation.y=doorOpenAngle*(1-doorT)}
+      if(rig.door){const target=running?1:0;doorT+=(target-doorT)*Math.min(1,deltaSeconds*4);if(Math.abs(target-doorT)<0.01)doorT=target;rig.door.rotation.y=doorOpenAngle*(1-doorT)}
     },
     dispose(){running=false;motion.position.copy(trayRest);if(placed&&homeParent){homeParent.add(rig.vessel);rig.vessel.position.copy(homePosition);rig.vessel.quaternion.copy(homeQuaternion)}},
   }

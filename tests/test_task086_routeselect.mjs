@@ -7,11 +7,11 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import {freshState, STORAGE_KEY, selectRoute} from '../portal/legacy/student/lab-state.js';
 import {draftLearning, checkLearning} from '../portal/legacy/student/learning-state.js';
+import {assertIndependentLegacyPage, checkIndependentLegacyBaseline, legacyParityOutput, requireIndependentLegacyUrl} from './legacy-parity-baseline.mjs';
 
 const url = process.env.FRONTEND_URL || 'http://127.0.0.1:8789/';
-const legacy = process.env.LEGACY_URL || new URL('/lab/', url).href;
-const out = process.env.QA_OUTPUT || '/tmp/flavoglycolab-task-086-routeselect';
-await fs.mkdir(out, {recursive: true});
+const legacy = requireIndependentLegacyUrl('TASK-086 route-select parity');
+const out = await legacyParityOutput('task086-routeselect');
 const browser = await chromium.launch({headless: true, args: ['--disable-lcd-text'], ...(process.env.CHROMIUM_EXECUTABLE ? {executablePath: process.env.CHROMIUM_EXECUTABLE} : {})});
 const checks = [], errors = [];
 const ok = (name, v) => { assert.ok(v, name); checks.push(name); };
@@ -71,6 +71,7 @@ async function openSeeded(target, value, hash) {
   await p.route('**/api/health', r => r.fulfill({json: {configured: false}}));
   await p.addInitScript(({key, value}) => localStorage.setItem(key, JSON.stringify(value)), {key: STORAGE_KEY, value});
   await p.goto(new URL(hash, target).href, {waitUntil: 'networkidle'});
+  if (target === legacy) await assertIndependentLegacyPage(p, 'TASK-086 route-select parity');
   await p.waitForTimeout(500);
   return {ctx, p};
 }
@@ -94,6 +95,7 @@ async function compareScenario(name, seedValue, hash) {
 }
 
 try {
+  await checkIndependentLegacyBaseline(browser, legacy, 'TASK-086 route-select parity');
   await compareScenario('intro-done', seedIntroDone(), '#/stage/1');
   await compareScenario('route-chosen', seedRouteChosen(), '#/stage/1');
   // 完成主线的种子：stage-0 四项主线全部以通行词记录后，旧链对该槽位仍渲染 notebookEntry 首实验视图。

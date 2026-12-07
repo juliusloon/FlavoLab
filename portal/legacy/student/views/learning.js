@@ -6,7 +6,7 @@ export function learningRecords(run,content){
   const titles=new Map(content.learning?.steps.map(t=>[t.id,t.title])??[]);
   return `<details class="log-details learning-records" open><summary>学习任务记录 · ${entries.length} 项</summary>${entries.map(([id,x])=>`<article><h3>${id} · ${e(titles.get(id)??'学习任务')} <small>${x.status==='recorded'?'已记录':'草稿'}</small></h3><p>${e(x.note)}</p>${x.feedback?`<p class="muted">${e(x.feedback)}</p>`:''}</article>`).join('')}<h3>首次独立判断</h3>${Object.entries(run.learning?.independent??{}).map(([id,x])=>`<p>${id}${['05','06'].includes(id)?'（旧版编号）':''} · ${e(x.route)}：${e(x.note)}</p>`).join('')||'<p class="muted">尚无独立判断记录。</p>'}</details>`;
 }
-// TASK-027 L02 先学后做：学习区显示各路线前置学习进度与"进入参照练习"门禁状态。
+// 先学后做：学习区显示各路线前置学习进度与"进入参照练习"门禁状态。
 // 三篇并列、先选任一篇；切换路线按目标路线重新判断，不继承另一路线的通过结论。
 export function learningGatePanel(run,content){
   const gates=(content?.routes??[]).map(route=>({route,gate:routeLearningGate(run,content,route.id)}));

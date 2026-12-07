@@ -2,7 +2,7 @@ import { Fragment, h, render } from 'vue'
 import RetroSourceCard from '../components/shell/RetroSourceCard.vue'
 import LegacyCourseBridge from '../components/shell/LegacyCourseBridge.vue'
 
-// TASK-124: 首屏必需页（home/course）保持 eager；其余页面按需分包，
+// 首屏必需页（home/course）保持 eager；其余页面按需分包，
 // 由 preload() 在引擎启动时并行预加载。sync() 对已就绪页面保持同步渲染；
 // 未就绪时返回 Promise，engine.render() 将后渲染钩子门控到挂载之后。
 const eagerModules = import.meta.glob(['../pages/HomePage.vue', '../pages/CoursePage.vue'], { eager: true })
@@ -14,9 +14,9 @@ const nameOf = path => {
 const pages = Object.fromEntries(Object.entries(eagerModules).map(([path, module]) => [nameOf(path), module.default]))
 const loaders = Object.fromEntries(Object.entries(lazyModules).map(([path, load]) => [nameOf(path), load]))
 
-// The bridge mounts synchronously once the page module is ready.
-// Home, records, and papers keep their instances across updates; other pages
-// keep their old replacement semantics until their setup values are reactive.
+// 页面模块就绪后，桥接组件同步挂载。
+// home、records、papers、course 跨更新保留实例；其余页面在 setup 值
+// 响应式化之前，仍沿用旧的替换语义。
 let generation = 0
 function mount(el, view, payload) {
   if (!el._vnode) el.replaceChildren()
@@ -45,7 +45,7 @@ function mount(el, view, payload) {
   const tree = showRetro
     ? h(Fragment, [h(RetroSourceCard, { run: payload.state.current, content: payload.content, onPapers: props.onRetroPapers, onExport: props.onRetroExport }), page])
     : page
-  const legacyStudy = ['routeSelect','notebook','stage','task','bench','analysis','papers','records','practice'].includes(view)
+  const legacyStudy = ['routeSelect', 'notebook', 'stage', 'task', 'bench', 'analysis', 'papers', 'records', 'practice'].includes(view)
   render(legacyStudy ? h(Fragment, [h(LegacyCourseBridge), tree]) : tree, el)
 }
 export const pageHost = {

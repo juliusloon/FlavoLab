@@ -17,12 +17,14 @@ export function resolveDrop(view:InSceneView,source:string,target:string|null,en
    return intent({kind:'tip',command:view.tipAttached?'replace':'attach'},'装枪头／换枪头（教学示意）')
   }
   if(target==='reaction'){
-   const c=check('dispense',editing&&view.pending);return c.enabled?intent({kind:'command',command:'dispense'},'排液入本组反应管'):reject(c.reason??'请先吸液；待排液依据变化时先弃液。')
+   const c=check('dispense',editing&&view.pending)
+   return c.enabled?intent({kind:'command',command:'dispense'},'排液入本组反应管'):reject(c.reason??'请先吸液；待排液依据变化时先弃液。')
   }
   if(target?.startsWith('reagent:')){
    if(!candidateReagent(view,target)||view.selectedLotId!==target.slice(8))return reject('请先选择本步当前批次及移液量，再移到该试剂吸液。')
    if(enzyme&&view.routeMode.startsWith('R1_')&&!view.retrievedLotIds.includes(target.slice(8)))return reject('请先从冰盒取用本步酶液。')
-   const c=check('aspirate',editing&&!view.pending&&view.volumeUl!==null);return c.enabled?intent({kind:'drop',entityId:source,targetId:target},'吸取当前批次试剂'):reject(c.reason??'请先选择量程，或排液／弃液。')
+   const c=check('aspirate',editing&&!view.pending&&view.volumeUl!==null)
+   return c.enabled?intent({kind:'drop',entityId:source,targetId:target},'吸取当前批次试剂'):reject(c.reason??'请先选择量程，或排液／弃液。')
   }
   return reject('请把移液器移到当前试剂、反应管或枪头盒的光圈。')
  }
@@ -35,7 +37,10 @@ export function resolveDrop(view:InSceneView,source:string,target:string|null,en
  }
  if(source==='reaction'){
   if(target==='inoculation'&&editing&&view.routeMode.startsWith('R3_')&&view.guidance?.smallStepId==='inoculate')return intent({kind:'command',command:'inoculate'},'核对并记录教学接种身份（细胞量待确认）')
-  if(target==='equipment'&&!view.placed){const c=check('place',false);return c.enabled?intent({kind:'command',command:'place'},'放入本组设备'):reject(c.reason??'请先完成加样与混匀，再放入设备。')}
+  if(target==='equipment'&&!view.placed){
+   const c=check('place',false)
+   return c.enabled?intent({kind:'command',command:'place'},'放入本组设备'):reject(c.reason??'请先完成加样与混匀，再放入设备。')
+  }
   return reject('请按本步指引将容器移到对应工位；已放置的容器无需重复放置。')
  }
  if(source.startsWith('sample:')){
@@ -48,7 +53,7 @@ export function resolveDrop(view:InSceneView,source:string,target:string|null,en
  }
  return reject('当前对象只供查看，请拖动本步候选器材。')
 }
-/** Pure per-sample affordances, never dispatches and never changes qualification. */
+/** 纯样品级可操作项：绝不派发，也绝不改变分析资格。 */
 export function sampleDropActions(s:DeepReadonly<LabSnapshot>,ctx:WorkbenchContext,id:string):Partial<Record<'quench'|'process'|'handoff',ControlAvailability>>{
  const sample=s.samples.find(v=>v.id===id&&v.runId===ctx.runId&&v.groupId===ctx.groupId)
  if(!sample)return{}

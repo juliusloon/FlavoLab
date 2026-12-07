@@ -5,11 +5,11 @@ import fs from 'node:fs/promises';
 import zlib from 'node:zlib';
 import {freshState, STORAGE_KEY, confirmNotebookPlan} from '../portal/legacy/student/lab-state.js';
 import {recordAnalysis} from '../portal/legacy/student/notebook-state.js';
+import {assertIndependentLegacyPage, checkIndependentLegacyBaseline, legacyParityOutput, requireIndependentLegacyUrl} from './legacy-parity-baseline.mjs';
 
 const url = process.env.FRONTEND_URL || 'http://127.0.0.1:8789/';
-const legacy = process.env.LEGACY_URL || new URL('/lab/', url).href;
-const out = process.env.QA_OUTPUT || '/tmp/flavoglycolab-task-086-analysis';
-await fs.mkdir(out, {recursive: true});
+const legacy = requireIndependentLegacyUrl('TASK-086 analysis parity');
+const out = await legacyParityOutput('task086-analysis');
 const browser = await chromium.launch({headless: true, ...(process.env.CHROMIUM_EXECUTABLE ? {executablePath: process.env.CHROMIUM_EXECUTABLE} : {})});
 const checks = [], errors = [];
 const ok = (name, v) => { assert.ok(v, name); checks.push(name); };
@@ -128,6 +128,7 @@ async function openSeeded(target) {
   await p.route('**/api/health', r => r.fulfill({json: {configured: false}}));
   await p.addInitScript(({key, value}) => localStorage.setItem(key, JSON.stringify(value)), {key: STORAGE_KEY, value: seededState});
   await p.goto(new URL('#/stage/5', target).href, {waitUntil: 'networkidle'});
+  if (target === legacy) await assertIndependentLegacyPage(p, 'TASK-086 analysis parity');
   await p.waitForTimeout(400);
   return {ctx, p};
 }
@@ -161,6 +162,7 @@ async function both(sides, fn, settle = 300) {
 }
 
 try {
+  await checkIndependentLegacyBaseline(browser, legacy, 'TASK-086 analysis parity');
   await loadFixtures();
   const fresh = await openSeeded(url);
   const old = await openSeeded(legacy);

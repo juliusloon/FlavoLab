@@ -4,8 +4,8 @@ export type RadialPoint = Readonly<{ radius: number; y: number }>
 export type VesselKind = 'bottle' | 'tube' | 'flask' | 'fermenter'
 export interface VolumeTable { points: RadialPoint[]; cumulative: number[]; volume: number; minY: number; maxY: number }
 const clamp = THREE.MathUtils.clamp
-// Cubic Bezier control radii use bounded, shape-preserving slopes. Y remains
-// monotonic, so the revolved profile never folds through itself.
+// 三次贝塞尔控制半径使用有界、保形的斜率。Y 保持单调，
+// 因此旋转轮廓不会自交折叠。
 export function bezierProfile(knots: readonly RadialPoint[], samplesPerSpan = 6): RadialPoint[] {
   if (knots.length < 2 || !Number.isSafeInteger(samplesPerSpan) || samplesPerSpan < 1 ||
     knots.some((p,i) => !Number.isFinite(p.radius) || p.radius < 0 || !Number.isFinite(p.y) || i > 0 && p.y <= knots[i-1].y)) throw new TypeError('Invalid monotonic vessel profile')
@@ -25,10 +25,10 @@ export function bezierProfile(knots: readonly RadialPoint[], samplesPerSpan = 6)
 }
 export function vesselProfile(kind: VesselKind, radius: number, height: number): RadialPoint[] {
   const shapes: Record<VesselKind, number[][]> = {
-    bottle:[[0,0],[.88,.012],[1,.045],[1,.72],[.96,.80],[.70,.89],[.70,.98],[.73,1]],
-    tube:[[.035,0],[.20,.07],[.78,.30],[1,.43],[1,.91],[1.06,.97],[1.06,1]],
-    flask:[[.12,0],[.86,.025],[1,.13],[.93,.29],[.63,.56],[.25,.80],[.25,.97],[.30,1]],
-    fermenter:[[.07,0],[.64,.025],[.93,.08],[1,.16],[1,.88],[.94,.96],[.72,1]],
+    bottle:[[0,0],[0.88,0.012],[1,0.045],[1,0.72],[0.96,0.80],[0.70,0.89],[0.70,0.98],[0.73,1]],
+    tube:[[0.035,0],[0.20,0.07],[0.78,0.30],[1,0.43],[1,0.91],[1.06,0.97],[1.06,1]],
+    flask:[[0.12,0],[0.86,0.025],[1,0.13],[0.93,0.29],[0.63,0.56],[0.25,0.80],[0.25,0.97],[0.30,1]],
+    fermenter:[[0.07,0],[0.64,0.025],[0.93,0.08],[1,0.16],[1,0.88],[0.94,0.96],[0.72,1]],
   }
   return bezierProfile(shapes[kind].map(([r,y])=>({radius:r*radius,y:y*height})))
 }
@@ -36,7 +36,7 @@ export function latheFromProfile(profile: readonly RadialPoint[], segments=64): 
   return new THREE.LatheGeometry(profile.map(p=>new THREE.Vector2(Math.max(1e-8,p.radius),p.y)),segments)
 }
 export function glassShell(profile: readonly RadialPoint[], wall: number): THREE.LatheGeometry {
-  const min=profile[0].y,outer=profile.map(p=>new THREE.Vector2(Math.max(1e-8,p.radius+wall),Math.max(min,p.y-wall*.5)))
+  const min=profile[0].y,outer=profile.map(p=>new THREE.Vector2(Math.max(1e-8,p.radius+wall),Math.max(min,p.y-wall*0.5)))
   const inner=[...profile].reverse().map(p=>new THREE.Vector2(Math.max(1e-8,p.radius),p.y))
   const geometry=new THREE.LatheGeometry([...outer,...inner,new THREE.Vector2(1e-8,min)],64)
   geometry.computeBoundingBox()

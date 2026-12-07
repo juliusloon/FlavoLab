@@ -1,3 +1,51 @@
+## 2026-12-05 · TASK-143 完整链路展示版
+
+以Mpro与异槲皮苷文献为案例，完成26页新版介绍和实际渲染PDF。前段增加靶点、候选与证据判断，后段增加自动化与检测反馈展陈。旧版原字节保留。见[REPORT-143](docs/reports/REPORT-143-target-to-synthesis-presentation.md)。
+
+## 2026-12-05 · TASK-142 源程序DOCX自动折行修复
+
+完成原文保留的60页源程序及同字节“源代码.docx”交付文件。2639段逐字符匹配、60页实际渲染、每页50—53行、变量完整显示及4种错误变异拦截通过；产品源码、说明书、申请表及归档不变。见[REPORT-142](docs/reports/REPORT-142-copyright-source-native-wrap.md)。
+
+## 2026-12-04 · TASK-141 软著源码去AI化与重导出
+
+只读审计364/364闭合后获human_direct授权执行。Tier1修复生成器/校验器（run级分页、90列词元折行、每页≥50非空行且≤62显示行、末页真实结尾、校验期望值取自人工批准表而非自产manifest、stamp_pages幂等守卫）；Tier2/3由17区干净代理组执行行为保持去AI化，独立怀疑者17/17 pass、0违规；跨区共享叶子（I-17/I-19、G-20/G-21、M-14 instruction.ts、N F28、I-18）由编排者亲做。编排者亲验并修复3个lab3d测试回归（同步11处调用点，断言字节不变）、sop.ts TS2322、P区缩进误匹配、.vue模板核验假阴性。闭包扩至370文件/45,311行，重建快照zip→build→便携LO渲染→validate（passed）→申请表，02表/03:67/README同步。说明书刻意保留Dec-3字节与21页PDF。冻结/承重/红线与100个.vue模板字节级零改动，范围溢出0，三门不变，未commit/push。另批清单见报告。见[REPORT-141](docs/reports/REPORT-141-copyright-source-deai.md)。
+
+## 2026-12-03 · TASK-140 项目介绍PPT更新
+
+完成22页新版介绍PPT、PDF和页面预览；五文献及课程现状核对，全部页面实际渲染、361段文字匹配通过。本地材料保留，未发布。见[REPORT-140](docs/reports/REPORT-140-project-introduction-ppt.md)。
+
+## 2026-12-03 · TASK-139 首页垂直居中
+
+完成主体整体居中并发布；仅运行四视口与发布字节简要验证，未扩大范围。见[REPORT-139](docs/reports/REPORT-139-home-vertical-center.md)。
+
+## 2026-12-03 · TASK-138 首页视觉重心
+
+完成首页比例、对齐和自适应画布调整并发布。按用户要求收尾，未扩大范围；见[REPORT-138](docs/reports/REPORT-138-home-visual-balance.md)。
+
+## 2026-12-03 · TASK-136 三份软著DOCX与排版核验
+
+完成21页说明书、60页源程序和4页申请表；实际渲染核对85页名称/页码、源程序逐页至少50行、普通说明正文至少30行及17张当前截图。原件和先前阶段报告保留，见[REPORT-136](docs/reports/REPORT-136-copyright-docx-refresh.md)。
+
+## 2026-12-03 · TASK-137 全仓检查与网页更新
+
+补齐真实阶段报告后默认检查通过；现行门户与三维已发布到8766/80/8769，学校域名和校园网桌面/手机复验通过。旧资产和回滚副本保留，真实学生数据未用于QA写入。见[REPORT-137](docs/reports/REPORT-137-governance-and-ui-deployment.md)。
+
+## 2026-12-03 · TASK-134 按截图精修布局
+
+完成首页、方案依据和3D操作卡三处标注调整。桌面与手机专项通过，分子切换/复位、草稿保存、文献入口、台内操作及续接均可用。已由TASK-137部署；验证与边界见[REPORT-134](docs/reports/REPORT-134-annotated-interface-layout.md)。
+
+## 2026-12-03 · TASK-135 软著材料Markdown更新
+
+完成三附件逐项核对及四份Markdown：更新总览、说明书、源程序说明和申请表。当前主仓源码快照364文件/36,834行，附完整清单和可执行复算方法；正文以现行课程与已实现架构为准。见[REPORT-135](docs/reports/REPORT-135-copyright-markdown-refresh.md)。
+
+## 2026-12-03 · TASK-133 审计后精修与复验
+
+完成四类门户精修和新增 AI 异步行为回归。独立质疑发现的失败重开重复请求已由主会话修复、复验关闭；两个条件 3D 候选保留空实施结果。当前源码、暂存构建及隔离浏览器验证见 [REPORT-133](docs/reports/REPORT-133-audited-ui-refinements.md)，现已由TASK-137部署。
+
+## 2026-12-03 · TASK-132 冗余清理与复核
+
+完成退役代码清理、五组浏览器脚本合并和独立复核。当前课程、3D 会话续接、旧入口和跨页笔记通过暂存浏览器验证。历史对照的运行条件记录在 [REPORT-132](docs/reports/REPORT-132-audited-clutter-cleanup.md)。
+
 ## 2026-12-02 · TASK-131 FlavoLab 更名
 
 完成平台品牌、软件包和引用更新，工作区迁至 `/home/ljx/FlavoLab`。线上课程及同源集成已复测，更名前的浏览器实验记录可续接。见 [REPORT-131](docs/reports/REPORT-131-flavolab-rename.md)。

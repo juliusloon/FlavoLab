@@ -1,7 +1,6 @@
 <script setup>
-// Vue counterpart of notebookEntry(run) in portal/src/lab/engine.js. Branch
-// order mirrors the legacy dispatch chain exactly; interaction stays delegated
-// to the engine via data-action / data-notebook attributes.
+// 分支顺序与旧版笔记本入口的分派链完全一致；
+// 交互仍通过 data-action / data-notebook 属性委托给引擎处理。
 import { computed } from 'vue'
 import LegacyEntry from '../components/notebook/LegacyEntry.vue'
 import StageFourEntry from '../components/notebook/StageFourEntry.vue'

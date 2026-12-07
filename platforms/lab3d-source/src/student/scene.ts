@@ -20,14 +20,18 @@ interface SceneCallbacks {
   onCameraMode(mode: string): void
 }
 
-const modeFor = (route: LabRoute): RouteMode => route.id === 'R1' ? 'R1_standard' : route.id === 'R2' ? 'R2_hydrolysis' : 'R3_shake_flask'
+const modeFor = (route: LabRoute): RouteMode => {
+  if (route.id === 'R1') return 'R1_standard'
+  if (route.id === 'R2') return 'R2_hydrolysis'
+  return 'R3_shake_flask'
+}
 
 export function createStudentScene(canvas: HTMLCanvasElement, callbacks: SceneCallbacks) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' })
   const scene = new THREE.Scene()
   const quality = configureLaboratoryRenderer(renderer, scene)
   scene.background = new THREE.Color('#b8c5ce')
-  const camera = new THREE.PerspectiveCamera(42, 1, .02, 40)
+  const camera = new THREE.PerspectiveCamera(42, 1, 0.02, 40)
   const controls = new OrbitControls(camera, canvas)
   configureOrbitFeel(controls)
   applyOrbitMode(controls, true)
@@ -41,14 +45,14 @@ export function createStudentScene(canvas: HTMLCanvasElement, callbacks: SceneCa
   key.shadow.camera.right = 4
   key.shadow.camera.top = 4
   key.shadow.camera.bottom = -4
-  key.shadow.normalBias = .008
+  key.shadow.normalBias = 0.008
   scene.add(key)
-  const fill = new THREE.DirectionalLight(0xd6eaf2, .8)
+  const fill = new THREE.DirectionalLight(0xd6eaf2, 0.8)
   fill.position.set(2, 2, 3)
   scene.add(fill)
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), new THREE.MeshStandardMaterial({ color: 0x718893, roughness: .88 }))
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), new THREE.MeshStandardMaterial({ color: 0x718893, roughness: 0.88 }))
   floor.rotation.x = -Math.PI / 2
-  floor.position.y = -.008
+  floor.position.y = -0.008
   floor.receiveShadow = true
   scene.add(floor)
 
@@ -57,11 +61,11 @@ export function createStudentScene(canvas: HTMLCanvasElement, callbacks: SceneCa
   const builder = createModelBuilder(assets)
   const common = models.assemblies.common
   common.bench.attach(common.sampleRack)
-  common.sampleRack.position.set(.58, .785, .16)
+  common.sampleRack.position.set(0.58, 0.785, 0.16)
   models.assemblies.analysis.root.attach(models.assemblies.r2.filter)
-  models.assemblies.r2.filter.position.set(.82, .775, .20)
+  models.assemblies.r2.filter.position.set(0.82, 0.775, 0.20)
   models.assemblies.analysis.root.attach(models.assemblies.r2.heaterBlock)
-  models.assemblies.r2.heaterBlock.position.set(-.02, .775, -.23)
+  models.assemblies.r2.heaterBlock.position.set(-0.02, 0.775, -0.23)
 
   const interactive = new Map<string, THREE.Object3D>()
   const register = (entity: string, object: THREE.Object3D) => {
@@ -82,15 +86,15 @@ export function createStudentScene(canvas: HTMLCanvasElement, callbacks: SceneCa
   }
   for (const [index, tool] of (['P20', 'P200'] as ToolId[]).entries()) {
     const handle = common.pipette.getObjectByName('pipette_' + (index + 1))!
-    registerTool(tool, handle, .09)
-    const tip = new THREE.Mesh(assets.geometry('pipette-tip', () => new THREE.CylinderGeometry(.004, .0006, .038, 24)), assets.readableShell('polypropylene'))
+    registerTool(tool, handle, 0.09)
+    const tip = new THREE.Mesh(assets.geometry('pipette-tip', () => new THREE.CylinderGeometry(0.004, 0.0006, 0.038, 24)), assets.readableShell('polypropylene'))
     tip.name = 'student_attached_tip'
-    tip.position.y = -.076
+    tip.position.y = -0.076
     tip.visible = false
     handle.add(tip)
     attachedTips.set(tool, tip)
-    const tipLiquid = new THREE.Mesh(assets.geometry('student-tip-liquid', () => new THREE.CylinderGeometry(.0024, .0005, .024, 20)), assets.plastic(0xd7bf66))
-    tipLiquid.position.y = -.064
+    const tipLiquid = new THREE.Mesh(assets.geometry('student-tip-liquid', () => new THREE.CylinderGeometry(0.0024, 0.0005, 0.024, 20)), assets.plastic(0xd7bf66))
+    tipLiquid.position.y = -0.064
     tipLiquid.visible = false
     handle.add(tipLiquid)
     tipLiquids.set(tool, tipLiquid)
@@ -101,32 +105,32 @@ export function createStudentScene(canvas: HTMLCanvasElement, callbacks: SceneCa
     const suffix = tool === 'P5' ? '5ml' : '10ml'
     const tube = glassRack.getObjectByName('graduated_pipette_' + suffix)!
     const band = glassRack.getObjectByName('graduated_pipette_band_' + index)!
-    const length = tool === 'P5' ? .22 : .26
+    const length = tool === 'P5' ? 0.22 : 0.26
     const root = builder.group('student_graduated_' + suffix, glassRack)
-    root.position.set(.01 + index * .045, .125, 0)
+    root.position.set(0.01 + index * 0.045, 0.125, 0)
     glassRack.remove(tube, band)
     root.add(tube, band)
     tube.position.set(0, 0, 0)
     ;(tube as THREE.Mesh).material = assets.glass()
-    band.position.set(0, length / 2 - .02, 0)
-    const nozzle = new THREE.Mesh(assets.geometry('student-graduated-nozzle-' + suffix, () => new THREE.CylinderGeometry(.003, .0006, .045, 24)), assets.readableShell('glass'))
-    nozzle.position.y = -length / 2 - .022
+    band.position.set(0, length / 2 - 0.02, 0)
+    const nozzle = new THREE.Mesh(assets.geometry('student-graduated-nozzle-' + suffix, () => new THREE.CylinderGeometry(0.003, 0.0006, 0.045, 24)), assets.readableShell('glass'))
+    nozzle.position.y = -length / 2 - 0.022
     root.add(nozzle)
-    const connector = builder.cylinder('student_graduated_connector_' + suffix, .0055, .026, assets.plastic(tool === 'P5' ? 0x5a9ec8 : 0x67a567), 24)
-    connector.position.y = length / 2 + .012
+    const connector = builder.cylinder('student_graduated_connector_' + suffix, 0.0055, 0.026, assets.plastic(tool === 'P5' ? 0x5a9ec8 : 0x67a567), 24)
+    connector.position.y = length / 2 + 0.012
     root.add(connector)
-    const bulb = new THREE.Mesh(assets.geometry('student-graduated-bulb', () => new THREE.SphereGeometry(.012, 24, 16)), assets.plastic(tool === 'P5' ? 0x5a9ec8 : 0x67a567))
+    const bulb = new THREE.Mesh(assets.geometry('student-graduated-bulb', () => new THREE.SphereGeometry(0.012, 24, 16)), assets.plastic(tool === 'P5' ? 0x5a9ec8 : 0x67a567))
     bulb.scale.y = 1.25
-    bulb.position.y = length / 2 + .024
+    bulb.position.y = length / 2 + 0.024
     root.add(bulb)
-    const tickGeometry = assets.geometry('student-graduated-tick', () => new THREE.BoxGeometry(.006, .0007, .0008))
+    const tickGeometry = assets.geometry('student-graduated-tick', () => new THREE.BoxGeometry(0.006, 0.0007, 0.0008))
     const ticks = builder.instances('student_graduated_ticks_' + suffix, tickGeometry, assets.plastic(0x355b65), Array.from({ length: 11 }, (_, i) => ({
-      position: new THREE.Vector3(i % 2 ? .001 : 0, -length / 2 + .018 + i * (length - .036) / 10, .0045),
+      position: new THREE.Vector3(i % 2 ? 0.001 : 0, -length / 2 + 0.018 + i * (length - 0.036) / 10, 0.0045),
     })))
     root.add(ticks)
     const framing = new THREE.Mesh(
-      assets.geometry('student-graduated-framing-' + suffix, () => new THREE.BoxGeometry(.025, length + .13, .025)),
-      new THREE.MeshBasicMaterial({ transparent: true, opacity: .001, depthWrite: false }),
+      assets.geometry('student-graduated-framing-' + suffix, () => new THREE.BoxGeometry(0.025, length + 0.13, 0.025)),
+      new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.001, depthWrite: false }),
     )
     framing.name = 'student_graduated_framing_' + suffix
     framing.raycast = () => {}
@@ -144,26 +148,26 @@ export function createStudentScene(canvas: HTMLCanvasElement, callbacks: SceneCa
   register('work-area', common.bench)
 
   const balance = builder.group('student_analytical_balance', common.bench)
-  balance.position.set(-.22, .775, .27)
-  balance.add(builder.box('balance_case', .23, .06, .19, 0, .03, 0, assets.plastic(0xe1e7e3)))
-  balance.add(builder.box('balance_display', .12, .028, .004, 0, .035, .097, assets.plastic(0x233f42)))
-  builder.planeLabel(balance, 'balance_readout', { title: '0.000 g', subtitle: '分析天平', footer: '教学示意', dark: true }, .105, .025, new THREE.Vector3(0, .035, .100))
-  const pan = builder.cylinder('balance_pan', .058, .008, assets.metal(0xb8c5c6), 48)
-  pan.position.set(0, .075, 0)
+  balance.position.set(-0.22, 0.775, 0.27)
+  balance.add(builder.box('balance_case', 0.23, 0.06, 0.19, 0, 0.03, 0, assets.plastic(0xe1e7e3)))
+  balance.add(builder.box('balance_display', 0.12, 0.028, 0.004, 0, 0.035, 0.097, assets.plastic(0x233f42)))
+  builder.planeLabel(balance, 'balance_readout', { title: '0.000 g', subtitle: '分析天平', footer: '教学示意', dark: true }, 0.105, 0.025, new THREE.Vector3(0, 0.035, 0.100))
+  const pan = builder.cylinder('balance_pan', 0.058, 0.008, assets.metal(0xb8c5c6), 48)
+  pan.position.set(0, 0.075, 0)
   balance.add(pan)
-  const windshield = builder.box('balance_windshield', .15, .105, .13, 0, .13, 0, builder.acrylic(), false)
+  const windshield = builder.box('balance_windshield', 0.15, 0.105, 0.13, 0, 0.13, 0, builder.acrylic(), false)
   balance.add(windshield)
-  balance.add(builder.box('balance_weigh_boat', .07, .006, .055, 0, .084, 0, assets.plastic(0xf0ead8)))
-  const powder = new THREE.Mesh(assets.geometry('student-quercetin-powder', () => new THREE.DodecahedronGeometry(.018, 1)), assets.plastic(0xd8bd56))
-  powder.scale.y = .3
-  powder.position.set(0, .093, 0)
+  balance.add(builder.box('balance_weigh_boat', 0.07, 0.006, 0.055, 0, 0.084, 0, assets.plastic(0xf0ead8)))
+  const powder = new THREE.Mesh(assets.geometry('student-quercetin-powder', () => new THREE.DodecahedronGeometry(0.018, 1)), assets.plastic(0xd8bd56))
+  powder.scale.y = 0.3
+  powder.position.set(0, 0.093, 0)
   balance.add(powder)
   register('balance', balance)
   balance.visible = false
 
   const station = new THREE.Group()
   station.name = 'student_original_reagent_station'
-  station.position.y = .79
+  station.position.y = 0.79
   scene.add(station)
   const reagentRoots: THREE.Group[] = []
   const bottleLiquids: Array<ReturnType<typeof createProfileLiquid>> = []
@@ -206,10 +210,21 @@ export function createStudentScene(canvas: HTMLCanvasElement, callbacks: SceneCa
     let bottleIndex = 0, enzymeIndex = 0
     for (const definition of definitions[route.id]) {
       const enzyme = definition.enzyme === true
-      const model = builder.vessel('student_original_' + route.id + '_' + definition.id, enzyme ? 'tube' : 'bottle', enzyme ? .009 : .027, enzyme ? .043 : .12, definition.title, false, {
-        appearance: enzyme ? 'polypropylene' : /槲皮素|芦丁/.test(definition.title) ? 'amber' : 'glass',
-        closure: enzyme ? 'hinged' : 'screw', capColor: definition.color, clarity: true,
-      })
+      let appearance: 'polypropylene' | 'amber' | 'glass' = 'glass'
+      if (enzyme) appearance = 'polypropylene'
+      else if (/槲皮素|芦丁/.test(definition.title)) appearance = 'amber'
+      const model = builder.vessel(
+        'student_original_' + route.id + '_' + definition.id,
+        enzyme ? 'tube' : 'bottle',
+        enzyme ? 0.009 : 0.027,
+        enzyme ? 0.043 : 0.12,
+        definition.title,
+        false,
+        {
+          appearance,
+          closure: enzyme ? 'hinged' : 'screw', capColor: definition.color, clarity: true,
+        }
+      )
       const object = model.group
       object.userData.label = definition.title
       object.userData.studentSubtitle = definition.subtitle
@@ -217,14 +232,14 @@ export function createStudentScene(canvas: HTMLCanvasElement, callbacks: SceneCa
         object.position.copy(common.enzymeSlots[enzymeIndex++ % common.enzymeSlots.length])
         common.ice.add(object)
       } else {
-        object.position.set(-.43 + (bottleIndex % 3) * .16 + (Math.floor(bottleIndex / 3) % 2) * .08, 0, -.04 + Math.floor(bottleIndex / 3) * .18)
+        object.position.set(-0.43 + (bottleIndex % 3) * 0.16 + (Math.floor(bottleIndex / 3) % 2) * 0.08, 0, -0.04 + Math.floor(bottleIndex / 3) * 0.18)
         bottleIndex++
         station.add(object)
       }
       register('reagent:' + definition.id, object)
       reagentRoots.push(object)
       const liquid = createProfileLiquid({ profile: model.profile, assets, key: 'student-stock-' + route.id + '-' + definition.id, color: definition.color })
-      liquid.setFraction(.65)
+      liquid.setFraction(0.65)
       object.add(liquid.anchor)
       bottleLiquids.push(liquid)
     }
@@ -234,8 +249,16 @@ export function createStudentScene(canvas: HTMLCanvasElement, callbacks: SceneCa
   for (const routeId of ['R1', 'R2', 'R3'] as const) {
     const routeMode = modeFor({ id: routeId } as LabRoute)
     const target = models.liquids.get(routeMode)!
-    target.setCapacity?.(routeId === 'R1' ? 100 : routeId === 'R2' ? 10000 : 50000)
-    const liquid = createProfileLiquid({ profile: target.profile ?? [{ radius: target.radius, y: 0 }, { radius: target.radius, y: target.height }], assets, key: 'student-reactor-' + routeId, color: target.color ?? 0xd8bd65 })
+    let capacity = 50000
+    if (routeId === 'R1') capacity = 100
+    else if (routeId === 'R2') capacity = 10000
+    target.setCapacity?.(capacity)
+    const liquid = createProfileLiquid({
+      profile: target.profile ?? [{ radius: target.radius, y: 0 }, { radius: target.radius, y: target.height }],
+      assets,
+      key: 'student-reactor-' + routeId,
+      color: target.color ?? 0xd8bd65
+    })
     target.object.add(liquid.anchor)
     liquid.setFraction(0)
     liquids.set(routeMode, liquid)
@@ -261,20 +284,20 @@ export function createStudentScene(canvas: HTMLCanvasElement, callbacks: SceneCa
   const sampleFills: THREE.Object3D[] = []
   const injectionFills: THREE.Object3D[] = []
   for (let i = 0; i < 3; i++) {
-    const tube = builder.vessel('student_sample_tube_' + i, 'tube', .009, .043, '样品 ' + (i + 1), false, { appearance: 'polypropylene', closure: 'hinged', clarity: true }).group
-    tube.position.set(-.075 + i * .075, .045, 0)
+    const tube = builder.vessel('student_sample_tube_' + i, 'tube', 0.009, 0.043, '样品 ' + (i + 1), false, { appearance: 'polypropylene', closure: 'hinged', clarity: true }).group
+    tube.position.set(-0.075 + i * 0.075, 0.045, 0)
     common.sampleRack.add(tube)
     sampleTubes.push(tube)
-    const sampleFill = builder.cylinder('student_sample_liquid_' + i, .0065, .026, assets.plastic(0xd9bd64), 24)
-    sampleFill.position.y = .018
+    const sampleFill = builder.cylinder('student_sample_liquid_' + i, 0.0065, 0.026, assets.plastic(0xd9bd64), 24)
+    sampleFill.position.y = 0.018
     tube.add(sampleFill)
     sampleFills.push(sampleFill)
-    const vial = builder.vessel('student_injection_vial_' + i, 'tube', .007, .033, '进样 ' + (i + 1), false, { appearance: 'glass', closure: 'none', clarity: true }).group
-    vial.position.set(-.07 + i * .07, .014, 0)
+    const vial = builder.vessel('student_injection_vial_' + i, 'tube', 0.007, 0.033, '进样 ' + (i + 1), false, { appearance: 'glass', closure: 'none', clarity: true }).group
+    vial.position.set(-0.07 + i * 0.07, 0.014, 0)
     models.assemblies.analysis.injectionTray.add(vial)
     injectionVials.push(vial)
-    const injectionFill = builder.cylinder('student_injection_liquid_' + i, .005, .018, assets.plastic(0xd9bd64), 24)
-    injectionFill.position.y = .011
+    const injectionFill = builder.cylinder('student_injection_liquid_' + i, 0.005, 0.018, assets.plastic(0xd9bd64), 24)
+    injectionFill.position.y = 0.011
     vial.add(injectionFill)
     injectionFills.push(injectionFill)
   }
@@ -295,7 +318,7 @@ export function createStudentScene(canvas: HTMLCanvasElement, callbacks: SceneCa
       const home = object.userData.studentCapHome as THREE.Vector3
       object.visible = true
       if (/_cap_hinge$/.test(object.name)) object.rotation.z = open ? -1.15 : 0
-      moveObject(object, home.clone().add(open ? new THREE.Vector3(-.018, .025, 0) : new THREE.Vector3()), 320)
+      moveObject(object, home.clone().add(open ? new THREE.Vector3(-0.018, 0.025, 0) : new THREE.Vector3()), 320)
     })
   }
   function returnTools(immediate = false): void {
@@ -323,19 +346,28 @@ export function createStudentScene(canvas: HTMLCanvasElement, callbacks: SceneCa
         const current = object.getWorldPosition(new THREE.Vector3())
         const home = toolHomes.get(object.userData.entityId.slice(5) as ToolId) ?? current
         box.union(new THREE.Box3().setFromObject(object).translate(home.clone().sub(current)))
-        box.union(new THREE.Box3(home.clone().add(new THREE.Vector3(-.04, -.16, -.04)), home.clone().add(new THREE.Vector3(.04, .16, .04))))
+        box.union(new THREE.Box3(home.clone().add(new THREE.Vector3(-0.04, -0.16, -0.04)), home.clone().add(new THREE.Vector3(0.04, 0.16, 0.04))))
       } else box.union(new THREE.Box3().setFromObject(object))
     }
     if (box.isEmpty()) return null
     const center = box.getCenter(new THREE.Vector3()), forward = direction.clone().normalize()
     const right = new THREE.Vector3().crossVectors(camera.up, forward).normalize(), up = new THREE.Vector3().crossVectors(forward, right).normalize()
-    const tanV = Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2), tanH = tanV * Math.max(.1, camera.aspect)
-    const width = Math.max(.15, 1 - safe.left - safe.right), height = Math.max(.15, 1 - safe.top - safe.bottom)
+    const tanV = Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2), tanH = tanV * Math.max(0.1, camera.aspect)
+    const width = Math.max(0.15, 1 - safe.left - safe.right), height = Math.max(0.15, 1 - safe.top - safe.bottom)
     const cx = safe.left - safe.right, cy = safe.bottom - safe.top
-    let distance = Math.max(.18, box.getSize(new THREE.Vector3()).length() * 1.2)
-    for (const x of [box.min.x, box.max.x]) for (const y of [box.min.y, box.max.y]) for (const z of [box.min.z, box.max.z]) {
-      const relative = new THREE.Vector3(x, y, z).sub(center), depth = relative.dot(forward)
-      distance = Math.max(distance, depth + padding * Math.abs(relative.dot(right)) / (tanH * width), depth + padding * Math.abs(relative.dot(up)) / (tanV * height), depth + camera.near * 3)
+    let distance = Math.max(0.18, box.getSize(new THREE.Vector3()).length() * 1.2)
+    for (const x of [box.min.x, box.max.x]) {
+      for (const y of [box.min.y, box.max.y]) {
+        for (const z of [box.min.z, box.max.z]) {
+          const relative = new THREE.Vector3(x, y, z).sub(center), depth = relative.dot(forward)
+          distance = Math.max(
+            distance,
+            depth + padding * Math.abs(relative.dot(right)) / (tanH * width),
+            depth + padding * Math.abs(relative.dot(up)) / (tanV * height),
+            depth + camera.near * 3
+          )
+        }
+      }
     }
     const target = new THREE.Vector3()
     function apply() {
@@ -349,9 +381,13 @@ export function createStudentScene(canvas: HTMLCanvasElement, callbacks: SceneCa
     for (let i = 0; i < 12; i++) {
       apply()
       let scale = 1
-      for (const x of [box.min.x, box.max.x]) for (const y of [box.min.y, box.max.y]) for (const z of [box.min.z, box.max.z]) {
-        const point = new THREE.Vector3(x, y, z).project(camera)
-        scale = Math.max(scale, Math.abs(point.x - cx) / width, Math.abs(point.y - cy) / height)
+      for (const x of [box.min.x, box.max.x]) {
+        for (const y of [box.min.y, box.max.y]) {
+          for (const z of [box.min.z, box.max.z]) {
+            const point = new THREE.Vector3(x, y, z).project(camera)
+            scale = Math.max(scale, Math.abs(point.x - cx) / width, Math.abs(point.y - cy) / height)
+          }
+        }
       }
       if (scale <= 1.00001) break
       distance *= scale * 1.02
@@ -404,17 +440,17 @@ export function createStudentScene(canvas: HTMLCanvasElement, callbacks: SceneCa
   }
   function zoom(factor: number): void {
     const offset = camera.position.clone().sub(controls.target)
-    const distance = THREE.MathUtils.clamp(offset.length() * factor, .12, 8)
+    const distance = THREE.MathUtils.clamp(offset.length() * factor, 0.12, 8)
     camera.position.copy(controls.target).add(offset.normalize().multiplyScalar(distance))
     controls.update()
     renderer.render(scene, camera)
   }
   function dispenseDroplet(target: THREE.Object3D): void {
-    const drop = new THREE.Mesh(assets.geometry('student-drop', () => new THREE.SphereGeometry(.0025, 12, 8)), assets.plastic(0xe3c665))
+    const drop = new THREE.Mesh(assets.geometry('student-drop', () => new THREE.SphereGeometry(0.0025, 12, 8)), assets.plastic(0xe3c665))
     const p = target.getWorldPosition(new THREE.Vector3())
-    drop.position.copy(p).add(new THREE.Vector3(0, .14, 0))
+    drop.position.copy(p).add(new THREE.Vector3(0, 0.14, 0))
     scene.add(drop)
-    moveObject(drop, p.clone().add(new THREE.Vector3(0, .06, 0)), 360, () => drop.removeFromParent())
+    moveObject(drop, p.clone().add(new THREE.Vector3(0, 0.06, 0)), 360, () => drop.removeFromParent())
   }
   function applyRoute(route: LabRoute): void {
     const previous = deviceControllers.get(activeMode)
@@ -441,12 +477,20 @@ export function createStudentScene(canvas: HTMLCanvasElement, callbacks: SceneCa
     models.assemblies.analysis.prep.visible = route.id === 'R2' || step.id === 'r3-prepare'
     models.assemblies.r2.filter.visible = ['r1-filter', 'r2-filter', 'r3-prepare'].includes(step.id)
     models.assemblies.r2.heaterBlock.visible = route.id === 'R2'
-    sampleTubes.forEach((tube, index) => { tube.visible = index < Math.max(session.sampleCount, step.kind === 'transfer' && step.target === 'sample' ? session.sampleCount + 1 : 0) })
-    injectionVials.forEach((vial, index) => { vial.visible = index < session.sampleCount && (step.kind === 'hplc' || step.kind === 'report') })
+    sampleTubes.forEach((tube, index) => {
+      tube.visible = index < Math.max(session.sampleCount, step.kind === 'transfer' && step.target === 'sample' ? session.sampleCount + 1 : 0)
+    })
+    injectionVials.forEach((vial, index) => {
+      vial.visible = index < session.sampleCount && (step.kind === 'hplc' || step.kind === 'report')
+    })
     for (const [tool, tip] of attachedTips) tip.visible = session.started && step.kind === 'transfer' && session.selectedTool === tool && session.tipAttached
     for (const [tool, liquid] of tipLiquids) liquid.visible = session.started && step.kind === 'transfer' && session.selectedTool === tool && session.aspirated && !session.cycleDispensed
-    sampleFills.forEach((fill, index) => { fill.visible = index < session.sampleCount })
-    injectionFills.forEach((fill, index) => { fill.visible = index < session.sampleCount && (session.hplcStage === 'results' || session.complete) })
+    sampleFills.forEach((fill, index) => {
+      fill.visible = index < session.sampleCount
+    })
+    injectionFills.forEach((fill, index) => {
+      fill.visible = index < session.sampleCount && (session.hplcStage === 'results' || session.complete)
+    })
     powder.visible = step.kind === 'mass' && session.weighed
     let reactionVolume = 0
     route.steps.forEach((item, index) => {
@@ -460,13 +504,25 @@ export function createStudentScene(canvas: HTMLCanvasElement, callbacks: SceneCa
     const startIndex = route.steps.findIndex(item => item.kind === 'timeline' && item.mode === 'start')
     const placed = session.stepIndex > placeIndex
     const running = (session.timelineStarted || session.stepIndex > startIndex) && !['hplc', 'report'].includes(step.kind)
-    deviceControllers.get(activeMode)?.setState({ placed, running, setpointC: route.id === 'R1' ? 35 : route.id === 'R2' ? 55 : 37 })
+    let setpointC = 37
+    if (route.id === 'R1') setpointC = 35
+    else if (route.id === 'R2') setpointC = 55
+    deviceControllers.get(activeMode)?.setState({ placed, running, setpointC })
     const sourceId = step.kind === 'transfer' ? step.source : ''
     for (const root of reagentRoots) setCapState(root, root.userData.entityId === sourceId && session.opened)
     const reaction = interactive.get('reaction')!
     setCapState(reaction, sourceId === 'reaction' && session.opened)
     const hplcScreen = models.assemblies.analysis.hplc.getObjectByName('HPLC_screen') as THREE.Mesh
-    hplcScreen.material = assets.labelMaterial({ title: session.hplcStage === 'results' || session.complete ? 'COMPLETE' : session.hplcStage === 'run' ? 'RUNNING' : session.hplcStage === 'inject' ? 'INJECT' : 'HPLC', subtitle: session.hplcStage === 'results' ? '查看示意检测结果' : '按方法与样品编号核对', footer: route.shortName, dark: true }, true)
+    let hplcTitle = 'HPLC'
+    if (session.hplcStage === 'results' || session.complete) hplcTitle = 'COMPLETE'
+    else if (session.hplcStage === 'run') hplcTitle = 'RUNNING'
+    else if (session.hplcStage === 'inject') hplcTitle = 'INJECT'
+    hplcScreen.material = assets.labelMaterial({
+      title: hplcTitle,
+      subtitle: session.hplcStage === 'results' ? '查看示意检测结果' : '按方法与样品编号核对',
+      footer: route.shortName,
+      dark: true
+    }, true)
     const readout = balance.getObjectByName('balance_readout') as THREE.Mesh
     readout.material = assets.labelMaterial({ title: session.weighed ? session.massText + ' g' : '0.000 g', subtitle: '分析天平', footer: '教学示意', dark: true }, true)
     const signature = [session.started, session.stepIndex, session.selectedTool, session.retrieved, session.tipAttached, session.opened, session.aspirated, session.cycleDispensed, session.repetition, session.hplcStage].join('|')
@@ -479,14 +535,14 @@ export function createStudentScene(canvas: HTMLCanvasElement, callbacks: SceneCa
       const tool = tools.get(session.selectedTool)
       const source = interactive.get(step.source)
       const target = interactive.get(step.target)
-      const clearance = toolSpecs[session.selectedTool].micro ? .12 : .20
+      const clearance = toolSpecs[session.selectedTool].micro ? 0.12 : 0.20
       if (tool && session.tipAttached && !session.opened && !session.aspirated && !session.cycleDispensed && toolSpecs[session.selectedTool].micro) {
         const dock = interactive.get('tipbox')!.getWorldPosition(new THREE.Vector3())
-        moveObject(tool, dock.add(new THREE.Vector3(0, .12, 0)), 320, () => moveObject(tool, toolHomes.get(session.selectedTool)!.clone(), 360))
+        moveObject(tool, dock.add(new THREE.Vector3(0, 0.12, 0)), 320, () => moveObject(tool, toolHomes.get(session.selectedTool)!.clone(), 360))
       }
       if (tool && session.aspirated && source) {
         const p = source.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0, clearance, 0))
-        moveObject(tool, p, 360, () => moveObject(tool, p.clone().add(new THREE.Vector3(0, -.022, 0)), 220, () => moveObject(tool, p, 260)))
+        moveObject(tool, p, 360, () => moveObject(tool, p.clone().add(new THREE.Vector3(0, -0.022, 0)), 220, () => moveObject(tool, p, 260)))
       }
       if (tool && session.cycleDispensed && target) {
         const p = target.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0, clearance, 0))
@@ -495,11 +551,13 @@ export function createStudentScene(canvas: HTMLCanvasElement, callbacks: SceneCa
     } else if (step.kind === 'action' && session.actionIndex > 0 && signature !== lastSignature && /混匀/.test(step.title)) {
       const reaction = interactive.get('reaction')!
       const home = reaction.position.clone()
-      moveObject(reaction, home.clone().add(new THREE.Vector3(.012, .006, 0)), 180, () => moveObject(reaction, home.clone().add(new THREE.Vector3(-.012, 0, 0)), 180, () => moveObject(reaction, home, 220)))
+      moveObject(reaction, home.clone().add(new THREE.Vector3(0.012, 0.006, 0)), 180, () =>
+        moveObject(reaction, home.clone().add(new THREE.Vector3(-0.012, 0, 0)), 180, () =>
+          moveObject(reaction, home, 220)))
     } else if (step.kind === 'hplc' && ['inject', 'run'].includes(session.hplcStage) && signature !== lastSignature && injectionVials[0]) {
       const vial = injectionVials[0]
       const home = vial.position.clone()
-      moveObject(vial, home.clone().add(new THREE.Vector3(0, .07, -.04)), 380, () => moveObject(vial, home, 380))
+      moveObject(vial, home.clone().add(new THREE.Vector3(0, 0.07, -0.04)), 380, () => moveObject(vial, home, 380))
     }
     if (highlight) {
       highlight.removeFromParent()
@@ -512,7 +570,7 @@ export function createStudentScene(canvas: HTMLCanvasElement, callbacks: SceneCa
     if (target && objectIsVisible(target)) {
       highlight = new THREE.BoxHelper(target, 0xe8b54b)
       highlight.material.transparent = true
-      highlight.material.opacity = .72
+      highlight.material.opacity = 0.72
       scene.add(highlight)
     }
     lastStepId = step.id
@@ -521,7 +579,7 @@ export function createStudentScene(canvas: HTMLCanvasElement, callbacks: SceneCa
 
   const raycaster = new THREE.Raycaster()
   const pointer = new THREE.Vector2()
-  const dragPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -.80)
+  const dragPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -0.80)
   const dragRayCamera = new THREE.PerspectiveCamera()
   let pointerRoot: THREE.Object3D | null = null
   const pointerStart = new THREE.Vector2()
@@ -537,7 +595,9 @@ export function createStudentScene(canvas: HTMLCanvasElement, callbacks: SceneCa
     const targets = [...interactive.values()].filter(object => object !== exclude && objectIsVisible(object))
     const id = pickSceneEntity(referenceCamera, { x: pointer.x, y: pointer.y }, targets.map(object => ({ entityId: object.userData.entityId, object })))
     const activeStep = latestSession ? currentStep(latestSession) : null
-    const allowed = activeStep?.kind === 'transfer' ? new Set([activeStep.source, activeStep.target, 'tipbox', 'ice']) : activeStep?.kind === 'mass' ? new Set(['balance', 'reaction']) : null
+    let allowed: Set<string> | null = null
+    if (activeStep?.kind === 'transfer') allowed = new Set([activeStep.source, activeStep.target, 'tipbox', 'ice'])
+    else if (activeStep?.kind === 'mass') allowed = new Set(['balance', 'reaction'])
     if (id && id !== 'work-area' && interactive.get(id) !== exclude && (!allowed || allowed.has(id) || id.startsWith('tool:'))) return interactive.get(id)!
     let nearest: THREE.Object3D | null = null
     let nearestDistance = 36
@@ -586,7 +646,7 @@ export function createStudentScene(canvas: HTMLCanvasElement, callbacks: SceneCa
       controls.enabled = false
       callbacks.onCameraMode(cameraMode)
     }
-    const next = new THREE.Vector3(point.x, dragOriginal.y + .025, point.z)
+    const next = new THREE.Vector3(point.x, dragOriginal.y + 0.025, point.z)
     const delta = next.clone().sub(lastDragPosition)
     pointerRoot.position.copy(next)
     camera.position.add(delta)
@@ -596,7 +656,7 @@ export function createStudentScene(canvas: HTMLCanvasElement, callbacks: SceneCa
   }
   function nearestDrop(root: THREE.Object3D): THREE.Object3D | null {
     let nearest: THREE.Object3D | null = null
-    let distance = .20
+    let distance = 0.20
     const rootWorld = root.getWorldPosition(new THREE.Vector3())
     for (const object of interactive.values()) {
       if (object === root || object.userData.entityId?.startsWith('tool:') || !objectIsVisible(object)) continue
@@ -655,12 +715,12 @@ export function createStudentScene(canvas: HTMLCanvasElement, callbacks: SceneCa
   renderer.setAnimationLoop(() => {
     if (disposed) return
     const now = performance.now()
-    const delta = Math.min(.1, Math.max(0, (now - lastFrame) / 1000))
+    const delta = Math.min(0.1, Math.max(0, (now - lastFrame) / 1000))
     lastFrame = now
     for (let i = objectTweens.length - 1; i >= 0; i--) {
       const tween = objectTweens[i]
       const t = Math.min(1, (now - tween.start) / tween.duration)
-      const eased = t * t * (3 - 2 * t)
+      const eased = THREE.MathUtils.smoothstep(t, 0, 1)
       tween.object.position.lerpVectors(tween.from, tween.to, eased)
       if (t >= 1) {
         objectTweens.splice(i, 1)
@@ -672,7 +732,7 @@ export function createStudentScene(canvas: HTMLCanvasElement, callbacks: SceneCa
     if (cameraMode === 'free') controls.update()
     highlight?.update()
     qualityTime += delta
-    if (qualityTime > .2) {
+    if (qualityTime > 0.2) {
       models.updateQuality(camera)
       qualityTime = 0
     }
@@ -704,6 +764,7 @@ export function createStudentScene(canvas: HTMLCanvasElement, callbacks: SceneCa
       return {
         cameraMode,
         camera: { position: camera.position.toArray(), target: controls.target.toArray() },
+        // 诊断口径固定：刻度移液管计 2 支，不存在悬浮的第三支模型。
         tools: [...tools.keys()], graduatedPipettes: 2, floatingThirdModel: false,
         modelSource: 'original-labModels', cameraDirection: 'frontal', framedEntities, lastFit, focusHistory,
         toolPositions: [...tools].map(([id, object]) => ({ id, position: object.getWorldPosition(new THREE.Vector3()).toArray(), home: toolHomes.get(id)!.toArray() })),

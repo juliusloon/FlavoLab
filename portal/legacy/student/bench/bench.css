@@ -1,5 +1,4 @@
-/* Native instrument widgets only. All UI colors inherit design-tokens.css.
-   No page shell, global element resets, viewport heights or secondary palette. */
+/* 仅仪器部件样式；颜色全部继承 design-tokens.css，不含页面外壳与第二套色板。 */
 #bench-host .scene-wrap {
   position: relative; display: flex; flex: 1; min-height: 140px; overflow: hidden;
   user-select: none; -webkit-user-select: none;
@@ -109,8 +108,7 @@
 #bench-host #bench-drawer-body { font-size: var(--fg-text-base); line-height: 1.85; }
 #bench-host #bench-drawer-body svg { display: block; width: 100%; }
 
-/* SVG object focus, drag feedback and procedural animations. Reagent/liquid
-   colors remain illustrative; they never encode a measured concentration. */
+/* SVG 对象焦点、拖拽反馈与过程动画。试剂/液体颜色仅为示意，不编码实测浓度。 */
 #bench-host .lab-object { cursor: pointer; outline: none; }
 #bench-host .lab-object .halo { opacity: 0; transition: opacity .2s; }
 #bench-host .lab-object:is(:hover, :focus-visible, .selected) .halo { opacity: 1; }

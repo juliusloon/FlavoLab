@@ -8,7 +8,7 @@ export function presentedReagentLots(snapshot:DeepReadonly<LabSnapshot>,runId:st
   const planned=new Set(snapshot.timelineEvents.filter(e=>e.runId===runId&&!['completed','skipped','missed'].includes(e.status)).map(e=>e.actionSpecification.lotId))
   return selectableLots(snapshot,runId).filter(lot=>{
     if(planned.has(lot.id))return true
-    // R1 receives DMSO with quercetin stock, not a second unused DMSO bottle.
+    // R1 的 DMSO 随槲皮素母液一起加入，不另设一瓶闲置 DMSO。
     return rolesForLot(lot).some(role=>required.has(role))
   })
 }

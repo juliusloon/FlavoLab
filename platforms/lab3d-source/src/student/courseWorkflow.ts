@@ -1,12 +1,12 @@
 import { currentStep } from './session.ts'
 import { physical } from './direct.ts'
 import { advanceProcedure } from './inspect.ts'
+import { routeById } from './routes.ts'
 import type { Task } from './courseCatalog.ts'
 import type { RouteSession } from './types.ts'
 
-/** Entry is an operation, never an inferred combination of independent datasets. */
+/** 入口必须是一个具体操作，绝不能由独立数据集推断拼接而成。 */
 export function explorationEntry(task:Task,_planId?:string):string {
-  if(task.id==='r1-a-compare')return 'chem-a-protect'
   const entries:Record<string,string>={
     'r1-a-compare':'chem-a-protect','r1-b-acids':'chem-b-prime',
     'r2-donor':'r1-udp','r2-synthase':'r1-sus','r2-dose':'r1-sus','r2-ugt':'r1-ugt',
@@ -27,7 +27,6 @@ export function readyForDetection(session:RouteSession):boolean {
   return session.complete||currentStep(session).kind==='report'||
     session.stepIndex>=sessionSteps(session).findIndex(step=>step.id===detectionEntry(session))
 }
-import { routeById } from './routes.ts'
 const sessionSteps=(session:RouteSession)=>routeById(session.routeId,session.planId).steps
 export function batchAdvance(session:RouteSession,until:(s:RouteSession)=>boolean):RouteSession {
   const before=physical(session).events.length
@@ -35,8 +34,8 @@ export function batchAdvance(session:RouteSession,until:(s:RouteSession)=>boolea
   physical(next).events.slice(before).forEach(event=>{event.method='batch'})
   return next
 }
-/** The common treatment follows the representative action, including action cursor.
- * Every peer uses its own volumes, reagents and condition-specific instruction. */
+/** 共同处理跟随代表管的操作进度（含操作游标）；
+ * 每个平行样仍使用各自的体积、试剂和按条件生成的指引。 */
 export function followPreparation(peer:RouteSession,representative:RouteSession):RouteSession {
   if(readyForDetection(peer))return peer
   const step=currentStep(representative),steps=sessionSteps(peer),target=steps.findIndex(item=>item.id===step.id)

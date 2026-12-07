@@ -14,7 +14,8 @@ export class SampleError extends Error {
   readonly issues: ValidationIssue[]
   constructor(issues: ValidationIssue[]) {
     super(issues.map(i => i.message).join('; '))
-    this.name = 'SampleError'; this.issues = structuredClone(issues)
+    this.name = 'SampleError'
+    this.issues = structuredClone(issues)
   }
 }
 export function sampleValue(n: number | null, unit: string, reason: string | null = null,
@@ -36,8 +37,8 @@ export function sampleProtocol(sample: SampleRecord) {
     sample.parentSampleId === null && sample.volumeUl.value === 100 ? sample.collectedVolumeUl : null,
     sample.sourceTargetVolumeUl)
 }
-// Pure factories/reducers return detached proposals. Only Store installs them.
-// IDs/timestamps are supplied by Store; no function reads DOM or wall-clock dates.
+// 纯工厂/归约函数只返回脱离快照的提案，由 Store 统一安装。
+// ID 与时间戳由 Store 提供；这些函数不读 DOM 或墙钟日期。
 export function planSample(input: SamplePlanInput, context: {
   id: string; run: RunState; source: ContainerLedger; timelineEventId?: string | null
 }): SampleRecord {
@@ -76,12 +77,18 @@ function ledgerFromTransfer(sample: SampleRecord, source: ContainerLedger, trans
   ledger.cumulativeEnzymeInputsMu = structuredClone(transfer.enzymeActivitiesMu)
   ledger.activityDefinitions = structuredClone(source.activityDefinitions)
   ledger.unknownSolventComposition = Object.values(ledger.solventVolumesUl).some(v => v.value === null)
-  ledger.compositionStatus = source.compositionStatus === 'reaction_unknown' ? 'reaction_unknown'
-    : [...Object.values(ledger.soluteAmountsNmol), ...Object.values(ledger.solventVolumesUl),
-      ...Object.values(ledger.enzymeActivitiesMu)].some(v => v.value === null) ? 'partly_unknown' : 'known'
+  if (source.compositionStatus === 'reaction_unknown') {
+    ledger.compositionStatus = 'reaction_unknown'
+  } else {
+    const anyUnknown = [...Object.values(ledger.soluteAmountsNmol), ...Object.values(ledger.solventVolumesUl),
+      ...Object.values(ledger.enzymeActivitiesMu)].some(v => v.value === null)
+    ledger.compositionStatus = anyUnknown ? 'partly_unknown' : 'known'
+  }
   ledger.mixed = source.mixed
   const input = { ...structuredClone(transfer), id: `${sample.id}:collection-input`, direction: 'input' as const }
-  ledger.transfers.push(input); ledger.cumulativeInputs.push(input.id); ledger.revision = 1
+  ledger.transfers.push(input)
+  ledger.cumulativeInputs.push(input.id)
+  ledger.revision = 1
   return ledger
 }
 export function collectSample(sample: SampleRecord, source: ContainerLedger, context: {
@@ -97,9 +104,12 @@ export function collectSample(sample: SampleRecord, source: ContainerLedger, con
   const preview = previewWithdrawal(source, sample.requestedVolumeUl, context.policy)
   if (!preview.canCommit || !preview.withdrawn) throw new SampleError(preview.issues)
   const next = structuredClone(sample)
-  next.status = 'collected'; next.collectedAtMs = context.atVirtualMs
-  next.collectedPlanVersion = context.planVersion; next.collectionOperationId = context.operationId
-  next.collectedVolumeUl = sample.requestedVolumeUl; next.volumeUl = sampleValue(sample.requestedVolumeUl, 'μL', null, sample.sourceKind)
+  next.status = 'collected'
+  next.collectedAtMs = context.atVirtualMs
+  next.collectedPlanVersion = context.planVersion
+  next.collectionOperationId = context.operationId
+  next.collectedVolumeUl = sample.requestedVolumeUl
+  next.volumeUl = sampleValue(sample.requestedVolumeUl, 'μL', null, sample.sourceKind)
   next.nominalDilutionFactor = sampleValue(1, 'fold', null, sample.sourceKind)
   next.processingClock = { elapsedMs: 0, speedMultiplier: context.speedMultiplier, status: 'running', pauseReason: null }
   next.location = 'sample_rack'
@@ -134,17 +144,20 @@ export function startQuench(sample: SampleRecord, ledger: ContainerLedger, input
         'sample.context_mismatch', '教学试剂不能混入非教学样品。')
       const preview = previewAddition(ledger, lot, 400, { minTransferUl: 1, maxTransferUl: 1000, dmsoBudgetUl: null })
       if (!preview.canCommit || !preview.lotAfter) throw new SampleError(preview.issues)
-      nextLedger = commitAddition(ledger, preview); lotAfter = preview.lotAfter
+      nextLedger = commitAddition(ledger, preview)
+      lotAfter = preview.lotAfter
       next.volumeUl = structuredClone(nextLedger.nominalVolumeUl)
       next.nominalDilutionFactor = sampleValue(5, 'fold', null, sample.sourceKind)
     } else {
       nextLedger.nominalVolumeUl = sampleValue(null, 'μL', 'sample.quench_addition_missing')
-      nextLedger.compositionStatus = 'partly_unknown'; nextLedger.revision++
+      nextLedger.compositionStatus = 'partly_unknown'
+      nextLedger.revision++
       next.volumeUl = structuredClone(nextLedger.nominalVolumeUl)
       next.nominalDilutionFactor = sampleValue(null, 'fold', 'sample.quench_addition_missing')
     }
   }
-  next.status = 'quenching'; next.quenchProtocolId = protocol.quenchProtocolId
+  next.status = 'quenching'
+  next.quenchProtocolId = protocol.quenchProtocolId
   next.quenchStartedAtMs = sampleActualTime(sample)
   next.quenchDelayMs = sample.processingClock.elapsedMs
   next.quenchTimer = { durationMs: protocol.durationMs, startedAtElapsedMs: sample.processingClock.elapsedMs,
@@ -160,7 +173,8 @@ export function completeQuench(sample: SampleRecord): SampleRecord {
     sample.processingClock.elapsedMs - timer.startedAtElapsedMs >= timer.durationMs,
     'sample.quench_too_early', '样品独立终止计时尚未达到规定时长，不能提前记录完成。')
   const next = structuredClone(sample)
-  next.status = 'quenched'; next.quenchCompletedAtMs = sampleActualTime(sample)
+  next.status = 'quenched'
+  next.quenchCompletedAtMs = sampleActualTime(sample)
   next.quenchTimer!.status = 'elapsed'
   return next
 }
@@ -184,8 +198,7 @@ export function recordProcessingStep(sample: SampleRecord, ledger: ContainerLedg
     recordedAtMs: sampleActualTime(sample), operationId: input.operationId,
     parameters: structuredClone(input.parameters), evidenceKind: sample.sourceKind,
   }
-  // There is no extraction/recovery or lyophilization mass model. Never pretend
-  // a workflow checkbox measured material recovery, dry mass or composition.
+  // 不存在提取回收或冻干质量模型；绝不能把流程勾选当作已测得的物料回收率、干重或组成。
   const unknownAmounts = (map: Record<string, ScientificValue>) => Object.fromEntries(Object.entries(map).map(([id, v]) =>
     [id, { ...structuredClone(v), value: null, status: 'missing' as const, reasonCodes: [...v.reasonCodes, 'sample.processing_balance_unobserved'] }]))
   nextLedger.soluteAmountsNmol = unknownAmounts(nextLedger.soluteAmountsNmol)
@@ -199,8 +212,7 @@ export function recordProcessingStep(sample: SampleRecord, ledger: ContainerLedg
     nextLedger.nominalVolumeUl = sampleValue(volume, 'μL', volume === null ? 'sample.reconstitution_volume_missing' : null, sample.sourceKind)
     nextLedger.solventVolumesUl = { ...nextLedger.solventVolumesUl,
       methanol: sampleValue(null, 'μL', 'sample.residual_solvent_unobserved', sample.sourceKind) }
-    // A recorded nominal reconstitution volume does not prove absence of
-    // residual extraction solvent or DMSO after an unobserved drying process.
+    // 名义复溶体积只是记录值，不能证明未经观测的干燥过程后已无残留提取溶剂或 DMSO。
     nextLedger.unknownSolventComposition = true
   } else if (input.type === 'extraction') {
     const volume = input.parameters.recoveredVolumeUl
@@ -217,7 +229,8 @@ export function recordProcessingStep(sample: SampleRecord, ledger: ContainerLedg
   }
   nextLedger.revision++
   next.volumeUl = structuredClone(nextLedger.nominalVolumeUl)
-  next.processingStepIds.push(step.id); next.status = 'processing'
+  next.processingStepIds.push(step.id)
+  next.status = 'processing'
   return { sample: next, ledger: nextLedger, step }
 }
 export function splitSample(parent: SampleRecord, ledger: ContainerLedger, context: {
@@ -231,14 +244,21 @@ export function splitSample(parent: SampleRecord, ledger: ContainerLedger, conte
   const nextParent = structuredClone(parent)
   nextParent.volumeUl = structuredClone(parentLedger.nominalVolumeUl)
   if (nextParent.volumeUl.value === 0) {
-    nextParent.status = 'exhausted'; nextParent.processingClock.status = 'finished'; nextParent.processingClock.pauseReason = '样品已耗尽'
+    nextParent.status = 'exhausted'
+    nextParent.processingClock.status = 'finished'
+    nextParent.processingClock.pauseReason = '样品已耗尽'
   }
   const child = structuredClone(parent)
-  child.id = context.childId; child.parentSampleId = parent.id; child.ledgerId = `${child.id}:ledger`
+  child.id = context.childId
+  child.parentSampleId = parent.id
+  child.ledgerId = `${child.id}:ledger`
   child.volumeUl = sampleValue(context.volumeUl, 'μL', null, parent.sourceKind)
-  child.requestedVolumeUl = context.volumeUl; child.capacityUl = ledger.capacityUl
-  child.splitAtMs = sampleActualTime(parent); child.location = 'sample_rack'
-  child.processingClock.status = 'running'; child.processingClock.pauseReason = null
+  child.requestedVolumeUl = context.volumeUl
+  child.capacityUl = ledger.capacityUl
+  child.splitAtMs = sampleActualTime(parent)
+  child.location = 'sample_rack'
+  child.processingClock.status = 'running'
+  child.processingClock.pauseReason = null
   return { parent: nextParent, parentLedger, child, childLedger: ledgerFromTransfer(child, ledger, preview.withdrawn) }
 }
 export function validateSampleForAnalysis(sample: SampleRecord, ledger: ContainerLedger | undefined,

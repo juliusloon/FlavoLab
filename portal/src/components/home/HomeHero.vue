@@ -26,7 +26,7 @@ function select(index) {
 <template>
   <section class="home-cover" aria-labelledby="home-title">
     <div class="cover-copy cover-align-start">
-      <h1 id="home-title"><span>智能算法驱动的</span><span>药物逆合成路线设计</span><span>与虚拟仿真合成实验</span></h1>
+      <h1 id="home-title"><span>智能算法驱动的</span><span>药物逆合成路线设计</span><span>与虚拟仿真合成</span></h1>
       <p class="cover-caption">从异槲皮苷的结构出发，比较化学法与生物催化法，在虚拟实验中学习如何制备和鉴定目标产物。</p>
       <div class="cover-actions">
         <button class="button primary" type="button" data-action="new" @click.stop="onNewExperiment?.()">
@@ -40,31 +40,29 @@ function select(index) {
         <h2 id="cover-background-title">来源与研究背景</h2>
         <p v-for="point in casePoints.slice(2)" :key="point.text">{{ point.text }}</p>
       </section>
-      <div class="cover-progress">
-        <span v-if="status">{{ status }}</span>
-        <span data-home-save-status role="status"></span>
-      </div>
+      <p v-if="status" class="cover-progress">{{ status }}</p>
     </div>
 
     <section class="cover-molecule molecule-stage" aria-labelledby="cover-molecule-title">
       <div class="cover-model-head">
         <h2 id="cover-molecule-title">分子结构</h2>
-        <button class="text-button" type="button" data-molecule="reset" @click.stop="onResetMolecule?.()">
+        <div class="cover-identities" role="group" aria-label="选择分子结构">
+          <button
+            v-for="(item, index) in identities" :key="item.name" class="identity-tile"
+            type="button" :data-identity="index" aria-controls="identity-detail molecule-viewer"
+            :aria-pressed="index === selected" @click.stop="select(index)"
+          >{{ item.name }}</button>
+        </div>
+      </div>
+      <div class="cover-model-canvas">
+        <div id="molecule-viewer" data-molecule-id="isoquercitrin" aria-label="分子结构查看器">
+          <p class="molecule-loading">正在准备分子结构…</p>
+        </div>
+        <button class="text-button cover-model-reset" type="button" data-molecule="reset" @click.stop="onResetMolecule?.()">
           <span v-html="icon('history')"></span>复位
         </button>
       </div>
-      <div id="molecule-viewer" data-molecule-id="isoquercitrin" aria-label="分子结构查看器">
-        <p class="molecule-loading">正在准备分子结构…</p>
-      </div>
-      <div class="cover-identities" role="group" aria-label="选择分子结构">
-        <button
-          v-for="(item, index) in identities" :key="item.name" class="identity-tile"
-          type="button" :data-identity="index" aria-controls="identity-detail molecule-viewer"
-          :aria-pressed="index === selected" @click.stop="select(index)"
-        >{{ item.name }}</button>
-      </div>
-      <section class="cover-structure-details" aria-labelledby="cover-structure-title">
-        <h2 id="cover-structure-title">结构解读与来源</h2>
+      <section class="cover-structure-details" aria-label="分子身份说明">
         <div id="identity-detail" class="home-identity-detail" aria-live="polite">
           <div v-html="identityHtml"></div>
           <div data-structure-source></div>
@@ -78,14 +76,19 @@ function select(index) {
 
 <style scoped>
 .home-cover {
+  width: 100%;
+  max-width: 1280px;
+  min-height: calc(100dvh - 48px);
+  margin-inline: auto;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, .93fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-template-areas: "copy molecule" "journey molecule";
-  grid-template-rows: auto 1fr;
-  align-items: start;
-  column-gap: clamp(24px, 5vw, 72px);
-  row-gap: clamp(24px, 3vw, 40px);
-  padding-block: clamp(40px, 11vh, 100px) 24px;
+  grid-template-rows: auto auto;
+  align-content: center;
+  align-items: stretch;
+  column-gap: clamp(24px, 4vw, 64px);
+  row-gap: 24px;
+  padding-block: 16px;
 }
 
 .cover-align-start {
@@ -94,16 +97,17 @@ function select(index) {
 
 .cover-copy {
   grid-area: copy;
-  padding-top: 14px;
+  align-self: start;
+  padding-top: 0;
   min-width: 0;
 }
 
 .cover-copy h1 {
   color: var(--ink);
-  font-size: clamp(28px, 3.65vw, 54px);
+  font-size: clamp(28px, 3.3vw, 48px);
   font-weight: 750;
   line-height: 1.23;
-  letter-spacing: -.025em;
+  letter-spacing: -0.025em;
   margin: 0;
 }
 
@@ -134,7 +138,7 @@ function select(index) {
 }
 
 .cover-actions .button span,
-.cover-model-head .text-button span {
+.cover-model-reset span {
   display: inline-flex;
 }
 
@@ -150,8 +154,7 @@ function select(index) {
   line-height: 1.75;
 }
 
-.cover-background h2,
-.cover-structure-details h2 {
+.cover-background h2 {
   margin: 0 0 6px;
   color: var(--ink);
   font-size: 16px;
@@ -162,20 +165,14 @@ function select(index) {
 }
 
 .cover-progress {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 12px;
   margin-top: 7px;
   color: var(--muted);
   font-size: var(--fg-text-xs);
 }
 
-.cover-progress .warning {
-  color: var(--fg-color-warning);
-  font-weight: 600;
-}
-
 .cover-molecule {
+  display: flex;
+  flex-direction: column;
   grid-area: molecule;
   min-width: 0;
   max-width: none;
@@ -189,7 +186,8 @@ function select(index) {
 
 .cover-model-head {
   display: flex;
-  align-items: center;
+  flex: none;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 10px;
   margin-bottom: 12px;
@@ -197,20 +195,35 @@ function select(index) {
 
 .cover-model-head h2 {
   margin: 0;
+  flex: none;
+  padding-top: 10px;
   font-size: 17px;
 }
 
-.cover-model-head .text-button {
-  padding: 6px 10px;
+.cover-model-canvas {
+  position: relative;
+  flex: 1;
+  min-height: clamp(280px, 25vw, 360px);
 }
 
-.cover-model-head :deep(.icon) {
+.cover-model-reset {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  min-height: 40px;
+  padding: 8px 12px;
+  background: var(--card);
+}
+
+.cover-model-reset :deep(.icon) {
   width: 15px;
   height: 15px;
 }
 
 .cover-molecule #molecule-viewer {
-  height: clamp(300px, 27vw, 390px);
+  position: absolute;
+  inset: 0;
+  height: 100%;
   border-radius: 12px;
   background-color: #eff5f1;
   background-image: radial-gradient(#cbded3 1px, transparent 1px);
@@ -220,13 +233,14 @@ function select(index) {
 .cover-identities {
   display: flex;
   flex-wrap: wrap;
+  justify-content: flex-end;
   gap: 6px;
-  margin-top: 14px;
+  margin-left: auto;
 }
 
 .cover-identities .identity-tile {
   justify-content: center;
-  min-height: 36px;
+  min-height: 40px;
   padding: 6px 10px;
   border-radius: 8px;
   font-size: 13px;
@@ -240,6 +254,7 @@ function select(index) {
 }
 
 .cover-structure-details {
+  flex: none;
   border-top: 1px solid var(--line);
   margin-top: 14px;
   padding-top: 14px;
@@ -252,19 +267,29 @@ function select(index) {
 }
 
 .cover-structure-details :deep(.structure-source) {
-  max-width: none;
-  margin: 12px 0 0;
-  padding: 0;
-  text-align: left;
+  display: none;
 }
 
-@media (max-width: 880px) {
+.cover-structure-details :deep(.identity-facts + p) {
+  display: none;
+}
+
+.cover-molecule button:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
+}
+
+.home-cover :deep(.cover-journey) {
+  align-self: end;
+}
+
+@media (max-width: 1200px) {
   .home-cover {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "copy" "molecule" "journey";
     grid-template-rows: auto;
     row-gap: 28px;
-    padding-top: 28px;
+    padding-top: 16px;
   }
 
   .cover-copy {
@@ -280,14 +305,35 @@ function select(index) {
   }
 }
 
+@media (max-width: 760px) {
+  .home-cover {
+    min-height: calc(100dvh - 32px);
+  }
+}
+
 @media (max-width: 480px) {
+  .cover-model-head {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .cover-model-head h2 {
+    padding-top: 0;
+  }
+
+  .cover-identities {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
   .cover-molecule {
     padding: 13px;
     border-radius: 16px;
   }
 
-  .cover-molecule #molecule-viewer {
-    height: 248px;
+  .cover-model-canvas {
+    flex: none;
+    min-height: 248px;
   }
 }
 </style>

@@ -1,5 +1,4 @@
-// Trusted view fragments come from the existing learning/plan renderers.
-// Layout belongs to bench-workspace.css; instrument widgets to bench.css.
+// 布局样式归 bench-workspace.css，仪器部件样式归 bench.css。
 export function benchTemplate({heading, lesson, plan, actions}) {
   return `
     <section class="bench-column" aria-label="实验操作台">

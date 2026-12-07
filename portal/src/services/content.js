@@ -1,4 +1,3 @@
-/** Read the two public catalogs before starting the student workspace. */
 export async function loadContent(fetcher = fetch) {
   const [response, catalogResponse] = await Promise.all([
     fetcher('./content/demo-content.json'),

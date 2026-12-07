@@ -28,8 +28,8 @@ const props = defineProps({
 
 const run = computed(() => props.state.current)
 const progress = computed(() => introProgress(run.value))
-// The payload carries page/replayIntro but not the engine-internal introShowAct;
-// reconstruct the legacy 4th argument: introShowAct ?? (page.kind === 'intro' ? page.act : null).
+// 载荷只带 page/replayIntro，不含引擎内部的 introShowAct；
+// 据此重建旧版第 4 个参数：introShowAct ?? (page.kind === 'intro' ? page.act : null)。
 const showAct = computed(() => (props.page?.kind === 'intro' ? (props.page.act ?? (props.replayIntro ? 1 : null)) : null))
 const act = computed(() => Math.min(Math.max(Number(showAct.value) || progress.value.step, 1), progress.value.step, 3))
 const block = computed(() => {
@@ -41,9 +41,6 @@ const block = computed(() => {
     summary: '加糖时要控制葡萄糖接在哪里、以什么构型连接。去糖时则要去掉末端鼠李糖，同时保留目标葡萄糖基。面对这些选择性问题，我们开发了 FlavoRetro，从异槲皮苷的目标结构反推前体和反应步骤，寻找值得进一步研究的制备路线。',
   }
 })
-
-// render() ran the engine's alignTutorLauncher() while this SFC was not mounted
-// yet, so --notebook-right was computed against an empty #main-content; the
 </script>
 
 <template>

@@ -3,7 +3,10 @@ export const LAB_TEACHING=(()=>{
   const n=x=>Number(Number(x).toPrecision(6));
   function measure(route,id,value){
     if(value===null||value==='')return null;
-    const x=Number(value),v=route==='R1'?.1:route==='R2'?10:null;
+    const x=Number(value);
+    let v=null;
+    if(route==='R1')v=0.1;
+    else if(route==='R2')v=10;
     if(['methanol','resolvent'].includes(id))return {value:x,unit:'μL',label:id==='resolvent'?'自定练习体积':'移取体积'};
     if(id==='rham'&&x===1.2)return {value:200,unit:'μL',label:'移取酶制剂'};
     if(['medium','cells'].includes(id))return {value:x,unit:'份',label:'预制材料'};
@@ -14,7 +17,10 @@ export const LAB_TEACHING=(()=>{
   }
   function quantity(route,id,value){
     if(value===null||value==='')return '文献未说明体积；本次学习复溶顺序';
-    const x=Number(value),v=route==='R1'?.1:route==='R2'?10:null;
+    const x=Number(value);
+    let v=null;
+    if(route==='R1')v=0.1;
+    else if(route==='R2')v=10;
     if(['methanol','resolvent'].includes(id))return `${n(x)} μL${id==='resolvent'?'（自定练习量）':'（文献加入量）'}`;
     if(id==='medium')return '预制发酵培养基 1份；组成见下方配方';
     if(id==='cells')return 'BS400G菌种 1份；文献未说明摇瓶接种体积';

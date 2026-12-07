@@ -43,9 +43,9 @@ class IntegratedServerTests(unittest.TestCase):
         self.assertNotEqual(root, original)
 
     def test_lab_relative_assets_and_api(self):
-        _, headers, script = self.get('/lab/app.js')
+        _, headers, script = self.get('/lab/course-entry.js')
         self.assertIn('javascript', headers.get_content_type())
-        self.assertIn(b'mountSiteHeader', script)
+        self.assertIn(b'location.replace', script)
         _, _, content = self.get('/lab/content/demo-content.json')
         self.assertEqual(len(json.loads(content)['routes']), 3)
         _, _, health = self.get('/lab/api/health')

@@ -8,8 +8,8 @@ export interface SampleProtocol {
   requiredSteps: SampleProcessingKind[]
   missingParameterReasons: string[]
 }
-// Requested workflow rules, not inferred literature provenance or measurements.
-// The 400uL rule is deliberately locked to the exact 100uL standard context.
+// 以下为流程要求规则，并非推断的文献出处或实测数据。
+// 400 µL 规则刻意锁定在恰好 100 µL 的标准取样情境，不得外推套用。
 export function getSampleProtocol(routeMode: RouteMode, collectedVolumeUl: number | null,
   sourceTargetVolumeUl: number): SampleProtocol {
   if (routeMode === 'R1_standard' && collectedVolumeUl === 100 && sourceTargetVolumeUl === 100) {

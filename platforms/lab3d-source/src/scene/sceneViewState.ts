@@ -1,7 +1,7 @@
 import { manipulationState } from '../lab/interactionProtocol.ts'
 import type { DeepReadonly, LabSnapshot, WorkbenchContext } from '../lab/types.ts'
 
-// Device animation follows accepted business facts, never model visibility.
+// 设备动画只跟随已接受的业务事实，绝不跟随模型可见性。
 export function deriveDeviceState(snapshot:DeepReadonly<LabSnapshot>,context:WorkbenchContext){
   const run=snapshot.runs.find(r=>r.id===context.runId)
   const own=snapshot.operationHistory.filter(o=>o.action.runId===context.runId&&o.result.accepted)

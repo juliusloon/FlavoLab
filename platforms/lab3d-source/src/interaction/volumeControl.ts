@@ -3,7 +3,16 @@ export interface VolumeControlModel {value:number|null;presets:VolumePreset[];va
 export function volumeControlModel(input:{value:number|null;presets:readonly VolumePreset[];remaining?:number|null;suggested?:number|null;pending:boolean;enabled:boolean}):VolumeControlModel{
  const presets=input.presets.filter(p=>Number.isFinite(p.volumeUl)&&p.volumeUl>0).map(p=>({...p,enabled:p.enabled&&input.enabled&&!input.pending&&(input.remaining==null||p.volumeUl<=input.remaining+1e-8)}))
  const values=[...new Set(presets.filter(p=>p.enabled).map(p=>p.volumeUl))].sort((a,b)=>a-b)
- return{value:input.value,presets,values,min:values[0]??null,max:values.at(-1)??null,suggested:input.suggested!=null&&values.includes(input.suggested)?input.suggested:null,disabled:!values.length,reason:input.pending?'已吸液，请先排液或弃液。':!input.enabled?'请先开始原位操作练习。':!values.length?'当前没有可用量程，请核对试剂、计划余量与容器。':''}
+ return{
+  value:input.value,
+  presets,
+  values,
+  min:values[0]??null,
+  max:values.at(-1)??null,
+  suggested:input.suggested!=null&&values.includes(input.suggested)?input.suggested:null,
+  disabled:!values.length,
+  reason:input.pending?'已吸液，请先排液或弃液。':!input.enabled?'请先开始原位操作练习。':!values.length?'当前没有可用量程，请核对试剂、计划余量与容器。':''
+ }
 }
 export function resolveVolumeInput(model:VolumeControlModel,text:string):{accepted:boolean;value:number|null;message:string}{
  const value=text.trim()===''?NaN:Number(text)

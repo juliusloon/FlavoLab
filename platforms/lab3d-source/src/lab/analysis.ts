@@ -11,8 +11,10 @@ const finite = (n: unknown): n is number => typeof n === 'number' && Number.isFi
 const object = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v)
 const nonempty = (v: unknown): v is string => typeof v === 'string' && v.trim().length > 0
 export function analysisChannel(kind: ScientificValue['kind']): AnalysisDataChannel {
-  return kind === 'observation' ? 'student_measurement' : kind === 'literature' ? 'literature_case'
-    : kind === 'teaching_fixture' ? 'teaching_fixture' : 'reference_case'
+  if (kind === 'observation') return 'student_measurement'
+  if (kind === 'literature') return 'literature_case'
+  if (kind === 'teaching_fixture') return 'teaching_fixture'
+  return 'reference_case'
 }
 export function analysisValue(n: number | null, kind: ScientificValue['kind'], reasons: string[] = [],
   dependencies: string[] = [], status: ScientificValue['status'] = 'missing'): ScientificValue {
@@ -28,7 +30,10 @@ export function validateRawChromatogramImport(input: unknown): { document: RawCh
   function keys(record: Record<string, unknown>, allowed: string[], path: string): void {
     for (const key of Object.keys(record)) if (!allowed.includes(key)) fail(path + '.' + key, '不支持的字段，未静默忽略。')
   }
-  if (!object(input)) { fail('document', '必须是明确结构的JSON对象。'); return { document: null, issues } }
+  if (!object(input)) {
+    fail('document', '必须是明确结构的JSON对象。')
+    return { document: null, issues }
+  }
   keys(input, ['schemaVersion','id','sampleId','methodId','sourceKind','sourceReference','timeUnit','signalUnit',
     'peakAreaUnit','maxContinuousGap','segments','peaks'], 'document')
   if (input.schemaVersion !== 1) fail('schemaVersion', '必须为1。')
@@ -47,7 +52,10 @@ export function validateRawChromatogramImport(input: unknown): { document: RawCh
   if (!Array.isArray(input.segments)) fail('segments', '必须为数组，无原始信号时使用[]。')
   else for (const [i, segment] of input.segments.entries()) {
     const path = `segments[${i}]`
-    if (!object(segment)) { fail(path, '必须为对象。'); continue }
+    if (!object(segment)) {
+      fail(path, '必须为对象。')
+      continue
+    }
     keys(segment, ['id','points'], path)
     if (!nonempty(segment.id) || segmentIds.has(String(segment.id))) fail(path + '.id', '必须为唯一非空编号。')
     segmentIds.add(String(segment.id))
@@ -58,7 +66,10 @@ export function validateRawChromatogramImport(input: unknown): { document: RawCh
       let previous = -Infinity
       for (const [j, point] of segment.points.entries()) {
         const p = `${path}.points[${j}]`
-        if (!object(point)) { fail(p, '必须为对象。'); continue }
+        if (!object(point)) {
+          fail(p, '必须为对象。')
+          continue
+        }
         keys(point, ['retentionTime','signal'], p)
         if (!finite(point.retentionTime) || point.retentionTime < 0 || point.retentionTime <= previous ||
             (j === 0 && point.retentionTime <= lastSegmentEnd)) {
@@ -78,7 +89,10 @@ export function validateRawChromatogramImport(input: unknown): { document: RawCh
   if (!Array.isArray(input.peaks)) fail('peaks', '必须为数组，无峰信息时使用[]。')
   else for (const [i, peak] of input.peaks.entries()) {
     const p = `peaks[${i}]`
-    if (!object(peak)) { fail(p, '必须为对象。'); continue }
+    if (!object(peak)) {
+      fail(p, '必须为对象。')
+      continue
+    }
     keys(peak, ['id','analyteId','retentionTime','startTime','endTime','peakArea','integrationSource','integrationEvidenceRef'], p)
     if (!nonempty(peak.id) || peakIds.has(String(peak.id))) fail(p + '.id', '峰编号必须唯一且非空。')
     peakIds.add(String(peak.id))
@@ -104,15 +118,25 @@ export function validateRawChromatogramImport(input: unknown): { document: RawCh
     signalUnit: input.signalUnit as 'mAU' | 'AU' | 'counts', peakAreaUnit: input.peakAreaUnit as RawChromatogramImport['peakAreaUnit'],
     maxContinuousGap: input.maxContinuousGap as number | null, segments, peaks }, issues }
 }
-// Rendering helper: no interpolation, sorting, decimation or gap-spanning lines.
+// 渲染辅助：不做插值、排序、抽稀，也不跨缺口连线。
 export function buildSignalSegments(raw: RawChromatogramImport): Array<Array<{ retentionTime: number; signal: number }>> {
   const paths: Array<Array<{ retentionTime: number; signal: number }>> = []
   for (const segment of raw.segments) {
     let current: Array<{ retentionTime: number; signal: number }> = []
-    const flush = (): void => { if (current.length) paths.push(current); current = [] }
+    const flush = (): void => {
+      if (current.length) paths.push(current)
+      current = []
+    }
     for (const point of segment.points) {
-      if (point.signal === null) { flush(); continue }
-      if (raw.maxContinuousGap === null) { flush(); paths.push([{ retentionTime: point.retentionTime, signal: point.signal }]); continue }
+      if (point.signal === null) {
+        flush()
+        continue
+      }
+      if (raw.maxContinuousGap === null) {
+        flush()
+        paths.push([{ retentionTime: point.retentionTime, signal: point.signal }])
+        continue
+      }
       if (current.length && point.retentionTime - current.at(-1)!.retentionTime > raw.maxContinuousGap) flush()
       current.push({ retentionTime: point.retentionTime, signal: point.signal })
     }
@@ -174,8 +198,8 @@ export function buildProcessingLedger(state: LabSnapshot, sampleId: string, anal
   const ledger = state.sampleLedgers.find(l => l.id === sample?.ledgerId)
   if (!sample || !ledger) return null
   const validation = validateSampleForAnalysis(sample, ledger, state.sampleProcessingSteps)
-  // A valid measured injection can resolve the old "actual balance unknown".
-  // It cannot resolve missing recovery, route protocol or thermal evidence.
+  // 有效的实测进样结果可消除旧的“实际余额未知”阻断，
+  // 但不能替代缺失的回收率、路线方案或热历史证据。
   const blockers = validation.issues.filter(i => !['sample.actual_balance_unknown','sample.teaching_only'].includes(i.ruleId))
   const exactR1 = sample.quenchProtocolId === 'r1_standard_methanol' && sample.quenchCompletedAtMs !== null &&
     sample.collectedVolumeUl === 100 && sample.sourceTargetVolumeUl === 100 &&
@@ -199,8 +223,9 @@ export function buildProcessingLedger(state: LabSnapshot, sampleId: string, anal
 
 export function evaluateAnalysisCapabilities(context: AnalysisContext): AnalysisCapabilities {
   const blockers: ValidationIssue[] = []
-  const block = (ruleId: string, message: string, suggestedActionId = 'analysis.import_signal'): void =>
-    { blockers.push({ ruleId, severity: 'block', message, suggestedActionId }) }
+  const block = (ruleId: string, message: string, suggestedActionId = 'analysis.import_signal'): void => {
+    blockers.push({ ruleId, severity: 'block', message, suggestedActionId })
+  }
   const { sample, signal, calibration } = context
   const peak = signal?.peaks.find(p => p.id === context.peakId)
   const canShowSignal = !!signal?.segments.some(s => s.points.some(p => p.signal !== null))
@@ -249,10 +274,10 @@ export function processingDependencyFingerprint(state: LabSnapshot, sampleId: st
   return JSON.stringify(lineage)
 }
 export function latestCalibration(state: LabSnapshot, id: string | null): CalibrationRecord | null {
-  return id === null ? null : state.calibrations.filter(c => c.id === id).sort((a,b) => b.version - a.version)[0] ?? null
+  return id === null ? null : state.calibrations.filter(c => c.id === id).sort((a, b) => b.version - a.version)[0] ?? null
 }
 export function latestSignal(state: LabSnapshot, id: string): RawChromatogramRecord | null {
-  return state.rawChromatograms.filter(s => s.id === id).sort((a,b) => b.version - a.version)[0] ?? null
+  return state.rawChromatograms.filter(s => s.id === id).sort((a, b) => b.version - a.version)[0] ?? null
 }
 export function analysisIsFresh(state: LabSnapshot, result: AnalysisResultRecord): boolean {
   const cal = latestCalibration(state, result.calibrationId)
@@ -267,10 +292,12 @@ export function refreshAnalysisStaleness(state: LabSnapshot): void {
     if (result.status !== 'stale') result.priorValuesMm = { injection: result.injectionResult.value, reaction: result.reactionResult.value }
     result.status = 'stale'
     for (const value of [result.injectionResult, result.reactionResult]) {
-      value.value = null; value.status = 'stale'
+      value.value = null
+      value.status = 'stale'
       value.reasonCodes = [...new Set([...value.reasonCodes, 'analysis.dependency_changed'])]
     }
-    result.capabilities.canQuantifyInjection = false; result.capabilities.canBackCalculateReaction = false
+    result.capabilities.canQuantifyInjection = false
+    result.capabilities.canBackCalculateReaction = false
     if (!result.capabilities.blockers.some(i => i.ruleId === 'analysis.dependency_changed')) {
       result.capabilities.blockers.push({ ruleId: 'analysis.dependency_changed', severity: 'block',
         message: '依赖版本已变化，请重新计算；旧结果不得用于新报告。', suggestedActionId: 'analysis.recalculate' })

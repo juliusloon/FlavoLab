@@ -25,7 +25,7 @@ export interface AdvisorReply {
   relatedRuleIds: string[]
   evidenceIds: string[]
   responseType: 'question' | 'action_hint' | 'evidence_gap'
-  // Program-owned metadata, never trusted from the model's reply object.
+  // 交付元数据由程序自有，绝不信任模型回复对象中的同名字段。
   delivery?: {
     mode: 'rule' | 'ai'
     reason: 'offline' | 'proxy_unavailable' | 'timeout' | 'invalid_response' | 'proxy_configuration' | null

@@ -7,8 +7,6 @@ const read = path => fs.readFileSync(new URL(path, root), 'utf8');
 const content = JSON.parse(read('portal/legacy/student/content/demo-content.json'));
 const page = content.case_page;
 const html = read('portal/legacy/student/case.html');
-const script = read('portal/legacy/student/case-page.js');
-const css = read('portal/legacy/student/case-page.css');
 const svg = read('portal/legacy/student/assets/figures/route_map_v1.svg');
 
 const standard = {
@@ -44,9 +42,7 @@ test('five molecular identities and three routes stay separate', () => {
 test('all reported numbers are labelled as literature reports, not observations', () => {
   assert.match(page.disclaimer, /不生成实验观测/);
   assert.match(page.disclaimer, /不排名路线/);
-  assert.match(script, /数据使用规则/);
   assert.match(page.evidence_rules.join(' '),/文献/);
-  assert.match(script, /page.evidence_rules/);
   assert.match(svg, /所有数值为原文报告，不是本次实验观测/);
   assert.match(svg, /教学设计示意 · 待教师审定/);
 });
@@ -73,17 +69,12 @@ test('AI copy reflects the actual local Qwen demo without claiming a formal plat
   assert.match(page.ai.tutor, /Qwen/);
   assert.match(page.ai.tutor, /未接入正式平台/);
   assert.doesNotMatch(page.ai.tutor, /未连接实时大模型|交互示例/);
-  assert.match(script, /打开数据查询/);
 });
 
-test('case page has no external runtime dependency or client AI call', () => {
-  for (const text of [html, script, css]) {
-    assert.doesNotMatch(text, /<script[^>]+https?:|@import\s+url\(\s*['"]?https?:|fetch\(\s*['"]https?:/i);
-  }
-  assert.doesNotMatch(script, /api\/tutor/);
+test('case compatibility entry leads to the current course literature', () => {
+  assert.doesNotMatch(html, /<script[^>]+https?:/i);
   assert.match(html, /src="\/course-entry\.js"/);
   assert.match(html, /href="\/#\/experiments\?view=literature"/);
-  assert.match(script, /fetch\('\.\/content\/demo-content\.json'\)/);
 });
 
 test('the figure is a same-origin SVG with verified identifiers', () => {

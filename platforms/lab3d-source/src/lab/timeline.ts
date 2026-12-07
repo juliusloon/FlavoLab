@@ -1,5 +1,5 @@
 import type {
-  ExperimentClock, TimelineEvent, TimelineOperation, TimelineEngine,
+  DeepReadonly, ExperimentClock, LabSnapshot, TimelineEvent, TimelineOperation, TimelineEngine,
   TimelineAdvanceResult, ValidationIssue,
 } from './types.ts'
 
@@ -15,8 +15,7 @@ export function createExperimentClock(runId: string, planVersion = 1): Experimen
     planVersion, pauseReason: '实验尚未启动', backgroundPolicy: 'pause_when_hidden' }
 }
 
-// Strictly normalize serialized plans at the Store boundary. New plans cannot
-// import pre-completed events or caller-provided operation receipts.
+// Store 边界严格规范化序列化计划：新计划不得带入预先完成的事件或调用方自带的操作回执。
 export function parseTimelineEvents(input: unknown, runId: string): TimelineEvent[] | null {
   if (!Array.isArray(input)) return null
   const events: TimelineEvent[] = []
@@ -39,6 +38,13 @@ export function parseTimelineEvents(input: unknown, runId: string): TimelineEven
   return events
 }
 
+// 同刻并列只按方案顺序取首个，不引入 order 的 id 兜底键；filter 已产生新数组，排序不改快照。
+export function nextDueEvent(snapshot: DeepReadonly<LabSnapshot>, runId: string): DeepReadonly<TimelineEvent> | undefined {
+  return snapshot.timelineEvents
+    .filter(e => e.runId === runId && ['due', 'in_progress'].includes(e.status))
+    .sort((a, b) => a.dueAtMs - b.dueAtMs || a.sameTimeOrder - b.sameTimeOrder)[0]
+}
+
 export function validateTimeline(clock: ExperimentClock, events: readonly TimelineEvent[]): ValidationIssue[] {
   const issues: ValidationIssue[] = []
   const fail = (message: string): void => { issues.push({ ruleId: 'timeline.invalid_plan', severity: 'block', message }) }
@@ -56,7 +62,8 @@ export function validateTimeline(clock: ExperimentClock, events: readonly Timeli
     }
     const key = `${event.dueAtMs}:${event.sameTimeOrder}`
     if (times.has(key)) fail('同一时点的事件必须明确且唯一地指定 sameTimeOrder。')
-    times.add(key); ids.add(event.id)
+    times.add(key)
+    ids.add(event.id)
     const spec = event.actionSpecification
     if (spec.planVersion !== clock.planVersion) fail('事件计划版本与时钟不一致。')
     if (event.type !== 'endpoint' && (!finiteNonnegative(spec.volumeUl) || spec.volumeUl <= 0)) fail('物料事件必须指定有限正体积。')
@@ -72,8 +79,7 @@ export function validateTimeline(clock: ExperimentClock, events: readonly Timeli
   return issues
 }
 
-// No DOM, dates, timers or hidden global registries. Successful operation receipts
-// come from the caller's transaction layer; the page never manufactures them.
+// 不读 DOM、日期、定时器或隐藏全局注册表；成功操作回执只能来自调用方事务层，页面不得自行伪造。
 export function createTimelineEngine(initialClock: ExperimentClock, initialEvents: readonly TimelineEvent[],
   successfulOperations: readonly TimelineOperation[] = []): TimelineEngine {
   let clock = structuredClone(initialClock)
@@ -89,7 +95,8 @@ export function createTimelineEngine(initialClock: ExperimentClock, initialEvent
   }
   function reconcile(): void {
     if (events.some(e => e.type === 'endpoint' && e.status === 'completed')) {
-      clock.status = 'finished'; clock.pauseReason = '终点业务操作已完成'
+      clock.status = 'finished'
+      clock.pauseReason = '终点业务操作已完成'
     } else if (clock.status !== 'paused' && clock.status !== 'idle' && clock.status !== 'finished') {
       const pending = events.some(e => e.status === 'due' || e.status === 'in_progress')
       clock.status = pending && clock.pausePolicy === 'pause_on_due' ? 'waiting_action' : 'running'
@@ -108,8 +115,7 @@ export function createTimelineEngine(initialClock: ExperimentClock, initialEvent
   }
   function advanceTo(candidate: number): TimelineAdvanceResult {
     const oldTime = clock.virtualElapsedMs
-    // Includes restored/zero-time scheduled nodes at the old boundary; normal
-    // crossing is exactly oldTime < dueAtMs <= candidate.
+    // 正常跨越边界为 oldTime < dueAtMs <= candidate；同时纳入恢复的零时刻及旧边界上的已排程节点。
     const crossing = events.filter(e => e.status === 'scheduled' &&
       ((oldTime < e.dueAtMs && e.dueAtMs <= candidate) || e.dueAtMs <= oldTime))
     let nextTime = candidate
@@ -121,13 +127,17 @@ export function createTimelineEngine(initialClock: ExperimentClock, initialEvent
     clock.virtualElapsedMs = nextTime
     const triggered: string[] = []
     for (const event of crossing) {
-      if (event.dueAtMs <= nextTime) { event.status = 'due'; triggered.push(event.id) }
+      if (event.dueAtMs <= nextTime) {
+        event.status = 'due'
+        triggered.push(event.id)
+      }
     }
     if (clock.pausePolicy === 'continuous') {
       for (const event of events) {
         const deadline = event.actionSpecification.latestAtMs
         if (['due', 'in_progress'].includes(event.status) && typeof deadline === 'number' && nextTime > deadline) {
-          event.status = 'missed'; event.skipReason = '超过方案明确指定的最晚操作时点'
+          event.status = 'missed'
+          event.skipReason = '超过方案明确指定的最晚操作时点'
         }
       }
     }
@@ -169,8 +179,10 @@ export function createTimelineEngine(initialClock: ExperimentClock, initialEvent
           (event.actionSpecification.volumeUl !== undefined && op.volumeUl !== event.actionSpecification.volumeUl)) {
         return reject('timeline.operation_spec_mismatch', '业务操作的实际时点、试剂或体积不符合事件计划。')
       }
-      event.status = 'completed'; event.actualExecutedAtMs = op.executedAtMs
-      event.executionOperationId = operationId; event.delayMs = op.executedAtMs - event.dueAtMs
+      event.status = 'completed'
+      event.actualExecutedAtMs = op.executedAtMs
+      event.executionOperationId = operationId
+      event.delayMs = op.executedAtMs - event.dueAtMs
       reconcile()
       return result()
     },
@@ -180,18 +192,21 @@ export function createTimelineEngine(initialClock: ExperimentClock, initialEvent
       if (!reason.trim()) return reject('timeline.skip_reason_required', '跳过必须填写具体原因。')
       const first = events.find(e => !terminal(e) && e.dueAtMs <= clock.virtualElapsedMs)
       if (first?.id !== eventId) return reject('timeline.order_blocked', '请按方案顺序处理或跳过事件。')
-      event.status = 'skipped'; event.skipReason = reason.trim()
+      event.status = 'skipped'
+      event.skipReason = reason.trim()
       reconcile()
       return result()
     },
     pause(reason = '用户手动暂停') {
       if (clock.status === 'finished' || clock.status === 'idle') return result()
-      clock.status = 'paused'; clock.pauseReason = reason
+      clock.status = 'paused'
+      clock.pauseReason = reason
       return result()
     },
     resume() {
       if (clock.status === 'finished') return reject('timeline.finished', '终点已完成，不能重新启动时钟。')
-      clock.status = 'running'; clock.pauseReason = null
+      clock.status = 'running'
+      clock.pauseReason = null
       return engine.advanceBy(0)
     },
     setSpeed(multiplier) {

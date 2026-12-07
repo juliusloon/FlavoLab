@@ -1,19 +1,19 @@
-// Local structure viewer. Geometry is computed, never an experimental observation.
+// 本地结构查看器；几何为计算所得，绝不是实验观测。
 const LIBRARY_URL = new URL('./vendor/3dmol/3Dmol-min.js', import.meta.url);
-// Fixed identity anchors: never resolve structures through ambiguous common names.
+// 固定身份锚点：绝不通过含糊俗名解析结构。
 const STRUCTURES = {
-  isoquercitrin: ['异槲皮苷','ChEBI:68352','OVSQVDMCBVZWGM-QSOFNFLRSA-N',33],
-  rutin: ['芦丁','ChEBI:28527','IKGXIBQEEMLURG-NVPNHPEKSA-N',43],
-  quercetin: ['槲皮素','ChEBI:16243','REFJWTPEDVJJIY-UHFFFAOYSA-N',22],
-  'emiq-example': ['EMIQ代表组分','Makino2009:Fig1:Q3M','UTECWQIXBMWRRR-XDVLAUTQSA-N',44],
-  spiraeoside: ['4′-O位点异构体','ChEBI:75839','OIUBYZLTFSLSBY-HMGRVEAOSA-N',33],
+  isoquercitrin: ['异槲皮苷', 'ChEBI:68352', 'OVSQVDMCBVZWGM-QSOFNFLRSA-N', 33],
+  rutin: ['芦丁', 'ChEBI:28527', 'IKGXIBQEEMLURG-NVPNHPEKSA-N', 43],
+  quercetin: ['槲皮素', 'ChEBI:16243', 'REFJWTPEDVJJIY-UHFFFAOYSA-N', 22],
+  'emiq-example': ['EMIQ代表组分', 'Makino2009:Fig1:Q3M', 'UTECWQIXBMWRRR-XDVLAUTQSA-N', 44],
+  spiraeoside: ['4′-O位点异构体', 'ChEBI:75839', 'OIUBYZLTFSLSBY-HMGRVEAOSA-N', 33],
 };
 const COLORS = { C: '#294f55', O: '#d76b5b', H: '#cbd4d5' };
 let libraryPromise;
 const dataPromises = new Map();
 const instances = new WeakMap();
 
-// TASK-124: 同分子 viewer 复用。destroy() 不立即释放 GL 上下文，而是脱离 DOM，
+// 同分子 viewer 复用。destroy() 不立即释放 GL 上下文，而是脱离 DOM，
 // 短暂保留后延迟到 idle 真正销毁；窗口期内同分子重新挂载时恢复初始视图，避免
 // home↔intro 切换反复 initGL/getShader 阻塞主线程。不同分子正常重建。
 const viewerCache = new Map();
@@ -39,8 +39,8 @@ function cancelCacheDisposal(handle) {
   handle?.cancel();
 }
 
-// 3Dmol 2.5.5 has no viewer disposer. Capture its three global listeners only
-// during the synchronous constructor, then immediately restore the native methods.
+// 3Dmol 2.5.5 没有 viewer 销毁器。仅在同步构造期间捕获其三个全局监听器，
+// 随后立即恢复原生方法。
 function createDisposableViewer(library, host, cleanup) {
   const targets = [window, document.body];
   const originals = targets.map(target => ({
@@ -84,14 +84,14 @@ function loadLibrary() {
 }
 
 function loadData(id) {
-  if (!dataPromises.has(id)) dataPromises.set(id, fetch(new URL(`./assets/molecules/${id}.json`,import.meta.url)).then(response => {
+  if (!dataPromises.has(id)) dataPromises.set(id, fetch(new URL(`./assets/molecules/${id}.json`, import.meta.url)).then(response => {
     if (!response.ok) throw new Error('结构文件暂不可用');
     return response.json();
   }).then(data => {
     if (data.source_id !== STRUCTURES[id][1] || data.inchi_key !== STRUCTURES[id][2] ||
-        (id==='isoquercitrin' && data.crosscheck_id!=='PubChem:5280804') ||
+        (id === 'isoquercitrin' && data.crosscheck_id !== 'PubChem:5280804') ||
         data.geometry_kind !== 'computed_conformer_not_observed' ||
-        (id==='emiq-example' && data.representation_kind!=='representative_component_not_mixture') ||
+        (id === 'emiq-example' && data.representation_kind !== 'representative_component_not_mixture') ||
         typeof data.sdf !== 'string' || typeof data.smiles !== 'string') {
       throw new Error('结构文件身份不匹配');
     }
@@ -101,17 +101,17 @@ function loadData(id) {
 }
 
 /**
- * Mount a fixed local structure into a sized HTMLElement (isoquercitrin by default).
- * Methods: reset(), setStyle('ball-stick'|'stick'|'sphere'|'2d'),
- * highlight('sugar'|'aglycone'|'linkage'|null), destroy().
- * WebGL failure preserves the exact generated 2D structure and readable SMILES.
- * No animation loop runs, including when reducedMotion is false.
- * destroy() releases a healthy 3D viewer into a short-lived same-molecule cache
- * (idle disposal); remounting the same id within the window reuses the context.
+ * 将固定本地结构挂载到已定尺寸的 HTMLElement（默认 isoquercitrin）。
+ * 方法：reset()、setStyle('ball-stick'|'stick'|'sphere'|'2d')、
+ * highlight('sugar'|'aglycone'|'linkage'|null)、destroy()。
+ * WebGL 失败时保留精确生成的二维结构与可读 SMILES。
+ * 不运行动画循环，即使 reducedMotion 为 false 也是如此。
+ * destroy() 将健康的 3D viewer 释放进短暂的同分子缓存
+ * （idle 销毁）；窗口期内重新挂载同一 id 会复用该上下文。
  */
 export async function mountMolecule(element, { reducedMotion = false, moleculeId = 'isoquercitrin' } = {}) {
-  if (!Object.hasOwn(STRUCTURES,moleculeId)) throw new Error('未知分子身份');
-  const name=STRUCTURES[moleculeId][0];
+  if (!Object.hasOwn(STRUCTURES, moleculeId)) throw new Error('未知分子身份');
+  const name = STRUCTURES[moleculeId][0];
   instances.get(element)?.destroy();
   const cachedEntry = viewerCache.get(moleculeId);
   if (cachedEntry) {
@@ -146,16 +146,21 @@ export async function mountMolecule(element, { reducedMotion = false, moleculeId
         event.key === 'ArrowLeft' || event.key === 'ArrowRight' ? 'y' : 'x', 0);
       viewer.render();
     } else if (['+', '=', '-', '_'].includes(event.key)) {
-      event.preventDefault(); viewer.zoom(['+', '='].includes(event.key) ? 1.15 : 0.87, 0); viewer.render();
-    } else if (event.key === 'Home') { event.preventDefault(); controller.reset(); }
+      event.preventDefault();
+      viewer.zoom(['+', '='].includes(event.key) ? 1.15 : 0.87, 0);
+      viewer.render();
+    } else if (event.key === 'Home') {
+      event.preventDefault();
+      controller.reset();
+    }
   };
   host.addEventListener('keydown', keyListener);
 
   function applyStyle() {
     if (!viewer || !model || style === '2d') return;
-    const sphere = style === 'sphere' ? { scale: .78 } : { scale: .25 };
-    const base = style === 'stick' ? { stick: { radius: .13 } } :
-      style === 'sphere' ? { sphere } : { stick: { radius: .1 }, sphere };
+    const sphere = style === 'sphere' ? { scale: 0.78 } : { scale: 0.25 };
+    const base = style === 'stick' ? { stick: { radius: 0.13 } } :
+      style === 'sphere' ? { sphere } : { stick: { radius: 0.1 }, sphere };
     const colorFor = atom => {
       if (group && data.atom_groups[group]?.includes(atom.index)) {
         return group === 'linkage' ? '#e0a548' : group === 'sugar' ? '#e4522b' : '#6479b8';
@@ -164,16 +169,17 @@ export async function mountMolecule(element, { reducedMotion = false, moleculeId
     };
     const colored = Object.fromEntries(Object.entries(base).map(([name, spec]) => [name, { ...spec, colorfunc: colorFor }]));
     model.setStyle({}, colored);
-    if(group==='sugar')model.setStyle({index:data.atom_groups.sugar},{stick:{radius:.16,color:'#e4522b'},sphere:{scale:.32,color:'#e4522b'}});
+    if (group === 'sugar') model.setStyle({index: data.atom_groups.sugar}, {stick: {radius: 0.16, color: '#e4522b'}, sphere: {scale: 0.32, color: '#e4522b'}});
     viewer.render();
   }
-  function highlight2D(){
-    const svg=host.querySelector('.molecule-fallback svg');if(!svg)return;
-    svg.querySelectorAll('.molecule-highlight').forEach(el=>el.classList.remove('molecule-highlight'));
-    if(!group)return;
-    // Use the same-origin stylesheet: inline <style> is blocked by the lab CSP.
-    const selector=(data?.atom_groups[group]||[]).map(i=>`.atom-${i}`).join(',');
-    if(selector)svg.querySelectorAll(selector).forEach(el=>el.classList.add('molecule-highlight'));
+  function highlight2D() {
+    const svg = host.querySelector('.molecule-fallback svg');
+    if (!svg) return;
+    svg.querySelectorAll('.molecule-highlight').forEach(el => el.classList.remove('molecule-highlight'));
+    if (!group) return;
+    // 使用同源样式表：内联 <style> 被实验 CSP 拦截。
+    const selector = (data?.atom_groups[group] || []).map(i => `.atom-${i}`).join(',');
+    if (selector) svg.querySelectorAll(selector).forEach(el => el.classList.add('molecule-highlight'));
   }
   function show2D(message) {
     if (destroyed) return;
@@ -182,35 +188,46 @@ export async function mountMolecule(element, { reducedMotion = false, moleculeId
     wrap.className = 'molecule-fallback';
     Object.assign(wrap.style, { position: 'absolute', inset: '0', background: '#f8faf9', display: 'flex', flexDirection: 'column', justifyContent: 'center' });
     const img = document.createElement('img');
-    img.src = new URL(`./assets/molecules/${moleculeId}-2d.svg`,import.meta.url).href;
+    img.src = new URL(`./assets/molecules/${moleculeId}-2d.svg`, import.meta.url).href;
     img.alt = `${name}二维结构：${data?.definition||'与所选分子对应的连接结构'}`;
     Object.assign(img.style, { width: '100%', height: 'calc(100% - 40px)', objectFit: 'contain' });
     wrap.append(img);
-    fetch(img.src).then(response=>{if(!response.ok)throw Error();return response.text();}).then(text=>{
-      if(destroyed||!wrap.isConnected)return;
-      // The fixed RDKit asset has quoted CSS declarations. Rename them before
-      // XML parsing so even the inert parser cannot apply inline styles.
-      const drawing=text.replace(/\bstyle=(['"])([\s\S]*?)\1/g,(_,quote,value)=>`data-drawing-style=${quote}${value}${quote}`);
-      const svg=new DOMParser().parseFromString(drawing,'image/svg+xml').documentElement;
-      if(svg.localName!=='svg'||svg.querySelector('script,foreignObject'))return;
-      // Preserve the local SVG drawing through presentation attributes; importing
-      // inline style attributes would violate the page's style-src policy.
-      for(const node of svg.querySelectorAll('[data-drawing-style]')){
-        for(const declaration of node.getAttribute('data-drawing-style').split(';')){
-          const colon=declaration.indexOf(':');if(colon>0)node.setAttribute(declaration.slice(0,colon).trim(),declaration.slice(colon+1).trim());
+    fetch(img.src).then(response => {
+      if (!response.ok) throw Error();
+      return response.text();
+    }).then(text => {
+      if (destroyed || !wrap.isConnected) return;
+      // 固定 RDKit 资源带有引号包裹的 CSS 声明。在 XML 解析前先改名，
+      // 使惰性解析器也无法应用内联样式。
+      const drawing = text.replace(/\bstyle=(['"])([\s\S]*?)\1/g, (_, quote, value) => `data-drawing-style=${quote}${value}${quote}`);
+      const svg = new DOMParser().parseFromString(drawing, 'image/svg+xml').documentElement;
+      if (svg.localName !== 'svg' || svg.querySelector('script,foreignObject')) return;
+      // 通过表现属性保留本地 SVG 绘图；引入内联 style 属性
+      // 会违反页面的 style-src 策略。
+      for (const node of svg.querySelectorAll('[data-drawing-style]')) {
+        for (const declaration of node.getAttribute('data-drawing-style').split(';')) {
+          const colon = declaration.indexOf(':');
+          if (colon > 0) node.setAttribute(declaration.slice(0, colon).trim(), declaration.slice(colon + 1).trim());
         }
         node.removeAttribute('data-drawing-style');
       }
-      svg.setAttribute('role','img');svg.setAttribute('aria-label',img.alt);svg.classList.add('molecule-svg');
-      img.replaceWith(document.importNode(svg,true));highlight2D();
-    }).catch(()=>{}); // The fixed local image remains the fallback if SVG loading fails.
+      svg.setAttribute('role', 'img');
+      svg.setAttribute('aria-label', img.alt);
+      svg.classList.add('molecule-svg');
+      img.replaceWith(document.importNode(svg, true));
+      highlight2D();
+    }).catch(() => {}); // SVG 加载失败时仍以固定本地图片兜底。
     if (data?.smiles) {
       const details = document.createElement('details');
       details.className = 'molecule-smiles';
       Object.assign(details.style, { padding: '0 14px 26px', fontSize: '11px' });
-      const summary = document.createElement('summary'); summary.textContent = '查看立体 SMILES';
-      const text = document.createElement('code'); text.textContent = data.smiles; text.style.overflowWrap = 'anywhere';
-      details.append(summary, text); wrap.append(details);
+      const summary = document.createElement('summary');
+      summary.textContent = '查看立体 SMILES';
+      const text = document.createElement('code');
+      text.textContent = data.smiles;
+      text.style.overflowWrap = 'anywhere';
+      details.append(summary, text);
+      wrap.append(details);
     }
     host.append(wrap, status);
     status.textContent = message;
@@ -227,13 +244,14 @@ export async function mountMolecule(element, { reducedMotion = false, moleculeId
     if (destroyed) return;
     destroyed = true;
     released = false;
-    cancelCacheDisposal(cacheTimer); cacheTimer = null;
+    cancelCacheDisposal(cacheTimer);
+    cacheTimer = null;
     if (viewerCache.get(moleculeId)?.controller === controller) viewerCache.delete(moleculeId);
     resizeObserver?.disconnect();
     globalCleanup.splice(0).forEach(remove => remove());
     host.removeEventListener('keydown', keyListener);
     host.querySelector('canvas')?.removeEventListener('webglcontextlost', onContextLoss);
-    // 3Dmol's clear() frees model geometry; context release also frees the GPU slot.
+    // 3Dmol 的 clear() 释放模型几何；释放上下文同时释放 GPU 槽位。
     if (viewer) {
       viewer.divwatcher?.disconnect();
       viewer.intwatcher?.disconnect();
@@ -258,10 +276,14 @@ export async function mountMolecule(element, { reducedMotion = false, moleculeId
     while (viewerCache.size > CACHE_LIMIT) {
       viewerCache.get(viewerCache.keys().next().value).hardDestroy();
     }
-    cacheTimer = scheduleCacheDisposal(() => { cacheTimer = null; if (released && !destroyed) hardDestroy(); });
+    cacheTimer = scheduleCacheDisposal(() => {
+      cacheTimer = null;
+      if (released && !destroyed) hardDestroy();
+    });
   }
   function reattach(target, { reducedMotion: reduced = false } = {}) {
-    cancelCacheDisposal(cacheTimer); cacheTimer = null;
+    cancelCacheDisposal(cacheTimer);
+    cacheTimer = null;
     if (viewerCache.get(moleculeId)?.controller === controller) viewerCache.delete(moleculeId);
     released = false;
     element = target;
@@ -273,7 +295,8 @@ export async function mountMolecule(element, { reducedMotion = false, moleculeId
     element.dataset.reducedMotion = String(reduced);
     delete element.dataset.moleculeError;
     delete element.dataset.highlightGroup;
-    style = 'ball-stick'; group = null;
+    style = 'ball-stick';
+    group = null;
     viewer.divwatcher?.observe(viewer.container);
     viewer.intwatcher?.observe(viewer.container);
     viewer.setView(initialView);
@@ -288,29 +311,41 @@ export async function mountMolecule(element, { reducedMotion = false, moleculeId
     reset() {
       if (destroyed || released) return;
       group = null;
-      if (viewer && style !== '2d') { viewer.setView(initialView); applyStyle(); }
-      highlight2D();status.textContent='结构已复位';delete element.dataset.highlightGroup;
+      if (viewer && style !== '2d') {
+        viewer.setView(initialView);
+        applyStyle();
+      }
+      highlight2D();
+      status.textContent = '结构已复位';
+      delete element.dataset.highlightGroup;
     },
     setStyle(value) {
       if (destroyed || released || !['ball-stick', 'stick', 'sphere', '2d'].includes(value)) return;
       style = value;
-      if (value === '2d' || !viewer) { show2D(viewer ? `二维连接结构 · ${data.source_id}` : '三维暂不可用 · 二维结构仍可查看'); return; }
+      if (value === '2d' || !viewer) {
+        show2D(viewer ? `二维连接结构 · ${data.source_id}` : '三维暂不可用 · 二维结构仍可查看');
+        return;
+      }
       host.querySelector('.molecule-fallback')?.remove();
       element.dataset.moleculeState = 'ready';
       status.textContent = '';
-      applyStyle(); viewer.resize();
+      applyStyle();
+      viewer.resize();
     },
     highlight(value) {
       if (destroyed || released) return;
       group = data?.atom_groups[value] ? value : null;
       applyStyle();
       highlight2D();
-      element.dataset.highlightGroup=group||'';
-      status.textContent=group==='sugar'?'糖基已用橙红色突出显示':group?'已突出所选结构区域':'已恢复完整结构';
+      element.dataset.highlightGroup = group || '';
+      status.textContent = group === 'sugar' ? '糖基已用橙红色突出显示' : group ? '已突出所选结构区域' : '已恢复完整结构';
     },
     destroy() {
       if (destroyed || released) return;
-      if (viewer && style !== '2d' && !contextLost) { releaseToCache(); return; }
+      if (viewer && style !== '2d' && !contextLost) {
+        releaseToCache();
+        return;
+      }
       hardDestroy();
     }
   };
@@ -324,7 +359,11 @@ export async function mountMolecule(element, { reducedMotion = false, moleculeId
     model = viewer.addModel(data.sdf, 'sdf', { keepH: false });
     if (model.selectedAtoms({}).length !== STRUCTURES[moleculeId][3]) throw new Error('分子原子数不匹配');
     applyStyle();
-    viewer.zoomTo(); viewer.rotate(12, 'x', 0); viewer.rotate(8, 'y', 0); viewer.zoom(.88, 0); viewer.render();
+    viewer.zoomTo();
+    viewer.rotate(12, 'x', 0);
+    viewer.rotate(8, 'y', 0);
+    viewer.zoom(0.88, 0);
+    viewer.render();
     initialView = viewer.getView();
     host.querySelector('canvas')?.addEventListener('webglcontextlost', onContextLoss);
     resizeObserver = new ResizeObserver(() => { if (!destroyed && viewer && element.isConnected) viewer.resize(); });
@@ -333,7 +372,7 @@ export async function mountMolecule(element, { reducedMotion = false, moleculeId
     element.dataset.geometry = data.geometry_kind;
     element.dataset.reducedMotion = String(reducedMotion);
     status.textContent = '';
-    // The host remains keyboard-focusable; WebGL canvas is decorative to screen readers.
+    // 宿主保持键盘可聚焦；WebGL 画布对读屏器为装饰。
     host.querySelectorAll('canvas').forEach(canvas => canvas.setAttribute('aria-hidden', 'true'));
     host.append(status);
   } catch (error) {

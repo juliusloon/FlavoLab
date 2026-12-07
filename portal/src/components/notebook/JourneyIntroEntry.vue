@@ -1,5 +1,5 @@
 <script setup>
-// Journey stage-0 long-form guided entry (journeyVersion === 1 && stage === 0).
+// 历程第0阶段长篇引导入口（journeyVersion === 1 且 stage === 0）。
 </script>
 
 <template>

@@ -6,10 +6,12 @@ import {validateStart} from '../lab/stateMachine.ts'
 import {validateImmersiveConditions,validateInteractionAction,manipulationState} from '../lab/interactionProtocol.ts'
 import {getAdditionGuide} from '../teaching/additionGuide.ts'
 import {primaryContainer} from './presets.ts'
+import {deviceIdForRoute} from './entityRegistry.ts'
+import {historySinceReset} from './operationOrchestrator.ts'
 import {guideDisabledReason} from '../ui/language.ts'
 import type {InSceneView,ControlAvailability} from './inSceneTypes.ts'
 
-/** Read-only presentation preview; private candidates are discarded, never installed or dispatched. */
+/** 只读呈现预览：私有候选克隆用完即弃，绝不安装或派发。 */
 export function getControlReadiness(s:DeepReadonly<LabSnapshot>,ctx:WorkbenchContext,draft:{temperature:number;ph:number|null;rpm:number|null;tool?:TransferTool;tipAttached?:boolean;tipSourceLotId?:string|null;openEntityIds?:string[]},selected:string,volume:number|null){
  const run=s.runs.find(r=>r.id===ctx.runId)!,state=manipulationState(s,ctx),container=primaryContainer(s,ctx)
  const addition=getAdditionGuide(s,ctx,selected,volume),editing=['assembling','configuring'].includes(run.phase)
@@ -33,11 +35,14 @@ export function getControlReadiness(s:DeepReadonly<LabSnapshot>,ctx:WorkbenchCon
  const conditionIssues=validateImmersiveConditions(candidate,candidateRun,ctx.groupId,draft.rpm)
  if(!conditionIssues.length)conditionIssues.push(...applySopAction(candidate,candidateRun,{id:'presentation-preview',type:'sop.conditions',runId:run.id,expectedRevision:run.revision,payload:conditions}))
  const conditionBlock=conditionIssues.find(i=>i.severity==='block')
- const resetIndex=s.operationHistory.findLastIndex(o=>o.action.runId===run.id&&o.action.type==='run.reset')
- const alreadyConfirmed=s.operationHistory.slice(resetIndex+1).some(o=>o.result.accepted&&o.action.runId===run.id&&o.action.type==='sop.conditions'&&typeof o.action.payload==='object'&&o.action.payload!==null&&'groupId' in o.action.payload&&o.action.payload.groupId===ctx.groupId)
+ const alreadyConfirmed=historySinceReset(s,run.id).some(o=>o.result.accepted&&o.action.runId===run.id&&
+   o.action.type==='sop.conditions'&&typeof o.action.payload==='object'&&o.action.payload!==null&&
+   'groupId' in o.action.payload&&o.action.payload.groupId===ctx.groupId)
  const conditionReason=conditionBlock?.ruleId==='sop.conditions_order'&&alreadyConfirmed?'本组条件已确认；如需更改，请重新开始本次练习。':conditionBlock?.message
  ready.commit=allow(!editingReason&&!conditionBlock,editingReason||conditionReason||'请核对本组设备条件。')
- const placement=validateInteractionAction(clone(),{...run,groupIds:[...run.groupIds]},{id:'presentation-preview',type:'interaction.place',runId:run.id,expectedRevision:run.revision,payload:{groupId:ctx.groupId,deviceId:run.routeMode.startsWith('R1_')?'R1_incubator':run.routeMode==='R2_hydrolysis'?'R2_water_bath':run.routeMode==='R3_shake_flask'?'R3_shaker':'R3_fermenter_control_cabinet'}})
+ const placement=validateInteractionAction(clone(),{...run,groupIds:[...run.groupIds]},
+   {id:'presentation-preview',type:'interaction.place',runId:run.id,expectedRevision:run.revision,
+    payload:{groupId:ctx.groupId,deviceId:deviceIdForRoute(run.routeMode)}})
  ready.place=allow(!editingReason&&!placement.some(i=>i.severity==='block'),editingReason||placement.find(i=>i.severity==='block')?.message||'请先完成本组加样与混匀，再放入设备。')
  ready.mix=allow(state.enabled&&editing&&!state.pending&&!!container,editingReason||'请先准备本组反应容器。')
  const startCopy=clone(),startRun=startCopy.runs.find(r=>r.id===run.id)!

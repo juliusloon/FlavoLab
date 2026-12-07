@@ -1,8 +1,8 @@
-/** Experimental quantities are taken from Kajjout & Rolando, Tetrahedron 67
- * (2011) 4731–4741, §§4.2–4.4. No unreported kinetic endpoint is invented. */
-export function chemicalOperation(planId:string|undefined,source:string):string[] {
- if(planId==='scheme-2002'){
-  const steps:Record<string,string[]>={
+/** 实验用量取自 Kajjout & Rolando, Tetrahedron 67
+ * (2011) 4731–4741, §§4.2–4.4。不虚构未报告的动力学终点。 */
+export function chemicalOperation(planId: string | undefined, source: string): string[] {
+ if (planId === 'scheme-2002') {
+  const steps: Record<string, string[]> = {
    'a-protect-start':['本组从槲皮素与二氯二苯甲烷开始。图示保护条件为 180°C、5 min。领取本组反应物后，在所示加热装置中进行保护反应。','图示没有提供完整投料量。本环节为操作过程示意，不据此计算称量值或全路线总收率。'],
    'a-protect-hold':['图示条件：180°C、5 min。推进的是教学时间，温度与装置只作示意，不构成真实装置操作规程。'],
    'a-protect-end':['关闭加热，移开热源并等待冷却，再进入分离环节。保持本组编号。'],
@@ -12,10 +12,12 @@ export function chemicalOperation(planId:string|undefined,source:string):string[
    'a-map-deprotect':['进入原文制备异槲皮素的脱保护分支。图示氢解采用 H₂ 与 Pd(OH)₂/C；原文报告异槲皮素分离收率 86%。','糖上乙酰保护的处理与氢解是不同化学变化。当前资料未展开这条分支的全部操作量和顺序，因此将未披露的化学制备参数与独立教学气路操作分别标示；气路依据为香港科技大学 Tong 实验室通用氢化 SOP，不能视作本论文的完整复现规程；不演示乙酰基被氢解直接脱除。'],
    'a-map-h2-end':['反应时长、压力与催化剂用量未披露，不以另一篇论文补值。这里只接收终点交接，再进行停气、惰性置换与湿催化剂后处理。'],
    'a-map-purify':['收集同组游离糖苷供鉴定。检测参照为原文注 32 的 NMR 与 ESI-MS；本轮不执行通往葡萄糖醛酸苷的 TEMPO 氧化。']
-  };return steps[source]??[]
+  }; return steps[source] ?? []
  }
- const benzyl=planId==='position-5' 
- const procedure:Record<string,string[]>={
+ // 归档的第三种保护策略采用独立的相转移配方。
+ if (planId === 'position-7') return []
+ const benzyl = planId === 'position-5'
+ const procedure: Record<string, string[]> = {
   'a-protect-start':benzyl?[
    '将槲皮素 5.00 g（原文记为 14.79 mmol）溶于 DMF 40 mL。氩气保护下加入碳酸钾 7.14 g（51.77 mmol）与溴化苄 6.19 mL（51.77 mmol）。',
    '室温充分搅拌 16 h。下一步先处理反应液，再分离保护产物；此时不指定保护位置。',
@@ -47,7 +49,5 @@ export function chemicalOperation(planId:string|undefined,source:string):string[
   'a-workup:concentrate':['合并滤液与洗液，减压除去溶剂。取浓缩物配制上样液，进入反相 C18 纯化。'],
   'a-workup:c18':['用 C18 柱、甲醇/水 30:70 洗脱，分管收集、合并相应产物馏分并除去溶剂。取干燥样品分别配制核磁和高分辨质谱分析样品。'],
  }
- // The archived third protection strategy has a distinct phase-transfer recipe.
- if(planId==='position-7')return []
- return procedure[source]??[]
+ return procedure[source] ?? []
 }

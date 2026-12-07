@@ -4,7 +4,6 @@ import * as T from 'three'
 import {getStepStationView} from '../src/scene/workstationPlan.ts'
 import {fitStationCamera} from '../src/scene/stationCamera.ts'
 import {configureOrbitFeel,frontalStepDirection} from '../src/scene/orbitPolicy.ts'
-import {createDragFraming} from '../src/scene/dragFraming.ts'
 import {createGuidedSceneAdapter} from '../src/scene/guidedScene.ts'
 import {registerPresentationPort} from '../src/interaction/presentationPort.ts'
 function fixture(){
@@ -62,16 +61,6 @@ test('A3 drag suppresses camera requests and selection changes do not queue a la
  f.camera.aspect=.42;f.camera.updateProjectionMatrix();f.adapter.refitView()
  fits(f.camera,['reagent:sucrose','reaction','pipette','tip-box'].map(id=>f.objects.get(id)))
  f.dispose()
-})
-test('A3 manual drag stays completely still at center and beyond viewport edges',()=>{
- const camera=new T.PerspectiveCamera(45,1,.01,20);camera.position.set(0,0,2);camera.lookAt(0,0,0);camera.updateMatrixWorld()
- const controls={target:new T.Vector3()},framing=createDragFraming(camera,controls),position=camera.position.clone(),target=controls.target.clone()
- framing.begin();for(let i=0;i<100;i++)assert.equal(framing.advance(new T.Vector3(.1,0,0),.1),false)
- assert.deepEqual(camera.position,position);assert.deepEqual(controls.target,target)
- for(let i=0;i<500;i++)framing.advance(new T.Vector3(1,0,0),.1)
- assert.deepEqual(camera.position,position);assert.equal(framing.used(),0);assert.deepEqual(controls.target,target);assert.ok(Math.abs(camera.position.distanceTo(controls.target)-2)<1e-8)
- const end=controls.target.clone();assert.equal(framing.advance(new T.Vector3(1,0,0),.1),false);assert.deepEqual(controls.target,end)
- framing.begin();assert.equal(framing.advance(new T.Vector3(1,0,0),.1,true),false)
 })
 test('A3 gentle free-mode parameters are explicit and right click never binds pan',()=>{
  const f=fixture();assert.equal(f.controls.dampingFactor,.1);assert.equal(f.controls.rotateSpeed,.55);assert.equal(f.controls.zoomSpeed,.6);assert.equal(f.controls.panSpeed,.5)

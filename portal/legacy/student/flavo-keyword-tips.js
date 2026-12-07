@@ -23,7 +23,13 @@
   var ACCENT = CFG.accent || '#0e7a5f';
   var ROOT_SEL = CFG.root || 'body';
 
-  var GLOSSARY = [{"id": "rha", "display": "α-L-鼠李糖苷酶", "aliases": ["α-L-鼠李糖苷酶", "α-l-鼠李糖苷酶", "鼠李糖苷酶", "α-L-rhamnosidase", "alpha-L-rhamnosidase", "α-L-rhamnosidases"], "meta": "糖苷水解酶 GH78 家族 · EC 3.2.1.40 · 短双歧杆菌 B. breve 重组表达", "source": "Zhang R. 等，Biotechnology Letters, 2015 · DOI 10.1007/s10529-015-1792-6", "sections": [{"h": "选择性从哪里来", "p": "该酶特异性识别并水解 α-1,6的 L-鼠李糖苷键，但没有 α-D-葡萄糖苷酶副活性，因此不会把产物异槲皮苷继续水解回槲皮素——Zhang 原文即强调其“完全无 α-D-glucosidase 活性”，这也是它优于部分真菌鼠李糖苷酶（常伴 β-葡萄糖苷酶副活性）的关键。"}, {"h": "催化机理", "p": "活性中心的一个谷氨酸作为广义酸，向糖苷键的桥氧提供质子，弱化 C–O 键；另一个谷氨酸作为广义碱活化水分子，水分子亲核进攻鼠李糖的异头碳，糖苷键水解断裂，释放游离 L-鼠李糖。黄酮母核的所有羟基与苯环骨架均不发生变化。"}, {"h": "为什么不用酸水解", "p": "芦丁在温和酸水解下很容易连葡萄糖一起脱掉、直接得到槲皮素，中间体异槲皮苷难以截留；酶法水解条件温和、键选择性严格，才能“只剪鼠李糖、不动葡萄糖”。"}]}, {"id": "gt", "display": "糖基转移酶", "aliases": ["AtUGT78D2", "糖基转移酶", "glycosyltransferase", "glycosyltransferases"], "meta": "以 UDP-糖为供体的转移酶 · 本项目为 GT1 家族植物 UGT", "img": "gt.jpg", "imgCaption": "糖基转移酶结构图", "source": "Pei J.-J. 等，Chemistry of Natural Compounds, 2019 · DOI 10.1007/s10600-019-02712-9", "sections": [{"h": "是什么", "blocks": [{"t": "p", "x": "AtUGT78D2 是拟南芥（Arabidopsis thaliana）来源的 UDP-糖基转移酶（UGT），属于糖基转移酶 GT1 家族，天然功能是把 UDP-Glc 上的葡萄糖转移到黄酮醇（如槲皮素、山柰酚）和花色苷的 3 位羟基上，即黄酮（醇）3-O-葡萄糖基转移酶。Pei 文献用它做体外催化剂，Niu 文献把同一个酶表达在工程枯草芽孢杆菌里。"}]}, {"h": "催化机理", "blocks": [{"t": "p", "x": "槲皮素分子上有 5 个酚羟基（3、5、7、3′、4′ 位），但 AtUGT78D2 具有严格的区域选择性，只识别 C 环上的 3-OH。反应分三步："}, {"t": "li", "x": "去质子：酶活性中心的保守组氨酸作为广义碱，脱去槲皮素 3-OH 的质子，生成酚氧负离子（亲核基团）。"}, {"t": "li", "x": "亲核进攻：酚氧负离子进攻 UDP-Glc 葡萄糖部分的异头碳 C1（类 SN2 置换），UDP 作为离去基团脱离。"}, {"t": "li", "x": "构型翻转：供体中葡萄糖原为 α 构型，产物中翻转为 β 构型，形成 3-O-β-D-葡萄糖苷键——产物即异槲皮苷。"}, {"t": "eq", "x": "UDP-Glc ＋ 槲皮素-3-OH —(AtUGT78D2)→ 异槲皮苷 ＋ UDP"}]}]}, {"id": "ugt", "display": "UGT78D2", "aliases": ["UGT78D2"], "meta": "拟南芥 UDP-糖基转移酶 · GT1 家族 · UniProt Q9LFJ8", "source": "Pei 2019 · Niu T. 等，Microbial Cell Factories, 2024 · DOI 10.1186/s12934-024-02390-5", "sections": [{"blocks": [{"t": "p", "x": "Niu 等把 Pei 体系里的同一个酶——拟南芥 UGT78D2表达在枯草芽孢杆菌 168体内，让活细胞代替纯酶反应器完成反应。"}, {"t": "p", "x": "同一个 UGT78D2 搬进细胞后，催化的化学反应完全不变，但糖供体不再外加，而是由细胞自己的代谢供给。工程改造围绕“供给—消耗—损失”三个环节展开："}, {"t": "li", "x": "强化供体：过表达 pgcA（葡萄糖磷酸变位酶）与 gtaB（葡萄糖-1-磷酸尿苷转移酶），并敲除 pgi（葡萄糖-6-磷酸异构酶）把碳流从糖酵解重定向到 UDP-Glc 合成，胞内 UDP-Glc 最高提升 7.44 倍。"}, {"t": "li", "x": "堵住底物降解：逐级敲除 1 个槲皮素双加氧酶（yxaG）、3 个开环双加氧酶与 7 个氧化还原酶基因，阻止宿主把槲皮素当有毒物质分解。"}, {"t": "li", "x": "保护产物：敲除 3 个 β-葡萄糖苷酶（bglA、bglH、bglC），防止产物异槲皮苷被细胞重新水解回槲皮素。"}]}]}, {"id": "sus", "display": "蔗糖合酶", "aliases": ["蔗糖合酶", "GmSUS", "SuSy", "sucrose synthase"], "meta": "EC 2.4.1.13 · GT4 家族 · 大豆 Glycine max（GmSUS）", "img": "sus.jpg", "imgCaption": "蔗糖合酶结构图", "source": "Pei J.-J. 等，Chemistry of Natural Compounds, 2019 · DOI 10.1007/s10600-019-02712-9", "sections": [{"h": "是什么", "blocks": [{"t": "p", "x": "蔗糖合酶（sucrose synthase，SuSy/SUS，EC 2.4.1.13）是植物中催化蔗糖可逆裂解的酶：蔗糖 ＋ UDP ⇌ UDP-Glc ＋ 果糖。GmSUS 特指大豆（Glycine max）来源的蔗糖合酶。它本身是 GT4 家族的糖基转移酶，但在 Pei 体系里不干“转移给黄酮”的活，只负责后勤——供体再生。"}]}, {"h": "为什么需要它", "blocks": [{"t": "li", "x": "解除产物抑制：Pei 的对比实验显示，有无 GmSUS 时初始速率几乎相同，但最终转化率分别为 64.8% 与 98.4%——说明积累的 UDP 会抑制 AtUGT78D2，必须被原位消耗掉。"}, {"t": "li", "x": "降低成本：有了再生循环，只需加催化量的 UDP（0.25 mM）而不必加化学计量的昂贵 UDP-Glc；该论文的最大再生循环数 RCmax＝33，即每分子 UDP 平均循环使用了 33 次。"}]}, {"h": "催化机理", "blocks": [{"t": "li", "x": "UDP 的 β-磷酸氧作为亲核基团，进攻蔗糖葡萄糖单元的异头碳 C1；"}, {"t": "li", "x": "蔗糖的葡萄糖异头碳 C1 与糖苷氧之间的 C–O 键断裂（糖苷氧随果糖离去），葡萄糖被转移给 UDP，重新生成 UDP-Glc，同时释放游离果糖。"}, {"t": "eq", "x": "UDP ＋ 蔗糖 —(GmSUS)→ UDP-Glc ＋ 果糖"}, {"t": "p", "x": "再生出的 UDP-Glc 重新回到 AtUGT78D2 一侧参与糖基化，构成一个闭合的供体循环。"}]}]}, {"id": "udpg", "display": "UDP-葡萄糖", "aliases": ["UDP-葡萄糖", "尿苷二磷酸葡萄糖", "UDP-glucose", "UDP-Glc", "UDPG"], "meta": "活化的糖基供体 · 高能焦磷酸键", "text": "尿苷二磷酸葡萄糖（UDP-glucose, UDP-Glc）：葡萄糖异头碳 C1 以 α 构型连在 UDP 的 β-磷酸上，是“活化”的葡萄糖——C1–O–P 键能量高、UDP 是极好的离去基团，糖基转移酶只认这种“包装好”的糖。它价格昂贵、不能化学计量投料；转移后释放的 UDP 又会反过来抑制糖基转移酶（产物抑制）——这正是 Pei 2019 引入蔗糖合酶做原位再生的直接动机。在 Niu 2024 的工程细胞里，它改由胞内代谢（pgcA/gtaB 过表达、pgi 敲除）供给。", "img": "udpg.png", "imgCaption": "UDP-Glc 结构：左侧尿苷-二磷酸、右侧 α-D-葡萄糖，红色为高能桥接区", "source": "Pei 2019 · Niu 2024"}];
+  var GLOSSARY = [
+    {"id": "rha", "display": "α-L-鼠李糖苷酶", "aliases": ["α-L-鼠李糖苷酶", "α-l-鼠李糖苷酶", "鼠李糖苷酶", "α-L-rhamnosidase", "alpha-L-rhamnosidase", "α-L-rhamnosidases"], "meta": "糖苷水解酶 GH78 家族 · EC 3.2.1.40 · 短双歧杆菌 B. breve 重组表达", "source": "Zhang R. 等，Biotechnology Letters, 2015 · DOI 10.1007/s10529-015-1792-6", "sections": [{"h": "选择性从哪里来", "p": "该酶特异性识别并水解 α-1,6的 L-鼠李糖苷键，但没有 α-D-葡萄糖苷酶副活性，因此不会把产物异槲皮苷继续水解回槲皮素——Zhang 原文即强调其“完全无 α-D-glucosidase 活性”，这也是它优于部分真菌鼠李糖苷酶（常伴 β-葡萄糖苷酶副活性）的关键。"}, {"h": "催化机理", "p": "活性中心的一个谷氨酸作为广义酸，向糖苷键的桥氧提供质子，弱化 C–O 键；另一个谷氨酸作为广义碱活化水分子，水分子亲核进攻鼠李糖的异头碳，糖苷键水解断裂，释放游离 L-鼠李糖。黄酮母核的所有羟基与苯环骨架均不发生变化。"}, {"h": "为什么不用酸水解", "p": "芦丁在温和酸水解下很容易连葡萄糖一起脱掉、直接得到槲皮素，中间体异槲皮苷难以截留；酶法水解条件温和、键选择性严格，才能“只剪鼠李糖、不动葡萄糖”。"}]},
+    {"id": "gt", "display": "糖基转移酶", "aliases": ["AtUGT78D2", "糖基转移酶", "glycosyltransferase", "glycosyltransferases"], "meta": "以 UDP-糖为供体的转移酶 · 本项目为 GT1 家族植物 UGT", "img": "gt.jpg", "imgCaption": "糖基转移酶结构图", "source": "Pei J.-J. 等，Chemistry of Natural Compounds, 2019 · DOI 10.1007/s10600-019-02712-9", "sections": [{"h": "是什么", "blocks": [{"t": "p", "x": "AtUGT78D2 是拟南芥（Arabidopsis thaliana）来源的 UDP-糖基转移酶（UGT），属于糖基转移酶 GT1 家族，天然功能是把 UDP-Glc 上的葡萄糖转移到黄酮醇（如槲皮素、山柰酚）和花色苷的 3 位羟基上，即黄酮（醇）3-O-葡萄糖基转移酶。Pei 文献用它做体外催化剂，Niu 文献把同一个酶表达在工程枯草芽孢杆菌里。"}]}, {"h": "催化机理", "blocks": [{"t": "p", "x": "槲皮素分子上有 5 个酚羟基（3、5、7、3′、4′ 位），但 AtUGT78D2 具有严格的区域选择性，只识别 C 环上的 3-OH。反应分三步："}, {"t": "li", "x": "去质子：酶活性中心的保守组氨酸作为广义碱，脱去槲皮素 3-OH 的质子，生成酚氧负离子（亲核基团）。"}, {"t": "li", "x": "亲核进攻：酚氧负离子进攻 UDP-Glc 葡萄糖部分的异头碳 C1（类 SN2 置换），UDP 作为离去基团脱离。"}, {"t": "li", "x": "构型翻转：供体中葡萄糖原为 α 构型，产物中翻转为 β 构型，形成 3-O-β-D-葡萄糖苷键——产物即异槲皮苷。"}, {"t": "eq", "x": "UDP-Glc ＋ 槲皮素-3-OH —(AtUGT78D2)→ 异槲皮苷 ＋ UDP"}]}]},
+    {"id": "ugt", "display": "UGT78D2", "aliases": ["UGT78D2"], "meta": "拟南芥 UDP-糖基转移酶 · GT1 家族 · UniProt Q9LFJ8", "source": "Pei 2019 · Niu T. 等，Microbial Cell Factories, 2024 · DOI 10.1186/s12934-024-02390-5", "sections": [{"blocks": [{"t": "p", "x": "Niu 等把 Pei 体系里的同一个酶——拟南芥 UGT78D2表达在枯草芽孢杆菌 168体内，让活细胞代替纯酶反应器完成反应。"}, {"t": "p", "x": "同一个 UGT78D2 搬进细胞后，催化的化学反应完全不变，但糖供体不再外加，而是由细胞自己的代谢供给。工程改造围绕“供给—消耗—损失”三个环节展开："}, {"t": "li", "x": "强化供体：过表达 pgcA（葡萄糖磷酸变位酶）与 gtaB（葡萄糖-1-磷酸尿苷转移酶），并敲除 pgi（葡萄糖-6-磷酸异构酶）把碳流从糖酵解重定向到 UDP-Glc 合成，胞内 UDP-Glc 最高提升 7.44 倍。"}, {"t": "li", "x": "堵住底物降解：逐级敲除 1 个槲皮素双加氧酶（yxaG）、3 个开环双加氧酶与 7 个氧化还原酶基因，阻止宿主把槲皮素当有毒物质分解。"}, {"t": "li", "x": "保护产物：敲除 3 个 β-葡萄糖苷酶（bglA、bglH、bglC），防止产物异槲皮苷被细胞重新水解回槲皮素。"}]}]},
+    {"id": "sus", "display": "蔗糖合酶", "aliases": ["蔗糖合酶", "GmSUS", "SuSy", "sucrose synthase"], "meta": "EC 2.4.1.13 · GT4 家族 · 大豆 Glycine max（GmSUS）", "img": "sus.jpg", "imgCaption": "蔗糖合酶结构图", "source": "Pei J.-J. 等，Chemistry of Natural Compounds, 2019 · DOI 10.1007/s10600-019-02712-9", "sections": [{"h": "是什么", "blocks": [{"t": "p", "x": "蔗糖合酶（sucrose synthase，SuSy/SUS，EC 2.4.1.13）是植物中催化蔗糖可逆裂解的酶：蔗糖 ＋ UDP ⇌ UDP-Glc ＋ 果糖。GmSUS 特指大豆（Glycine max）来源的蔗糖合酶。它本身是 GT4 家族的糖基转移酶，但在 Pei 体系里不干“转移给黄酮”的活，只负责后勤——供体再生。"}]}, {"h": "为什么需要它", "blocks": [{"t": "li", "x": "解除产物抑制：Pei 的对比实验显示，有无 GmSUS 时初始速率几乎相同，但最终转化率分别为 64.8% 与 98.4%——说明积累的 UDP 会抑制 AtUGT78D2，必须被原位消耗掉。"}, {"t": "li", "x": "降低成本：有了再生循环，只需加催化量的 UDP（0.25 mM）而不必加化学计量的昂贵 UDP-Glc；该论文的最大再生循环数 RCmax＝33，即每分子 UDP 平均循环使用了 33 次。"}]}, {"h": "催化机理", "blocks": [{"t": "li", "x": "UDP 的 β-磷酸氧作为亲核基团，进攻蔗糖葡萄糖单元的异头碳 C1；"}, {"t": "li", "x": "蔗糖的葡萄糖异头碳 C1 与糖苷氧之间的 C–O 键断裂（糖苷氧随果糖离去），葡萄糖被转移给 UDP，重新生成 UDP-Glc，同时释放游离果糖。"}, {"t": "eq", "x": "UDP ＋ 蔗糖 —(GmSUS)→ UDP-Glc ＋ 果糖"}, {"t": "p", "x": "再生出的 UDP-Glc 重新回到 AtUGT78D2 一侧参与糖基化，构成一个闭合的供体循环。"}]}]},
+    {"id": "udpg", "display": "UDP-葡萄糖", "aliases": ["UDP-葡萄糖", "尿苷二磷酸葡萄糖", "UDP-glucose", "UDP-Glc", "UDPG"], "meta": "活化的糖基供体 · 高能焦磷酸键", "text": "尿苷二磷酸葡萄糖（UDP-glucose, UDP-Glc）：葡萄糖异头碳 C1 以 α 构型连在 UDP 的 β-磷酸上，是“活化”的葡萄糖——C1–O–P 键能量高、UDP 是极好的离去基团，糖基转移酶只认这种“包装好”的糖。它价格昂贵、不能化学计量投料；转移后释放的 UDP 又会反过来抑制糖基转移酶（产物抑制）——这正是 Pei 2019 引入蔗糖合酶做原位再生的直接动机。在 Niu 2024 的工程细胞里，它改由胞内代谢（pgcA/gtaB 过表达、pgi 敲除）供给。", "img": "udpg.png", "imgCaption": "UDP-Glc 结构：左侧尿苷-二磷酸、右侧 α-D-葡萄糖，红色为高能桥接区", "source": "Pei 2019 · Niu 2024"}
+  ];
 
   /* 图片外置资产：构建器按 import.meta.url 指纹化；键名与 GLOSSARY.img 对应。 */
   var KEYWORD_TIP_IMAGES = {
@@ -238,7 +244,8 @@
   }
 
   function show(term, pin) {
-    clearTimeout(hideTimer); clearTimeout(showTimer);
+    clearTimeout(hideTimer);
+    clearTimeout(showTimer);
     showTimer = setTimeout(function () {
       var id = term.getAttribute('data-fkw');
       var g = GLOSSARY.find(function (x) { return x.id === id; });
@@ -313,7 +320,8 @@
   function closeLightbox() {
     if (lb) {
       try { if (lb.hidePopover && lb.matches(':popover-open')) lb.hidePopover(); } catch (e) {}
-      lb.style.opacity = '0'; lb.style.pointerEvents = 'none';
+      lb.style.opacity = '0';
+      lb.style.pointerEvents = 'none';
       park(lb);
     }
     if (lbOpener && lbOpener.focus) lbOpener.focus();
@@ -347,7 +355,10 @@
     if (pop && !pop.contains(e.target)) hide();
   });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') { closeLightbox(); hide(); }
+    if (e.key === 'Escape') {
+      closeLightbox();
+      hide();
+    }
     if ((e.key === 'Enter' || e.key === ' ') && e.target.classList &&
         e.target.classList.contains('fkw-term')) {
       e.preventDefault();

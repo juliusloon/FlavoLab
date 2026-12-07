@@ -1,14 +1,13 @@
-import {getTeachingPlan,teachingOrigin,teachingOriginLabel} from '../lab/teachingPlan.ts'
-import {buildRecommendedPlan} from '../lab/planTemplate.ts'
+import { getTeachingPlan, teachingOrigin, teachingOriginLabel } from '../lab/teachingPlan.ts'
+import { buildRecommendedPlan } from '../lab/planTemplate.ts'
 import { stateLabel, manualText, issueText } from './language.ts'
 import { createOperationId } from '../lab/ids.ts'
 import type { LabSnapshot, LabStore, TimelineEvent, ValidationIssue, TeachingPlan } from '../lab/types.ts'
 import type { SceneAdapter } from '../lab/sceneAdapter.ts'
 import { previewAddition, previewWithdrawal } from '../lab/ledger.ts'
+import { escapeHtml as escape } from './practicalPanels.ts'
+import { routeFocusTarget, eventTypeLabels as labels } from '../advisor/context.ts'
 
-const labels = { feed: '补料', enzyme_feed: '补酶', sample: '取样', endpoint: '终点' }
-const escape = (v: unknown): string => String(v).replace(/[&<>"']/g, c =>
-  ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c] ?? c)
 export function formatVirtualTime(ms: number): string {
   const seconds = Math.floor(ms / 1000)
   return `${Math.floor(seconds / 60).toString().padStart(2, '0')}:${(seconds % 60).toString().padStart(2, '0')}`
@@ -24,21 +23,98 @@ export function mountTimelinePanel(options: {
   let messages: ValidationIssue[] = []
   let planOpen = false
   let lastHighlight: string | null = null
-  host.setAttribute('aria-label', '实验虚拟时间轴');host.classList.add('timeline-workflow')
+  host.setAttribute('aria-label', '实验虚拟时间轴')
+  host.classList.add('timeline-workflow')
   const style = document.createElement('style')
   style.textContent = `
-    .timeline-workflow form{padding:10px 0}.timeline-workflow label{display:block;margin:7px 0}.timeline-workflow input:not([type=checkbox]):not([type=radio]),.timeline-workflow select,.timeline-workflow textarea{max-width:100%;width:100%;padding:6px}.timeline-workflow fieldset{margin:8px 0;border:1px solid #c9d9d1;border-radius:8px}.timeline-workflow button{margin:4px;min-height:36px}.timeline-workflow textarea{min-height:65px}
-    .timeline-nodes { list-style:none; padding:0; margin:8px 0; }
-    .timeline-nodes li { padding:8px; margin:6px 0; border-left:3px solid #7892ab; background:#edf3f8; overflow-wrap:anywhere; }
-    .timeline-card { padding:10px; margin:10px 0; border:2px solid #b47713; border-radius:8px; background:#fff5df; }
-    .timeline-time { font-size:25px; font-variant-numeric:tabular-nums; }
-    .timeline-scroll { max-height:250px; overflow:auto; }
-    #lab-workbench textarea { width:100%; min-height:60px; padding:8px; font:inherit; }
-    .plan-cards{border:1px solid #b47713;border-radius:8px;padding:10px;margin:8px 0;background:#fffdf6}
-    .plan-card-list{list-style:none;padding:0;margin:8px 0}
-    .plan-card-list li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:6px;margin:4px 0;background:#fff;border:1px solid #e3d3ae;border-radius:6px}
-    .plan-card-list input{width:90px}
-    .plan-advanced{margin-top:8px}
+    .timeline-workflow form {
+      padding: 10px 0;
+    }
+    .timeline-workflow label {
+      display: block;
+      margin: 7px 0;
+    }
+    .timeline-workflow input:not([type=checkbox]):not([type=radio]),
+    .timeline-workflow select,
+    .timeline-workflow textarea {
+      max-width: 100%;
+      width: 100%;
+      padding: 6px;
+    }
+    .timeline-workflow fieldset {
+      margin: 8px 0;
+      border: 1px solid #c9d9d1;
+      border-radius: 8px;
+    }
+    .timeline-workflow button {
+      margin: 4px;
+      min-height: 36px;
+    }
+    .timeline-workflow textarea {
+      min-height: 65px;
+    }
+    .timeline-nodes {
+      list-style: none;
+      padding: 0;
+      margin: 8px 0;
+    }
+    .timeline-nodes li {
+      padding: 8px;
+      margin: 6px 0;
+      border-left: 3px solid #7892ab;
+      background: #edf3f8;
+      overflow-wrap: anywhere;
+    }
+    .timeline-card {
+      padding: 10px;
+      margin: 10px 0;
+      border: 2px solid #b47713;
+      border-radius: 8px;
+      background: #fff5df;
+    }
+    .timeline-time {
+      font-size: 25px;
+      font-variant-numeric: tabular-nums;
+    }
+    .timeline-scroll {
+      max-height: 250px;
+      overflow: auto;
+    }
+    #lab-workbench textarea {
+      width: 100%;
+      min-height: 60px;
+      padding: 8px;
+      font: inherit;
+    }
+    .plan-cards {
+      border: 1px solid #b47713;
+      border-radius: 8px;
+      padding: 10px;
+      margin: 8px 0;
+      background: #fffdf6;
+    }
+    .plan-card-list {
+      list-style: none;
+      padding: 0;
+      margin: 8px 0;
+    }
+    .plan-card-list li {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      padding: 6px;
+      margin: 4px 0;
+      background: #fff;
+      border: 1px solid #e3d3ae;
+      border-radius: 6px;
+    }
+    .plan-card-list input {
+      width: 90px;
+    }
+    .plan-advanced {
+      margin-top: 8px;
+    }
   `
   document.head.appendChild(style)
   function snapshot(): LabSnapshot { return structuredClone(store.getSnapshot()) as LabSnapshot }
@@ -56,41 +132,51 @@ export function mountTimelinePanel(options: {
   function makeEvent(type: TimelineEvent['type'], dueAtMs: number, targetId: string,
     spec: Record<string, unknown>, index: number, dependencies: string[] = []): TimelineEvent {
     const run = snapshot().runs.find(r => r.id === runId)!
-    return { id: createOperationId(runId+':teacher'), runId, type, dueAtMs, targetId,
+    return {
+      id: createOperationId(runId + ':teacher'), runId, type, dueAtMs, targetId,
       actionSpecification: { ...spec, planVersion: run.planVersion + 1, assignmentKind: 'teacher_task' },
       dependencies, sameTimeOrder: index, status: 'scheduled', sourceKind: 'teaching_fixture',
-      actualExecutedAtMs: null, executionOperationId: null, delayMs: null, skipReason: null }
+      actualExecutedAtMs: null, executionOperationId: null, delayMs: null, skipReason: null,
+    }
   }
-  function install(events: TimelineEvent[], pausePolicy: 'pause_on_due' | 'continuous',status:TeachingPlan['status']='draft'): void {
+  function install(events: TimelineEvent[], pausePolicy: 'pause_on_due' | 'continuous', status: TeachingPlan['status'] = 'draft'): void {
     const run = snapshot().runs.find(r => r.id === runId)!
-    const form=host.querySelector<HTMLFormElement>('[data-plan-metadata]'),data=form?new FormData(form):null
-    const old=getTeachingPlan(snapshot(),runId)?.plan
-    const strategy=data?.get('sampling')??old?.samplingStrategy??null
-    const teachingPlan:TeachingPlan={version:1,planVersion:run.planVersion+1,status,
-      requiredGroupIds:data?data.getAll('requiredGroup').map(String):[...run.groupIds],
-      requiredEventIds:events.filter(e=>{const input=[...host.querySelectorAll<HTMLInputElement>('[data-required-event]')].find(i=>i.dataset.requiredEvent===e.id);return input?input.checked:old?old.requiredEventIds.includes(e.id)||!snapshot().timelineEvents.some(v=>v.id===e.id):true}).map(e=>e.id),
-      samplingStrategy:strategy==='serial'||strategy==='parallel'?strategy:null,
-      timeOrigin:data?.has('originConfirmed')?teachingOrigin(run.routeMode):null,
-      allowExtraSamples:data?data.has('extra'):old?.allowExtraSamples??true,
-      scheduleSource:'teacher_config',note:String(data?.get('basis')??old?.note??'')}
+    const form = host.querySelector<HTMLFormElement>('[data-plan-metadata]')
+    const data = form ? new FormData(form) : null
+    const old = getTeachingPlan(snapshot(), runId)?.plan
+    const strategy = data?.get('sampling') ?? old?.samplingStrategy ?? null
+    const teachingPlan: TeachingPlan = {
+      version: 1, planVersion: run.planVersion + 1, status,
+      requiredGroupIds: data ? data.getAll('requiredGroup').map(String) : [...run.groupIds],
+      requiredEventIds: events.filter(e => {
+        const input = [...host.querySelectorAll<HTMLInputElement>('[data-required-event]')].find(i => i.dataset.requiredEvent === e.id)
+        if (input) return input.checked
+        if (old) return old.requiredEventIds.includes(e.id) || !snapshot().timelineEvents.some(v => v.id === e.id)
+        return true
+      }).map(e => e.id),
+      samplingStrategy: strategy === 'serial' || strategy === 'parallel' ? strategy : null,
+      timeOrigin: data?.has('originConfirmed') ? teachingOrigin(run.routeMode) : null,
+      allowExtraSamples: data ? data.has('extra') : old?.allowExtraSamples ?? true,
+      scheduleSource: 'teacher_config', note: String(data?.get('basis') ?? old?.note ?? ''),
+    }
     const normalized = events.map(e => ({ ...e, actionSpecification: {
       ...e.actionSpecification, planVersion: run.planVersion + 1,
-      ...(e.type==='sample'&&teachingPlan.samplingStrategy?{samplingMode:teachingPlan.samplingStrategy}:{}),
+      ...(e.type === 'sample' && teachingPlan.samplingStrategy ? { samplingMode: teachingPlan.samplingStrategy } : {}),
     } }))
-    dispatch('timeline.plan', { events: normalized, pausePolicy,teachingPlan })
+    dispatch('timeline.plan', { events: normalized, pausePolicy, teachingPlan })
   }
   function templateSchedule(): { events: TimelineEvent[]; teachingPlan: TeachingPlan; summary: string } | null {
-    const built=buildRecommendedPlan(snapshot(),runId)
-    if(!built)return null
-    const firstTarget=built.events.find(e=>e.type!=='endpoint')?.targetId
-    const summary=built.events.filter(e=>e.targetId===firstTarget||e.type==='endpoint')
-      .map(e=>Math.round(e.dueAtMs/60000)+'min '+labels[e.type]).join(' → ')
-    return {events:built.events,teachingPlan:built.teachingPlan,summary}
+    const built = buildRecommendedPlan(snapshot(), runId)
+    if (!built) return null
+    const firstTarget = built.events.find(e => e.type !== 'endpoint')?.targetId
+    const summary = built.events.filter(e => e.targetId === firstTarget || e.type === 'endpoint')
+      .map(e => Math.round(e.dueAtMs / 60000) + 'min ' + labels[e.type]).join(' → ')
+    return { events: built.events, teachingPlan: built.teachingPlan, summary }
   }
   function confirmTemplate(): void {
-    const template=templateSchedule()
-    if(!template)return
-    dispatch('timeline.plan',{events:template.events,pausePolicy:'pause_on_due',teachingPlan:template.teachingPlan})
+    const template = templateSchedule()
+    if (!template) return
+    dispatch('timeline.plan', { events: template.events, pausePolicy: 'pause_on_due', teachingPlan: template.teachingPlan })
   }
   function render(): void {
     const state = snapshot()
@@ -122,13 +208,25 @@ export function mountTimelinePanel(options: {
         canExecute = !!preview?.canCommit
         previewText = preview ? `<p>名义体积：${preview.before.nominalVolumeUl.value ?? '—'} → ${preview.after.nominalVolumeUl.value ?? '—'} μL</p>
           ${preview.issues.map(i => `<p>⚠ ${escape(issueText(i))}</p>`).join('')}` : '<p>⛔ 找不到计划试剂。</p>'
-      } else { canExecute = false; previewText = '<p>⛔ 目标容器或计划体积无效。</p>' }
+      } else {
+        canExecute = false
+        previewText = '<p>⛔ 目标容器或计划体积无效。</p>'
+      }
     }
     const active = run.phase === 'running'
-    const plan=getTeachingPlan(state,runId)?.plan,canPlan=['draft','assembling','configuring','ready'].includes(run.phase)
-    const editable=canPlan?'':'disabled'
-    const template=canPlan?templateSchedule():null
-    const targetName=(id:string)=>{if(id===runId)return'本实验终点';const c=containers.find(c=>c.id===id),group=state.groups.find(g=>g.id===c?.groupId);if(!c||!group)return'待核对容器';const parallel=state.parallelSources.filter(p=>p.groupId===group.id);const index=parallel.findIndex(p=>p.containerId===id);return stateLabel(group.kind)+(index>=0?' · 平行管 '+(index+1):' · 反应容器')}
+    const plan = getTeachingPlan(state, runId)?.plan
+    const canPlan = ['draft', 'assembling', 'configuring', 'ready'].includes(run.phase)
+    const editable = canPlan ? '' : 'disabled'
+    const template = canPlan ? templateSchedule() : null
+    const targetName = (id: string) => {
+      if (id === runId) return '本实验终点'
+      const c = containers.find(c => c.id === id)
+      const group = state.groups.find(g => g.id === c?.groupId)
+      if (!c || !group) return '待核对容器'
+      const parallel = state.parallelSources.filter(p => p.groupId === group.id)
+      const index = parallel.findIndex(p => p.containerId === id)
+      return stateLabel(group.kind) + (index >= 0 ? ' · 平行管 ' + (index + 1) : ' · 反应容器')
+    }
     host.innerHTML = `
       <h2>实验计时与操作计划</h2>
       <p><strong class="timeline-time" data-timeline-time>${formatVirtualTime(clock.virtualElapsedMs)}</strong>（分:秒） · <span data-clock-status>${stateLabel(clock.status)}</span></p>
@@ -212,10 +310,11 @@ export function mountTimelinePanel(options: {
       <details><summary>其他实验计时</summary><ul>${state.clocks.filter(c => c.runId !== runId).map(c =>
         `<li>${stateLabel(state.runs.find(r => r.id === c.runId)?.routeMode ?? '')} · <span data-other-clock="${escape(c.runId)}">${formatVirtualTime(c.virtualElapsedMs)} · ${stateLabel(c.status)}</span></li>`).join('')}</ul></details>
     `
-    const highlight = due ? run.routeMode.startsWith('R1_') ? 'R1_standard_tube'
-      : run.routeMode === 'R2_hydrolysis' ? 'R2_10ml_tube'
-      : run.routeMode === 'R3_shake_flask' ? 'R3_flask' : 'R3_fermenter_group' : null
-    if (highlight !== lastHighlight) { sceneAdapter.highlightObject(highlight); lastHighlight = highlight }
+    const highlight = due ? routeFocusTarget(run.routeMode) : null
+    if (highlight !== lastHighlight) {
+      sceneAdapter.highlightObject(highlight)
+      lastHighlight = highlight
+    }
     updateTimes()
   }
   function updateTimes(): void {
@@ -237,24 +336,40 @@ export function mountTimelinePanel(options: {
     if (!button || button.disabled) return
     const run = snapshot().runs.find(r => r.id === runId)
     if (!run) return
-    if(button.dataset.planSave){install(snapshot().timelineEvents.filter(e=>e.runId===runId),snapshot().clocks.find(c=>c.runId===runId)!.pausePolicy,button.dataset.planSave==='confirmed'?'confirmed':'draft');return}
-    if (button.dataset.control) dispatch('timeline.control', { command: button.dataset.control })
-    if (button.hasAttribute('data-view-plan')) { planOpen = true; signature = ''; render() }
-    if(button.hasAttribute('data-plan-template')){confirmTemplate();return}
-    if(button.dataset.planDrop){
-      const current=snapshot(),clock=current.clocks.find(c=>c.runId===runId)!
-      const status=getTeachingPlan(current,runId)?.plan.status==='confirmed'?'confirmed':'draft'
-      install(current.timelineEvents.filter(e=>e.runId===runId&&e.id!==button.dataset.planDrop),clock.pausePolicy,status);return
+    if (button.dataset.planSave) {
+      install(snapshot().timelineEvents.filter(e => e.runId === runId),
+        snapshot().clocks.find(c => c.runId === runId)!.pausePolicy,
+        button.dataset.planSave === 'confirmed' ? 'confirmed' : 'draft')
+      return
     }
-    if(button.hasAttribute('data-plan-add-sample')){
-      const current=snapshot(),clock=current.clocks.find(c=>c.runId===runId)!
-      const c=current.containers.find(c=>c.runId===runId&&c.groupId===groupId&&!current.parallelSources.some(p=>p.containerId===c.id))
-      if(!c)return
-      const existing=current.timelineEvents.filter(e=>e.runId===runId)
-      const minutes=Math.round(Math.max(0,...existing.map(e=>e.dueAtMs))/60000)+30
-      const added=makeEvent('sample',minutes*60000,c.id,{label:minutes+'min 取样 20µL（教学设定）',volumeUl:20},existing.length+1)
-      const status=getTeachingPlan(current,runId)?.plan.status==='confirmed'?'confirmed':'draft'
-      install([...existing,added],clock.pausePolicy,status);return
+    if (button.dataset.control) dispatch('timeline.control', { command: button.dataset.control })
+    if (button.hasAttribute('data-view-plan')) {
+      planOpen = true
+      signature = ''
+      render()
+    }
+    if (button.hasAttribute('data-plan-template')) {
+      confirmTemplate()
+      return
+    }
+    if (button.dataset.planDrop) {
+      const current = snapshot()
+      const clock = current.clocks.find(c => c.runId === runId)!
+      const status = getTeachingPlan(current, runId)?.plan.status === 'confirmed' ? 'confirmed' : 'draft'
+      install(current.timelineEvents.filter(e => e.runId === runId && e.id !== button.dataset.planDrop), clock.pausePolicy, status)
+      return
+    }
+    if (button.hasAttribute('data-plan-add-sample')) {
+      const current = snapshot()
+      const clock = current.clocks.find(c => c.runId === runId)!
+      const c = current.containers.find(c => c.runId === runId && c.groupId === groupId && !current.parallelSources.some(p => p.containerId === c.id))
+      if (!c) return
+      const existing = current.timelineEvents.filter(e => e.runId === runId)
+      const minutes = Math.round(Math.max(0, ...existing.map(e => e.dueAtMs)) / 60000) + 30
+      const added = makeEvent('sample', minutes * 60000, c.id, { label: minutes + 'min 取样 20µL（教学设定）', volumeUl: 20 }, existing.length + 1)
+      const status = getTeachingPlan(current, runId)?.plan.status === 'confirmed' ? 'confirmed' : 'draft'
+      install([...existing, added], clock.pausePolicy, status)
+      return
     }
     if (button.dataset.begin) dispatch('timeline.begin', { eventId: button.dataset.begin, planVersion: run.planVersion })
     if (button.dataset.execute) {
@@ -292,28 +407,42 @@ export function mountTimelinePanel(options: {
         data.get('policy') === 'continuous' ? 'continuous' : 'pause_on_due')
     }
   }, { signal: abort.signal })
-  host.addEventListener('change',event=>{
-    const input=event.target instanceof Element?event.target.closest<HTMLInputElement>('[data-plan-minutes]'):null
-    if(!input?.dataset.planMinutes)return
-    const minutes=Number(input.value)
-    if(!Number.isFinite(minutes)||minutes<0)return
-    const current=snapshot(),clock=current.clocks.find(c=>c.runId===runId)
-    if(!clock)return
-    const events=current.timelineEvents.filter(e=>e.runId===runId).map(e=>e.id===input.dataset.planMinutes?{...e,dueAtMs:minutes*60000}:e)
-    const status=getTeachingPlan(current,runId)?.plan.status==='confirmed'?'confirmed':'draft'
-    install(events,clock.pausePolicy,status)
-  },{signal:abort.signal})
-  host.addEventListener('toggle',event=>{if(event.target instanceof HTMLDetailsElement&&event.target.hasAttribute('data-plan-details'))planOpen=event.target.open},{capture:true,signal:abort.signal})
+  host.addEventListener('change', event => {
+    const input = event.target instanceof Element ? event.target.closest<HTMLInputElement>('[data-plan-minutes]') : null
+    if (!input?.dataset.planMinutes) return
+    const minutes = Number(input.value)
+    if (!Number.isFinite(minutes) || minutes < 0) return
+    const current = snapshot()
+    const clock = current.clocks.find(c => c.runId === runId)
+    if (!clock) return
+    const events = current.timelineEvents.filter(e => e.runId === runId).map(e => e.id === input.dataset.planMinutes ? { ...e, dueAtMs: minutes * 60000 } : e)
+    const status = getTeachingPlan(current, runId)?.plan.status === 'confirmed' ? 'confirmed' : 'draft'
+    install(events, clock.pausePolicy, status)
+  }, { signal: abort.signal })
+  host.addEventListener('toggle', event => {
+    if (event.target instanceof HTMLDetailsElement && event.target.hasAttribute('data-plan-details')) planOpen = event.target.open
+  }, { capture: true, signal: abort.signal })
   const unsubscribe = store.subscribe(render)
   return {
     setContext(nextRunId, nextGroupId) {
       if (nextRunId !== runId || nextGroupId !== groupId) {
-        sceneAdapter.highlightObject(null); lastHighlight = null; messages = []; signature = ''
+        sceneAdapter.highlightObject(null)
+        lastHighlight = null
+        messages = []
+        signature = ''
       }
-      runId = nextRunId; groupId = nextGroupId
-      signature = ''; lastHighlight = null
+      runId = nextRunId
+      groupId = nextGroupId
+      signature = ''
+      lastHighlight = null
       render()
     },
-    dispose() { abort.abort(); unsubscribe(); style.remove(); host.replaceChildren(); sceneAdapter.highlightObject(null) },
+    dispose() {
+      abort.abort()
+      unsubscribe()
+      style.remove()
+      host.replaceChildren()
+      sceneAdapter.highlightObject(null)
+    },
   }
 }

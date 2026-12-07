@@ -179,23 +179,240 @@ function printReport() {
 </template>
 
 <style>
-.teacher-view{max-width:960px;margin:auto;padding:24px 26px 42px;color:#193a33}
-.teacher-tools{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding-right:34px;margin-bottom:14px}
-.teacher-tools h2,.teacher-tools p{margin:0}.teacher-tools p{margin-top:4px}
-.teacher-identity{display:flex;gap:16px;flex-wrap:wrap;padding:12px 0 18px}
-.teacher-identity label{display:grid;gap:4px}.teacher-identity input{min-width:0;width:100%;box-sizing:border-box}
-.teacher-paper{max-width:100%;padding:clamp(16px,4vw,42px);border:1px solid #cbdad4;border-radius:12px;background:#fff;color:#193a33;overflow-wrap:anywhere;font:15px/1.65 var(--font-sans,system-ui,sans-serif)}
-.teacher-cover{border-bottom:2px solid #246e5c;padding-bottom:16px}.teacher-kicker{font-size:12px;letter-spacing:.04em}
-.teacher-cover h1{font-size:clamp(21px,3vw,32px);line-height:1.3;margin:8px 0}
-.teacher-meta{display:flex;flex-wrap:wrap;gap:10px 20px;font-size:13px;margin:0}
-.teacher-meta div{display:flex;gap:8px}.teacher-meta dt{font-weight:650}.teacher-meta dd{margin:0}
-.teacher-section{padding:14px 0;border-bottom:1px solid #dbe5df}.teacher-section h2{font-size:20px;margin:0 0 8px}.teacher-section h3{font-size:15px;margin:0 0 4px}.teacher-section p{margin:4px 0}
-.teacher-paragraph,.teacher-evidence{margin:10px 0}.teacher-evidence{border-left:3px solid #8ab8aa;padding:6px 12px;background:#f5f8f6}
-.teacher-paragraph p,.teacher-answer{white-space:pre-wrap}.teacher-score{display:inline-block;margin-left:8px;font-variant-numeric:tabular-nums;color:#16604a}
-.teacher-question{padding:4px 10px;border-left:2px solid #98b6aa;margin:8px 0}.teacher-locator{font-size:.88em;color:#45665c}
-.teacher-table{width:100%;border-collapse:collapse;text-align:left;font-size:14px;margin:10px 0}.teacher-table caption{text-align:left;font-weight:650}.teacher-table th,.teacher-table td{padding:6px 8px;border-bottom:1px solid #dbe5df;vertical-align:top}
-.teacher-table th{background:#edf4f1}.teacher-feedback{border-bottom:0}.teacher-comment{min-height:48px;border-bottom:1px solid #9fb9af}
-.teacher-feedback input[type=number]{width:4em}
-@media(max-width:600px){.teacher-view{padding:14px}.teacher-paper{padding:12px}.teacher-table{font-size:12px}.teacher-table th,.teacher-table td{padding:4px}.teacher-identity label{flex:1 1 100px}}
-@media print{body>.nb-print-view:has(.teacher-paper){padding:0}.nb-print-view .teacher-paper{border:0;border-radius:0;color:#111;padding:0;font-size:10.5pt;line-height:1.5}.nb-print-view .teacher-section{padding:7px 0;break-inside:auto}.nb-print-view .teacher-evidence{break-inside:avoid}.nb-print-view .teacher-table thead{display:table-header-group}.nb-print-view .teacher-feedback{break-inside:avoid}}
+.teacher-view {
+  max-width: 960px;
+  margin: auto;
+  padding: 24px 26px 42px;
+  color: #193a33;
+}
+
+.teacher-tools {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  padding-right: 34px;
+  margin-bottom: 14px;
+}
+
+.teacher-tools h2,
+.teacher-tools p {
+  margin: 0;
+}
+
+.teacher-tools p {
+  margin-top: 4px;
+}
+
+.teacher-identity {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 12px 0 18px;
+}
+
+.teacher-identity label {
+  display: grid;
+  gap: 4px;
+}
+
+.teacher-identity input {
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.teacher-paper {
+  max-width: 100%;
+  padding: clamp(16px, 4vw, 42px);
+  border: 1px solid #cbdad4;
+  border-radius: 12px;
+  background: #fff;
+  color: #193a33;
+  overflow-wrap: anywhere;
+  font: 15px/1.65 var(--font-sans, system-ui, sans-serif);
+}
+
+.teacher-cover {
+  border-bottom: 2px solid #246e5c;
+  padding-bottom: 16px;
+}
+
+.teacher-kicker {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+.teacher-cover h1 {
+  font-size: clamp(21px, 3vw, 32px);
+  line-height: 1.3;
+  margin: 8px 0;
+}
+
+.teacher-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  font-size: 13px;
+  margin: 0;
+}
+
+.teacher-meta div {
+  display: flex;
+  gap: 8px;
+}
+
+.teacher-meta dt {
+  font-weight: 650;
+}
+
+.teacher-meta dd {
+  margin: 0;
+}
+
+.teacher-section {
+  padding: 14px 0;
+  border-bottom: 1px solid #dbe5df;
+}
+
+.teacher-section h2 {
+  font-size: 20px;
+  margin: 0 0 8px;
+}
+
+.teacher-section h3 {
+  font-size: 15px;
+  margin: 0 0 4px;
+}
+
+.teacher-section p {
+  margin: 4px 0;
+}
+
+.teacher-paragraph,
+.teacher-evidence {
+  margin: 10px 0;
+}
+
+.teacher-evidence {
+  border-left: 3px solid #8ab8aa;
+  padding: 6px 12px;
+  background: #f5f8f6;
+}
+
+.teacher-paragraph p,
+.teacher-answer {
+  white-space: pre-wrap;
+}
+
+.teacher-score {
+  display: inline-block;
+  margin-left: 8px;
+  font-variant-numeric: tabular-nums;
+  color: #16604a;
+}
+
+.teacher-question {
+  padding: 4px 10px;
+  border-left: 2px solid #98b6aa;
+  margin: 8px 0;
+}
+
+.teacher-locator {
+  font-size: 0.88em;
+  color: #45665c;
+}
+
+.teacher-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+  margin: 10px 0;
+}
+
+.teacher-table caption {
+  text-align: left;
+  font-weight: 650;
+}
+
+.teacher-table th,
+.teacher-table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid #dbe5df;
+  vertical-align: top;
+}
+
+.teacher-table th {
+  background: #edf4f1;
+}
+
+.teacher-feedback {
+  border-bottom: 0;
+}
+
+.teacher-comment {
+  min-height: 48px;
+  border-bottom: 1px solid #9fb9af;
+}
+
+.teacher-feedback input[type=number] {
+  width: 4em;
+}
+
+@media (max-width: 600px) {
+  .teacher-view {
+    padding: 14px;
+  }
+
+  .teacher-paper {
+    padding: 12px;
+  }
+
+  .teacher-table {
+    font-size: 12px;
+  }
+
+  .teacher-table th,
+  .teacher-table td {
+    padding: 4px;
+  }
+
+  .teacher-identity label {
+    flex: 1 1 100px;
+  }
+}
+
+@media print {
+  body > .nb-print-view:has(.teacher-paper) {
+    padding: 0;
+  }
+
+  .nb-print-view .teacher-paper {
+    border: 0;
+    border-radius: 0;
+    color: #111;
+    padding: 0;
+    font-size: 10.5pt;
+    line-height: 1.5;
+  }
+
+  .nb-print-view .teacher-section {
+    padding: 7px 0;
+    break-inside: auto;
+  }
+
+  .nb-print-view .teacher-evidence {
+    break-inside: avoid;
+  }
+
+  .nb-print-view .teacher-table thead {
+    display: table-header-group;
+  }
+
+  .nb-print-view .teacher-feedback {
+    break-inside: avoid;
+  }
+}
 </style>

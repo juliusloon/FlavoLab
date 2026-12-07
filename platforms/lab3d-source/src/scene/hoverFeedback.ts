@@ -1,6 +1,6 @@
 import * as THREE from 'three'
-// Temporary emissive clones affect only the hovered assembly; shared materials
-// are restored exactly, so unrelated bottles never brighten together.
+// 临时自发光克隆仅作用于悬停组件；共享材质
+// 被精确还原，无关瓶子不会一起变亮。
 export function createHoverFeedback(){
   let current:THREE.Object3D|null=null
   const originals=new Map<THREE.Mesh,{original:THREE.Material|THREE.Material[];feedback:THREE.Material|THREE.Material[]}>(),clones=new Map<THREE.Material,THREE.Material>()
@@ -16,8 +16,8 @@ export function createHoverFeedback(){
       if(!(material instanceof THREE.MeshStandardMaterial))return material
       if(!clones.has(material)){
         const copy=material.clone()
-        copy.emissive.copy(material.emissive).add(new THREE.Color(.025,.055,.036))
-        copy.emissiveIntensity=Math.max(material.emissiveIntensity,.8)
+        copy.emissive.copy(material.emissive).add(new THREE.Color(0.025,0.055,0.036))
+        copy.emissiveIntensity=Math.max(material.emissiveIntensity,0.8)
         copy.userData.sharedRenderAsset=false
         clones.set(material,copy)
       }

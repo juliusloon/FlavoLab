@@ -1,5 +1,5 @@
 <script setup>
-// TASK-088 创新优化（依据《逆向分子设计平台教学流程与异槲皮素案例设计方案》二/四）：
+// 创新优化（依据《逆向分子设计平台教学流程与异槲皮素案例设计方案》二/四）：
 // 目标搜索直接展示五条制备路径；路径卡片只回答“用什么原料、怎样操作、需要确认什么”，
 // 详情按需展开；按钮统一为 查看反应过程 / 加入比较 / 进入实验。
 import { ref } from 'vue'
@@ -43,17 +43,20 @@ function search() {
   searched.value = true
 }
 function toggleDetail(id) {
-  expanded.value = new Set(expanded.value.has(id) ? [...expanded.value].filter(x => x !== id) : [...expanded.value, id])
+  if (expanded.value.has(id)) {
+    expanded.value.delete(id)
+  } else {
+    expanded.value.add(id)
+  }
 }
 function toggleCompare(path) {
-  const next = new Set(selected.value)
-  if (next.has(path.id)) next.delete(path.id)
+  const set = selected.value
+  if (set.has(path.id)) set.delete(path.id)
   else {
-    if (next.size >= 2) next.clear()
-    next.add(path.id)
+    if (set.size >= 2) set.clear()
+    set.add(path.id)
   }
-  selected.value = next
-  emit('compare', PATHS.filter(p => next.has(p.id)))
+  emit('compare', PATHS.filter(p => set.has(p.id)))
 }
 const startsDiffer = () => {
   const list = PATHS.filter(p => selected.value.has(p.id))

@@ -4,8 +4,8 @@ import { expectedToolMatches, parseSessionVolume, toolForVolume, toolSpecs, volu
 import type { LabRoute, LabStep, RouteId, RouteSession, SettingField, ToolId, TransferStep } from './types.ts'
 
 export function currentRoute(session: RouteSession): LabRoute {
-  const route=routeById(session.routeId,session.routeId==='chem-acid'?selectedAcidCases(session)[0].id:session.planId)
-  return session.legacyDmsoRecipe?archivedDmsoRoute(route):route
+  const route = routeById(session.routeId, session.routeId === 'chem-acid' ? selectedAcidCases(session)[0].id : session.planId)
+  return session.legacyDmsoRecipe ? archivedDmsoRoute(route) : route
 }
 
 export function currentStep(session: RouteSession): LabStep {
@@ -25,7 +25,7 @@ export function createRouteSession(routeId: RouteId): RouteSession {
 }
 
 function resetStep(session: RouteSession): void {
-  const step = currentStep(session),hadResults=session.hplcStage==='results'
+  const step = currentStep(session), hadResults = session.hplcStage === 'results'
   session.volumeText = ''
   session.selectedTool = step.kind === 'transfer' ? step.tool : session.selectedTool
   session.retrieved = false
@@ -58,7 +58,7 @@ function finishStep(session: RouteSession): void {
 
 export function startSession(session: RouteSession): void {
   const log = session.log
-  Object.assign(session, createRouteSession(session.routeId), { started: true, log, planId:session.planId, caseIds:session.caseIds })
+  Object.assign(session, createRouteSession(session.routeId), { started: true, log, planId: session.planId, caseIds: session.caseIds })
   session.message = `开始 ${currentRoute(session).shortName}。按提示完成第一个操作。`
   session.log.push({ text: `开始${currentRoute(session).shortName}`, kind: 'action' })
 }

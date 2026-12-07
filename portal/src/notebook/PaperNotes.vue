@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue'
-import {PAPER_NOTE_REFERENCE} from '../services/referenceAnswers.js'
+import { PAPER_NOTE_REFERENCE } from '../services/referenceAnswers.js'
 const props = defineProps({ id: { type: String, required: true }, initial: { type: String, default: null }, save: { type: Function, required: true } })
 const note = ref(props.initial ?? PAPER_NOTE_REFERENCE)
 const saved = ref(true)

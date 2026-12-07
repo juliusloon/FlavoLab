@@ -1,10 +1,10 @@
-// Legacy practice-mode fragments retained while that view is migrated.
+// 旧练习模式的 HTML 片段，在该视图迁移完成前保留。
 import { questProgress } from '@lab/quest-state.js'
 import { taskView } from '@lab/views/inquiry.js'
 import { planView } from '@lab/views/workbench.js'
 
-// bench-workspace.js: the engine-dispatched lesson fragment (taskView result or
-// the fixed notebook copy), with the same four copy replacements applied.
+// 对应 bench-workspace.js：引擎分发的课程片段（taskView 结果或笔记本版固定文案），
+// 并施加同样的四处文案替换。
 export function benchLessonHtml(run, content, activeTask) {
   const id = activeTask || questProgress(run, content).currentId || content.learning.steps.filter(t => t.stage === run.stage).at(-1).id
   const lesson = run.scoringVersion === 'notebook-100-v1'
@@ -17,18 +17,20 @@ export function benchLessonHtml(run, content, activeTask) {
     .replaceAll('点击“按计划取样”', '取出样品并完成前处理')
 }
 
-// bench-workspace.js: the planning panel body (planView result wrapped per
-// stage for the practice version; the summary itself for notebook-100-v1).
+// 对应 bench-workspace.js：方案面板主体（练习版按阶段包装 planView 结果；
+// notebook-100-v1 版直接用摘要本身）。
 export function benchPlanHtml(run, content) {
   const plan = planView(run, content)
-  return run.stage === 2
-    ? `<p class="bench-plan-tip">设备设置与实验方案分别记录。可带入当前已核对的投料和设备条件，再补充对照、取样与假设。</p><button type="button" class="button secondary" data-action="bench-plan-values">带入操作台条件</button>${plan}`
-    : run.stage === 1
-      ? '<p>完成配置后，进入第3部分填写实验方案。</p>'
-      : '<p>方案已保存。返回第3部分可以修改，修改后需重新演练。</p><button class="button secondary" data-stage="2">返回设定实验方案</button>'
+  if (run.stage === 2) {
+    return `<p class="bench-plan-tip">设备设置与实验方案分别记录。可带入当前已核对的投料和设备条件，再补充对照、取样与假设。</p><button type="button" class="button secondary" data-action="bench-plan-values">带入操作台条件</button>${plan}`
+  }
+  if (run.stage === 1) return '<p>完成配置后，进入第3部分填写实验方案。</p>'
+  return '<p>方案已保存。返回第3部分可以修改，修改后需重新演练。</p><button class="button secondary" data-stage="2">返回设定实验方案</button>'
 }
 
-// bench-workspace.js footer action label.
+// 对应 bench-workspace.js 的底部动作按钮文案。
 export function benchActionLabel(run) {
-  return run.stage === 1 ? '完成配置，设定方案' : run.stage === 2 ? '填写方案，开始操作' : '完成操作，查看分析'
+  if (run.stage === 1) return '完成配置，设定方案'
+  if (run.stage === 2) return '填写方案，开始操作'
+  return '完成操作，查看分析'
 }

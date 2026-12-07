@@ -1,6 +1,6 @@
 <script setup>
-// Legacy icon('arrow') markup; the trailing space in the class value mirrors
-// the original template literal and is normalized away by the parity tests.
+// 旧版 icon('arrow') 标记；class 值中的尾随空格镜像原模板字面量，
+// parity 测试会将其归一化去除，故此处须原样保留。
 </script>
 
 <template>

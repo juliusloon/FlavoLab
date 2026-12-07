@@ -35,7 +35,6 @@ const explorationOptions=(route:RouteId)=>route==='R3'?
   [...feedCases.map(item=>({id:item.id,name:item.dose+' g/L'})),...niuStrains,{id:'niu-peaks',name:'标准品与 BSCG 样品'}]:
   route==='R2'?zhangStudyOptions:route==='chem-synthesis'?synthesisPlans.map(item=>({id:item.id,name:item.start})):[]
 
-
 export function mountStudentLab(): {dispose():void} {
   const inspectMode=new URLSearchParams(window.location.search).get('inspect')==='1'
   const embedConfig=parseEmbedConfig(inspectMode?'':window.location.search)
@@ -82,7 +81,7 @@ export function mountStudentLab(): {dispose():void} {
       for(const group of course!.groups)restoreCourseSession(group.session)
       active=routeIds[plan.routeId]
     }
-  }catch{/* damaged storage opens a fresh practice */}
+  }catch{}
   if(!inspectMode&&!embedConfig.enabled&&!sessions['chem-acid'].caseIds){
     try{
       const previous=JSON.parse(localStorage.getItem('flavoglycolab.task-hub.v1')??'null')
@@ -91,10 +90,20 @@ export function mountStudentLab(): {dispose():void} {
         const matching=acidCases.filter(item=>old.selected.includes(item.id)).map(item=>item.id)
         if(matching.length)sessions['chem-acid'].caseIds=matching
       }
-    }catch{/* a fresh selection is available */}
+    }catch{}
   }
   if(embedConfig.route)active=embedConfig.route
-  document.body.innerHTML='<main id="immersive-shell"><canvas id="lab-canvas" aria-label="可直接操作的三维实验室"></canvas><aside id="lab-rail"><button type="button" data-nav-toggle aria-expanded="true" aria-controls="lab-panels">实验导航</button><nav id="lab-panels" aria-label="实验路线与区域"></nav></aside><aside id="guide" aria-label="实验操作面板"><div id="route-label"></div><nav id="work-tabs" aria-label="实验面板"></nav><section id="work-guide"><div id="instruction-content" aria-live="polite"></div><div id="operation-panel" hidden></div></section><article id="record-book" hidden></article></aside><div id="object-hint" aria-live="polite"></div><footer id="navigation">拖动器材到高亮位置 · 右键环顾 · 滚轮靠近 · F 当前操作 · 0 全景 · N 操作记录</footer><div id="graphics-error" hidden>三维场景未能启动，请使用支持 WebGL 2 的浏览器。</div></main>'
+  document.body.innerHTML='<main id="immersive-shell">'+
+    '<canvas id="lab-canvas" aria-label="可直接操作的三维实验室"></canvas>'+
+    '<aside id="lab-rail"><button type="button" data-nav-toggle aria-expanded="true" aria-controls="lab-panels">实验导航</button><nav id="lab-panels" aria-label="实验路线与区域"></nav></aside>'+
+    '<aside id="guide" aria-label="实验操作面板">'+
+    '<div id="route-label"></div><nav id="work-tabs" aria-label="实验面板"></nav>'+
+    '<section id="work-guide"><div id="instruction-content" aria-live="polite"></div><div id="operation-panel" hidden></div></section>'+
+    '<article id="record-book" hidden></article></aside>'+
+    '<div id="object-hint" aria-live="polite"></div>'+
+    '<footer id="navigation">拖动器材到高亮位置 · 右键环顾 · 滚轮靠近 · F 当前操作 · 0 全景 · N 操作记录</footer>'+
+    '<div id="graphics-error" hidden>三维场景未能启动，请使用支持 WebGL 2 的浏览器。</div>'+
+    '</main>'
   const canvas=document.querySelector<HTMLCanvasElement>('#lab-canvas')!,guide=document.querySelector<HTMLElement>('#guide')!,book=document.querySelector<HTMLElement>('#record-book')!,operationPanel=document.querySelector<HTMLElement>('#operation-panel')!,panels=document.querySelector<HTMLElement>('#lab-panels')!
   const workGuide=document.querySelector<HTMLElement>('#work-guide')!,instructionContent=document.querySelector<HTMLElement>('#instruction-content')!,workTabs=document.querySelector<HTMLElement>('#work-tabs')!
   const rail=document.querySelector<HTMLElement>('#lab-rail')!,navToggle=rail.querySelector<HTMLButtonElement>('[data-nav-toggle]')!
@@ -148,7 +157,19 @@ export function mountStudentLab(): {dispose():void} {
   let guideExpanded=false,hudKey=''
   let audio:AudioContext|null=null
   function sound(kind:string){
-    try{audio??=new AudioContext();if(audio.state==='suspended')void audio.resume();const osc=audio.createOscillator(),gain=audio.createGain();osc.connect(gain);gain.connect(audio.destination);osc.type='sine';osc.frequency.value=kind==='adjust'?740:kind==='drop'?280:540;gain.gain.setValueAtTime(.025,audio.currentTime);gain.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.07);osc.start();osc.stop(audio.currentTime+.08)}catch{/* audio is optional */}
+    try{
+      audio??=new AudioContext()
+      if(audio.state==='suspended')void audio.resume()
+      const osc=audio.createOscillator(),gain=audio.createGain()
+      osc.connect(gain)
+      gain.connect(audio.destination)
+      osc.type='sine'
+      osc.frequency.value=kind==='adjust'?740:kind==='drop'?280:540
+      gain.gain.setValueAtTime(0.025,audio.currentTime)
+      gain.gain.exponentialRampToValueAtTime(0.001,audio.currentTime+0.07)
+      osc.start()
+      osc.stop(audio.currentTime+0.08)
+    }catch{}
   }
   const save=()=>{
     if(inspectMode)return
@@ -232,15 +253,18 @@ export function mountStudentLab(): {dispose():void} {
   async function prepareCommon(){
     if(!course||!courseTask||!course.commonPreparationPending||batchRunning)return
     const prepared=course.groups.map(group=>({group,next:batchAdvance(group.session,draft=>currentStep(draft).id===explorationEntry(courseTask!,draft.planId))}))
-    // Acid samples share one physical workflow, but each tube must contain its own aliquot.
+    // 酸水解各组共用同一实体流程，但每支管必须装入本组自己的分装液。
     if(active==='chem-acid')for(const {group,next} of prepared){
       const pp=physical(next)
       for(const id of group.conditionIds.slice(1)){
         const own={...createRouteSession('chem-acid'),caseIds:[id]}
         const aliquot=batchAdvance(own,draft=>currentStep(draft).id==='chem-b-prime')
         const ap=physical(aliquot),tube='chem:tube:'+id
-        pp.volumes[tube]=ap.volumes[tube]??0;pp.caps[tube]=ap.caps[tube]??true
-        ;(pp.transfers??=[]).push(...(ap.transfers??[]));pp.events.push(...ap.events)
+        pp.volumes[tube]=ap.volumes[tube]??0
+        pp.caps[tube]=ap.caps[tube]??true
+        pp.transfers??=[]
+        pp.transfers.push(...(ap.transfers??[]))
+        pp.events.push(...ap.events)
       }
     }
     const actions=prepared.flatMap<CourseBatchAction>(({group,next})=>{
@@ -328,7 +352,7 @@ export function mountStudentLab(): {dispose():void} {
           target.caps['vial:'+copy]=false
         }
       }
-      // Optical assays use one cuvette per sample; chromatography uses one queue.
+      // 光学测定每份样品独占一只比色皿；色谱测定共用一条进样队列。
       representative.session.analysisSamples=samples.length?samples:course.plan.groups.map(item=>({id:'sample:'+item.sampleId,label:item.sampleId+' · '+conditionFor(courseTask!,item.conditionId)!.label}))
     }
     course.analysisStarted=true
@@ -348,7 +372,7 @@ export function mountStudentLab(): {dispose():void} {
   function finishCourseBatch(){
     if(!course)return
     if(!s().complete&&!dispatchPhysical(s(),{kind:'tap',source:'notebook'}))throw Error(s().message)
-    // An unexamined spectrum is never converted to a submitted student answer.
+    // 未经查看判读的谱图绝不能转成已提交的学生答案。
     const remaining=course.groups.find(g=>!g.session.complete)
     if(remaining){
       if(active==='chem-synthesis'){switchCourseGroup(remaining.key);return}
@@ -590,7 +614,7 @@ export function mountStudentLab(): {dispose():void} {
       '<button type="button" data-panel-action="return-course">'+courseFinishLabel+'</button>'
     else if(course?.commonPreparationPending){
       operationPanel.hidden=false
-      operationPanel.innerHTML='<h2>准备本轮样品</h2><p>所有选中的样品均已摆上实验台，目前尚未完成共同配液。</p><p>'+esc(commonPreparationText())+'</p><button data-panel-action=prepare-common>简短展示共同准备</button>'
+      operationPanel.innerHTML='<h2>准备本轮样品</h2><p>所有选中的样品均已摆上实验台，目前尚未完成共同配液。</p><p>'+esc(commonPreparationText())+'</p><button data-panel-action="prepare-common">简短展示共同准备</button>'
     }
     else if(coursePeers){
       operationPanel.hidden=false
@@ -616,11 +640,11 @@ export function mountStudentLab(): {dispose():void} {
     }
     else if(want.source==='a-protected-evidence'||want.source==='a-protected3-evidence'){
       if(s().planId==='scheme-2002'){
-       operationPanel.innerHTML='<h2>本组分离保护物</h2><p>先观察已分离中间体，再预测糖基化位置。以下是路线图结构参照，不是本组实测谱图。</p><img class="intermediate-structure" src="./molecules/protected-ketal.svg" alt="路线图中的保护物结构参照"><button data-panel-action="'+want.source+'">保存结构观察</button>'
+        operationPanel.innerHTML='<h2>本组分离保护物</h2><p>先观察已分离中间体，再预测糖基化位置。以下是路线图结构参照，不是本组实测谱图。</p><img class="intermediate-structure" src="./molecules/protected-ketal.svg" alt="路线图中的保护物结构参照"><button data-panel-action="'+want.source+'">保存结构观察</button>'
       }else{
-      const evidence=protectionEvidence(s().planId,want.source==='a-protected-evidence')
-      operationPanel.innerHTML='<h2>本步分离样品的结构鉴定</h2><p>核磁溶剂：'+esc(evidence.solvent)+'。¹H NMR 峰表：'+esc(evidence.peaks)+'</p><p>'+esc(evidence.note)+'</p><details><summary>展开结构参照与完整表征位置</summary><figure><img class="intermediate-structure" src="./molecules/'+evidence.structure+'.svg" alt="保护产物结构参照"><figcaption>'+esc(evidence.name)+'</figcaption></figure><p>Kajjout 与 Rolando 2011 · '+esc(evidence.section)+'。峰表为原文记录，不是重建的实测原始谱。</p><a href="https://doi.org/10.1016/j.tet.2011.03.110" target="_blank" rel="noopener">查看完整表征来源</a></details><button data-panel-action="'+want.source+'">保存本步鉴定记录</button>'
-    }
+        const evidence=protectionEvidence(s().planId,want.source==='a-protected-evidence')
+        operationPanel.innerHTML='<h2>本步分离样品的结构鉴定</h2><p>核磁溶剂：'+esc(evidence.solvent)+'。¹H NMR 峰表：'+esc(evidence.peaks)+'</p><p>'+esc(evidence.note)+'</p><details><summary>展开结构参照与完整表征位置</summary><figure><img class="intermediate-structure" src="./molecules/'+evidence.structure+'.svg" alt="保护产物结构参照"><figcaption>'+esc(evidence.name)+'</figcaption></figure><p>Kajjout 与 Rolando 2011 · '+esc(evidence.section)+'。峰表为原文记录，不是重建的实测原始谱。</p><a href="https://doi.org/10.1016/j.tet.2011.03.110" target="_blank" rel="noopener">查看完整表征来源</a></details><button data-panel-action="'+want.source+'">保存本步鉴定记录</button>'
+      }
       }
     else if(want.source==='sep-keep'){
       operationPanel.innerHTML='<h2>选择保留的有机相</h2><p>两层已分别收集。本步使用'+(synthesisPlan(s().planId).position==='7-O'?'二氯甲烷':'乙酸乙酯')+'萃取。根据溶剂与水的密度关系，选择下一步干燥、浓缩所用的液相。</p><label>保留哪一相<select data-setting="phase"><option value="">请选择</option><option value="upper" '+(s().settingText.phase==='upper'?'selected':'')+'>上层液</option><option value="lower" '+(s().settingText.phase==='lower'?'selected':'')+'>下层液</option></select></label><button data-panel-action="sep-keep">保留所选液相</button>'
@@ -639,7 +663,6 @@ export function mountStudentLab(): {dispose():void} {
       operationPanel.innerHTML='<h2>判断产物结构</h2>'+(s().planId==='scheme-2002'?'<p>以下为文献参照，演练没有生成本次谱图。</p><dl><dt>连接位置：中间体 HMBC</dt><dd>H-1″（δ 5.77）与 C-3（δ 136.29）的长程相关支持 3-O 连接；这是中间体证据。</dd><dt>端基构型：最终产物 ¹H NMR</dt><dd>Bouktaib 2002 注 32：CD₃OD 中 H-1″ δ 5.23，J = 7.7 Hz。结合该 D-葡萄吡喃糖苷的椅式构象，较大的邻位偶合支持轴向 H-1″/H-2″，从而支持 β 构型。不能仅凭化学位移判断 α/β。</dd><dt>分子质量：ESI-MS</dt><dd>m/z 465，[M+H]⁺，与目标分子质量相符；不能单独区分 3-O/5-O/7-O 或 α/β，也不是高分辨分子式证明。</dd></dl>':hint)+select('position','糖的连接位置',['3-O','5-O','7-O'])+select('anomer','糖苷键构型',['α','β'])+
         (sample.mass?'<p>'+(s().planId==='scheme-2002'?'ESI-MS ':'高分辨质谱 ')+esc(sample.ion)+' 的读数为 '+esc(sample.mass)+'。</p>'+select('ion','质荷比 m/z',(s().planId==='scheme-2002'?['465','479']:['465.1036','465.1040','479','487.0848'])):'')+
         '<button data-panel-action="a-identity">提交结构判断</button>'
-
     }
     else if(st.id==='r2-tlc'){operationPanel.innerHTML='<div class="tlc-content">'+renderTlcPanel(s())+'</div><button data-panel-action="'+want.source+'">'+esc(want.text)+'</button>'}
     else if(want.kind==='panel') {
@@ -652,8 +675,8 @@ export function mountStudentLab(): {dispose():void} {
     }
     if(active==='chem-synthesis'&&want.kind==='panel'&&!course?.commonPreparationPending){
       const details=chemicalOperation(s().planId,want.source)
-      if(details.length){operationPanel.hidden=false;operationPanel.insertAdjacentHTML('afterbegin','<section class=chemical-operation><h2>本步试剂与操作</h2><ol>'+details.map(text=>'<li>'+esc(text)+'</li>').join('')+'</ol></section>')}
-      if(s().planId==='scheme-2002'&&want.source==='a-map-deprotect')operationPanel.innerHTML+='<details><summary>查看原论文路线图与本步说明</summary><figure><img class=intermediate-structure src="./reference-figures/r1-bouktaib2002-scheme1.png" alt="Bouktaib 2002 原论文 Scheme 1"><figcaption>原图涉及葡萄糖苷及葡萄糖醛酸苷。当前引用正文制备异槲皮素的分支；图中最下方化合物 4 不作为本轮目标产物。图片保留原样。</figcaption></figure></details>'
+      if(details.length){operationPanel.hidden=false;operationPanel.insertAdjacentHTML('afterbegin','<section class="chemical-operation"><h2>本步试剂与操作</h2><ol>'+details.map(text=>'<li>'+esc(text)+'</li>').join('')+'</ol></section>')}
+      if(s().planId==='scheme-2002'&&want.source==='a-map-deprotect')operationPanel.innerHTML+='<details><summary>查看原论文路线图与本步说明</summary><figure><img class="intermediate-structure" src="./reference-figures/r1-bouktaib2002-scheme1.png" alt="Bouktaib 2002 原论文 Scheme 1"><figcaption>原图涉及葡萄糖苷及葡萄糖醛酸苷。当前引用正文制备异槲皮素的分支；图中最下方化合物 4 不作为本轮目标产物。图片保留原样。</figcaption></figure></details>'
     }
     const fastForward=coursePeers?undefined:coursePreparationTarget()
     if(fastForward){
@@ -666,7 +689,38 @@ export function mountStudentLab(): {dispose():void} {
     if(!course?.commonPreparationPending&&!coursePeers&&canRepeatProcedure(s())&&!batchAvailable&&!fastForward)operationPanel.innerHTML+='<div class="procedure-controls"><p>其余样品按同样步骤处理，分别记录。</p><button data-panel-action="procedure">跳到下一个手动操作</button></div>'
     guide.classList.toggle('expanded',guideExpanded)
     const teaching=course?.plan.mode==='explore'?teachingFor(course.plan.taskId):undefined
-    instructionContent.innerHTML='<div class="guide-meta"><span>'+(!s().started?'开始前引导':s().complete?'实验完成':stage.title+' · '+stage.index+' / '+stage.total)+'</span><span>'+progress+'%</span></div><div class="progress"><i style="width:'+progress+'%"></i></div><h1>'+esc(course?.commonPreparationPending?'准备共同试剂':courseMode&&!course?'等待读取实验方案':!s().started?'选择方案':s().complete?'实验已完成':st.title)+'</h1><div class="next-action"><span class="pulse-dot"></span><strong>'+esc(course?.commonPreparationPending?'先准备各组共同试剂，再加入本轮改变的试剂':courseMode&&!course?'等待当前任务载入样品与条件':want.text)+'</strong></div><p class="gesture">'+esc(course?.commonPreparationPending?'点击下方按钮准备各组共同试剂':(!s().started||s().complete||st.kind==='report')?'按面板按钮继续':({tap:'点击蓝色高亮部件',drop:'拖至金色目标，变绿后松开',hold:want.source.endsWith('-aspirate')||want.source.endsWith('-dispense')?'按住约 1 秒，液柱到位后松开':'按住至少 0.3 秒，再松开',adjust:'调节读数并确认',panel:'按面板提示完成本步'}[want.kind]))+'</p><div id="playback-controls"><button type="button" data-principle>看反应原理</button><button data-playback="skip" disabled>跳过动画</button><button data-playback="stop" hidden>本次完成后停止</button><button data-guide-details aria-expanded="'+guideExpanded+'">'+(guideExpanded?'收起详细操作':'查看详细操作')+'</button></div>'+(s().messageKind==='error'?'<div class="feedback error">'+esc(s().message)+'</div>':'')+'<div class="guide-details" '+(guideExpanded?'':'hidden')+'><p class="gesture">'+esc(want.detail||st.instruction)+'</p>'+(readout?'<div class="readout">当前读数 <b>'+esc(readout)+'</b></div>':'')+(formula?'<p class="formula">'+esc(formula)+'</p>':'')+'<p class="purpose">'+esc('目的：'+purpose(st))+'</p><div class="feedback '+s().messageKind+'">'+esc(s().message)+'</div><div class="recovery-actions"><button data-recover="current">重做本步</button><button data-recover="previous">返回上一步</button></div><p class="guide-foot">蓝色为当前部件，金色为目标 · F 近看 · N 操作记录</p></div>'
+    instructionContent.innerHTML='<div class="guide-meta"><span>'+
+      (!s().started?'开始前引导':s().complete?'实验完成':stage.title+' · '+stage.index+' / '+stage.total)+
+      '</span><span>'+
+      progress+
+      '%</span></div><div class="progress"><i style="width:'+
+      progress+
+      '%"></i></div><h1>'+
+      esc(course?.commonPreparationPending?'准备共同试剂':courseMode&&!course?'等待读取实验方案':!s().started?'选择方案':s().complete?'实验已完成':st.title)+
+      '</h1><div class="next-action"><span class="pulse-dot"></span><strong>'+
+      esc(course?.commonPreparationPending?'先准备各组共同试剂，再加入本轮改变的试剂':courseMode&&!course?'等待当前任务载入样品与条件':want.text)+
+      '</strong></div><p class="gesture">'+
+      esc(course?.commonPreparationPending?'点击下方按钮准备各组共同试剂':(!s().started||s().complete||st.kind==='report')?'按面板按钮继续':({tap:'点击蓝色高亮部件',drop:'拖至金色目标，变绿后松开',hold:want.source.endsWith('-aspirate')||want.source.endsWith('-dispense')?'按住约 1 秒，液柱到位后松开':'按住至少 0.3 秒，再松开',adjust:'调节读数并确认',panel:'按面板提示完成本步'}[want.kind]))+
+      '</p><div id="playback-controls"><button type="button" data-principle>看反应原理</button><button data-playback="skip" disabled>跳过动画</button><button data-playback="stop" hidden>本次完成后停止</button><button data-guide-details aria-expanded="'+
+      guideExpanded+
+      '">'+
+      (guideExpanded?'收起详细操作':'查看详细操作')+
+      '</button></div>'+
+      (s().messageKind==='error'?'<div class="feedback error">'+esc(s().message)+'</div>':'')+
+      '<div class="guide-details" '+
+      (guideExpanded?'':'hidden')+
+      '><p class="gesture">'+
+      esc(want.detail||st.instruction)+
+      '</p>'+
+      (readout?'<div class="readout">当前读数 <b>'+esc(readout)+'</b></div>':'')+
+      (formula?'<p class="formula">'+esc(formula)+'</p>':'')+
+      '<p class="purpose">'+
+      esc('目的：'+purpose(st))+
+      '</p><div class="feedback '+
+      s().messageKind+
+      '">'+
+      esc(s().message)+
+      '</div><div class="recovery-actions"><button data-recover="current">重做本步</button><button data-recover="previous">返回上一步</button></div><p class="guide-foot">蓝色为当前部件，金色为目标 · F 近看 · N 操作记录</p></div>'
     if(course){
       const entries=course.plan.groups.map(item=>{
         const group=course!.groups.find(g=>g.conditionIds.includes(item.conditionId))!
@@ -698,7 +752,7 @@ export function mountStudentLab(): {dispose():void} {
     routeSelect.innerHTML=benchRoutes.map(route=>'<option value="'+route.id+'">'+esc(route.shortName)+'</option>').join('')
     const inspectPlan=inspector.querySelector<HTMLSelectElement>('[data-inspect-plan]')!
     const updatePlans=()=>{
-      const choices=routeSelect.value==='R1'?enzymeOptions:routeSelect.value==='chem-acid'?acidCases:explorationOptions(routeSelect.value as RouteId) 
+      const choices=routeSelect.value==='R1'?enzymeOptions:routeSelect.value==='chem-acid'?acidCases:explorationOptions(routeSelect.value as RouteId)
       inspectPlan.innerHTML='<option value="">默认方案</option>'+choices.map(item=>'<option value="'+item.id+'">'+esc(item.name)+'</option>').join('')
     }
     const updateSteps=()=>{const route=routeById(routeSelect.value,inspectPlan.value);stepSelect.innerHTML=route.steps.map((step,index)=>'<option value="'+index+'">'+(index+1)+' · '+esc(step.title)+'</option>').join('')}

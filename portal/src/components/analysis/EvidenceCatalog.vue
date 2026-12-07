@@ -5,7 +5,11 @@ defineProps({
   onEvidenceSelect: { type: Function, default: null },
 })
 
-const usageLabel = usage => (usage === 'core' ? '核心' : usage === 'extended' ? '扩展' : '背景')
+const usageLabel = usage => {
+  if (usage === 'core') return '核心'
+  if (usage === 'extended') return '扩展'
+  return '背景'
+}
 </script>
 
 <template>

@@ -6,24 +6,24 @@ import type { RenderAssets } from './renderAssets.ts'
 export function createProfileLiquid(options:{profile:readonly RadialPoint[];bottomY?:number;color?:THREE.ColorRepresentation;assets?:RenderAssets;key?:string}){
   const table=createVolumeTable(options.profile),anchor=new THREE.Group()
   anchor.name='liquid_anchor';anchor.position.y=options.bottomY??0
-  const closed=[{radius:0,y:table.minY},...options.profile] // The separate meniscus closes the top, including a completely full tube.
+  const closed=[{radius:0,y:table.minY},...options.profile]
   const geometry=options.assets?options.assets.geometry('liquid-'+options.key,()=>latheFromProfile(closed,64)):latheFromProfile(closed,64)
   const plane=new THREE.Plane(new THREE.Vector3(0,-1,0),0),localPlane=plane.clone()
-  const material=new THREE.MeshPhysicalMaterial({color:options.color??liquidPalette.buffer,metalness:0,roughness:.24,clearcoat:.25,clearcoatRoughness:.2,
-    transmission:0,ior:1.33,transparent:true,opacity:.9,depthWrite:true,clippingPlanes:[plane]})
+  const material=new THREE.MeshPhysicalMaterial({color:options.color??liquidPalette.buffer,metalness:0,roughness:0.24,clearcoat:0.25,clearcoatRoughness:0.2,
+    transmission:0,ior:1.33,transparent:true,opacity:0.9,depthWrite:true,clippingPlanes:[plane]})
   const body=new THREE.Mesh(geometry,material);body.name='practical_liquid'
-  const makeMeniscus=()=>latheFromProfile(Array.from({length:9},(_,i)=>{const r=i/8;return{radius:r,y:-.018*(1-r*r)}}),64)
+  const makeMeniscus=()=>latheFromProfile(Array.from({length:9},(_,i)=>{const r=i/8;return{radius:r,y:-0.018*(1-r*r)}}),64)
   const surfaceGeometry=options.assets?options.assets.geometry('meniscus-bowl-v2',makeMeniscus):makeMeniscus()
-  const surfaceMaterial=new THREE.MeshPhysicalMaterial({color:options.color??liquidPalette.buffer,metalness:0,roughness:.19,clearcoat:.35,transparent:true,opacity:.94,side:THREE.DoubleSide,depthWrite:true})
+  const surfaceMaterial=new THREE.MeshPhysicalMaterial({color:options.color??liquidPalette.buffer,metalness:0,roughness:0.19,clearcoat:0.35,transparent:true,opacity:0.94,side:THREE.DoubleSide,depthWrite:true})
   const surface=new THREE.Mesh(surfaceGeometry,surfaceMaterial);surface.name='liquid_meniscus';surface.rotation.x=0
-  const rim=new THREE.Mesh(new THREE.RingGeometry(.965,1,64),new THREE.MeshBasicMaterial({color:0xd8edf1,transparent:true,opacity:.38,side:THREE.DoubleSide,depthWrite:false}))
+  const rim=new THREE.Mesh(new THREE.RingGeometry(0.965,1,64),new THREE.MeshBasicMaterial({color:0xd8edf1,transparent:true,opacity:0.38,side:THREE.DoubleSide,depthWrite:false}))
   rim.name='teaching_meniscus_highlight';rim.rotation.x=-Math.PI/2;rim.userData.schematicOnly=true
   anchor.userData.notice=liquidColorNotice
   body.renderOrder=1;surface.renderOrder=2;rim.renderOrder=3
   anchor.add(body,surface,rim)
   const startColor=material.color.clone(),targetColor=material.color.clone();let colorProgress=1
   function setColor(color:THREE.ColorRepresentation,snap=false){const next=new THREE.Color(color);if(next.equals(targetColor)&&!snap)return;startColor.copy(material.color);targetColor.copy(next);colorProgress=snap?1:0;if(snap){material.color.copy(next);surfaceMaterial.color.copy(next)}}
-  function updateColor(delta:number,reduced=false){if(disposed||!Number.isFinite(delta)||delta<0)return;colorProgress=reduced?1:Math.min(1,colorProgress+Math.min(delta,.1)/.45);material.color.lerpColors(startColor,targetColor,colorProgress);surfaceMaterial.color.copy(material.color)}
+  function updateColor(delta:number,reduced=false){if(disposed||!Number.isFinite(delta)||delta<0)return;colorProgress=reduced?1:Math.min(1,colorProgress+Math.min(delta,0.1)/0.45);material.color.lerpColors(startColor,targetColor,colorProgress);surfaceMaterial.color.copy(material.color)}
   let current:number|null=null,height=table.minY,disposed=false
   function updatePlane():void{
     if(disposed||current===null)return
@@ -42,12 +42,12 @@ export function createProfileLiquid(options:{profile:readonly RadialPoint[];bott
     height=heightForVolumeFraction(table,current)
     surface.position.y=height
     const radius=Math.max(1e-8,radiusAtHeight(table.points,height))
-    surface.scale.set(radius,radius,radius);rim.scale.copy(surface.scale);rim.position.y=height+.00004
-    body.userData.displayFraction=current;body.userData.height=height
+    surface.scale.set(radius,radius,radius);rim.scale.copy(surface.scale);rim.position.y=height+0.00004
+    body.userData.height=height
     updatePlane()
   }
-  // Transforms may change after the animation update (drag, tray vibration, HMR).
-  // Refresh against the actual world matrix immediately before every draw.
+  // 变换可能在动画更新后改变（拖拽、托盘振动、HMR）。
+  // 每次绘制前立即按实际世界矩阵刷新。
   body.onBeforeRender=updatePlane
   setFraction(null)
   return{anchor,body,surface,table,setFraction,updatePlane,setColor,updateColor,

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { mkdir } from 'node:fs/promises'
 import { join } from 'node:path'
 import { chromium } from 'playwright'
+import { freshState, STORAGE_KEY } from '../portal/legacy/student/lab-state.js'
 
 const base = new URL(process.env.FRONTEND_URL || 'http://127.0.0.1:8767/')
 const output = process.env.QA_OUTPUT
@@ -70,9 +71,21 @@ try {
   assert.ok(restored)
   await restored.waitForFunction(() => Boolean(window.studentLabDebug?.getCourse()?.plan))
 
-  await desktop.goto(new URL('lab/', base).href)
-  await desktop.waitForURL(url => url.hash === '#/experiments' && url.pathname === base.pathname)
-  await tasks.waitFor()
+  const legacyNote = freshState()
+  legacyNote.current.paperNotes.Pei2019 = '兼容入口验证：保留人工阅读笔记'
+  await desktop.evaluate(({ key, value }) => localStorage.setItem(key, value), { key: STORAGE_KEY, value: JSON.stringify(legacyNote) })
+  for (const [entry, hash] of [
+    ['lab/', '#/experiments'],
+    ['index.html', '#/experiments'],
+    ['case.html', '#/experiments?view=literature'],
+    ['data.html?route=R1&q=3830', '#/experiments?view=literature'],
+    ['components.html', '#/experiments'],
+  ]) {
+    await desktop.goto(new URL(entry, base).href)
+    await desktop.waitForURL(url => url.hash === hash && url.pathname === base.pathname)
+    await desktop.locator('main h1').waitFor()
+    assert.equal(await desktop.evaluate(key => JSON.parse(localStorage.getItem(key)).current.paperNotes.Pei2019, STORAGE_KEY), legacyNote.current.paperNotes.Pei2019)
+  }
   await desktop.goto(new URL('#/experiments?view=literature', base).href)
   const pdfs = desktop.locator('.course-literature-card a', { hasText: /阅读.* PDF/ })
   await pdfs.first().waitFor()

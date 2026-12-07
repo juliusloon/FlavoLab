@@ -12,7 +12,7 @@ TASK-037 已将工作台组织为总览、分幕导入、阶段操作、独立�
 
 TASK-045取消顶部站点栏，左下固定标题与纯图标更多入口；标题返回总览，更多向上展开“开启新实验 / 实验记录 / 设置”。新实验仍需确认，历史记录保留；独立资料页也进入同一确认。“设置→开发者模式”保留论文对照、案例页、数据查询与界面规范，工作台另有逆合成导入；原URL与任务内资料入口继续可用。TASK-061由主线任务按钮统一收起/展开实验历程，历程不再提供独立折叠按钮；收起时保留主线与左下总览两个56px方形入口，并隐藏更多。折叠偏好独立保存，展开不改变草稿/解锁。正文去外层白卡，左导航与右填写区保留一层卡片；桌面中栏从统一顶部纵向延展，右卡按问题与回答内容自然增高，桌面底边距论文笔记本入口顶部16px并向上展开，长内容可滚动，导师开关不改变双栏布局，窄屏继续流式排列。TASK-046将任务标题放入正文列以对齐桌面三栏，导师图标右边对齐右卡；任务01的指导文字统一为无缩进、无色块的14px正文。内容页仍16px外边距、总览最大1200px，展开左栏`clamp(272px,20vw,336px)`；24步、D01提示与D02/D03内部内容沿用。
 
-开发规范唯一入口为[页面与组件规范](../../docs/design/interface-system.md)，运行服务后访问 `components.html` 查看按钮、表单、对话框、分栏、状态和表格的真实示例。`design-tokens.css` 唯一维护视觉变量，`components.js` / `components.css` 提供共享左下控件、菜单、折叠与设置，`navigation.js` 管理解析/访问/续接，`views/pages.js` 渲染总览与不可访问页面。新页面须复用这些文件，不复制站点入口或新增独立配色表。
+开发规范唯一入口为[页面与组件规范](../../docs/design/interface-system.md)。`components.html` 是兼容入口，会跳转到当前 Vue 门户；不要把它当成独立组件示例页。现行页面位于 `portal/src/pages/`，由 `portal/src/lab/pageHost.js` 挂载；共享导航与视图模块仍从 `portal/legacy/student/` 导入。新页面沿用 `design-tokens.css`、`components.js` / `components.css`、`navigation.js` 等现行共享工件，不复制站点入口或新增独立配色表。
 
 TASK-018将原六阶段表单工作台重构为分子与三案例驱动的探究空间。产品结构见[工作台设计](../../docs/design/workbench.md)，当前事实见[STATE](../../STATE.md)，访问和启停见[LAN运行说明](../../docs/operations/lan-site.md)。
 
@@ -27,31 +27,32 @@ TASK-018将原六阶段表单工作台重构为分子与三案例驱动的探究
 
 完成导入后右下48px纯图标AI导师可唤出，始终以浮层覆盖页面，不占布局空间，打开论文笔记本时，面板和同一个启动图标也保持在其上层，可直接点击图标唤起导师。Enter发送，Shift+Enter换行，中文输入法确认不误发；真实模型答复、证据拒绝、失败分别显示。AI只帮助核对，不替学生操作。设置支持减少动态效果、记录入口和重看分子开场。配置Qwen时状态显示“Qwen · 实时辅导”；新流程的原文审查失败或不可用时保留摘录并等待重试，不伪装为通过。
 
-“设置→开发者模式→数据查询”进入独立只读页：检索21条已登记文献报告值（R1 9、R2 5、R3 7），可按路线/来源/类别/关键词筛选并支持`?route=`深链；每条显示原指标、条件、原文定位、使用边界与“原文报告 · 非本次观测 · 待教师审定”。无匹配时显示“没有对应实验数据”，不生成0、预测或路线排名；页面不调用AI、不读写学习记录、不请求第三方资源。案例页与“查看分析结果”均有入口。
+独立案例页与数据查询页已按 TASK-132 退役；`case.html` 和 `data.html` 保留为兼容地址，并跳转到当前 Vue 课程。`content/demo-content.json.data_query.records` 仍是课程笔记本和分析计算读取的文献记录来源，不代表仍有独立的关键词筛选页。课程页面通过 `#/experiments?view=literature` 查看文献与路线内容。
 
 24项主线答案与理由自动保存草稿，提交后形成自查记录。任务按LYW v5实际矩阵六界面各4步排列（01—04、05—08、09—12、13—16、17—20、21—24），每项显示任务标题；底层审核状态保持待教师审定，数据依赖与实际矩阵字段保留。04、09、13—22共12项登记为数据依赖（沿用TASK-019代理设计，LYW实际稿未给该角标）。原实际稿未给分钟、分值或成绩类型；TASK-065另获human_direct授权增加20/40/40百分制形成性练习分，分配仍待教师复核。三篇论文对照新增“结论与反思”页签，展示14字段×3路线、21条历史命中边界与4条明确标注“原文报告、非本次观测”的文献值，不改变已选路线。04/09的首次AI前判断单独保留，换路线不追认新的“未经AI”判断。09假设搭建、17证据分类、20证据链是临时探究工具；09四字段须点击带入，成为可编辑/保存的假设草稿。上游变更清除对应下游当前答案，已保存快照保留。
 
 ## 运行
-从根目录运行`python scripts/dev.py`，浏览器打开[本机实验台](http://127.0.0.1:8767/)。基础服务使用Python 3.10+标准库，无需npm、GPU或私有研究数据；新流程的摘录审查还需要服务器可调用`pdftotext`（Poppler）及已配置的导师模型。缺少任一项时仍可阅读PDF、保存草稿和打开旧记录，但不能完成需导师初审的解锁。Windows可用py，macOS/Linux可用python3。不要双击index.html。
+现行门户源码是 `portal/` 下的 Vue/Vite 应用。`portal/legacy/student/` 保存仍被复用的状态、实验笔记本、PDF 阅读器、器材工作区、共享样式与兼容资源。重建门户、三维实验台和本地服务的完整命令见根目录[本机运行说明](../../../README.md#本机运行)。`python scripts/dev.py` 提供构建后的本地实验台。Python 服务使用 3.10+ 标准库，从源码构建还需要 Node.js 和 npm。运行不需要 GPU 或私有研究数据。摘录审查需要服务器可调用 `pdftotext`（Poppler）及已配置的导师模型。缺少任一项时仍可阅读 PDF、保存草稿和打开旧记录。
 
-获取/更新、默认检查、可选研究包及AI配置见[协作说明](../../docs/operations/collaboration.md)。原生HTML/CSS/ES模块，无构建器/CDN；3Dmol2.5.5及结构均随项目离线加载。分子来源、计算方法和许可证见[结构资产说明](assets/molecules/README.md)。WebGL不可用时自动显示同源二维结构与SMILES。
+获取/更新、默认检查、可选研究包及AI配置见[协作说明](../../../docs/operations/collaboration.md)。门户与三维实验台由仓库内 Vue/Vite 和 Node 构建。3Dmol 2.5.5、结构和文献导读均由项目本地提供。分子来源、计算方法和许可证见[结构资产说明](assets/molecules/README.md)。WebGL 不可用时自动显示同源二维结构与 SMILES。
 
 ## 文件职责
-- app.js：事件编排、持久化、分子生命周期、浮窗、同源AI及陈旧回复保护。
-- data.html、data-page.js、data-query.js、data-page.css：独立只读数据查询页、筛选逻辑与样式；`content/demo-content.json.data_query`为唯一内容源。
-- lab-state.js：六阶段约束、校验、上游失效、记录及导出。
+- `portal/src/`：当前 Vue 门户；`src/pages/` 是现行页面入口，`src/lab/engine.js` 编排路由、状态、导师和三维工作台衔接，`src/lab/pageHost.js` 挂载页面组件。
+- `portal/legacy/student/`：供 Vue 应用复用的状态、评分、答案、笔记本正文、PDF 阅读器、器材工作区、导航、共享组件和样式，以及兼容入口资源；不再作为独立 SPA 启动。
+- `index.html`、`case.html`、`data.html`、`components.html` 与 `course-entry.js`：保留的兼容入口；页面加载 `course-entry.js` 并跳转当前 Vue 课程，不加载旧页面脚本。
+- `lab-state.js`：实验状态、路线记录、旧档迁移和导出；学习/评分职责继续由相应的 `learning-state.js`、`quest-state.js`、`scoring.js` 等共享模块维护。
 - learning-state.js：学习草稿、自查、独立判断及失效。
 - quest-state.js：基于已存回答计算顺序解锁/进度，无另一份完成状态。
-- views/inquiry.js：分子/路线场景、精简任务导航、任务视图、三论文对照及结论/反思视图。
-- paper-notebook.js / paper-notebook.css：五页实验笔记本浮窗（实验报告、论文对照、三篇论文）、同源PDF加载/重试与笔记交互；笔记唯一保存于lab-state.js的run.paperNotes。
-- paper-pdf-reader.js：同源三PDF逐页渲染、可选择文本层与资源生命周期；vendor/pdfjs/provenance.json唯一登记所用第三方库/许可/指纹。
-- views/inquiry-tools.js、inquiry-tools.css：证据分类、假设搭建、证据链操作。
-- molecule-viewer.js、assets/molecules/、vendor/3dmol/：本地可视化、计算结构、许可与降级。
-- views/workbench.js：阶段2—6操作与实验记录；views/learning.js：学习记录投影。
-- ui.js：转义与图标；styles.css：空间布局、响应式与动态偏好。
-- content/demo-content.json：路线/来源、24项练习及三案例六阶段原创非数值投影。
+- `experiment-notebook.js`：唯一维护实验报告正文及其打印/Markdown投影；`portal/src/notebook/controller.js` 维护笔记本浮窗、论文页签、阅读器生命周期和交互。
+- `paper-pdf-reader.js`：同源三 PDF 逐页渲染、可选择文本层与资源生命周期；`vendor/pdfjs/provenance.json` 登记第三方库许可与指纹。
+- `views/inquiry.js`：分子/路线场景、任务视图及三论文对照；活动页面由 Vue 页面宿主呈现。
+- `views/inquiry-tools.js`、`inquiry-tools.css`：证据分类、假设搭建和证据链操作；由当前 Vue 页面复用。
+- `bench-workspace.js`、`bench/`：现行器材工作区适配、器材动作与显示；共享工作区状态仍由 `lab-state.js` 持有。
+- `views/workbench.js`、`components.js`、`ui.js`、`styles.css`、`design-tokens.css`：当前页面复用的方案辅助、共享界面控件、图标、布局和样式；不构成独立 HTML 应用入口。
+- `molecule-viewer.js`、`assets/molecules/`、`vendor/3dmol/`：本地结构可视化、结构资产、许可与降级。
+- `content/demo-content.json`、`content/literature-analysis.json`：课程展示内容与文献分析目录；活动数据仍从该登记内容读取，不复制到已退役查询页。
 
-原sidebar-resize.js是TASK-017历史辅助模块，新界面不再加载或依赖；旧宽度偏好不影响新浮窗。原资产lab-bench.png为原创生成装置示意，不是实拍数据。
+`sidebar-resize.js` 是 TASK-017 的历史辅助模块，已按 TASK-132 退役。浏览器中可能留有的旧宽度偏好不影响新界面；此清理不读取或删除 localStorage。原资产 `lab-bench.png` 为原创生成装置示意，不是实拍数据。
 
 仅保存于当前浏览器和站点源，两个LAN地址不共享存储。最多12快照；新实验须确认，损坏存储不静默覆盖，可导出原始备份。其他标签页修改时暂停本页写入并提示，避免覆盖。
 

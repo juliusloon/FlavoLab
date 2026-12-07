@@ -2,8 +2,8 @@ import './compat.js'
 import { createApp } from 'vue'
 import App from './App.vue'
 
-// Original stylesheet set; portal/legacy/student stays the single source of truth.
-// Order matches the legacy index.html link list.
+// 样式集仍以 portal/legacy/student 为唯一真源；
+// 引入顺序与旧版 index.html 的 link 列表一致。
 import '@lab/styles.css'
 import '@lab/homepage.css'
 import '@lab/inquiry-tools.css'
@@ -17,5 +17,5 @@ import './course-shell.css'
 
 createApp(App).mount('#app')
 
-// Optional glossary loads after the application shell, from the same source as /lab/.
-import('@lab/flavo-keyword-tips.js').catch(error=>console.warn('关键词解释暂不可用',error))
+// 可选的关键词解释在应用壳之后加载，与 /lab/ 使用同一来源。
+import('@lab/flavo-keyword-tips.js').catch(error => console.warn('关键词解释暂不可用', error))

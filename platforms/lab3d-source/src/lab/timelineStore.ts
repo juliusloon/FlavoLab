@@ -1,7 +1,8 @@
-import {validateTeachingPlan,teachingOriginLabel} from './teachingPlan.ts'
+import { validateTeachingPlan, teachingOriginLabel } from './teachingPlan.ts'
 import type { LabAction, LabSnapshot, RunState, TimelineOperation, TimelineAdvanceResult, ValidationIssue } from './types.ts'
 import { createTimelineEngine, validateTimeline } from './timeline.ts'
 import { previewAddition, commitAddition } from './ledger.ts'
+import { contextMatches } from './guards.ts'
 
 import { planIntoCandidate, collectIntoCandidate, refreshSampleBlockers } from './sampleStore.ts'
 import { planSample, SampleError } from './samples.ts'
@@ -21,19 +22,20 @@ export function applyTimelineAction(state: LabSnapshot, run: RunState, action: T
   const clock = state.clocks.find(c => c.runId === run.id)
   if (!clock) return failure('timeline.clock_missing', '实验时钟不存在。')
   if (action.type === 'timeline.plan') {
-    const metadata=action.payload.teachingPlan
-    if (!(metadata?['draft','assembling','configuring','ready'].includes(run.phase):run.phase==='ready') || clock.virtualElapsedMs !== 0) {
+    const metadata = action.payload.teachingPlan
+    const phaseAllowed = metadata ? ['draft', 'assembling', 'configuring', 'ready'].includes(run.phase) : run.phase === 'ready'
+    if (!phaseAllowed || clock.virtualElapsedMs !== 0) {
       return failure('timeline.plan_locked', '请完成装配并检查就绪后登记时间计划；已开始的计划不能覆盖。')
     }
     const planVersion = run.planVersion + 1
-    if(metadata){
-      if(metadata.planVersion!==planVersion)return failure('teaching.plan_version','请重新核对当前实验版本后保存计划。')
-      const issues=validateTeachingPlan(state,run,metadata,action.payload.events)
-      if(issues.length)return issues
+    if (metadata) {
+      if (metadata.planVersion !== planVersion) return failure('teaching.plan_version', '请重新核对当前实验版本后保存计划。')
+      const issues = validateTeachingPlan(state, run, metadata, action.payload.events)
+      if (issues.length) return issues
     }
     const nextClock = { ...clock, planVersion, pausePolicy: action.payload.pausePolicy, status: 'idle' as const,
-      pauseReason: metadata?.status==='draft'?'操作计划草稿，尚未确认':'实验尚未启动',
-      ...(metadata?.timeOrigin?{timeOriginDefinition:teachingOriginLabel[metadata.timeOrigin]}:{}) }
+      pauseReason: metadata?.status === 'draft' ? '操作计划草稿，尚未确认' : '实验尚未启动',
+      ...(metadata?.timeOrigin ? { timeOriginDefinition: teachingOriginLabel[metadata.timeOrigin] } : {}) }
     const events = structuredClone(action.payload.events)
     if (events.some(e => e.actionSpecification.planVersion !== planVersion)) {
       return failure('timeline.plan_version', '请按当前方案的下一版本重新生成事件计划。')
@@ -47,7 +49,7 @@ export function applyTimelineAction(state: LabSnapshot, run: RunState, action: T
       }
       if (event.type === 'feed' || event.type === 'enzyme_feed') {
         const lot = state.reagentLots.find(l => l.id === event.actionSpecification.lotId)
-        if (!lot || ((lot.sourceKind === 'teaching_fixture') !== (run.dataKind === 'teaching_fixture'))) {
+        if (!lot || !contextMatches(lot.sourceKind, run)) {
           return failure('timeline.lot_invalid', '计划试剂不存在或与教学/实验上下文不匹配。')
         }
         if (event.type === 'enzyme_feed') {
@@ -101,9 +103,10 @@ export function applyTimelineAction(state: LabSnapshot, run: RunState, action: T
   let result: TimelineAdvanceResult
   if (action.type === 'timeline.control') {
     const p = action.payload
-    result = p.command === 'pause' ? engine.pause(p.reason)
-      : p.command === 'resume' ? engine.resume()
-      : p.command === 'jump' ? engine.jumpToNextEvent() : engine.setSpeed(p.speed ?? NaN)
+    if (p.command === 'pause') result = engine.pause(p.reason)
+    else if (p.command === 'resume') result = engine.resume()
+    else if (p.command === 'jump') result = engine.jumpToNextEvent()
+    else result = engine.setSpeed(p.speed ?? NaN)
   } else if (action.type === 'timeline.skip') result = engine.skipEvent(action.payload.eventId, action.payload.reason)
   else {
     if (action.payload.planVersion !== run.planVersion) return failure('timeline.plan_stale', '操作所依据的计划版本已过期，请刷新。')
@@ -139,7 +142,7 @@ export function applyTimelineAction(state: LabSnapshot, run: RunState, action: T
           const lotIndex = state.reagentLots.findIndex(l => l.id === op.lotId)
           if (lotIndex < 0) return failure('timeline.lot_invalid', '当前库存没有计划试剂。')
           const lot = state.reagentLots[lotIndex]
-          if ((lot.sourceKind === 'teaching_fixture') !== (run.dataKind === 'teaching_fixture')) {
+          if (!contextMatches(lot.sourceKind, run)) {
             return failure('timeline.context_mismatch', '试剂与当前实验数据上下文不匹配。')
           }
           if (event.type === 'enzyme_feed' && !lot.activities.some(a => a.activityMuPerMl !== null && a.activityMuPerMl > 0)) {
@@ -152,8 +155,8 @@ export function applyTimelineAction(state: LabSnapshot, run: RunState, action: T
           ledgerIssues = preview.issues
         }
       }
-      // Only this successfully computed candidate produces a receipt. Neither
-      // the UI nor a completion-only action can inject successful operations.
+      // 只有这里成功算出的候选才生成回执；UI 或仅标记完成的动作
+      // 都无法注入成功操作。
       const completing = createTimelineEngine(clock, events, [...receipts, op])
       result = completing.completeEvent(event.id, op.id)
       if (!result.accepted) return result.issues

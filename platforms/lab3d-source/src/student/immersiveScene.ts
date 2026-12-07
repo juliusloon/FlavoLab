@@ -28,9 +28,9 @@ import type { RouteMode } from '../lab/types.ts'
 export type CourseBatchAction={id:string;label:string;kind?:string;source?:string;sourceLabel?:string;sourceViewId?:string;sourceFrom?:number;sourceTo?:number;tool?:string;location?:string;fromPosition?:number[];toPosition?:number[];from:number;to:number}
 interface Callbacks { intent(value: Intent): boolean; hover(text: string): void }
 export function createImmersiveScene(canvas: HTMLCanvasElement, callbacks: Callbacks) {
-  // A display:none iframe keeps rAF running and still reports visibilityState 'visible',
-  // so the frame element's client boxes are the authoritative hide signal. Animation time
-  // (sceneNow) only accumulates while visible, so pausing never jumps on resume.
+  // display:none 的 iframe 仍会运行 rAF 且 visibilityState 报告 'visible'，
+  // 因此以 frame 元素的 client boxes 作为权威的隐藏信号。动画时间（sceneNow）
+  // 只在可见时累积，暂停恢复后不会跳变。
   let hiddenSince:number|null=document.visibilityState==='hidden'?performance.now():null
   let pausedTotal=0
   let canvasIntersecting=true
@@ -53,8 +53,8 @@ export function createImmersiveScene(canvas: HTMLCanvasElement, callbacks: Callb
   renderer.shadowMap.type = THREE.PCFSoftShadowMap
   renderer.toneMapping = THREE.ACESFilmicToneMapping
   renderer.toneMappingExposure = 1.25
-  // TASK-124: glass transmission pre-pass at half resolution (same policy as the legacy bench).
-  renderer.transmissionResolutionScale = .5
+  // 玻璃透射预通道按半分辨率渲染（与旧台面同一策略）。
+  renderer.transmissionResolutionScale = 0.5
   const scene = new THREE.Scene()
   scene.background = new THREE.Color('#dce5e3')
   scene.fog = new THREE.Fog('#dce5e3',9,22)
@@ -72,7 +72,7 @@ export function createImmersiveScene(canvas: HTMLCanvasElement, callbacks: Callb
   sun.shadow.normalBias=.002;sun.shadow.bias=-.00012
   scene.add(sun)
   const fill = new THREE.DirectionalLight(0xd5edff,1.1); fill.position.set(4,3,0); scene.add(fill)
-  const models=createLabModels(scene), b=createModelBuilder(models.assets), a=models.assets
+  const models = createLabModels(scene), b = createModelBuilder(models.assets), a = models.assets
   const roots = new Map<string,THREE.Object3D>(), parts = new Map<string,THREE.Object3D>()
   const home = new Map<string,THREE.Vector3>(), toolTips = new Map<string,THREE.Object3D>(), toolLiquid=new Map<string,THREE.Mesh>()
   const solventLiquids:Array<ReturnType<typeof createProfileLiquid>>=[]
@@ -96,7 +96,10 @@ export function createImmersiveScene(canvas: HTMLCanvasElement, callbacks: Callb
   let automaticBusy=false
   let blenderLoaded=false,lastIntent:unknown=null
   const tipSlots:THREE.Object3D[]=[],usedTips:THREE.Object3D[]=[]
-  const resultPause=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?0:1000
+  // 媒体查询在工厂内构造一次；.matches 是实时值，每次读取仍反映当前系统设置。
+  const reducedMotionQuery = matchMedia('(prefers-reduced-motion: reduce)')
+  const coarsePointerQuery = matchMedia('(pointer:coarse)')
+  const resultPause = () => reducedMotionQuery.matches ? 0 : 1000
   const isPipetteButton=(id:string)=>id.includes(':plunger')
   const isGlassButton=(id:string)=>id.endsWith('-aspirate')||id.endsWith('-dispense')
   const holdDuration=(id:string)=>isGlassButton(id)?1000:300
@@ -104,10 +107,13 @@ export function createImmersiveScene(canvas: HTMLCanvasElement, callbacks: Callb
     if(isGlassButton(button.userData.directId))button.position.z=button.userData.restZ-.003*amount
     else button.position.y=button.userData.restY-.004*amount
   }
-  const smooth=(t:number)=>{t=THREE.MathUtils.clamp(t,0,1);return t*t*(3-2*t)}
-  const reg=(id:string,object:THREE.Object3D,label:string,movable=false) => {
-    object.userData.directId=id;object.userData.directLabel=label;object.userData.movable=movable
-    parts.set(id,object); return object
+  const smooth = (t:number) => THREE.MathUtils.smoothstep(t, 0, 1)
+  const reg = (id: string, object: THREE.Object3D, label: string, movable = false) => {
+    object.userData.directId = id
+    object.userData.directLabel = label
+    object.userData.movable = movable
+    parts.set(id, object)
+    return object
   }
   const root=(id:string,object:THREE.Object3D,label:string,movable=false) => {
     scene.attach(object);reg(id,object,label,movable);roots.set(id,object);home.set(id,object.position.clone());return object
@@ -170,7 +176,7 @@ export function createImmersiveScene(canvas: HTMLCanvasElement, callbacks: Callb
     textFor(id+':display',label+'\n待机')
     return g
   }
-  // Permanent room and storage; all work surfaces remain in place throughout a route.
+  // 房间与储物为常驻结构；整条路线中所有工作台面保持原位。
   const room=b.group('laboratory-room',scene);disposables.push(room)
   box(room,'floor',12,.08,10,1,-.06,0,0x9bafa9)
   box(room,'back-wall',12,3,.10,1,1.5,-2,0xe1e9e4)
@@ -188,7 +194,6 @@ export function createImmersiveScene(canvas: HTMLCanvasElement, callbacks: Callb
     box(room,'ceiling-light',1.15,.035,.2,x,2.85,-.3,0xfaf8dc)
     const light=new THREE.PointLight(0xe9fff5,2,5,2);light.position.set(x,2.5,-.3);scene.add(light)
   }
-  // A continuous secondary bench for preparation and analysis.
   box(room,'secondary-bench',3.5,.06,.9,2.45,.755,.0,0x405d5d)
   for(const x of [.9,2.4,4]) {
     box(room,'base-cabinet',.84,.70,.76,x,.36,0,0xc3d7d0)
@@ -196,7 +201,7 @@ export function createImmersiveScene(canvas: HTMLCanvasElement, callbacks: Callb
   }
   const wallSign=screen(room,'room-label',1.45,.35,new THREE.Vector3(1.3,1.4,-1.93));textFor('room-label','FlavoLab\n糖基化与生物转化实验室')
   wallSign.userData.guidanceOnly=true
-  // Blender-authored room detail is optional during loading, never required for business state.
+  // Blender 制作的房间细节在加载中为可选项，业务状态绝不依赖它。
   new GLTFLoader().load(import.meta.env.BASE_URL+'models/laboratory-detail.glb',gltf=>{
     if(disposed)return
     scene.add(gltf.scene);disposables.push(gltf.scene);blenderLoaded=true
@@ -208,7 +213,22 @@ export function createImmersiveScene(canvas: HTMLCanvasElement, callbacks: Callb
   const hoodLight=new THREE.PointLight(0xe2fff0,.55,1.3)
   hoodLight.position.set(.07,.98,.12);chemicalStation.group.add(hoodLight)
   for(const {id,object,label,movable,floor} of chemicalStation.parts){
-    if(movable){root(id,object,label,true);object.userData.pickPoint=new THREE.Vector3(0,id==='chem:flask'?0:id==='chem:product'?.035:id==='chem:crystal-dish'?.009:id==='chem:nmr:prep'||id==='reagent:cd3od'?.030:id==='chem:fraction:product'?.032:id.startsWith('chem:feed:')?.035:id==='chem:pd:waste-lid'?0:id==='chem:pd:funnel'?-.014:id==='chem:pd:receiver'?.045:id.startsWith('chem:pd:')?.038:.103,0)}
+    if (movable) {
+      root(id, object, label, true)
+      // 前缀分支必须保持既有顺序：具体 id 优先于 startsWith 前缀。
+      let pickY = 0.103
+      if (id === 'chem:flask') pickY = 0
+      else if (id === 'chem:product') pickY = 0.035
+      else if (id === 'chem:crystal-dish') pickY = 0.009
+      else if (id === 'chem:nmr:prep' || id === 'reagent:cd3od') pickY = 0.030
+      else if (id === 'chem:fraction:product') pickY = 0.032
+      else if (id.startsWith('chem:feed:')) pickY = 0.035
+      else if (id === 'chem:pd:waste-lid') pickY = 0
+      else if (id === 'chem:pd:funnel') pickY = -0.014
+      else if (id === 'chem:pd:receiver') pickY = 0.045
+      else if (id.startsWith('chem:pd:')) pickY = 0.038
+      object.userData.pickPoint = new THREE.Vector3(0, pickY, 0)
+    }
     else reg(id,object,label)
     if(movable&&(id.startsWith('chem:tube:')||id==='chem:product'||id==='chem:nmr:prep'||id==='reagent:cd3od'))cap(id,object)
     if(floor!==undefined){
@@ -249,7 +269,6 @@ export function createImmersiveScene(canvas: HTMLCanvasElement, callbacks: Callb
     reg('tool:'+id+':plunger',plunger,'按住并释放柱塞');plunger.userData.restY=plunger.position.y
     control(obj,'tool:'+id+':dial','调量旋钮',new THREE.Vector3(.012,.145,.008),.006)
     const display=screen(obj,'tool:'+id+':display',.020,.018,new THREE.Vector3(0,.113,.016));display.userData.guidanceOnly=true
-    // Replace the legacy body with a Blender-authored, dimensioned instrument.
     const legacy=[...obj.children].filter(child=>child!==plunger&&child!==display&&!child.userData.directId)
     new GLTFLoader().load(import.meta.env.BASE_URL+'models/micropipette.glb',gltf=>{
       if(disposed)return
@@ -281,8 +300,8 @@ export function createImmersiveScene(canvas: HTMLCanvasElement, callbacks: Callb
   for(const [index,id] of (['P5','P10'] as ToolId[]).entries()) {
     const obj=b.group('direct-'+id,scene);obj.position.set(-.815+index*.07,.82,-.28)
     const tube=b.cylinder(id+'-tube',.005,.23,a.readableShell('glass'));tube.position.y=.12;obj.add(tube)
-    // Controls follow the two-trigger layout in the Eppendorf Easypet 3 operating manual.
-    // The glass barrel follows the marked scale of the DWK KIMBLE serological pipettes.
+    // 控件参照 Eppendorf Easypet 3 操作手册的双扳机布局。
+    // 玻璃管身刻度参照 DWK KIMBLE 血清移液管的标记刻度。
     const aid=b.group('pipette-controller-'+id,obj);aid.position.y=.265
     box(aid,'controller-body',.046,.066,.060,0,.025,0,0xe8f0ed)
     box(aid,'controller-head',.042,.040,.038,0,.058,-.010,0xd9e8e1)
@@ -317,7 +336,7 @@ export function createImmersiveScene(canvas: HTMLCanvasElement, callbacks: Callb
   const cup=b.cylinder('vortex-cup',.035,.022,b.rubber());cup.position.y=.17;vortex.add(cup);mount('vortex',cup,0,.011,0,.011)
   for(const id of ['vortex:slot','vortex:lid']){parts.get(id)?.removeFromParent();parts.delete(id)}
   const centrifuge=station('centrifuge','微量离心机',.52,-.08,.36)
-  // Opposing microtube seats keep the rotor balanced.
+  // 相对的微量管孔位成对布置，保持转子平衡。
   const rotor=b.group('centrifuge-rotor',centrifuge);rotor.position.y=.145
   const rotorSeats=Array.from({length:8},(_,i)=>({x:Math.sin(i*Math.PI/4)*.08,z:Math.cos(i*Math.PI/4)*.08,radius:.010}))
   const rotorPlate=b.holePlate('centrifuge-rotor-drilled',.24,.24,rotorSeats,true);rotorPlate.position.y=.020;rotor.add(rotorPlate)
@@ -389,7 +408,7 @@ export function createImmersiveScene(canvas: HTMLCanvasElement, callbacks: Callb
   for(const [i,title] of ['输液泵','柱箱 / UV 检测器'].entries()){screen(hplc,'hplc:module-'+i,.23,.042,new THREE.Vector3(.015,.245+i*.12,.164));textFor('hplc:module-'+i,title)}
   box(hplc,'solvent-tray',.38,.015,.32,0,.43,0,0xa2bdb3)
   for(let i=0;i<2;i++){const bottle=b.vessel('mobile-phase-'+i,'bottle',.03,.11,'',false,{appearance:'glass',closure:'screw',clarity:true});bottle.group.position.set(-.09+i*.18,.44,0);hplc.add(bottle.group);const liquid=createProfileLiquid({profile:bottle.profile,assets:a,key:'mobile-phase-'+i,color:0xa9c5ce});liquid.setFraction(.55);bottle.group.add(liquid.anchor);solventLiquids.push(liquid);const start=new THREE.Vector3(-.09+i*.18,.56,0);hplc.add(b.pipe('solvent-line-'+i,new THREE.CubicBezierCurve3(start,start.clone().add(new THREE.Vector3(0,.05,.07)),new THREE.Vector3(-.17,.40,.18),new THREE.Vector3(-.12+i*.02,.25,.17)),.0009,a.plastic(0xd6e3df),24))}
-  // Keep manufacturer's model and add an accessible sampler and terminal at bench height.
+  // 保留厂商模型，并在台面高度补充可操作的进样器与终端。
   const tray=b.group('autosampler-tray',scene);tray.position.set(1.55,.82,.17);const samplerHoles=Array.from({length:24},(_,i)=>({x:-.10+(i%6)*.04,z:-.06+Math.floor(i/6)*.04,radius:.0067}));const samplerPlate=b.holePlate('autosampler-wells',.27,.20,samplerHoles);samplerPlate.position.y=.025;tray.add(samplerPlate);box(tray,'autosampler-bottom',.27,.006,.20,0,.003,0,0x576977);for(const x of [-.13,.13])box(tray,'autosampler-wall',.006,.025,.20,x,.014,0,0x8095a0);root('hplc:tray',tray,'自动进样盘');for(const [i,h]of samplerHoles.entries())mount('sampler:'+i,tray,h.x,.033,h.z,.006)
   const hplcLid=box(scene,'autosampler-drawer-front',.32,.12,.015,1.55,.87,.28,0xb4cbc3);root('hplc:lid',hplcLid,'进样器盖')
   hplcLid.userData.closedPosition=hplcLid.position.clone();hplcLid.userData.drawer=true
@@ -403,7 +422,7 @@ export function createImmersiveScene(canvas: HTMLCanvasElement, callbacks: Callb
   const methodKey=box(terminal,'terminal-method-key',.065,.006,.028,-.085,.026,.12,0x526f66);reg('hplc:dial',methodKey,'在工作站核对采集方法')
   const startKey=box(terminal,'terminal-acquisition-key',.065,.006,.028,.085,.026,.12,0x287964);reg('hplc:start',startKey,'在工作站启动采集')
   roots.set('terminal',terminal);disposables.push(terminal)
-  // Model reference: Bruker SampleCase, with an accessible carousel and a separate console.
+  // 模型参照 Bruker SampleCase：可操作的样品转盘加独立控制台。
   const nmr=b.group('nmr-autosampler',scene);nmr.position.set(-1.08,.785,-.22)
   const magnet=b.cylinder('shielded-nmr-magnet',.22,.83,a.plastic(0xdce6e3));magnet.position.set(0,.78,0);magnet.geometry=new THREE.CylinderGeometry(.22,.22,.83,64,1,true);nmr.add(magnet)
   const magnetTop=new THREE.Mesh(new THREE.RingGeometry(.016,.22,64),a.plastic(0xdce6e3));magnetTop.rotation.x=-Math.PI/2;magnetTop.position.y=1.195;nmr.add(magnetTop)
@@ -486,7 +505,7 @@ export function createImmersiveScene(canvas: HTMLCanvasElement, callbacks: Callb
   const lcmsScreen=screen(lcms,'lcms:result',.19,.065,new THREE.Vector3(-.04,.09,.126));reg('lcms:screen',lcmsScreen,'查看LC-MS质荷比')
   textFor('lcms:result','负离子模式\n标准品 / 样品')
   const od=station('od600','紫外可见分光光度计',.52,-.08,.30)
-  // Cary 60 reference layout: optical housing alongside a covered cuvette chamber.
+  // 参照 Cary 60 布局：光学仓与带盖比色皿仓并列。
   for(const child of [...od.children])if(/case|foot|slot|well/.test(child.name))child.removeFromParent()
   box(od,'uv-optical-housing',.16,.15,.23,-.075,.085,0,0xe2e8e4)
   box(od,'uv-chamber-body',.15,.14,.23,.080,.080,0,0xd0dbd7)
@@ -519,7 +538,7 @@ export function createImmersiveScene(canvas: HTMLCanvasElement, callbacks: Callb
   const vialRack=b.group('independent-vial-rack',scene);vialRack.position.set(1.18,.79,.30)
   box(vialRack,'vial-rack-base',.29,.006,.19,0,.003,0,0x8ca6b3);const vialHoles=Array.from({length:24},(_,i)=>({x:-.09+(i%6)*.035,z:-.06+Math.floor(i/6)*.04,radius:.0067}));const vialPlate=b.holePlate('vial-rack-wells',.29,.19,vialHoles);vialPlate.position.y=.026;vialRack.add(vialPlate);for(const x of [-.137,.137])box(vialRack,'vial-rack-wall',.008,.026,.19,x,.013,0,0x8ca6b3);root('vial-rack',vialRack,'独立进样瓶编号架')
   box(vialRack,'product-bottle-flat-rest',.13,.008,.08,.21,.004,.055,0x8ca6b3)
-  // Every instrument has a stable bench location; no overlapping interchangeable boxes.
+  // 每台仪器有固定台面位置；不使用相互重叠的可互换盒体。
   const stations:Array<[THREE.Object3D,number,number]>=[
     [vortex,.12,.31],[centrifuge,1.48,-.22],[quench,1.16,-.25],[dryer,2.02,-.22],
     [filter,.91,.27],[balance,2.47,.25],[separator,2.05,.23],[tlc,2.30,-.18],
@@ -629,8 +648,8 @@ export function createImmersiveScene(canvas: HTMLCanvasElement, callbacks: Callb
         return carrier.localToWorld(point)
       }
     }
-    // The active vessel is positioned by the physical operation. A course alias must not
-    // pull it back into its rack while it is at the vortex or another live station.
+    // 活动容器由物理操作定位。课程别名不得在它位于涡旋或其他活动工位时
+    // 把它拉回管架。
     if(actual&&location&&!['rack','bench','vial-rack','reaction-home'].includes(location)&&!location.startsWith('rack:')&&!location.startsWith('vial-rack:'))return actual.getWorldPosition(new THREE.Vector3())
     if(sample.role==='reaction'){
       if(sample.flask)return new THREE.Vector3(-.44+(index%5)*.16,.79,.30+Math.floor(index/5)*.18)
@@ -650,7 +669,6 @@ export function createImmersiveScene(canvas: HTMLCanvasElement, callbacks: Callb
       if(actual&&sample.physicalId==='reaction')mount('reaction-home',courseRack,hole.x,microRack.plateY+microRack.plateThickness,hole.z,microRack.bottomY)
       return position
     }
-    if(actual&&location&&!['rack','bench','vial-rack','reaction-home'].includes(location)&&!location.startsWith('rack:')&&!location.startsWith('vial-rack:'))return actual.getWorldPosition(new THREE.Vector3())
     let owner=sample.role==='vial'?vialRack:roots.get('rack')!
     const capacity=sample.role==='vial'?24:20,bank=Math.floor(index/capacity),seatIndex=index%capacity
     if(sample.role==='vial'&&bank>0){
@@ -771,8 +789,8 @@ export function createImmersiveScene(canvas: HTMLCanvasElement, callbacks: Callb
     const bounds=new THREE.Box3()
     for(const obj of focus)bounds.expandByObject(obj)
     if(!bounds.isEmpty()){
-      // Include the aspirate/withdrawal height of the pipette rather than
-      // centring only the small tube mouths and clipping the instrument top.
+      // 取景高度须包含移液器的吸/排液行程，而不是只对准小管口
+      // 而裁掉仪器顶部。
       bounds.max.y+=.32;bounds.expandByScalar(.025)
       commonCameraFrame.position.copy(bounds.getCenter(new THREE.Vector3()));commonCameraFrame.scale.copy(bounds.getSize(new THREE.Vector3()));commonCameraFrame.updateMatrixWorld(true)
       cameraHoldUntil=0;fly(['course:camera-frame'],false,[])
@@ -780,7 +798,7 @@ export function createImmersiveScene(canvas: HTMLCanvasElement, callbacks: Callb
     callbacks.hover(title+' · 依次完成各组操作（时间压缩）')
     controls.enabled=false
     await new Promise<void>(resolve=>{
-      coursePlayback={start:sceneNow(),duration:matchMedia('(prefers-reduced-motion: reduce)').matches?1:3800,actions,resolve,tool,solid,caps:new Map(),originals}
+      coursePlayback={start:sceneNow(),duration: reducedMotionQuery.matches ? 1 : 3800,actions,resolve,tool,solid,caps:new Map(),originals}
     })
   }
   function animateCoursePlayback(){
@@ -868,7 +886,11 @@ export function createImmersiveScene(canvas: HTMLCanvasElement, callbacks: Callb
     if(total===1)finishCoursePlayback()
   }
   let reagentRoots:THREE.Object3D[]=[]
-  const modeFor=(r:LabRoute):RouteMode=>r.id==='R1'?'R1_standard':r.id==='R2'?'R2_hydrolysis':'R3_shake_flask'
+  const modeFor = (r: LabRoute): RouteMode => {
+    if (r.id === 'R1') return 'R1_standard'
+    if (r.id === 'R2') return 'R2_hydrolysis'
+    return 'R3_shake_flask'
+  }
   function rebuild(r:LabRoute) {
     for(const [id,obj]of parts)if(id.endsWith(':cap')&&obj.userData.owner){delete obj.userData.looseCapRestPoint;obj.userData.owner.add(obj);obj.position.copy(obj.userData.closedPosition);obj.rotation.copy(obj.userData.closedRotation)}
     for(const id of ['reaction','equipment']){const old=roots.get(id);if(old){old.visible=false;fades.delete(old);delete old.userData.fadeTarget;delete old.userData.fadeValue}}
@@ -890,7 +912,7 @@ export function createImmersiveScene(canvas: HTMLCanvasElement, callbacks: Callb
     const react=models.layout.object(mode,'reaction')!;root('reaction',react,'反应容器',true);react.userData.pickBodyHeight=r.id==='R1'?.025:r.id==='R2'?.055:.07;react.userData.mouthHeight=r.id==='R1'?.048:r.id==='R2'?.108:.15;react.visible=true;react.position.set(.02,.80,.20);home.set('reaction',react.position.clone());cap('reaction',react)
     const equipment=models.layout.object(mode,'equipment')!;root('equipment',equipment,'反应设备');equipment.visible=true
     equipment.position.set(.45,.79,-.24);home.set('equipment',equipment.position.clone())
-    // Existing equipment is a bench-top assembly with a local origin.
+    // 既有设备是带局部原点的台面组件。
     const oldControls=equipment.getObjectByName('direct-controls');oldControls?.removeFromParent()
     const ctl=b.group('direct-controls',equipment)
     if(r.id==='R3'){ctl.position.z=.070;box(ctl,'shaker-control-panel',.44,.054,.004,0,.038,.132,0x294441)}
@@ -909,7 +931,25 @@ export function createImmersiveScene(canvas: HTMLCanvasElement, callbacks: Callb
     else if(r.id==='R2')mount('equipment:slot',equipment.getObjectByName('R2_bath_carrier')!,-.07,.025,0,-.090)
     else mount('equipment:slot',models.assemblies.shake.shaker.tray,-.10,.094,-.07,.004)
     slot.userData.pickPoint=r.id==='R2'?new THREE.Vector3(-.07,0,0):new THREE.Vector3()
-    const lid=r.id==='R3'?equipment.getObjectByName('R3_shaker_door_hinge')!:b.group('equipment-hinged-lid',ctl);if(r.id!=='R3'){lid.position.set(0,r.id==='R1'?.180:.195,-.12);lid.userData.hinged=true;const hinge=b.cylinder('lid-hinge-pin',.006,r.id==='R2'?.34:.29,a.metal());hinge.position.set(0,0,0);hinge.rotation.z=Math.PI/2;lid.add(hinge);lid.userData.pickPoint=new THREE.Vector3(.08,.007,.12);box(lid,'device-cover',r.id==='R2'?.36:.31,.012,.24,0,0,.12,0xb3cbc3)}if(r.id!=='R3'){box(lid,'cover-insulation',r.id==='R2'?.32:.27,.007,.20,0,-.011,.12,0x546574);box(lid,'cover-grip',.075,.016,.016,0,.015,.21,0x486c90);for(const x of [-.12,.12])box(lid,'cover-hinge-bracket',.022,.026,.018,x,0,.012,0x8f9da7)}reg('equipment:lid',lid,'设备盖／门');lid.userData.closedPosition??=lid.position.clone();if(r.id==='R3')lid.userData.swingDoor=true
+    const lid = r.id === 'R3' ? equipment.getObjectByName('R3_shaker_door_hinge')! : b.group('equipment-hinged-lid', ctl)
+    if (r.id !== 'R3') {
+      lid.position.set(0, r.id === 'R1' ? 0.180 : 0.195, -0.12)
+      lid.userData.hinged = true
+      const hinge = b.cylinder('lid-hinge-pin', 0.006, r.id === 'R2' ? 0.34 : 0.29, a.metal())
+      hinge.position.set(0, 0, 0)
+      hinge.rotation.z = Math.PI / 2
+      lid.add(hinge)
+      lid.userData.pickPoint = new THREE.Vector3(0.08, 0.007, 0.12)
+      box(lid, 'device-cover', r.id === 'R2' ? 0.36 : 0.31, 0.012, 0.24, 0, 0, 0.12, 0xb3cbc3)
+    }
+    if (r.id !== 'R3') {
+      box(lid, 'cover-insulation', r.id === 'R2' ? 0.32 : 0.27, 0.007, 0.20, 0, -0.011, 0.12, 0x546574)
+      box(lid, 'cover-grip', 0.075, 0.016, 0.016, 0, 0.015, 0.21, 0x486c90)
+      for (const x of [-0.12, 0.12]) box(lid, 'cover-hinge-bracket', 0.022, 0.026, 0.018, x, 0, 0.012, 0x8f9da7)
+    }
+    reg('equipment:lid', lid, '设备盖／门')
+    lid.userData.closedPosition ??= lid.position.clone()
+    if (r.id === 'R3') lid.userData.swingDoor = true
     fluids.get('reaction')?.dispose()
     const liquidTarget=models.liquids.get(mode)!
     const fill=createProfileLiquid({profile:liquidTarget.profile!,assets:a,key:'direct-reaction-'+r.id,color:0xd7b950})
@@ -926,10 +966,10 @@ export function createImmersiveScene(canvas: HTMLCanvasElement, callbacks: Callb
       const title=step.title.replace(/^加入|^补水至.*$|^甲醇.*$|^分份萃取/g,'') || (step.source.includes('water')?'纯水':step.source.includes('extractant')?'乙酸乙酯':'甲醇')
       defs.set(step.source,{title:step.source.includes('methanol')?'甲醇':step.source.includes('extractant')?'乙酸乙酯':title,enzyme:!!step.cold,amount:step.reference})
     }
-    let e=0,k=0
+    let enzymeIndex = 0, bottleIndex = 0
     for(const [id,def] of defs) {
       const v=b.vessel('direct-stock-'+r.id+'-'+id.slice(8),def.enzyme?'tube':'bottle',def.enzyme?.011:.028,def.enzyme?.05:.12,def.title,false,{appearance:def.enzyme?'polypropylene':'glass',closure:def.enzyme?'hinged':'screw',clarity:true,capColor:def.enzyme?0x8ca4af:0x3565ad})
-      v.group.position.set(def.enzyme?-.485+e++*.085:-.30+(k++%4)*.12,def.enzyme?.807:.79,def.enzyme?-.347:-.10+Math.floor((k-1)/4)*.14)
+      v.group.position.set(def.enzyme ? -0.485 + enzymeIndex++ * 0.085 : -0.30 + (bottleIndex++ % 4) * 0.12, def.enzyme ? 0.807 : 0.79, def.enzyme ? -0.347 : -0.10 + Math.floor((bottleIndex - 1) / 4) * 0.14)
       scene.add(v.group);root(id,v.group,def.title,true);v.group.userData.pickBodyHeight=def.enzyme?.045:.06;v.group.userData.mouthHeight=def.enzyme?.052:.122;cap(id,v.group);reagentRoots.push(v.group)
       const concentration=def.amount.split('；').find(part=>part.includes('母液'))??''
       const stockLabel=v.group.getObjectByName(v.group.name+'_label') as THREE.Mesh|undefined
@@ -957,8 +997,8 @@ export function createImmersiveScene(canvas: HTMLCanvasElement, callbacks: Callb
       const vial=b.vessel('direct-'+id,'tube',.0057,.029,label,false,{appearance:'glass',closure:'screw',clarity:true})
       scene.add(vial.group);root(id,vial.group,label,true);vial.group.userData.pickBodyHeight=.022;vial.group.userData.mouthHeight=.0324;cap(id,vial.group)
       const fill=createProfileLiquid({profile:vial.profile,assets:a,key:id,color:0xd7bd65});vial.group.add(fill.anchor);fluids.set(id,fill)
-      // Both analytical methods receive independent numbered wells below.
     }
+    // 两种分析方法都在下方获得独立编号瓶位。
     for(const child of [...vialRack.children])if(child.name.startsWith('vial-number-seat')){child.removeFromParent();parts.delete(child.userData.directId)}
     const allVials=[...ids.map(id=>'vial:'+id),...secondIds]
     for(const [index,id] of allVials.entries()) {
@@ -1055,8 +1095,9 @@ export function createImmersiveScene(canvas: HTMLCanvasElement, callbacks: Callb
       activeZone=/sample|identify|report/.test(step.id)?'analysis':'reaction'
       const support=roots.get('tool-rack')!
       support.position.set(-2.03,.55,1.78);home.set('tool-rack',support.position.clone())
-      const box=roots.get('tipbox')!
-      box.position.set(-2.20,.55,1.73);home.set('tipbox',box.position.clone())
+      const tipBox = roots.get('tipbox')!
+      tipBox.position.set(-2.20, 0.55, 1.73)
+      home.set('tipbox', tipBox.position.clone())
       const waste=roots.get('waste')!
       waste.position.set(-1.89,.55,1.77);home.set('waste',waste.position.clone())
       vialRack.position.set(-1.51,.55,1.69);home.set('vial-rack',vialRack.position.clone())
@@ -1081,12 +1122,12 @@ export function createImmersiveScene(canvas: HTMLCanvasElement, callbacks: Callb
     put('tipbox',-.33,-.015);put('tool-rack',-.27,.25);put('glass-tool-rack',-.64,.26);put('waste',-.57,.02)
     put('ice',-.35,-.30);put('enzyme-rest',-.05,.12)
     put('reaction-home',.52,.20)
-    const reactionHome=home.get('reaction')!;reactionHome.set(.52,.80,.20)
+    const reactionPoint = home.get('reaction')!
+    reactionPoint.set(0.52, 0.80, 0.20)
     put('rack',.88,.06,.785)
     for(const [i,obj]of reagentRoots.entries()){
       const id=obj.userData.directId,isCold=obj.userData.bodyHeight<.08
       const pos=isCold?roots.get('ice')!.position.clone().add(new THREE.Vector3(id.endsWith('sus')?0:-.085,.032,-.047)):new THREE.Vector3(-.08+(i%4)*.105,.79,-.18-Math.floor(i/4)*.16)
-      
       home.set(id,pos)
     }
     for(const [i,id]of (['P20','P200','P5','P10'] as ToolId[]).entries())home.set('tool:'+id,new THREE.Vector3(i<2?-.315+(i*.09):-.675+(i-2)*.07,i<2?.802:.82,i<2?.25:.26))
@@ -1169,7 +1210,6 @@ export function createImmersiveScene(canvas: HTMLCanvasElement, callbacks: Callb
       showObject(obj,show)
     }
     for(const id of sampleIds(s))if(roots.get(id)?.visible)roots.get('rack')!.visible=true
-    // Attached caps inherit owner visibility; unrelated stock is stored out of view.
   }
   function operationFocus():string[] {
     if(session&&['hplc:start','hplc:screen'].includes(instruction(session).source))
@@ -1193,8 +1233,8 @@ export function createImmersiveScene(canvas: HTMLCanvasElement, callbacks: Callb
       const target=want.target??physical(session).dock
       return ['tool:P200',...(target?[target]:want.source.startsWith('tool:')?[]:[want.source])]
     }
-    // A loose cap and its owner are the active work area, even when the next
-    // handoff uses an instrument on a different bench. Do not frame that whole room.
+    // 松放的瓶盖及其容器才是活动工作区，即使下一步交接使用另一台面上的
+    // 仪器，也不要把整个房间纳入取景。
     if(want.source.endsWith(':cap'))return [want.source,want.source.slice(0,-4)]
     if(session.routeId==='chem-synthesis'&&step.id==='chem-a-nmr'){
       if(want.source==='nmr:wipe')return ['nmr:tube','nmr:wipe']
@@ -1255,9 +1295,9 @@ export function createImmersiveScene(canvas: HTMLCanvasElement, callbacks: Callb
     if(targetId==='equipment:slot'&&session?.routeId==='R3'){const equipment=roots.get('equipment')!.getWorldPosition(new THREE.Vector3());ports.push(new THREE.Vector3(end.x,0,equipment.z+.205+.10),new THREE.Vector3(end.x,0,.60),new THREE.Vector3(origin.x,0,.60))}
     if(targetId==='filter-waste'){const rim=new THREE.Box3().setFromObject(filterWaste).max.y;ports.push(new THREE.Vector3(end.x,rim-(shape.min.y-origin.y)+.012,end.z))}
     if((obj.userData.directId==='nmr:tube'||obj.userData.directId?.startsWith('nmr:batch:'))&&targetId?.startsWith('nmr:slot')&&origin.z>1.3){
-      // A long tube prepared inside the hood first leaves through the open sash.
-      // It then passes around the side before rising to the external carousel.
-      // Every connecting edge still uses the full-shell collision check below.
+      // 通风橱内制备的长管先经敞开的拉门离开。
+      // 再绕侧面绕行，然后上升到外部转盘。
+      // 每条连接边仍使用下方的整体外壳碰撞检查。
       const top=new THREE.Box3().setFromObject(chemicalStation.group.getObjectByName('hood-worktop')!),front=top.max.z+.08
       ports.push(new THREE.Vector3(origin.x,origin.y,front),new THREE.Vector3(end.x,origin.y,front),new THREE.Vector3(end.x,end.y+.06,front),new THREE.Vector3(end.x,end.y+.06,end.z))
     }
@@ -1292,8 +1332,8 @@ export function createImmersiveScene(canvas: HTMLCanvasElement, callbacks: Callb
     if(obstacleFrame===frame)return obstacleBoxes
     obstacleFrame=frame;obstacleBoxes=[]
     scene.updateMatrixWorld(true)
-    // Discover visible physical meshes, including chemical devices, NMR and room
-    // panels. Labels, guidance and liquid surfaces are not solid obstructions.
+    // 收集可见实体网格，包括化学装置、核磁与房间板件。
+    // 标签、引导件与液面不算实体遮挡。
     obstacleBoxes=[...physicalSolids().map(({box})=>box.expandByScalar(cameraClearance)),...panelCameraBounds.map(box=>box.clone().expandByScalar(cameraClearance))]
     return obstacleBoxes
   }
@@ -1304,28 +1344,19 @@ export function createImmersiveScene(canvas: HTMLCanvasElement, callbacks: Callb
     return safeCameraPath(from,to,cameraObstacles())
   }
   function relocateCamera(position:THREE.Vector3,target:THREE.Vector3){
-    // Invalid starts or disconnected free space use an exterior cut with a fade.
-    // No interpolation through an instrument, even while the canvas is fading.
+    // 起点无效或自由空间不连通时，用带淡入的外部切镜。
+    // 即使画布正在淡入，也绝不插值穿过仪器。
     canvas.animate([{opacity:0},{opacity:1}],{duration:240});cameraCuts++;lastSafeCamera=position.clone()
     camera.position.copy(position);controls.target.copy(target);cameraFlight=null
     controls.enableDamping=false;controls.update();controls.enableDamping=true
-  }
-  function pointOnCameraPath(path:THREE.Vector3[],progress:number):THREE.Vector3 {
-    const lengths=path.slice(1).map((point,index)=>point.distanceTo(path[index]))
-    let distance=progress*lengths.reduce((sum,length)=>sum+length,0)
-    for(let i=0;i<lengths.length;i++){
-      if(distance<=lengths[i])return path[i].clone().lerp(path[i+1],lengths[i]>0?distance/lengths[i]:1)
-      distance-=lengths[i]
-    }
-    return path.at(-1)!.clone()
   }
   function contactClear(id:string,from:THREE.Vector3):boolean {
     const object=parts.get(id);if(!object||!objectIsVisible(object))return false
     const point=projected(object).unproject(camera)
     const direction=point.clone().sub(from),length=direction.length()
     const check=new THREE.Raycaster(from,direction.normalize(),0,Math.max(0,length-.015));check.camera=camera
-    // Fixtures such as the hood are registered as parts, not movable roots.
-    // Use the complete visible scene so a labelled contact cannot see through a wall.
+    // 通风橱等固定装置注册为 parts 而非可移动 roots。
+    // 用完整可见场景做检测，避免标记的接触点穿墙可见。
     const first=check.intersectObjects(scene.children,true).find(h=>h.object instanceof THREE.Mesh&&isSelectableHit(h))
     return !first||first.object===object||isChild(first.object,object)
   }
@@ -1382,9 +1413,9 @@ export function createImmersiveScene(canvas: HTMLCanvasElement, callbacks: Callb
     if(kind.startsWith('syringe-fill:')){
       const id=kind.slice(13),obj=roots.get(id),origin=home.get(id)
       if(obj&&origin){
-        // Reserve the complete rotating vessel envelope before the pouring motion.
-        // The sin(pi*t) translation stays on this segment; a pivot-centred sphere
-        // encloses every rotation, rather than checking just the starting pose.
+        // 倒液运动前先预留完整的旋转容器包络。
+        // sin(pi*t) 平移保持在本段内；以枢轴为中心的球体
+        // 包住所有旋转姿态，而不是只检查起始姿态。
         const pivot=obj.getWorldPosition(new THREE.Vector3()),shape=new THREE.Box3().setFromObject(obj)
         let radius=0
         for(const x of [shape.min.x,shape.max.x])for(const y of [shape.min.y,shape.max.y])for(const z of [shape.min.z,shape.max.z])radius=Math.max(radius,pivot.distanceTo(new THREE.Vector3(x,y,z)))
@@ -1392,8 +1423,8 @@ export function createImmersiveScene(canvas: HTMLCanvasElement, callbacks: Callb
         panelCameraBounds=[new THREE.Box3().setFromPoints([origin,pour]).expandByScalar(radius+.002)]
         obstacleFrame=-1
         if(cameraBlocked(camera.position)){
-          // Choose an exterior shot before the vessel moves, then fade into it.
-          // A camera path cannot be played concurrently through a future pour.
+          // 容器移动前先选外部机位，再淡入切换。
+          // 相机路径不能与未来的倒液过程并行播放。
           cameraHoldUntil=0;fly(['filter',id],false,[])
           if(cameraFlight)relocateCamera(cameraFlight.to,cameraFlight.target)
         }
@@ -1430,9 +1461,9 @@ export function createImmersiveScene(canvas: HTMLCanvasElement, callbacks: Callb
     return Math.max(.03,.65*(volumes[id]??100000)/100000)
   }
   function beginActionAnimation(obj:THREE.Object3D,fromPosition:THREE.Vector3,fromRotation:THREE.Euler,kind:string,targetId:string|undefined,stepId:string,beforeVolumes:Record<string,number>,settling=false) {
-    // Dedicated separating-funnel motion owns these transforms throughout the action.
+    // 分液漏斗专用运动在整个动作期间独占这些变换。
     if(['chem:sep-mix','chem:sep-pour'].includes(obj.userData.directId)||kind==='hold'&&session&&physical(session).pending?.motion)return
-    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return
+    if(reducedMotionQuery.matches)return
     if(!obj.parent)return
     if(obj.userData.motionStartWorld){fromPosition=obj.parent.worldToLocal(obj.userData.motionStartWorld.clone());delete obj.userData.motionStartWorld}
     cameraFlight=null
@@ -1470,7 +1501,7 @@ export function createImmersiveScene(canvas: HTMLCanvasElement, callbacks: Callb
     else phases=['准备','动作发生','状态稳定','完成']
     return phases[t<.3?0:t<.58?1:t<.8?2:3]
   }
-  function equipmentVisibility(analysis:boolean,_detection:boolean) {
+  function equipmentVisibility(analysis:boolean) {
     const id=currentStep(session!).id,rid=route!.id
     for(const key of ['equipment','reaction','reaction-home']){const obj=roots.get(key);if(obj)obj.visible=true}
     for(const key of ['hplc','hplc:tray','hplc:lid','terminal'])roots.get(key)!.visible=analysis
@@ -1615,15 +1646,15 @@ export function createImmersiveScene(canvas: HTMLCanvasElement, callbacks: Callb
     const p=physical(s),want=instruction(s),step=currentStep(s),transferStep=step.kind==='transfer'?step:null
     if(previouslyRunning&&!p.busyUntil)cameraHoldUntil=Math.max(cameraHoldUntil,sceneNow()+resultPause())
     previouslyRunning=!!p.busyUntil
-    const analysis=step.id==='niu-peak-run'||step.id.startsWith('chem-b-lc')||step.kind==='hplc'||step.kind==='report'||(step.id==='r2-filter'&&s.actionIndex===1),detection=/lcms|tlc|od12|od48/.test(step.id)
-    equipmentVisibility(analysis,detection)
+    const analysis=step.id==='niu-peak-run'||step.id.startsWith('chem-b-lc')||step.kind==='hplc'||step.kind==='report'||(step.id==='r2-filter'&&s.actionIndex===1)
+    equipmentVisibility(analysis)
     arrangeStep(s)
     const resources=resourceState(p),consumed=cleanTipsUsed(resources),discarded=wasteTipsStored(resources)
     tipSlots.forEach((o,i)=>o.visible=i>=consumed);usedTips.forEach((o,i)=>o.visible=i<discarded-(actionAnimation?.targetId==='waste'?1:0))
     for(const obj of reagentRoots)obj.visible=true
     for(const id of [...sampleIds(s),...vialIds(s)]){const obj=roots.get(id);if(obj)obj.visible=true}
     roots.get('rack')!.visible=[...sampleIds(s),...vialIds(s)].some(id=>roots.get(id)?.visible)
-    tray.position.z=p.caps['hplc:lid']?.37:.17
+    tray.position.z=p.caps['hplc:lid']?0.37:0.17
     quenchSeat.position.z=0
     scene.updateMatrixWorld(true)
     for(const [id,obj] of roots) {
@@ -1679,7 +1710,6 @@ export function createImmersiveScene(canvas: HTMLCanvasElement, callbacks: Callb
       else if(capOpen){if(obj.userData.liftCover)obj.position.add(new THREE.Vector3(0,.05,-.24));else if(obj.userData.hinged)obj.rotation.x=-1.85;else obj.position.add(obj.userData.drawer?new THREE.Vector3(0,0,.20):new THREE.Vector3(0,0,-.12))}
     }
     filterDisk.visible=!Object.entries(p.locations).some(([id,location])=>id.startsWith('filter:membrane:')&&location==='filter:slot')
-    tray.position.z=p.caps['hplc:lid']?.37:.17
     samplerNeedle.visible=analysis
     for(const [id,fill] of fluids)fill.setFraction(fractionFor(id,p.volumes))
     applyComparisonSamples()
@@ -1707,10 +1737,9 @@ export function createImmersiveScene(canvas: HTMLCanvasElement, callbacks: Callb
     textFor('balance:display','称量 / g\n'+(solidOnBalance?'1.6200':s.massText||'0.0000'))
     textFor('quench:display','设定 '+(p.fields['quench:temperature']??100)+' °C\n'+(p.busyUntil&&p.pending?.source==='quench:start'?'加热中':(p.fields['quench:duration']??30)+' min · 程序'))
     textFor('centrifuge:display',acid?'10000 rpm · 10 min\n'+(p.pending?.source==='centrifuge:start'?'运行中':'停止'):(p.fields['centrifuge:rcf']??0)+' ×g\n'+(p.fields['centrifuge:duration']??0)+' min')
-    quenchSeat.position.z=0
     syringe.position.y=.15;piston.position.y=.235+.10*Math.min(1,(p.volumes.syringe??0)/1000);syringeLiquid.visible=(p.volumes.syringe??0)>0;filterDisk.visible=![...Object.values(p.locations)].includes('filter:slot')
     powder.visible=Number(s.massText)>0;powder.scale.set(.7+Number(s.massText),.2+Number(s.massText)*.3,.7+Number(s.massText))
-    // Names live in the HUD; remove floating legacy label planes and duplicate screens.
+    // 名称由 HUD 承载；移除悬浮的旧标签平面与重复屏幕。
     scene.traverse(obj=>{if(/label|_setpoint$|_control_knob$|HPLC_screen/.test(obj.name))obj.visible=obj.name.startsWith('direct-stock-')&&obj.name.endsWith('_label')})
     for(const item of labels)if(item.key.includes('label')||item.key.startsWith('tool:')||item.key==='vortex:display')item.mesh.visible=false
     stepVisibility(s)
@@ -1748,7 +1777,7 @@ export function createImmersiveScene(canvas: HTMLCanvasElement, callbacks: Callb
       const object=parts.get(instruction(session).source)
       if(object&&objectIsVisible(object)){
         const p=projected(object),px=rect.left+(p.x+1)*rect.width/2,py=rect.top+(1-p.y)*rect.height/2
-        const tolerance=matchMedia('(pointer:coarse)').matches?22:15
+        const tolerance=coarsePointerQuery.matches?22:15
         if(p.z<1&&Math.hypot(x-px,y-py)<=tolerance&&contactClear(instruction(session).source,camera.position))return object
       }
     }
@@ -1870,7 +1899,7 @@ export function createImmersiveScene(canvas: HTMLCanvasElement, callbacks: Callb
     let target:THREE.Object3D|null=null
     if(d.drag) {
       target=hit(e.clientX,e.clientY,d.object)
-      // Small screen-space tolerance only near the actual expected contact point.
+      // 仅在真实预期接触点附近使用小的屏幕空间容差。
       const want=session?instruction(session):null,expected=want?.target?parts.get(want.target):undefined
       if(expected&&objectIsVisible(expected)) {
         const work=toolWorkPoint(d.object).project(camera),p=operationPoint(want!.target!).project(camera),rect=canvas.getBoundingClientRect()
@@ -1919,7 +1948,7 @@ export function createImmersiveScene(canvas: HTMLCanvasElement, callbacks: Callb
   const resize=()=>{if(sceneHidden()){resizePending=true;return}const rect=canvas.parentElement!.getBoundingClientRect();renderer.setSize(rect.width,rect.height,false);camera.aspect=rect.width/Math.max(1,rect.height);camera.updateProjectionMatrix();resizePending=true}
   const observer=new ResizeObserver(resize);observer.observe(canvas.parentElement!);resize()
   camera.position.set(.1,1.7,2.3);controls.target.set(.1,.85,0);controls.update()
-  // A separate presentation scene clones existing models; no live sample is moved.
+  // 独立的展示场景克隆既有模型；不移动任何真实样品。
   const zoneExplorer=createZoneExplorer(canvas,{
     note(zone){return session?.routeId==='R2'&&zone==='analysis'?'。本路线 TLC 展开/显色与完整冻干目前仍为资料交接，尚未完整实体化。':''},
     sources(zone){
@@ -1967,9 +1996,9 @@ export function createImmersiveScene(canvas: HTMLCanvasElement, callbacks: Callb
     if(actionAnimation) {
       const a=actionAnimation,t=Math.min(1,(sceneNow()-a.start)/a.duration)
       let u=t<.48?t/.48*.78:t<.7?.78:.78+(t-.7)/.3*.22
-      u=u*u*(3-2*u);a.obj.position.lerpVectors(a.fromPosition,a.toPosition,u)
+      u=THREE.MathUtils.smoothstep(u,0,1);a.obj.position.lerpVectors(a.fromPosition,a.toPosition,u)
       a.obj.rotation.set(THREE.MathUtils.lerp(a.fromRotation.x,a.toRotation.x,u),THREE.MathUtils.lerp(a.fromRotation.y,a.toRotation.y,u),THREE.MathUtils.lerp(a.fromRotation.z,a.toRotation.z,u))
-      // Loose caps follow the prevalidated full-shell transport path.
+      // 松放瓶盖沿预先验证的整体外壳运输路径移动。
       const isTool=/^tool:P/.test(a.obj.userData.directId??'')
       if(a.kind==='drop'&&!a.motionPath&&!isTool&&!a.settling){const clearance=Math.max(a.fromPosition.y,a.toPosition.y)+.12;if(t<.25){a.obj.position.copy(a.fromPosition);a.obj.position.y=THREE.MathUtils.lerp(a.fromPosition.y,clearance,smooth(t/.25))}else if(t<.7){a.obj.position.lerpVectors(a.fromPosition,a.toPosition,smooth((t-.25)/.45));a.obj.position.y=clearance}else{a.obj.position.copy(a.toPosition);a.obj.position.y=THREE.MathUtils.lerp(clearance,a.toPosition.y,smooth((t-.7)/.3))}}
       if(a.kind==='drop'&&isTool){
@@ -1977,7 +2006,6 @@ export function createImmersiveScene(canvas: HTMLCanvasElement, callbacks: Callb
         if(a.motionPath)a.obj.position.copy(a.obj.parent!.worldToLocal(pointOnPath(a.motionPath,move)))
         else {a.obj.position.lerpVectors(a.fromPosition,a.toPosition,move);a.obj.position.y+=Math.sin(Math.PI*move)*.10}
         if(a.targetId==='tipbox'){
-          // The nozzle presses into the rack; the installed tip lifts clear.
           const press=t<.65?0:t<.8?smooth((t-.65)/.15):1-smooth((t-.8)/.2)
           a.obj.position.y-=.094*press
           const tip=toolTips.get(session!.selectedTool);if(tip)tip.visible=t>=.8
@@ -2008,11 +2036,11 @@ export function createImmersiveScene(canvas: HTMLCanvasElement, callbacks: Callb
       callbacks.hover(animationText(a,t))
       for(const [id,from] of a.fluidFrom){const to=a.fluidTo.find(([key])=>key===id)?.[1]??from;fluids.get(id)?.setFraction(from+(to-from)*smooth((t-.18)/.6))}
       transferStream.visible=false
-      if(t===1){if(a.fallingTip)a.fallingTip.removeFromParent();transferStream.visible=false;actionAnimation=null;controls.enabled=true;callbacks.hover('');if(route&&session)sync(route,session);if(a.pourAfter){panelMotion={kind:'add-substrate',start:sceneNow()};cameraHoldUntil=sceneNow()+3900}}
+      if(t===1){if(a.fallingTip)a.fallingTip.removeFromParent();actionAnimation=null;controls.enabled=true;callbacks.hover('');if(route&&session)sync(route,session);if(a.pourAfter){panelMotion={kind:'add-substrate',start:sceneNow()};cameraHoldUntil=sceneNow()+3900}}
     }
     if(cameraFlight) {
-      const t=Math.min(1,(sceneNow()-cameraFlight.start)/(matchMedia('(prefers-reduced-motion: reduce)').matches?1:1200)),ease=t*t*(3-2*t)
-      camera.position.copy(pointOnCameraPath(cameraFlight.path,ease));controls.target.lerpVectors(cameraFlight.fromTarget,cameraFlight.target,ease)
+      const t=Math.min(1,(sceneNow()-cameraFlight.start)/(reducedMotionQuery.matches?1:1200)),ease=THREE.MathUtils.smoothstep(t,0,1)
+      camera.position.copy(pointOnPath(cameraFlight.path,ease));controls.target.lerpVectors(cameraFlight.fromTarget,cameraFlight.target,ease)
       if(t===1)cameraFlight=null
     }
     previewHeldOperation(sceneNow())
@@ -2021,6 +2049,7 @@ export function createImmersiveScene(canvas: HTMLCanvasElement, callbacks: Callb
     const safe=constrainCamera(beforeOrbit,camera.position,cameraObstacles())
     if(safe.distanceToSquared(camera.position)>1e-12){
       cameraBlocks++;camera.position.copy(safe);controls.enableDamping=false;controls.update();controls.enableDamping=true
+      // controls.update() 可能把相机位置写回，故再次强制落到安全点。
       camera.position.copy(safe)
     }
     if(!cameraBlocked(camera.position))lastSafeCamera=camera.position.clone()
@@ -2060,7 +2089,7 @@ export function createImmersiveScene(canvas: HTMLCanvasElement, callbacks: Callb
         if(tube&&location.startsWith('centrifuge:slot:')&&tube!==down?.object&&tube!==actionAnimation?.obj)mountObject(tube,location)
       }
     }
-    // The needle moves above each vial before descending through its septum.
+    // 进样针先移到每个瓶上方，再穿过隔垫下降。
     const queue=session?(session.routeId==='chem-acid'?physical(session).loaded:['standard:isoquercitrin',...(session.routeId==='R3'?['niu:quercetin-standard']:[]),...physical(session).loaded]):[]
     if(running==='hplc:start'&&session&&queue.length){
       const elapsed=Math.max(0,Math.min(.9999,1-(physical(session).busyUntil-Date.now())/2500))
@@ -2082,8 +2111,8 @@ export function createImmersiveScene(canvas: HTMLCanvasElement, callbacks: Callb
       if(vial){
         const start=filter.localToWorld(new THREE.Vector3(0,.065,0)),end=receiving?.surface.getWorldPosition(new THREE.Vector3())??vial.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0,.006,0))
         end.y=Math.max(vial.getWorldPosition(new THREE.Vector3()).y+.004,end.y)
-        const a=filter.worldToLocal(start),b=filter.worldToLocal(end),delta=b.clone().sub(a)
-        filterStream.position.copy(a).add(b).multiplyScalar(.5);filterStream.scale.y=delta.length();filterStream.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),delta.normalize())
+        const startLocal=filter.worldToLocal(start),endLocal=filter.worldToLocal(end),delta=endLocal.clone().sub(startLocal)
+        filterStream.position.copy(startLocal).add(endLocal).multiplyScalar(.5);filterStream.scale.y=delta.length();filterStream.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),delta.normalize())
       }
     }
     else {const fraction=Math.min(1,(session?physical(session).volumes.syringe??0:0)/1000);syringeLiquid.scale.y=Math.max(.001,fraction);syringeLiquid.position.y=.095+.05*fraction;piston.position.y=.235+.10*fraction}
@@ -2152,7 +2181,7 @@ export function createImmersiveScene(canvas: HTMLCanvasElement, callbacks: Callb
   })
   function showZone(zone:string){
     if(!['prep','reaction','analysis'].includes(zone)||!session)return
-    if(procedureRunning)stopProcedure=true // Resume inspection explicitly after browsing, at an action boundary.
+    if(procedureRunning)stopProcedure=true // 浏览结束后在动作边界显式恢复检查。
     if(actionAnimation||panelMotion||down||automaticBusy||procedureRunning||coursePlayback||physical(session).busyUntil||sceneNow()<cameraHoldUntil){
       pendingZone=zone;cameraDeferred=true;callbacks.hover('当前动作完成后打开区域器材介绍');return
     }
@@ -2244,7 +2273,7 @@ export function createImmersiveScene(canvas: HTMLCanvasElement, callbacks: Callb
           if(want.kind==='drop'&&obj&&want.target&&!dropClear(obj,want.source,want.target))return false
           if(want.kind==='hold'&&obj&&!pdPourClear(obj))return false
           const pour=want.source==='add-substrate'||want.source.startsWith('syringe-fill:')&&current.routeId!=='chem-acid'
-          if(pour&&!matchMedia('(prefers-reduced-motion: reduce)').matches)startPanelMotion(want.source)
+          if(pour&&!reducedMotionQuery.matches)startPanelMotion(want.source)
           if(!callbacks.intent({kind:want.kind==='adjust'?'tap':want.kind,source:want.source,target:want.target})){if(pour){panelMotion=null;hidePour()}return false}
           const event=physical(current).events.at(-1)
           if(event?.source===want.source)event.method='inspect'
@@ -2279,9 +2308,43 @@ export function createImmersiveScene(canvas: HTMLCanvasElement, callbacks: Callb
       }finally{if(version===presentationVersion){automaticBusy=false;controls.enabled=true}}
       return !stopProcedure&&version===presentationVersion
     },
-    resetPresentation(){zoneExplorer.close();lastCommonFrame='';pendingZone=null;presentationVersion++;procedureRunning=false;automaticBusy=false;previouslyRunning=false;for(const [object]of fades){object.visible=object.userData.fadeTarget===1}fades.clear();for(const object of roots.values()){delete object.userData.fadeTarget;delete object.userData.fadeValue;object.traverse(child=>{if(!(child instanceof THREE.Mesh))return;for(const m of Array.isArray(child.material)?child.material:[child.material]){const base=baseOpacities.get(m);if(base){m.opacity=base.opacity;m.transparent=base.transparent;m.depthWrite=base.depthWrite}}})}zoneObjects.clear();visibilityZone='';cameraHoldUntil=0;cameraDeferred=false;stopProcedure=true;piston.visible=true;actionAnimation?.fallingTip?.removeFromParent();actionAnimation=null;panelMotion=null;panelCameraBounds=[];obstacleFrame=-1;cameraFlight=null;hidePour();cancel();rotor.rotation.set(0,0,0);cup.position.x=0;piston.position.y=.23;transferStream.visible=false;filterStream.visible=false;boat.rotation.set(0,0,0);models.assemblies.shake.shaker.tray.position.x=0;models.assemblies.shake.shaker.tray.position.z=0;lastFocus=''},
+    resetPresentation(){
+      zoneExplorer.close();
+      lastCommonFrame='';
+      pendingZone=null;
+      presentationVersion++;
+      procedureRunning=false;
+      automaticBusy=false;
+      previouslyRunning=false;
+      for(const [object]of fades){object.visible=object.userData.fadeTarget===1}
+      fades.clear();
+      for(const object of roots.values()){delete object.userData.fadeTarget;delete object.userData.fadeValue;object.traverse(child=>{if(!(child instanceof THREE.Mesh))return;for(const m of Array.isArray(child.material)?child.material:[child.material]){const base=baseOpacities.get(m);if(base){m.opacity=base.opacity;m.transparent=base.transparent;m.depthWrite=base.depthWrite}}})}
+      zoneObjects.clear();
+      visibilityZone='';
+      cameraHoldUntil=0;
+      cameraDeferred=false;
+      stopProcedure=true;
+      piston.visible=true;
+      actionAnimation?.fallingTip?.removeFromParent();
+      actionAnimation=null;
+      panelMotion=null;
+      panelCameraBounds=[];
+      obstacleFrame=-1;
+      cameraFlight=null;
+      hidePour();
+      cancel();
+      rotor.rotation.set(0,0,0);
+      cup.position.x=0;
+      piston.position.y=.23;
+      transferStream.visible=false;
+      filterStream.visible=false;
+      boat.rotation.set(0,0,0);
+      models.assemblies.shake.shaker.tray.position.x=0;
+      models.assemblies.shake.shaker.tray.position.z=0;
+      lastFocus=''
+    },
     rebuildOnNextSync(){forceRebuild=true},
-    playPanelAction(kind:string){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;startPanelMotion(kind)},
+    playPanelAction(kind:string){if(reducedMotionQuery.matches)return;startPanelMotion(kind)},
     focusZone:showZone,
     get zoneBrowsing(){return zoneExplorer.active},
     cancelInteraction(){zoneExplorer.close();if(pendingZone){pendingZone=null;cameraDeferred=false}cancel();if(route&&session)sync(route,session)},
@@ -2303,8 +2366,8 @@ export function createImmersiveScene(canvas: HTMLCanvasElement, callbacks: Callb
         for(const x of [bounds.min.x,bounds.max.x])for(const y of [bounds.min.y,bounds.max.y])for(const z of [bounds.min.z,bounds.max.z])points.push(new THREE.Vector3(x,y,z).project(camera))
         return [{id,left:Math.min(...points.map(p=>(p.x+1)*rect.width/2)),right:Math.max(...points.map(p=>(p.x+1)*rect.width/2)),top:Math.min(...points.map(p=>(1-p.y)*rect.height/2)),bottom:Math.max(...points.map(p=>(1-p.y)*rect.height/2))}]
       })
-      // Include standalone active vessels and aliases, not only comparison views.
-      // Dedupe by rendered object identity: an alias must not collide with itself.
+      // 纳入独立活动容器与别名，而不仅是对比视图。
+      // 按渲染对象身份去重：别名不得与自身判为碰撞。
       const vesselObjects=new Map<THREE.Object3D,string>()
       for(const [id,obj] of roots)if(/^(reaction$|sample:|aliquot:|vial:|chem:product$|chem:flask$|chem:tube:|standard:|acid-balance$|nmr:tube)/.test(id)&&objectIsVisible(obj))vesselObjects.set(obj,id)
       for(const [id,view]of comparisonVials)if(objectIsVisible(view.rendered)&&!vesselObjects.has(view.rendered))vesselObjects.set(view.rendered,id)
@@ -2316,8 +2379,54 @@ export function createImmersiveScene(canvas: HTMLCanvasElement, callbacks: Callb
         const overlap=a.box.clone().intersect(b.box).getSize(new THREE.Vector3())
         if(Math.min(overlap.x,overlap.y,overlap.z)>.002)vesselClearance.push({a:a.id,b:b.id,overlap:overlap.toArray()})
       }
-      return {zoneExplorer:zoneExplorer.diagnostics(),consumableState:session?{...resourceState(physical(session)),cleanVisible:tipSlots.filter(o=>o.visible).length,wasteVisible:usedTips.filter(o=>o.visible).length,falling:actionAnimation?.fallingTip?.visible?actionAnimation.fallingTip.getWorldPosition(new THREE.Vector3()).toArray():null,retained:usedTips.filter(o=>o.visible).map(o=>o.getWorldPosition(new THREE.Vector3()).toArray()),binOrigin:waste.getWorldPosition(new THREE.Vector3()).toArray()}:null,commonFrameCount,vesselClearance,vesselDiagnosticCount:vessels.length,largeRackCount:1+[...additionalLargeRacks.values()].filter(rack=>rack.visible).length,chemical:chemicalStation.diagnostics(),coursePlayback:coursePlayback?{phase:(sceneNow()-coursePlayback.start)/coursePlayback.duration,count:coursePlayback.actions.length}:null,comparisonSamples:[...comparisonVials].map(([id,view])=>({id,position:view.rendered.getWorldPosition(new THREE.Vector3()).toArray(),location:view.state.location,visible:objectIsVisible(view.rendered),volume:view.state.volume,role:view.state.role,owner:view.state.owner,created:view.created})),parallelEquipment:[...parallelEquipment].map(([bank,obj])=>({bank,visible:objectIsVisible(obj),position:obj.position.toArray()})),nmrBatch:[...nmrBatchTubes].map(([id,obj])=>({id,position:obj.position.toArray(),visible:objectIsVisible(obj)})),centrifugeBanks:1+extraCentrifuges.filter(entry=>entry.root.visible).length,interacting:!!down,contactVisibility:session?[instruction(session).source,instruction(session).target].filter((id):id is string=>!!id&&parts.has(id)).map(id=>({id,clear:contactClear(id,camera.position)})):[],presentationVersion,cameraCollision:cameraBlocked(camera.position),transportBlocks,transportFailure,cameraSafety:{clearance:cameraClearance,obstacles:cameraObstacles().length,cuts:cameraCuts,blocks:cameraBlocks,path:cameraFlight?.path.map(p=>p.toArray())},fading:fades.size,procedureRunning,pour:{visible:boat.visible,grains:granules.filter(grain=>grain.visible).length},cameraLocked:!!down||!!actionAnimation||!!panelMotion||sceneNow()<cameraHoldUntil,highlight:highlighted?.userData.directId,filterAnimation:{pistonY:piston.position.y,liquidScale:syringeLiquid.scale.y},activeZone,seats:[...roots].filter(([,o])=>o.userData.seat).map(([id,o])=>({id,seat:o.userData.seat,position:o.position.toArray(),expected:(()=>{const m=mounts.get(o.userData.seat)!;return m.owner.localToWorld(new THREE.Vector3(m.point.x,m.floor,m.point.z)).toArray()})()})),motors:{vortex:cup.position.x,rotor:rotor.rotation.y,shaker:models.assemblies.shake.shaker.tray.position.toArray()},presentation:[...parts].filter(([id])=>/lid$|cap$|start$|^reaction$|^vial:|^sample:|^tool:P(20|200|5|10)$/.test(id)).map(([id,o])=>({id,position:o.getWorldPosition(new THREE.Vector3()).toArray(),rotation:o.rotation.toArray()})),actionFrame,liquidClipping:renderer.localClippingEnabled,liquids:[...fluids].map(([id,f])=>({id,...f.getSnapshot()})),blenderLoaded,lastIntent,toolRoofCollision,toolDoorCollision,camera:camera.position.toArray(),target:controls.target.toArray(),moving:!!cameraFlight||cameraDeferred||sceneNow()<cameraHoldUntil,animating:!!actionAnimation||!!panelMotion||!!coursePlayback,batching:automaticBusy,drawCalls:renderer.info.render.calls,snapRadius,dropTarget,hitStack,
-        parts:[...parts].map(([id,obj])=>{const p=projected(obj);return{id,x:rect.left+(p.x+1)*rect.width/2,y:rect.top+(1-p.y)*rect.height/2,world:obj.getWorldPosition(new THREE.Vector3()).toArray(),bounds:new THREE.Box3().setFromObject(obj).getSize(new THREE.Vector3()).toArray(),visible:objectIsVisible(obj)&&Math.abs(p.x)<1&&Math.abs(p.y)<1&&p.z<1}})}
+      return {
+        zoneExplorer:zoneExplorer.diagnostics(),
+        consumableState:session?{...resourceState(physical(session)),cleanVisible:tipSlots.filter(o=>o.visible).length,wasteVisible:usedTips.filter(o=>o.visible).length,falling:actionAnimation?.fallingTip?.visible?actionAnimation.fallingTip.getWorldPosition(new THREE.Vector3()).toArray():null,retained:usedTips.filter(o=>o.visible).map(o=>o.getWorldPosition(new THREE.Vector3()).toArray()),binOrigin:waste.getWorldPosition(new THREE.Vector3()).toArray()}:null,
+        commonFrameCount,
+        vesselClearance,
+        vesselDiagnosticCount:vessels.length,
+        largeRackCount:1+[...additionalLargeRacks.values()].filter(rack=>rack.visible).length,
+        chemical:chemicalStation.diagnostics(),
+        coursePlayback:coursePlayback?{phase:(sceneNow()-coursePlayback.start)/coursePlayback.duration,count:coursePlayback.actions.length}:null,
+        comparisonSamples:[...comparisonVials].map(([id,view])=>({id,position:view.rendered.getWorldPosition(new THREE.Vector3()).toArray(),location:view.state.location,visible:objectIsVisible(view.rendered),volume:view.state.volume,role:view.state.role,owner:view.state.owner,created:view.created})),
+        parallelEquipment:[...parallelEquipment].map(([bank,obj])=>({bank,visible:objectIsVisible(obj),position:obj.position.toArray()})),
+        nmrBatch:[...nmrBatchTubes].map(([id,obj])=>({id,position:obj.position.toArray(),visible:objectIsVisible(obj)})),
+        centrifugeBanks:1+extraCentrifuges.filter(entry=>entry.root.visible).length,
+        interacting:!!down,
+        contactVisibility:session?[instruction(session).source,instruction(session).target].filter((id):id is string=>!!id&&parts.has(id)).map(id=>({id,clear:contactClear(id,camera.position)})):[],
+        presentationVersion,
+        cameraCollision:cameraBlocked(camera.position),
+        transportBlocks,
+        transportFailure,
+        cameraSafety:{clearance:cameraClearance,obstacles:cameraObstacles().length,cuts:cameraCuts,blocks:cameraBlocks,path:cameraFlight?.path.map(p=>p.toArray())},
+        fading:fades.size,
+        procedureRunning,
+        pour:{visible:boat.visible,grains:granules.filter(grain=>grain.visible).length},
+        cameraLocked:!!down||!!actionAnimation||!!panelMotion||sceneNow()<cameraHoldUntil,
+        highlight:highlighted?.userData.directId,
+        filterAnimation:{pistonY:piston.position.y,liquidScale:syringeLiquid.scale.y},
+        activeZone,
+        seats:[...roots].filter(([,o])=>o.userData.seat).map(([id,o])=>({id,seat:o.userData.seat,position:o.position.toArray(),expected:(()=>{const m=mounts.get(o.userData.seat)!;return m.owner.localToWorld(new THREE.Vector3(m.point.x,m.floor,m.point.z)).toArray()})()})),
+        motors:{vortex:cup.position.x,rotor:rotor.rotation.y,shaker:models.assemblies.shake.shaker.tray.position.toArray()},
+        presentation:[...parts].filter(([id])=>/lid$|cap$|start$|^reaction$|^vial:|^sample:|^tool:P(20|200|5|10)$/.test(id)).map(([id,o])=>({id,position:o.getWorldPosition(new THREE.Vector3()).toArray(),rotation:o.rotation.toArray()})),
+        actionFrame,
+        liquidClipping:renderer.localClippingEnabled,
+        liquids:[...fluids].map(([id,f])=>({id,...f.getSnapshot()})),
+        blenderLoaded,
+        lastIntent,
+        toolRoofCollision,
+        toolDoorCollision,
+        camera:camera.position.toArray(),
+        target:controls.target.toArray(),
+        moving:!!cameraFlight||cameraDeferred||sceneNow()<cameraHoldUntil,
+        animating:!!actionAnimation||!!panelMotion||!!coursePlayback,
+        batching:automaticBusy,
+        drawCalls:renderer.info.render.calls,
+        snapRadius,
+        dropTarget,
+        hitStack,
+        parts:[...parts].map(([id,obj])=>{const p=projected(obj);return{id,x:rect.left+(p.x+1)*rect.width/2,y:rect.top+(1-p.y)*rect.height/2,world:obj.getWorldPosition(new THREE.Vector3()).toArray(),bounds:new THREE.Box3().setFromObject(obj).getSize(new THREE.Vector3()).toArray(),visible:objectIsVisible(obj)&&Math.abs(p.x)<1&&Math.abs(p.y)<1&&p.z<1}})
+      }
     },
     dispose(){
       zoneExplorer.dispose();disposed=true;actionAnimation=null;renderer.setAnimationLoop(null);observer.disconnect();visibilityObserver.disconnect();document.removeEventListener('visibilitychange',onVisibilityChange);controls.dispose()

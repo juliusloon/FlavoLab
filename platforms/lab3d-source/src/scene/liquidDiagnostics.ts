@@ -13,6 +13,7 @@ export function liquidBinding(ledger:DeepReadonly<ContainerLedger>|undefined):Li
 type Liquid=ReturnType<typeof createProfileLiquid>
 interface Source {binding:LiquidBinding|undefined;liquid:Liquid;model:THREE.Object3D;occluders?:THREE.Object3D[]}
 const sources=new Map<THREE.Object3D,()=>Source|undefined>()
+function findSource(containerId:string){return [...sources.values()].map(read=>read()).find(s=>s?.binding?.containerId===containerId)}
 let renderInfo:()=>Record<string,unknown>=()=>({webgl:false,frames:0})
 export function registerLiquidDiagnostics(owner:THREE.Object3D,read:()=>Source|undefined):()=>void {
   sources.set(owner,read);return()=>{if(sources.get(owner)===read)sources.delete(owner)}
@@ -25,13 +26,13 @@ function frozen(value:Record<string,unknown>):Readonly<Record<string,unknown>> {
   function freeze(item:unknown){if(item&&typeof item==='object'){Object.values(item).forEach(freeze);Object.freeze(item)}}
   freeze(copy);return copy
 }
-/** Detached developer diagnostics only. No geometry, dispatch function or mutable ledger escapes. */
+/** 仅脱离场景的开发者诊断；不泄漏几何、调度函数或可变账本。 */
 export function getLiquidDiagnostics(containerId:string,snapshot:DeepReadonly<LabSnapshot>):Readonly<Record<string,unknown>> {
   const ledger=[...snapshot.containers,...snapshot.sampleLedgers].find(c=>c.id===containerId)
   if(!ledger)return frozen({containerId,status:'container_not_found',render:renderInfo()})
   const binding=liquidBinding(ledger)!,known=binding.volumeStatus==='known'&&binding.volumeUl!==null&&Number.isFinite(binding.volumeUl)&&binding.volumeUl>=0
   const fraction=known&&binding.capacityUl>0?binding.volumeUl!/binding.capacityUl:null
-  const source=[...sources.values()].map(read=>read()).find(s=>s?.binding?.containerId===containerId)
+  const source=findSource(containerId)
   const base={binding,capacity:binding.capacityUl,volume:known?binding.volumeUl:null,fraction,render:renderInfo(),
     state:!known?'unknown':binding.volumeUl===0?'empty':'contains_liquid',rendered:!!source,
     calibration:'integral_profile_normalized_to_bound_capacity',pixelVisibility:'requires_real_WebGL_screenshot'}
@@ -54,26 +55,26 @@ export function getLiquidDiagnostics(containerId:string,snapshot:DeepReadonly<La
   })
 }
 
-/** Camera-only inspection bounds, outside the scene. No extra liquid is created or enlarged.
- * The 0/10/50/100 μL cases share one lower-cavity frame, so comparisons preserve scale.
+/** 仅相机近看边界，位于场景之外；不创建或放大额外液体。
+ * 0/10/50/100 μL 各档共用同一下腔取景框，比较时保持比例。
  */
 export function liquidFocusBounds(containerId:string):THREE.Box3|null {
-  const source=[...sources.values()].map(read=>read()).find(s=>s?.binding?.containerId===containerId)
+  const source=findSource(containerId)
   if(!source?.binding)return null
   const {liquid,binding}=source,table=liquid.table
   const fraction=Math.min(1,Math.max(100/binding.capacityUl,liquid.getSnapshot().fraction??0))
-  // Height is still obtained from the existing integral profile, not linear tube height.
+  // 高度仍取自既有积分轮廓，而非线性管高。
   const h=heightForVolumeFraction(table,fraction)
   const radius=Math.max(...table.points.filter(p=>p.y<=h).map(p=>p.radius),radiusAtHeight(table.points,h))
-  const box=new THREE.Box3(),r=Math.max(radius,.001)*1.15
+  const box=new THREE.Box3(),r=Math.max(radius,0.001)*1.15
   liquid.anchor.updateWorldMatrix(true,false)
-  for(const x of [-r,r])for(const y of [table.minY-.001,h+.001])for(const z of [-r,r])box.expandByPoint(liquid.anchor.localToWorld(new THREE.Vector3(x,y,z)))
+  for(const x of [-r,r])for(const y of [table.minY-0.001,h+0.001])for(const z of [-r,r])box.expandByPoint(liquid.anchor.localToWorld(new THREE.Vector3(x,y,z)))
   return box
 }
 
-/** Explicit teaching section of the holder, never of the liquid. Private clones only. */
+/** 仅对容器做显式教学剖切，绝不剖切液体；只用私有克隆。 */
 export function beginLiquidCutaway(containerId:string):{sectioned:boolean;restore():void} {
-  const source=[...sources.values()].map(read=>read()).find(s=>s?.binding?.containerId===containerId)
+  const source=findSource(containerId)
   const occluders=source?.occluders??[],entries:Array<{mesh:THREE.Mesh;original:THREE.Material|THREE.Material[];shown:THREE.Material|THREE.Material[]}>=[]
   const materials=new Set<THREE.Material>(),world=new THREE.Vector3()
   source?.model.getWorldPosition(world)

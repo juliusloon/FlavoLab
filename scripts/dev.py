@@ -23,14 +23,31 @@ def doctor(profile='public'):
         summary = EvidenceCatalog(ROOT, profile).summary(verify_sources=True)
         if not summary['source_integrity']['ok']:
             raise ValueError(json.dumps(summary['source_integrity'], ensure_ascii=False))
-        for name in ('index.html', 'app.js', 'bench-workspace.js', 'bench-workspace.css', 'bench/bench.js', 'bench/bench.css', 'bench/engine.js', 'bench/scene.js', 'bench/motion.js', 'bench/teaching.js', 'bench/template.js', 'bench/panels.js', 'bench/state.js', 'bench/provenance.json', 'paper-notebook.js', 'paper-notebook.css', 'paper-pdf-reader.js', 'vendor/pdfjs/pdf.min.js', 'vendor/pdfjs/pdf.worker.min.js', 'vendor/pdfjs/text-layer.css', 'vendor/pdfjs/LICENSE', 'vendor/pdfjs/provenance.json', 'retro-import.js', 'lab-state.js', 'learning-state.js', 'scoring.js', 'views/scoring.js', 'quest-state.js', 'molecule-viewer.js', 'ui.js', 'analysis-engine.js','notebook-state.js','experiment-notebook.js','experiment-notebook.css','views/literature-analysis.js','content/literature-analysis.json', 'styles.css', 'navigation.js', 'components.js', 'components.css', 'design-tokens.css',
-                     'components.html', 'components-page.js', 'views/pages.js', 'case.html', 'case-page.js', 'case-page.css', 'data.html', 'data-page.js', 'data-page.css', 'data-query.js',
-                     'views/workbench.js', 'views/learning.js', 'views/inquiry.js', 'views/inquiry-tools.js', 'inquiry-tools.css',
-                     'content/demo-content.json', 'homepage.css', 'assets/lab-bench.png', 'assets/intro/blank-report-first-page.png', 'assets/molecules/isoquercitrin.json',
-                     'assets/molecules/isoquercitrin-2d.svg', 'assets/molecules/rutin.json', 'assets/molecules/rutin-2d.svg',
-                     'assets/molecules/quercetin.json', 'assets/molecules/quercetin-2d.svg',
-                     'assets/molecules/spiraeoside.json', 'assets/molecules/spiraeoside-2d.svg',
-                     'assets/molecules/emiq-example.json', 'assets/molecules/emiq-example-2d.svg', 'vendor/3dmol/3Dmol-min.js'):
+        for name in (
+            'index.html', 'course-entry.js', 'bench-workspace.js',
+            'bench-workspace.css', 'bench/bench.js', 'bench/bench.css',
+            'bench/engine.js', 'bench/scene.js', 'bench/motion.js', 'bench/teaching.js',
+            'bench/template.js', 'bench/panels.js', 'bench/state.js',
+            'bench/provenance.json', 'paper-notebook.css', 'paper-pdf-reader.js',
+            'vendor/pdfjs/pdf.min.js', 'vendor/pdfjs/pdf.worker.min.js',
+            'vendor/pdfjs/text-layer.css', 'vendor/pdfjs/LICENSE',
+            'vendor/pdfjs/provenance.json', 'retro-import.js', 'lab-state.js',
+            'learning-state.js', 'scoring.js', 'views/scoring.js', 'quest-state.js',
+            'molecule-viewer.js', 'ui.js', 'analysis-engine.js', 'notebook-state.js',
+            'experiment-notebook.js', 'experiment-notebook.css',
+            'content/literature-analysis.json', 'styles.css', 'navigation.js',
+            'components.js', 'components.css', 'design-tokens.css', 'components.html',
+            'case.html', 'data.html', 'views/workbench.js', 'views/learning.js',
+            'views/inquiry.js', 'views/inquiry-tools.js', 'inquiry-tools.css',
+            'content/demo-content.json', 'homepage.css',
+            'assets/lab-bench.png', 'assets/intro/blank-report-first-page.png',
+            'assets/molecules/isoquercitrin.json',
+            'assets/molecules/isoquercitrin-2d.svg', 'assets/molecules/rutin.json',
+            'assets/molecules/rutin-2d.svg', 'assets/molecules/quercetin.json',
+            'assets/molecules/quercetin-2d.svg', 'assets/molecules/spiraeoside.json',
+            'assets/molecules/spiraeoside-2d.svg', 'assets/molecules/emiq-example.json',
+            'assets/molecules/emiq-example-2d.svg', 'vendor/3dmol/3Dmol-min.js',
+        ):
             if not (ROOT / 'portal/legacy/student' / name).is_file():
                 raise ValueError('运行资产缺失：portal/legacy/student/' + name + '；请检查 Vue 源码检出是否完整。')
         print(json.dumps({'ok': True, 'python': sys.version.split()[0], 'profile': profile,

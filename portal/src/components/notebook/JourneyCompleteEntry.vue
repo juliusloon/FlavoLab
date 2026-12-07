@@ -1,5 +1,5 @@
 <script setup>
-// Journey stage-5 entry (journeyVersion === 1 && stage === 5).
+// 历程第5阶段入口（journeyVersion === 1 且 stage === 5）。
 </script>
 
 <template>

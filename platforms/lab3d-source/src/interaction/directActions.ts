@@ -3,13 +3,12 @@ import type {GuideState} from '../teaching/steps.ts'
 import type {InSceneIntent,InSceneView} from './inSceneTypes.ts'
 import {sampleDropActions} from './dropPolicy.ts'
 
-/** Render-independent description of a clickable scene entity. */
+/** 可点击场景实体的与渲染无关描述。 */
 export interface EntityDescription {name:string;use:string}
 
 /**
- * The single outcome of clicking an instrument. 'chain' hands control to the
- * operation plan/orchestrator; 'execute' is one intent through the existing
- * in-scene session channel; 'info' only explains; 'select' selects.
+ * 点击仪器的唯一结果。'chain' 把控制权交给操作计划／编排器；
+ * 'execute' 经既有原位会话通道发出一个意图；'info' 只作说明；'select' 仅选中。
  */
 export type PrimaryAction =
  | {kind:'chain';label:string;selectFirst:string}
@@ -20,7 +19,7 @@ export type PrimaryAction =
 const DOSING_STEPS=['choose','volume','retrieve','aspirate','dispense']
 const DEVICE_STEPS=['mix','place','reference','commit','audit','start']
 
-/** Pure resolution. No dispatch, no Store mutation; execution stays in inSceneSession. */
+/** 纯解析：不派发、不改 Store；执行留在 inSceneSession。 */
 export function resolvePrimaryAction(input:{
  snapshot:DeepReadonly<LabSnapshot>;context:WorkbenchContext;view:InSceneView;guide:GuideState
  entityId:string;describe(entityId:string):EntityDescription
@@ -35,7 +34,7 @@ export function resolvePrimaryAction(input:{
   return{kind:'info',title:d.name,body:(d.use?d.use+'。':'')+(extra||(goal?'当前步骤请操作：'+goal.name+'（台面上发光提示）。':'')),selectFirst:id}
  }
  if(!view.enabled)return{kind:'select',selectFirst}
- // A collected sample acts on itself: quench → wait → process → handoff → inject.
+ // 已采集样品作用于自身：终止 → 等待 → 前处理 → 交接 → 进样。
  if(entityId.startsWith('sample:')){
   const sampleId=entityId.slice(7),sample=view.samples.find(s=>s.id===sampleId)
   if(!sample)return{kind:'select',selectFirst}
@@ -50,7 +49,7 @@ export function resolvePrimaryAction(input:{
   if(actions.handoff?.enabled)return execute('按编号交接至HPLC',command('handoff',{sampleId}))
   return info(entityId,describe(entityId).use||'样品按步骤处理；当前没有可执行的下一步。')
  }
- // Processing stations act on the currently selected sample, mirroring the drag targets.
+ // 处理工位作用于当前选中的样品，与拖动落点一致。
  if(['quench','prep-station','filter'].includes(entityId)){
   const sample=view.samples.find(s=>s.id===view.selectedSampleId)
   if(sample)return execute('将当前样品送至'+describe(entityId).name,{kind:'drop',entityId:'sample:'+sample.id,targetId:entityId,contextKey:view.contextKey})
@@ -62,7 +61,7 @@ export function resolvePrimaryAction(input:{
   if(sample)return execute('将当前样品交接至HPLC',{kind:'drop',entityId:'sample:'+sample.id,targetId:'hplc',contextKey:view.contextKey})
   return info(entityId,'样品完成终止与前处理后，送到这里进样分析。')
  }
- // Due timeline work pulses on the instrument itself.
+ // 到期的计划任务在仪器本体上脉冲提示。
  if(view.duePumpId&&entityId==='feed-system')return execute('执行到期补料',command('pump',{pumpId:view.duePumpId}))
  if(view.dueEventLotId&&entityId==='reagent:'+view.dueEventLotId)return chain('执行到期计划操作')
  if(view.dueEventType&&['sample','endpoint'].includes(view.dueEventType)&&entityId==='reaction')return chain('执行到期计划操作')

@@ -23,7 +23,7 @@ const paths = {
   report: '<path d="M5 3h9l5 5v13H5ZM14 3v6h5M9 13h6M9 17h4"/>',
 };
 
-export const STAGE_ICONS=Object.freeze(['route','flask','sliders','pipette','chart','report']);
+export const STAGE_ICONS = Object.freeze(['route', 'flask', 'sliders', 'pipette', 'chart', 'report']);
 
 export function icon(name, extraClass = '') {
   return `<svg class="icon ${extraClass}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name] ?? paths.about}</svg>`;

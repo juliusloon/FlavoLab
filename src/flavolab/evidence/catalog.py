@@ -1,4 +1,4 @@
-"""Workspace-local public metadata and optional historical research evidence."""
+"""工作区本地公开元数据与可选历史研究证据。"""
 from __future__ import annotations
 
 import argparse
@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[3]
 
 
 def configure_console() -> None:
-    """Keep Chinese CLI output valid when Windows redirects a legacy-codepage pipe."""
+    """Windows 旧代码页管道重定向下保持中文输出有效。"""
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8", errors="backslashreplace")
@@ -29,7 +29,7 @@ def sha256_file(path: Path) -> str:
 
 
 class DataUnavailable(ValueError):
-    """An explicitly selected optional dataset is absent, not an empty dataset."""
+    """显式选择的可选数据集缺失，而非空数据集。"""
 
 
 class EvidenceCatalog:
@@ -55,10 +55,18 @@ class EvidenceCatalog:
 
     def records(self) -> list[dict[str, Any]]:
         if self.profile != "research":
-            raise DataUnavailable("public提供真实案例索引，不含全量研究记录；请使用cases()。全量研究须显式选择--profile research。")
+            raise DataUnavailable(
+                "public提供真实案例索引，不含全量研究记录；"
+                "请使用cases()。全量研究须显式选择--profile research。"
+            )
         path = self.resolve_local(self.active["records"])
         if not path.is_file():
-            raise DataUnavailable("尚未导入可选研究包。日常开发不需要它；详见docs/operations/collaboration.md。取得团队研究包后运行：python scripts/research_bundle.py import 包路径 --sha256 提供方给出的SHA256")
+            raise DataUnavailable(
+                "尚未导入可选研究包。日常开发不需要它；"
+                "详见docs/operations/collaboration.md。"
+                "取得团队研究包后运行：python scripts/research_bundle.py import"
+                " 包路径 --sha256 提供方给出的SHA256"
+            )
         if sha256_file(path) != self.active["records_sha256"]:
             raise ValueError("Source record hash mismatch")
         data = json.loads(path.read_text(encoding="utf-8"))

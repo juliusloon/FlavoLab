@@ -1,9 +1,9 @@
 :root{font-family:"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;color:#21463f;background:#dce5e3;font-synthesis:none}
 *{box-sizing:border-box}body{margin:0;overflow:hidden}#immersive-shell{position:relative;width:100vw;height:100dvh}#lab-canvas{display:block;width:100%;height:100%;touch-action:none}
-.lab-brand{position:absolute;top:25px;left:30px;display:flex;gap:12px;align-items:center;pointer-events:none}.brand-logo{display:grid;place-items:center;width:44px;height:44px;background:#254e44;color:#eff5e9;border-radius:12px;font-weight:750;font-size:18px}.lab-brand strong{font-size:20px;letter-spacing:-.5px}.lab-brand small{display:block;font-size:11px;margin-top:3px;letter-spacing:2px;color:#507068}
+.lab-brand{position:absolute;top:25px;left:30px;display:flex;gap:12px;align-items:center;pointer-events:none}.brand-logo{display:grid;place-items:center;width:44px;height:44px;background:#254e44;color:#eff5e9;border-radius:12px;font-weight:750;font-size:18px}.lab-brand strong{font-size:20px;letter-spacing:-0.5px}.lab-brand small{display:block;font-size:11px;margin-top:3px;letter-spacing:2px;color:#507068}
 #route-label{position:absolute;top:30px;right:30px;font-size:12px;color:#426359;background:#eef4e9b8;padding:10px 16px;border-radius:20px;pointer-events:none}
 #guide{position:absolute;left:28px;top:100px;width:300px;padding:22px;background:linear-gradient(135deg,#fbfcf3ed,#eef5eadb);border:1px solid #ffffffba;border-radius:18px;box-shadow:0 12px 35px #173b3712;pointer-events:none;backdrop-filter:blur(12px)}
-.guide-meta{display:flex;justify-content:space-between;font-size:11px;color:#58786c;letter-spacing:1px}.progress{height:3px;background:#d9e7da;margin:10px 0 20px;border-radius:4px;overflow:hidden}.progress i{display:block;height:100%;background:#467d68;transition:width .4s}h1{font-size:21px;line-height:1.45;margin:0 0 19px;letter-spacing:-.5px}
+.guide-meta{display:flex;justify-content:space-between;font-size:11px;color:#58786c;letter-spacing:1px}.progress{height:3px;background:#d9e7da;margin:10px 0 20px;border-radius:4px;overflow:hidden}.progress i{display:block;height:100%;background:#467d68;transition:width 0.4s}h1{font-size:21px;line-height:1.45;margin:0 0 19px;letter-spacing:-0.5px}
 .next-action{display:flex;gap:9px;font-size:15px;line-height:1.65}.pulse-dot{flex:0 0 7px;height:7px;border-radius:50%;background:#4b9d78;margin-top:9px;box-shadow:0 0 0 4px #4b9d7819}.gesture{font-size:12px;line-height:1.85;color:#63766c;margin:10px 0 16px}.formula{font-size:11px;line-height:1.8;border-top:1px solid #dce5d9;padding-top:12px;color:#647565}.readout{display:flex;justify-content:space-between;background:#e1eede;padding:12px;border-radius:8px;font-size:12px}.readout b{font-size:17px;font-variant-numeric:tabular-nums}
 .feedback{font-size:12px;line-height:1.8;padding:11px 12px;border-left:2px solid #9dbdab;background:#fff9;border-radius:0 6px 6px 0}.feedback.error{color:#9b503a;border-color:#c8775b;background:#fff1e6}.feedback.success{color:#326c53}.guide-foot{font-size:10px;line-height:1.9;color:#849185;margin:16px 0 0}.running{font-size:11px;padding-top:12px;color:#29845d}
 #object-hint{position:absolute;bottom:76px;left:50%;transform:translateX(-50%);padding:8px 17px;border-radius:20px;background:#234b44de;color:#f4f8ee;font-size:12px;pointer-events:none}#object-hint:empty{display:none}
@@ -61,7 +61,7 @@
 #guide{pointer-events:auto}#playback-controls{pointer-events:auto;position:sticky;top:0;z-index:2;background:#f5faf7;margin:8px 0;padding:7px 0;border-top:0;border-bottom:1px solid #c3d6cf}
 @media(max-width:600px){#lab-panels{gap:3px;padding:4px}#lab-panels [data-restart]{min-width:82px;font-size:11px}}
 
-/* V8: full-screen canvas with compact, target-avoiding overlays. */
+/* 全屏画布，覆盖层紧凑并避开操作目标。 */
 #guide{width:300px;padding:14px 16px;max-height:calc(100dvh - 185px);border-radius:14px;z-index:3;transition:none}
 #guide h1{font-size:15px;margin:0 0 8px;line-height:1.4}#guide .guide-meta{font-size:10px;letter-spacing:0}#guide .progress{margin:7px 0 10px}
 #guide .next-action{font-size:14px;line-height:1.5}#guide>.gesture{font-size:11px;margin:7px 0;color:#52766a}
@@ -75,7 +75,7 @@
 @media(max-width:600px){#guide{width:calc(100% - 32px);padding:10px 12px;max-height:30dvh}#guide h1{font-size:13px;margin-bottom:5px}#guide .next-action{font-size:12px}#guide .progress{margin:5px 0 7px}#guide .gesture{font-size:10px;margin:4px 0}#operation-panel{width:calc(100% - 32px);max-height:34dvh;padding:12px}#operation-panel dl{margin-bottom:8px}#operation-panel dl div{padding:4px 0}#operation-panel p{font-size:11px}#navigation{font-size:8px;padding:6px 10px}#route-label{max-width:95%}}
 #operation-panel.tlc-panel{overflow:hidden;display:flex;flex-direction:column;gap:9px}#operation-panel.tlc-panel[hidden]{display:none}.tlc-content{overflow:auto;max-height:calc(100dvh - 270px)}#operation-panel.tlc-panel>button{flex:0 0 auto}
 @media(max-width:600px){#operation-panel.tlc-panel{max-height:calc(100dvh - 400px)}.tlc-content{max-height:clamp(130px,calc(100dvh - 510px),420px)}#operation-panel.tlc-panel .method-note{font-size:10px}}
-/* TASK-083：嵌入模式台内返回按钮，与页签同族、以实心强调色区分“离开”动作。 */
+/* 嵌入模式台内返回按钮，与页签同族、以实心强调色区分“离开”动作。 */
 #lab-panels .exit-tab{border-left:1px solid #d4dfd2;border-radius:0 11px 11px 0;font-weight:650;background:#315f52;color:#f6f8ed}
 #lab-panels .exit-tab:hover{background:#23473d}
 @media(max-width:600px){#lab-panels .exit-tab{min-width:82px;font-size:11px}}
@@ -100,15 +100,36 @@
 #zones strong{font-size:11px;color:#59766a;padding-left:8px}
 #lab-rail #zones button{border:0;background:#edf4ed}
 #lab-rail #lab-panels [data-restart]{margin-top:5px}
-#guide{z-index:5;inset:18px 16px auto auto;width:328px;max-height:calc(100dvh - 74px);padding:14px 15px;overflow:auto;pointer-events:auto}
-#guide #route-label{position:static;max-width:none;padding:0;margin-bottom:9px;background:none;border:0;pointer-events:auto}
-#route-label strong{display:block;font-size:16px;color:#214c41}
-#route-label small{display:block;margin-top:3px;color:#648176}
-#work-tabs{display:flex;flex-wrap:wrap;gap:4px;margin:9px 0 12px;padding-bottom:8px;border-bottom:1px solid #dce7df}
-#work-tabs button,.return-operation{border:0;border-radius:7px;padding:7px 8px;color:#376358;background:#edf4ee;font:inherit;font-size:11px;cursor:pointer}
+#guide{z-index:5;inset:18px 16px auto auto;width:328px;max-height:calc(100dvh - 74px);padding:18px;overflow:auto;pointer-events:auto;font-size:14px;line-height:1.6;scrollbar-gutter:stable}
+#guide #route-label{position:static;max-width:none;padding:0;margin:0;background:none;border:0;pointer-events:auto}
+#route-label strong{display:block;font-size:18px;line-height:1.4;color:#214c41}
+#route-label small{display:block;margin-top:4px;font-size:12px;line-height:1.5;color:#648176}
+#work-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0;padding-bottom:16px;border-bottom:1px solid #dce7df}
+#work-tabs button,.return-operation{min-height:40px;border:0;border-radius:8px;padding:9px 12px;color:#376358;background:#edf4ee;font:inherit;font-size:13px;line-height:1.5;cursor:pointer}
 #work-tabs button[aria-pressed=true]{background:#176b5b;color:white}
-#guide #operation-panel{position:static;width:100%;max-height:none;margin-top:10px;padding:10px 0 0;background:none;border:0;border-top:1px solid #dce7df;border-radius:0;box-shadow:none;overflow:visible}
-#guide #operation-panel.tlc-panel{max-height:none}
+#guide .guide-meta{font-size:12px;line-height:1.5}
+#guide .progress{height:4px;margin:8px 0 16px}
+#guide h1{margin:0 0 12px;font-size:17px;line-height:1.5;letter-spacing:0}
+#guide .next-action{gap:10px;font-size:15px;line-height:1.6}
+#guide .gesture{margin:12px 0 16px;font-size:13px;line-height:1.7}
+#guide #playback-controls{gap:8px;margin:0;padding:0}
+#guide #playback-controls button{min-height:40px;padding:9px 10px;border:1px solid #d5e3db;background:#edf4ee;color:#285649;font:inherit;font-size:12px;line-height:1.5}
+#guide #playback-controls button:disabled{border-color:transparent;background:#e1e8e5;color:#73867e;cursor:default}
+#guide #playback-controls button[aria-expanded=true]{border-color:#176b5b;background:#e5eee9}
+#guide .guide-details{margin-top:16px;padding-top:12px}
+#guide #operation-panel{position:static;display:grid;gap:8px;width:100%;max-height:none;margin-top:16px;padding:16px 0 0;background:none;border:0;border-top:1px solid #dce7df;border-radius:0;box-shadow:none;overflow:visible}
+#guide #operation-panel h2{margin:0;font-size:16px;line-height:1.5}
+#guide #operation-panel p{margin:0;font-size:13px;line-height:1.7}
+#guide #operation-panel button{min-height:44px;padding:11px 14px;border:1px solid #176b5b;border-radius:10px;font-size:14px;line-height:1.5;font-weight:600}
+#guide #operation-panel :is([data-panel-action=course-prep],[data-panel-action=batch],[data-panel-action=procedure]){border-color:#c3d6cf;background:#edf4ee;color:#285649;font-weight:400}
+#guide #operation-panel button:disabled{border-color:transparent;background:#e1e8e5;color:#73867e;cursor:default}
+#guide :is(button,input,select,summary):focus-visible{outline:2px solid #176b5b;outline-offset:3px}
+#guide .numeric-field{margin:0;font-size:14px}
+#guide #operation-panel :is(input:not([type=radio],[type=checkbox]),select){min-height:44px;padding:10px 12px;font-size:16px}
+#guide .sample-ledger,#guide .task-context{margin-top:16px;padding-top:12px;font-size:13px;line-height:1.6}
+#guide :is(.sample-ledger,.task-context) summary{min-height:32px}
+#guide .procedure-controls{display:grid;gap:8px;margin-top:8px;padding-top:12px}
+#guide #operation-panel.tlc-panel{display:flex;flex-direction:column;max-height:none}
 #guide #record-book{position:static;inset:auto;padding:0;overflow:visible;background:none;border:0;border-radius:0;box-shadow:none;font-size:12px}
 #guide #record-book h2{font-size:14px;margin:8px 0}
 #guide #record-book h3{font-size:13px}
@@ -127,9 +148,8 @@
 @media(max-width:900px) and (min-width:601px){#lab-rail{width:149px}#guide{width:274px}}
 @media(max-width:600px){
  #lab-rail{top:9px;left:9px;max-height:47dvh}
- #guide{inset:auto 9px 12px 9px;width:auto;max-height:39dvh;padding:10px 12px}
- #guide #route-label{margin-bottom:5px}
- #work-tabs{margin:4px 0 6px}
+ #guide{inset:auto 9px 12px 9px;width:auto;max-height:39dvh;padding:14px}
+ #work-tabs{margin:12px 0;padding-bottom:12px}
  #guide #record-book .return-operation{padding:8px}
  #object-hint{top:52px;bottom:auto;width:max-content;max-width:90vw}
  #navigation{display:none}
@@ -162,15 +182,15 @@
 
 .reaction-principle{width:min(35rem,calc(100% - 2rem));color:#183d33;background:#f6faf7;border:1px solid #a8c1b5;border-radius:16px;padding:1.35rem;box-shadow:0 16px 65px #1028205c}
 .reaction-principle::backdrop{background:#132d26a8}
-.reaction-principle h2{margin:.1rem 0 .3rem}.reaction-principle small{color:#4a655a}
-.principle-card{margin:1rem 0;padding:.85rem 1rem;background:#e6f0e9;border-radius:10px}
-.principle-card strong{display:block;color:#185a47}.principle-card p{margin:.3rem 0}
-.principle-controls{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:flex-end}
-.principle-controls button{padding:.5rem .75rem;border:1px solid #b4c9bf;border-radius:8px;color:inherit;background:white;cursor:pointer}
-.principle-controls button:disabled{opacity:.5;cursor:default}
+.reaction-principle h2{margin:0.1rem 0 0.3rem}.reaction-principle small{color:#4a655a}
+.principle-card{margin:1rem 0;padding:0.85rem 1rem;background:#e6f0e9;border-radius:10px}
+.principle-card strong{display:block;color:#185a47}.principle-card p{margin:0.3rem 0}
+.principle-controls{display:flex;flex-wrap:wrap;gap:0.45rem;justify-content:flex-end}
+.principle-controls button{padding:0.5rem 0.75rem;border:1px solid #b4c9bf;border-radius:8px;color:inherit;background:white;cursor:pointer}
+.principle-controls button:disabled{opacity:0.5;cursor:default}
 
-.principle-diagram{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;margin:0 0 .65rem}
-.principle-molecule{display:inline-block;background:white;color:#164f40;border:1px solid #b4ccbc;padding:.3rem .55rem;border-radius:7px}
+.principle-diagram{display:flex;flex-wrap:wrap;align-items:center;gap:0.35rem;margin:0 0 0.65rem}
+.principle-molecule{display:inline-block;background:white;color:#164f40;border:1px solid #b4ccbc;padding:0.3rem 0.55rem;border-radius:7px}
 .principle-connector{color:#526958;font-weight:700}
 
 .reaction-principle{width:min(1080px,94vw);max-height:90vh;overflow:auto}
@@ -193,7 +213,7 @@
 
 .intermediate-structure{display:block;width:100%;max-height:240px;object-fit:contain;background:white;border-radius:8px}.task-context p{line-height:1.6}
 
-/* The portal supplies space for its floating controls while the canvas still fills the frame. */
+/* 门户为浮动控件预留空间，同时画布仍铺满整个框架。 */
 .portal-bench-overlay #guide {
   top: var(--overlay-hud-top, 78px);
   max-height: calc(100dvh - var(--overlay-hud-top, 78px) - var(--overlay-hud-bottom, 84px));
@@ -201,7 +221,10 @@
 .portal-bench-overlay #navigation {
   left: calc(50% + 52px);
   bottom: 16px;
-  max-width: min(420px, 43vw);
+  max-width: min(760px, calc(100vw - 360px));
+  white-space: nowrap;
+  font-size: 11px;
+  line-height: 1.5;
 }
 .portal-bench-overlay #object-hint {
   bottom: calc(var(--overlay-hud-bottom, 84px) + 48px);

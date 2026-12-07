@@ -1,5 +1,5 @@
 <script setup>
-// Developer-mode preview entry (developerMode && stage === 5).
+// 开发者模式预览入口（developerMode 且 stage === 5 时显示）。
 </script>
 
 <template>

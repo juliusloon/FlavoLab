@@ -1,5 +1,5 @@
 <script setup>
-import {evidenceReference,REFERENCE_LABEL} from '../../services/referenceAnswers.js'
+import { evidenceReference, REFERENCE_LABEL } from '../../services/referenceAnswers.js'
 defineProps({
   n: { type: Object, required: true },
   selected: { type: Object, required: true },

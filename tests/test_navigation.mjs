@@ -6,7 +6,6 @@ import {parsePage,pageAccess,resumePage,stageAccessible} from '../portal/legacy/
 import {selectRoute,answerIntroAct,recordIntroPaper,freshRun as freshNotebookRun} from '../portal/legacy/student/lab-state.js';
 import {draftLearning,checkLearning} from '../portal/legacy/student/learning-state.js';
 import * as components from '../portal/legacy/student/components.js';
-import {overviewPage} from '../portal/legacy/student/views/pages.js';
 const {button,statusBadge,siteHeader,settingsDialog}=components;
 const content=legacyContent(JSON.parse(fs.readFileSync(new URL('../portal/legacy/student/content/demo-content.json',import.meta.url))));
 function introduced(){const run=freshRun();answerIntroAct(run,1,content.intro.case.question.answer,true);answerIntroAct(run,2,content.intro.chemical_limit.question.answer,true);recordIntroPaper(run,'R1');return run;}
@@ -81,15 +80,6 @@ test('shared settings group tools and scope workbench controls',()=>{
   assert.match(workbench,/data-action="replay-intro"/);
   assert.doesNotMatch(independent,/id="reduce-motion"|id="retro-import-button"|data-action="replay-intro"/);
 });
-test('homepage exposes the start and resume actions and preserves learning context',()=>{
-  const overview=overviewPage(freshRun(),content,'/intro/1');
-  assert.doesNotMatch(overview,/fg-resource|资料与证据/);
-  assert.match(overview,/实验流程/);assert.match(overview,/实验报告/);
-  assert.ok(overview.indexOf('开始新实验')<overview.indexOf('继续实验'));
-  assert.match(overview,/href="#\/intro\/1"/);assert.match(overview,/data-action="home-settings"/);
-});
-
-
 test('developer preview permits stage navigation without changing normal access',()=>{
  const run=freshNotebookRun();
  for(let i=1;i<=6;i++){const page=parsePage(`#/stage/${i}`);assert.equal(pageAccess(page,run,content,true).allowed,true);}

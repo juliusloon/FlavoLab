@@ -1,8 +1,8 @@
 import { shallowRef, triggerRef } from 'vue'
 import { freshState, hydrate } from '@lab/lab-state.js'
 
-// A shallow ref preserves the plain objects consumed by the legacy bench's
-// structuredClone calls while making committed workspace changes observable.
+// 用 shallowRef 保留旧实验台 structuredClone 所需的纯对象，
+// 同时让已提交的工作区变更可被观察。
 export function createWorkspaceStore() {
   const active = shallowRef(freshState())
   return {

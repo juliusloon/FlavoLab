@@ -1,4 +1,5 @@
 const prefix='flavoglycolab.inquiry.v1.'
+export function eachPrefixedKey(keyPrefix,visit){for(let i=0;i<localStorage.length;i++){const storedKey=localStorage.key(i);if(storedKey?.startsWith(keyPrefix))visit(storedKey)}}
 export const comparisons={
  glycosylation:{title:'从槲皮素制备异槲皮苷',routes:['r1-a','r2'],start:'槲皮素有多个羟基。化学法借助保护与脱保护安排糖基化；双酶法使用糖基转移酶和糖供体再生体系。',choices:['关注目标连接位置与制备步骤','关注反应时间与试剂投入'],question:'两套方案怎样得到并确认目标糖苷？各自需要哪些反应、分离和检测？',limits:'R1-A 的数值是各步分离收率；R2 的数值是反应液中产物浓度。原料规模、终点和处理方法不同，不能直接比较百分数与 mM，或据此计算成本高低。'},
  hydrolysis:{title:'从芦丁选择水解方法',routes:['r1-b','r3'],start:'芦丁已经含有目标所需的葡萄糖基。需要去除鼠李糖基，同时保留异槲皮苷中的葡萄糖苷键。',choices:['关注目标糖苷的保留和进一步水解','关注目标产物形成与等待时间'],question:'酸水解与鼠李糖苷酶水解，能否得到并保留目标糖苷？',limits:'两条路线的起始配方、反应时长和检测安排不同。本次比较的是两套制备方案，不能把全部差异归因于酸或酶这一个因素。'},
@@ -15,7 +16,7 @@ export function renderInquiry({root,params,routes,read,escape,report=false}){
  const routeName=id=>routes.find(route=>route.id===id)?.label||id
  const href=(route)=>'./design.html?route='+route+'&inquiry='+encodeURIComponent(x.id)+'&comparison='+x.type
  if(!x){
-   const saved=[];for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i);if(key?.startsWith(prefix)){const task=readInquiry(key.slice(prefix.length));if(task)saved.push(task)}}
+   const saved=[];eachPrefixedKey(prefix,storedKey=>{const task=readInquiry(storedKey.slice(prefix.length));if(task)saved.push(task)})
    saved.sort((a,b)=>String(b.updatedAt||'').localeCompare(String(a.updatedAt||'')))
    root.innerHTML='<header><p>异槲皮苷智造实验室 · 三维实验</p><h1>选择制备方案，完成实验比较</h1><p>先确认原料与目标结构变化，再选择两套方案。完成制备、检测后，用实验结果说明你的推荐。</p></header>'+Object.entries(comparisons).map(([id,d])=>'<section class="card"><h2>'+escape(d.title)+'</h2><p>'+escape(d.start)+'</p><p>'+d.routes.map(routeName).map(escape).join(' 与 ')+'</p><button class="primary" data-create-inquiry="'+id+'">开始这项比较</button></section>').join('')+(saved.length?'<section class="card"><h2>继续已保存的比较</h2><ul>'+saved.slice(0,8).map(task=>'<li><a href="./design.html?inquiry='+escape(task.id)+'">'+escape(comparisons[task.type].title)+' · '+(task.conclusion?'已保存报告':'继续实验')+'</a></li>').join('')+'</ul></section>':'')+'<details class="card"><summary>直接进入单项实验</summary><p>可先熟悉某一条路线，再返回完成跨路线比较。</p><div class="actions">'+routes.map(route=>'<a class="action-link" href="./design.html?route='+route.id+'">'+escape(route.label)+'</a>').join('')+'</div></details>'
    root.addEventListener('click',event=>{

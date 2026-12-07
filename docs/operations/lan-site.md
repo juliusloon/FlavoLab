@@ -19,6 +19,8 @@ systemctl --user restart flavolab-portal.service
 
 浏览器存储按协议、主机和端口隔离。课内成绩后台使用 Vue 本机 `data/private/runtime/` 下的 SQLite 与评阅码校验文件。冷归档的路径和校验见[现行索引](historical-archives.md)。
 
+当前界面部署、线上复验及回滚副本入口见 [REPORT-137](../reports/REPORT-137-governance-and-ui-deployment.md)。
+
 ## 实时导师
 
 本机上游由 `strata-iq3s.service` 单独管理。Vue 从 `data/private/runtime/tutor.json` 读取 `base_url`、`model` 和 `api_key`，当前配置走回环 `127.0.0.1:8080/v1`。`/api/health` 反映配置状态。课堂操作可在模型不可用时继续。复制代码时运行配置、学生记录与密钥随原存储边界保管。

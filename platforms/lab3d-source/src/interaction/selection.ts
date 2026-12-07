@@ -58,7 +58,6 @@ export function getAvailableActions(snapshot:DeepReadonly<LabSnapshot>,selection
       guided && startIssues.length ? startIssues[0]?.message??SOP_INCOMPLETE : '请先完成配制并核对启动条件')] : []),
     action('timeline.open','操作与取样计划',true,''),
     ...(run.phase==='running'?[
-
       action('samples.open','取样与处理',true,''),
       action('clock.toggle',clock?.status==='paused'?'继续虚拟时间':'暂停虚拟时间',clock?.status!=='finished','时钟已结束'),
     ]:[]),
@@ -99,10 +98,20 @@ export function createSelectionController(options:{
       const entity=registry.fromSceneObject(options.getSnapshot(),state,name)
       if(entity)selectEntity(entity.id)
     },
-    subscribe(listener:()=>void){listeners.add(listener);return()=>{listeners.delete(listener)}},
-    refresh():void{
-      if(state.entityId&&!registry.resolve(options.getSnapshot(),state,state.entityId)){state={...state,entityId:'reaction'};emit()}
+    subscribe(listener:()=>void){
+      listeners.add(listener)
+      return()=>{listeners.delete(listener)}
     },
-    dispose(){disposed=true;listeners.clear();options.highlightObject(null)},
+    refresh():void{
+      if(state.entityId&&!registry.resolve(options.getSnapshot(),state,state.entityId)){
+        state={...state,entityId:'reaction'}
+        emit()
+      }
+    },
+    dispose(){
+      disposed=true
+      listeners.clear()
+      options.highlightObject(null)
+    },
   }
 }

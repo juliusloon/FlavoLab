@@ -1,6 +1,6 @@
 # 实操界面：台面点选与预设档位
 
-学生入口使用 practicalHud.ts / practicalHud.css。旧表单工作台不再挂载到页面；学生DOM没有select、数字输入框或配制计算表。
+当前课程通过 `src/main.ts` 挂载 `student/app.ts`。备用应用工厂 `src/app.ts` 使用 `practicalHud.ts` 和 `practicalHud.css`。TASK-132 已退役旧 `workbench.ts` 表单和六个专属面板。下文记录备用 HUD 的行为与历史验证。
 右侧仅有任务指引和成功操作日志。文献条件、物料计算、库存及配制读数保留在原Store和摘要数据中，不作为学生侧表单显示。
 模拟操作始终带有标识；不会把课堂母液或器材档位写成已确认实物条件。
 

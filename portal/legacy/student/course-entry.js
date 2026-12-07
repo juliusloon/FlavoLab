@@ -12,5 +12,12 @@ const documentTargets = {
 }
 const current = path === '/experiments' || /^\/intro\/[1-3]$/.test(path)
 const filename = location.pathname.split('/').at(-1)
-const destination = documentTargets[filename] || targets[path] || (current ? `#${path}${query ? '?' + query : ''}` : '#/experiments')
+let destination = documentTargets[filename] || targets[path]
+if (!destination) {
+  if (current) {
+    destination = `#${path}${query ? '?' + query : ''}`
+  } else {
+    destination = '#/experiments'
+  }
+}
 location.replace('/' + destination)

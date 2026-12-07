@@ -10,5 +10,67 @@ const emit=defineEmits(['navigate'])
  </aside>
 </template>
 <style scoped>
-.legacy-course-bridge{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:14px 0 18px;margin-bottom:22px;border-bottom:1px solid var(--line,#d6e2dc);color:var(--ink,#203f35)}.legacy-course-bridge strong{font-size:14px}.legacy-course-bridge p{font-size:12px;line-height:1.7;margin:4px 0;color:var(--muted,#61796d)}.legacy-course-bridge a{flex:none;font-size:13px;color:var(--teal,#176b5b);text-underline-offset:4px}.legacy-course-routes{display:flex;flex-wrap:wrap;gap:4px 18px}.legacy-course-bridge-compact{flex:none;margin:0 48px 10px 52px;padding:10px 14px;background:var(--white,#fff);border-radius:10px}.legacy-course-bridge-compact p{margin-bottom:0}@media(max-width:700px){.legacy-course-bridge{align-items:flex-start;flex-direction:column;gap:8px}.legacy-course-bridge-compact{margin-left:42px;margin-right:36px}.legacy-course-bridge-compact p{font-size:11px}}
+.legacy-course-bridge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 14px 0 18px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--line, #d6e2dc);
+  color: var(--ink, #203f35);
+}
+
+.legacy-course-bridge strong {
+  font-size: 14px;
+}
+
+.legacy-course-bridge p {
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 4px 0;
+  color: var(--muted, #61796d);
+}
+
+.legacy-course-bridge a {
+  flex: none;
+  font-size: 13px;
+  color: var(--teal, #176b5b);
+  text-underline-offset: 4px;
+}
+
+.legacy-course-routes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+}
+
+.legacy-course-bridge-compact {
+  flex: none;
+  margin: 0 48px 10px 52px;
+  padding: 10px 14px;
+  background: var(--white, #fff);
+  border-radius: 10px;
+}
+
+.legacy-course-bridge-compact p {
+  margin-bottom: 0;
+}
+
+@media (max-width: 700px) {
+  .legacy-course-bridge {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .legacy-course-bridge-compact {
+    margin-left: 42px;
+    margin-right: 36px;
+  }
+
+  .legacy-course-bridge-compact p {
+    font-size: 11px;
+  }
+}
 </style>

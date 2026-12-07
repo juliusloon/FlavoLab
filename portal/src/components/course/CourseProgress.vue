@@ -31,7 +31,11 @@ const steps = computed(() => {
     href: onBench ? null : step.href,
   }))
 })
-const current = computed(() => steps.value.find(step => step.current)?.title || '课程总览')
+const current = computed(() => {
+  if (dock.course?.screen === 'literature') return '文献资料'
+  if (dock.course?.screen === 'history') return '实验记录'
+  return steps.value.find(step => step.current)?.title || '课程总览'
+})
 
 const zones = [
   ['prep', '配液区'],

@@ -2,9 +2,6 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import * as THREE from 'three'
 import { createSceneAdapter } from '../src/lab/sceneAdapter.ts'
-import { getSopDefinition } from '../src/lab/sopDefinitions.ts'
-import { preparationGuide } from '../src/ui/preparationGuide.ts'
-import { substanceLabel } from '../src/ui/language.ts'
 
 test('guidance arrow is independent from selection and business state, bobs above named target and disposes resources',()=>{
  const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera()
@@ -34,14 +31,4 @@ test('guidance arrow is independent from selection and business state, bobs abov
  adapter.setGuidanceTarget('reaction');adapter.dispose()
  assert.equal(scene.getObjectByName('sop_guidance_arrow'),undefined)
  tube.geometry.dispose();tube.material.dispose()
-})
-test('student worksheet uses source-specific defaults without guessing missing equipment limits or shake-flask pH',()=>{
- const standard=preparationGuide('R1_standard'),fed=preparationGuide('R1_fed_batch'),shake=preparationGuide('R3_shake_flask'),fermenter=preparationGuide('R3_fermenter')
- const v=(guide,key)=>guide.fields.find(f=>f.id===key).value
- assert.equal(v(standard,'targetVolumeUl'),100);assert.equal(v(standard,'capacityUl'),null)
- assert.equal(v(standard,'maxWorkingVolumeUl'),null);assert.equal(v(standard,'minTransferUl'),null)
- assert.equal(v(fed,'targetVolumeUl'),1000);assert.equal(v(fed,'dmsoBudgetUl'),null)
- assert.equal(v(shake,'targetVolumeUl'),null);assert.equal(getSopDefinition('R3_shake_flask').ph,null)
- assert.equal(v(fermenter,'capacityUl'),1300000);assert.equal(v(fermenter,'targetVolumeUl'),700000);assert.equal(v(fermenter,'maxWorkingVolumeUl'),null)
- assert.equal(substanceLabel('phosphate'),'磷酸盐');assert.equal(substanceLabel('rutin'),'芦丁')
 })

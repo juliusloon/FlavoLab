@@ -19,8 +19,8 @@ export interface PracticalPresentationPort {
   controls():PresentedControl[]
   activateControl(id:string,contextKey:string):SceneOutcome
 }
-/** Geometry-only registry. No experiment state, inventory or subscriptions live here. */
-// Vite may import timestamped copies; share only this weak geometry registry.
+/** 纯几何注册表：这里不存放实验状态、库存或订阅。 */
+// Vite 可能导入带时间戳的副本；只共享这个弱引用几何注册表。
 const key=Symbol.for('isoquercitrin.practical-presentation-ports')
 const scope=globalThis as typeof globalThis&{[key]?:WeakMap<Scene,PracticalPresentationPort>}
 const ports=scope[key]??(scope[key]=new WeakMap<Scene,PracticalPresentationPort>())

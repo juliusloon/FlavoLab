@@ -11,8 +11,8 @@ export function createPumpFlow(root:THREE.Object3D){
   for(const name of ['R3_feed_to_pump_','R3_pump_to_tank_']){
    const line=root.getObjectByName(name+i)
    if(!(line instanceof THREE.Mesh))continue
-   original.set(line,line.material);const m=new THREE.MeshStandardMaterial({map:texture,color:0x8ad4c0,roughness:.25,emissive:0x174c43,emissiveIntensity:.3});line.material=m;materials.push(m)
+   original.set(line,line.material);const m=new THREE.MeshStandardMaterial({map:texture,color:0x8ad4c0,roughness:0.25,emissive:0x174c43,emissiveIntensity:0.3});line.material=m;materials.push(m)
   }
   remaining=4
- },update(delta:number){if(!Number.isFinite(delta)||delta<0)return;if(remaining>0){remaining-=Math.min(delta,.1);if(texture)texture.offset.x-=Math.min(delta,.1)*.7;if(remaining<=0)stop()}},stop,dispose(){stop();texture?.dispose()}}
+ },update(delta:number){if(!Number.isFinite(delta)||delta<0)return;if(remaining>0){remaining-=Math.min(delta,0.1);if(texture)texture.offset.x-=Math.min(delta,0.1)*0.7;if(remaining<=0)stop()}},stop,dispose(){stop();texture?.dispose()}}
 }

@@ -24,14 +24,19 @@ watch([draft, () => props.evidence, () => props.prompt, () => props.paperQuestio
   error.value = false
 })
 
-async function guide() {
-  if (open.value && answer.value) {
+function toggleGuide() {
+  if (open.value) {
     open.value = false
     return
   }
   open.value = true
-  if (answer.value) return
+  if (pending.value || answer.value || error.value) return
+  void requestGuide()
+}
 
+async function requestGuide() {
+  if (pending.value || answer.value) return
+  open.value = true
   const current = ++requestId
   pending.value = true
   error.value = false
@@ -60,9 +65,9 @@ async function guide() {
 
 <template>
   <div class="ai-learning-guide" data-report-control>
-    <button type="button" class="text-button" :disabled="pending" :aria-expanded="open"
-      :aria-controls="id" @click="guide">AI 引导学习</button>
-    <section v-show="open" :id="id" class="ai-guide-panel">
+    <button type="button" class="text-button" :aria-expanded="open"
+      :aria-controls="id" @click="toggleGuide">{{ open ? '收起 AI 引导学习' : 'AI 引导学习' }}</button>
+    <section v-show="open" :id="id" class="ai-guide-panel" :aria-busy="pending">
       <strong>{{ paperQuestion ? '文献参考解读' : '作答思路' }}</strong>
       <p>{{ reference }}</p>
       <slot />
@@ -70,8 +75,8 @@ async function guide() {
       <div v-else-if="answer" role="status">
         <strong>{{ draft ? 'AI 核对建议' : 'AI 学习提示' }}</strong><p>{{ answer }}</p>
       </div>
-      <p v-else-if="error" role="status">AI 暂未返回建议，可以再次点击重试。</p>
-      <p v-else-if="draft">点击「AI 引导学习」核对当前作答。</p>
+      <p v-else-if="error" role="status">AI 暂未返回建议，可以再次尝试。 <button type="button" class="text-button" @click="requestGuide">重试</button></p>
+      <p v-else>内容已更新，可获取当前{{ draft ? '作答的核对建议' : '学习提示' }}。 <button type="button" class="text-button" @click="requestGuide">获取当前建议</button></p>
     </section>
   </div>
 </template>

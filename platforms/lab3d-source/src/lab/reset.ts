@@ -2,8 +2,8 @@ import type { LabSnapshot, RunState } from './types.ts'
 import { createContainerLedger } from './ledger.ts'
 import { createExperimentClock } from './timeline.ts'
 
-// Applied only to the Store's private transaction candidate. Reset discards the
-// current reaction, not stock consumption or historical successful receipts.
+// 只作用于 Store 的私有事务候选。重置丢弃当前反应，
+// 不清库存消耗，也不清历史成功回执。
 export function resetRunCandidate(state: LabSnapshot, run: RunState): void {
   const parallel = new Set(state.parallelSources.filter(p => p.runId === run.id).map(p => p.containerId))
   const removedSamples = new Set(state.samples.filter(s => s.runId === run.id).map(s => s.id))
@@ -27,8 +27,8 @@ export function resetRunCandidate(state: LabSnapshot, run: RunState): void {
   state.rawChromatograms = state.rawChromatograms.filter(s => s.runId !== run.id)
   state.analysisResults = state.analysisResults.filter(r => r.runId !== run.id)
   state.analysisEvidenceGaps = state.analysisEvidenceGaps.filter(g => g.runId !== run.id)
-  // Calibration versions are shared analysis evidence, not reaction balances;
-  // retain them so a different run's dependency is never removed by this reset.
+  // 标曲版本是共享的分析证据，不是反应余额；保留它们，
+  // 避免本次重置删掉其他实验的依赖。
   state.timelineEvents = state.timelineEvents.filter(e => e.runId !== run.id)
   state.timelineOperations = state.timelineOperations.filter(o => o.runId !== run.id)
   run.phase = 'draft'

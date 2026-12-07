@@ -1,4 +1,4 @@
-/** Scene units are metres. Match the existing 1.5 mL and 15 mL vessels,
- * rather than placing both in the former oversized common bores. */
-export const microRack={tubeRadius:.0058,tubeHeight:.045,holeRadius:.0065,bottomY:.0055,plateY:.041,plateThickness:.008}
-export const largeRack={tubeRadius:.008,tubeHeight:.110,holeRadius:.0086,bottomY:.006,plateY:.048,plateThickness:.008}
+/** 场景单位为米。匹配现有的 1.5 mL 与 15 mL 容器，
+ * 而非把两者都放进过去过大的通用孔位。 */
+export const microRack = { tubeRadius: 0.0058, tubeHeight: 0.045, holeRadius: 0.0065, bottomY: 0.0055, plateY: 0.041, plateThickness: 0.008 }
+export const largeRack = { tubeRadius: 0.008, tubeHeight: 0.110, holeRadius: 0.0086, bottomY: 0.006, plateY: 0.048, plateThickness: 0.008 }

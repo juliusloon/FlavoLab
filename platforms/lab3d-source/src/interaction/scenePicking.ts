@@ -60,7 +60,10 @@ export function createClickGesture(maxTravel = 5) {
       if (!pointers.size) multi = false
       return click
     },
-    cancel() { pointers.clear(); multi = false },
+    cancel() {
+      pointers.clear()
+      multi = false
+    },
   }
 }
 export function attachScenePicking(options: {
@@ -75,32 +78,68 @@ export function attachScenePicking(options: {
   const abort = new AbortController(), gesture = createClickGesture()
   const { canvas } = options
   let contextAtDown=''
-  let hoverFrame=0,pendingHover:PointerEvent|null=null,lastHoverAt=0
-  const hideHover=()=>{pendingHover=null;if(hoverFrame)cancelAnimationFrame(hoverFrame);hoverFrame=0;options.onHover?.({entityId:null,clientX:0,clientY:0})}
+  let hoverFrame=0
+  let pendingHover:PointerEvent|null=null
+  let lastHoverAt=0
+  const hideHover=()=>{
+    pendingHover=null
+    if(hoverFrame)cancelAnimationFrame(hoverFrame)
+    hoverFrame=0
+    options.onHover?.({entityId:null,clientX:0,clientY:0})
+  }
   const updateHover=()=>{
     hoverFrame=0
     const e=pendingHover
     if(options.isBlocked?.()||!e||e.buttons!==0||e.pointerType==='touch')return
     const now=performance.now()
-    if(now-lastHoverAt<32){hoverFrame=requestAnimationFrame(updateHover);return}
-    lastHoverAt=now;pendingHover=null
+    if(now-lastHoverAt<32){
+      hoverFrame=requestAnimationFrame(updateHover)
+      return
+    }
+    lastHoverAt=now
+    pendingHover=null
     const rect=canvas.getBoundingClientRect()
     if(rect.width<=0||rect.height<=0)return
     const id=pickSceneEntity(options.camera,{x:(e.clientX-rect.left)/rect.width*2-1,y:-(e.clientY-rect.top)/rect.height*2+1},options.getTargets())
     options.onHover?.({entityId:id,clientX:e.clientX,clientY:e.clientY})
   }
-  canvas.addEventListener('pointerdown', e => {if(options.isBlocked?.()){gesture.cancel();return}contextAtDown=options.getContextKey?.()??'';gesture.down(e.pointerId,e.clientX,e.clientY,e.button);hideHover()}, { signal: abort.signal, capture: true })
-  canvas.addEventListener('pointermove', e => {gesture.move(e.pointerId,e.clientX,e.clientY);if(options.onHover&&e.buttons===0&&e.pointerType!=='touch'){pendingHover=e;if(!hoverFrame)hoverFrame=requestAnimationFrame(updateHover)}}, { signal: abort.signal })
+  canvas.addEventListener('pointerdown', e => {
+    if(options.isBlocked?.()){
+      gesture.cancel()
+      return
+    }
+    contextAtDown=options.getContextKey?.()??''
+    gesture.down(e.pointerId,e.clientX,e.clientY,e.button)
+    hideHover()
+  }, { signal: abort.signal, capture: true })
+  canvas.addEventListener('pointermove', e => {
+    gesture.move(e.pointerId,e.clientX,e.clientY)
+    if(options.onHover&&e.buttons===0&&e.pointerType!=='touch'){
+      pendingHover=e
+      if(!hoverFrame)hoverFrame=requestAnimationFrame(updateHover)
+    }
+  }, { signal: abort.signal })
   canvas.addEventListener('pointerup', e => {
-    if(options.isBlocked?.()||contextAtDown!==(options.getContextKey?.()??'')){gesture.cancel();return}
+    if(options.isBlocked?.()||contextAtDown!==(options.getContextKey?.()??'')){
+      gesture.cancel()
+      return
+    }
     if (!gesture.up(e.pointerId, e.clientX, e.clientY) || e.button !== 0) return
-    const ndc=pointerNdc(canvas,e.clientX,e.clientY);if(!ndc||Math.abs(ndc.x)>1||Math.abs(ndc.y)>1)return
+    const ndc=pointerNdc(canvas,e.clientX,e.clientY)
+    if(!ndc||Math.abs(ndc.x)>1||Math.abs(ndc.y)>1)return
     const id=pickSceneEntity(options.camera,ndc,options.getTargets())
-    if (id) options.onPick(id);else options.onBlank?.()
+    if (id) options.onPick(id)
+    else options.onBlank?.()
   }, { signal: abort.signal, capture: true })
   canvas.addEventListener('pointerleave',hideHover,{signal:abort.signal})
   canvas.addEventListener('pointercancel', () => gesture.cancel(), { signal: abort.signal })
   canvas.addEventListener('lostpointercapture', () => gesture.cancel(), { signal: abort.signal })
   canvas.addEventListener('wheel', () => gesture.cancel(), { passive: true, signal: abort.signal })
-  return { dispose() { abort.abort(); gesture.cancel(); hideHover() } }
+  return {
+    dispose() {
+      abort.abort()
+      gesture.cancel()
+      hideHover()
+    }
+  }
 }

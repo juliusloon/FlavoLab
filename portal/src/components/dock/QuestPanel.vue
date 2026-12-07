@@ -7,21 +7,22 @@ import { dock } from '../../stores/dock.js'
 import { shortTitles, taskSummaries, stageHints } from '../../services/questData.js'
 
 const notebookMode = computed(() => {
-  dock.revision
+  dock.revision // 读取以建立响应式依赖（引擎更新时递增 revision）
   return dock.run?.scoringVersion === 'notebook-100-v1'
 })
 const progress = computed(() => {
-  dock.revision
+  dock.revision // 读取以建立响应式依赖（引擎更新时递增 revision）
   if (!dock.run || !dock.content || notebookMode.value) return null
   return questProgress(dock.run, dock.content)
 })
 const introComplete = computed(() => {
-  dock.revision
+  dock.revision // 读取以建立响应式依赖（引擎更新时递增 revision）
   return dock.run ? introProgress(dock.run).complete : false
 })
 const tasks = computed(() => {
-  dock.revision
-  const run = dock.run, content = dock.content
+  dock.revision // 读取以建立响应式依赖（引擎更新时递增 revision）
+  const run = dock.run
+  const content = dock.content
   if (!run || !content || notebookMode.value) return []
   const p = questProgress(run, content)
   const activeTask = content.learning.steps.find(t => t.id === dock.activeTask)

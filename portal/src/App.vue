@@ -11,7 +11,7 @@ import HomeConfirmDialog from './components/shell/HomeConfirmDialog.vue'
 import NotebookDialog from './components/shell/NotebookDialog.vue'
 import NotebookLauncher from './components/shell/NotebookLauncher.vue'
 
-// TASK-124: 课程记录本（含教师阅览等重组件）移出首屏 index chunk；
+// 课程记录本（含教师阅览等重组件）移出首屏 index chunk；
 // 与引擎并行加载，并在 startLab 之前确保已挂载（startLab 启动即查询对话框 DOM）。
 const courseNotebookModule = import('./components/course/CourseNotebookDialog.vue')
 const CourseNotebookDialog = defineAsyncComponent(() => courseNotebookModule)

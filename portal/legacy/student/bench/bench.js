@@ -5,8 +5,6 @@ import {LAB_TEACHING} from './teaching.js';
 import {createInstrumentPanels} from './panels.js';
 import {escapeHTML as esc} from '../ui.js';
 
-// Instrument actions are scoped to this native DOM root. Learning/plan forms
-// keep their host event owner, persistence and curriculum progression.
 export function mountBench(host,{snapshot,route,stage,onChange,onLearning,panel='equipment',reducedMotion=false,plan=null}) {
   const root=host,shell=host,events=new AbortController();
   let alive=true;
@@ -20,13 +18,43 @@ export function mountBench(host,{snapshot,route,stage,onChange,onLearning,panel=
   if(['balance','centrifuge'].includes(state.selected))state.selected='outlet';
   if(state.route==='R2'&&state.location==='processing'&&!state.cooled)state.location='termination';
   delete state.weighing;
-  const plannedAmounts=()=>!plan?{}:state.route==='R1'?{quercetin:Number(plan.concentration),ugt:Number(plan.ugtActivity)||70,sus:Number(plan.susActivity)||120,dmso10:Number(plan.dmso)||10}:state.route==='R2'?{rutin:Number(plan.concentration),rham:Number(plan.enzymeActivity)/1000||1.2,dmso5:Number(plan.dmso)||5}:{qfeed:Number(plan.concentration)};
+  const plannedAmounts=()=>{
+    if(!plan)return {};
+    if(state.route==='R1')return {quercetin:Number(plan.concentration),ugt:Number(plan.ugtActivity)||70,sus:Number(plan.susActivity)||120,dmso10:Number(plan.dmso)||10};
+    if(state.route==='R2')return {rutin:Number(plan.concentration),rham:Number(plan.enzymeActivity)/1000||1.2,dmso5:Number(plan.dmso)||5};
+    return {qfeed:Number(plan.concentration)};
+  };
   const plannedDevice=()=>!plan?null:{temp:Number(plan.temperature),duration:state.route==='R3'?(state.grown?Number(plan.duration)/60:12):Number(plan.duration)};
   const panels=createInstrumentPanels(state,{targetName,plannedAmounts,plannedDevice}),quantity=panels.quantity;
   function save(){if(!alive)return;onChange(structuredClone(state));}
   function message(text,type='success'){const el=$('#bench-feedback');el.textContent=text;el.className=type==='success'?'':type;el.hidden=false;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>el.hidden=true,type==='error'?7500:5200);}
   function select(object){if(busy)return;showPanel('equipment');state.selected=object;save();updateScene();renderInspector();}
-  function action(type,args={},after){if(!alive)return false;try{if(type==='start'&&stage!==3)throw Error('请先完成体系配置、实验方案及对应主线任务，再到第4部分启动操作。');if(type==='start'&&plan){const expected=plannedDevice();if(state.settings.temp!==expected.temp||state.settings.duration!==expected.duration)throw Error('设备设置与确认计划不一致，请使用计划值；如需改变，回笔记本填写偏差原因并重新确认。');for(const [id,value] of Object.entries(plannedAmounts())){if(state.route==='R3'&&!state.grown)continue;if(state.added[id]?.amount!==value)throw Error('已加组分与确认计划不同，请回笔记本修订计划并记录偏差后重新配制。');}}E.act(state,type,args);if(after)after();save();update();message(state.logs.at(-1)?.action+'。');return true;}catch(error){E.log(state,'操作核对',error.message,'check');save();updateSummary();message(error.message,'error');return false;}}
+  function action(type,args={},after){
+    if(!alive)return false;
+    try{
+      if(type==='start'&&stage!==3)throw Error('请先完成体系配置、实验方案及对应主线任务，再到第4部分启动操作。');
+      if(type==='start'&&plan){
+        const expected=plannedDevice();
+        if(state.settings.temp!==expected.temp||state.settings.duration!==expected.duration)throw Error('设备设置与确认计划不一致，请使用计划值；如需改变，回笔记本填写偏差原因并重新确认。');
+        for(const [id,value] of Object.entries(plannedAmounts())){
+          if(state.route==='R3'&&!state.grown)continue;
+          if(state.added[id]?.amount!==value)throw Error('已加组分与确认计划不同，请回笔记本修订计划并记录偏差后重新配制。');
+        }
+      }
+      E.act(state,type,args);
+      if(after)after();
+      save();
+      update();
+      message(state.logs.at(-1)?.action+'。');
+      return true;
+    }catch(error){
+      E.log(state,'操作核对',error.message,'check');
+      save();
+      updateSummary();
+      message(error.message,'error');
+      return false;
+    }
+  }
   function targetName(){if(!state.ready)return '尚未取用';if(state.location==='bench')return state.sampleTaken?'工作位 · 已取样':'中央工作位';return {rack:'容器架',reactor:p().device,termination:'恒温水浴 · 终止加热',cooling:'冷却位',processing:'前处理托盘',dryer:'真空冷冻干燥机',filtration:'针式过滤收集瓶',samples:'样品架 S01',hplc:'分析设备 S01'}[state.location]||'中央工作位';}
   function start(){drawScene();bindScene();update();}
   function update(){renderSteps();updateScene();updateSummary();renderInspector();}
@@ -34,7 +62,10 @@ export function mountBench(host,{snapshot,route,stage,onChange,onLearning,panel=
   function renderSteps(){const next=E.current(state);$('#next-number').textContent=typeof next.number==='number'?String(next.number).padStart(2,'0'):next.number;$('#next-title').textContent=next.title;$('#next-copy').textContent=next.copy;}
   function updateSummary(){$('#vessel-status').textContent=targetName();$('#clock-status').textContent=state.clock;$('#sample-status').textContent=state.submitted?'S01 · 已交接，待数据':state.racked?'S01 · 样品架':state.sampleTaken?'S01 · 处理中':'尚未建立';const vessel=$('#vessel-object');if(vessel){const hidden=!state.ready||state.location==='samples';vessel.setAttribute('aria-hidden',String(hidden));vessel.setAttribute('tabindex',hidden?'-1':'0');}}
   function drawScene(){$('#lab-scene').innerHTML=LAB_SCENE.render(state,p());drawVessel();}
-  function drawVessel(){const isFlask=state.route==='R3',isBig=state.route==='R2';$('#vessel-drawing').innerHTML=isFlask?`<ellipse cx="0" cy="91" rx="42" ry="10" fill="#9db99c22"/><path d="M-13-10H13V15L43 73Q47 91 25 94H-25Q-47 91-43 73L-13 15Z" fill="url(#glass)" stroke="#89b3c8" stroke-width="1.8"/><path id="vessel-liquid" class="vessel-liquid" d="M-25 58H25L37 79Q39 87 23 88H-23Q-39 87-37 79Z" fill="#d4b66a" opacity=".75"/><path class="vessel-cap" d="M-17-14H17V-3H-17Z" fill="#429ec6"/><rect x="-25" y="47" width="50" height="24" rx="2" fill="#fbfdf7" stroke="#d7e3cf"/><text text-anchor="middle" x="0" y="62" font-size="10" fill="#366482">${state.route} · E01</text>`:`<ellipse cx="0" cy="94" rx="${isBig?29:24}" ry="8" fill="#9db99c22"/><path d="M-${isBig?23:18}-8H${isBig?23:18}V69Q${isBig?23:18} 94 0 94Q-${isBig?23:18} 94-${isBig?23:18} 69Z" fill="url(#glass)" stroke="#89b3c8" stroke-width="1.8"/><path id="vessel-liquid" class="vessel-liquid" d="M-${isBig?20:15} 65H${isBig?20:15}V70Q${isBig?20:15} 89 0 89Q-${isBig?20:15} 89-${isBig?20:15} 70Z" fill="#d4b66a" opacity=".75"/><rect class="vessel-cap" x="-${isBig?28:22}" y="-17" width="${isBig?56:44}" height="13" rx="3" fill="#2e94bf"/><rect x="-${isBig?31:27}" y="31" width="${isBig?62:54}" height="28" rx="2" fill="#fbfdf7" stroke="#d7e3cf"/><text text-anchor="middle" x="0" y="44" font-size="9" fill="#366482">${isBig?(state.extracted?'前处理瓶 S01':'10 mL容器'):'反应管'}</text><text text-anchor="middle" x="0" y="54" font-size="8" fill="#66846b">${state.route} · E01</text>`;}
+  function drawVessel(){
+    const isFlask=state.route==='R3',isBig=state.route==='R2';
+    $('#vessel-drawing').innerHTML=isFlask?`<ellipse cx="0" cy="91" rx="42" ry="10" fill="#9db99c22"/><path d="M-13-10H13V15L43 73Q47 91 25 94H-25Q-47 91-43 73L-13 15Z" fill="url(#glass)" stroke="#89b3c8" stroke-width="1.8"/><path id="vessel-liquid" class="vessel-liquid" d="M-25 58H25L37 79Q39 87 23 88H-23Q-39 87-37 79Z" fill="#d4b66a" opacity=".75"/><path class="vessel-cap" d="M-17-14H17V-3H-17Z" fill="#429ec6"/><rect x="-25" y="47" width="50" height="24" rx="2" fill="#fbfdf7" stroke="#d7e3cf"/><text text-anchor="middle" x="0" y="62" font-size="10" fill="#366482">${state.route} · E01</text>`:`<ellipse cx="0" cy="94" rx="${isBig?29:24}" ry="8" fill="#9db99c22"/><path d="M-${isBig?23:18}-8H${isBig?23:18}V69Q${isBig?23:18} 94 0 94Q-${isBig?23:18} 94-${isBig?23:18} 69Z" fill="url(#glass)" stroke="#89b3c8" stroke-width="1.8"/><path id="vessel-liquid" class="vessel-liquid" d="M-${isBig?20:15} 65H${isBig?20:15}V70Q${isBig?20:15} 89 0 89Q-${isBig?20:15} 89-${isBig?20:15} 70Z" fill="#d4b66a" opacity=".75"/><rect class="vessel-cap" x="-${isBig?28:22}" y="-17" width="${isBig?56:44}" height="13" rx="3" fill="#2e94bf"/><rect x="-${isBig?31:27}" y="31" width="${isBig?62:54}" height="28" rx="2" fill="#fbfdf7" stroke="#d7e3cf"/><text text-anchor="middle" x="0" y="44" font-size="9" fill="#366482">${isBig?(state.extracted?'前处理瓶 S01':'10 mL容器'):'反应管'}</text><text text-anchor="middle" x="0" y="54" font-size="8" fill="#66846b">${state.route} · E01</text>`;
+  }
   function updateScene(){
     drawVessel();const next=E.current(state);
     root.querySelectorAll('#lab-scene [data-object]').forEach(el=>{el.classList.toggle('selected',el.dataset.object===state.selected);el.classList.toggle('target',el.dataset.object===next.object);});
@@ -77,7 +108,15 @@ export function mountBench(host,{snapshot,route,stage,onChange,onLearning,panel=
     dialog.addEventListener('cancel',e=>{e.preventDefault();close(false);});
     dialog.querySelector('[data-dose-cancel]').onclick=()=>close(false);
     dialog.querySelector('[data-dose-confirm]').onclick=()=>{if(known&&Number(dialog.querySelector('input').value)!==target){dialog.querySelector('.dose-error').textContent=`请核对文献用量：本次应移取 ${target} μL。`;return;}close(true);};
-    if(known){const input=dialog.querySelector('#transfer-volume'),field=input.closest('.field');field.insertAdjacentHTML('beforebegin',`<div class="dose-meter"><div><span>文献用量</span><strong>${target} μL</strong></div><label for="volume-slider">拖动调节移取体积</label><input id="volume-slider" type="range" min="0" max="${target*1.5}" step="${target/40}" value="0" aria-label="调节移取体积"><progress id="volume-meter" max="${target*1.5}" value="0"></progress><div class="meter-scale"><span>0 μL</span><output id="volume-readout">已设置 0 μL</output><span>${target*1.5} μL</span></div></div>`);const slider=dialog.querySelector('#volume-slider'),meter=dialog.querySelector('#volume-meter'),out=dialog.querySelector('#volume-readout');const sync=x=>{meter.value=Number(x)||0;out.textContent='已设置 '+(Number(x)||0)+' μL';};slider.oninput=()=>{input.value=slider.value;sync(slider.value);dialog.querySelector('.dose-error').textContent='';};input.addEventListener('input',()=>{slider.value=input.value;sync(input.value);});field.classList.add('exact-volume');}
+    if(known){
+      const input=dialog.querySelector('#transfer-volume'),field=input.closest('.field');
+      field.insertAdjacentHTML('beforebegin',`<div class="dose-meter"><div><span>文献用量</span><strong>${target} μL</strong></div><label for="volume-slider">拖动调节移取体积</label><input id="volume-slider" type="range" min="0" max="${target*1.5}" step="${target/40}" value="0" aria-label="调节移取体积"><progress id="volume-meter" max="${target*1.5}" value="0"></progress><div class="meter-scale"><span>0 μL</span><output id="volume-readout">已设置 0 μL</output><span>${target*1.5} μL</span></div></div>`);
+      const slider=dialog.querySelector('#volume-slider'),meter=dialog.querySelector('#volume-meter'),out=dialog.querySelector('#volume-readout');
+      const sync=x=>{meter.value=Number(x)||0;out.textContent='已设置 '+(Number(x)||0)+' μL';};
+      slider.oninput=()=>{input.value=slider.value;sync(slider.value);dialog.querySelector('.dose-error').textContent='';};
+      input.addEventListener('input',()=>{slider.value=input.value;sync(input.value);});
+      field.classList.add('exact-volume');
+    }
     shell.append(dialog);dialog.showModal();
     dialog.querySelector('input')?.addEventListener('input',()=>dialog.querySelector('.dose-error').textContent='');
   });}
@@ -95,7 +134,17 @@ export function mountBench(host,{snapshot,route,stage,onChange,onLearning,panel=
     const loaded=state.pipette,src=type==='batch'?args.id:type==='aspirate'?(args.kind==='batch'?args.id:'single'):type==='dispense-loaded'?(loaded.kind==='batch'?loaded.id:'single'):'single';
     try{
       if(mode==='filter')await LAB_MOTION.filter($('#lab-scene'),text=>message(text));
-      else await LAB_MOTION.transfer($('#lab-scene'),{sourceId:['base','catalyst'].includes(src)?src:'single',source:({base:[137,377],catalyst:[366,310],single:[211,367]})[src]||[211,367],dest:state.location==='processing'?[800,407]:[533,401],mode:type==='aspirate'?'aspirate':type==='dispense-loaded'?'dispense':'both',solid:args.id==='feed'||args.id==='qfeed'||(loaded?.id==='feed'),title:args.id==='feed'||args.id==='qfeed'?'外加槲皮素 · 按投料浓度加入':type==='aspirate'?'取液示意 · 尚未加入反应容器':'取液 / 排液 · 瓶组操作合并示意',onStage:text=>message(text),reducedMotion,onProgress:(phase,value)=>{if(alive)updateTransferProgress(items,phase,value);}});
+      else await LAB_MOTION.transfer($('#lab-scene'),{
+        sourceId:['base','catalyst'].includes(src)?src:'single',
+        source:({base:[137,377],catalyst:[366,310],single:[211,367]})[src]||[211,367],
+        dest:state.location==='processing'?[800,407]:[533,401],
+        mode:type==='aspirate'?'aspirate':type==='dispense-loaded'?'dispense':'both',
+        solid:args.id==='feed'||args.id==='qfeed'||(loaded?.id==='feed'),
+        title:args.id==='feed'||args.id==='qfeed'?'外加槲皮素 · 按投料浓度加入':type==='aspirate'?'取液示意 · 尚未加入反应容器':'取液 / 排液 · 瓶组操作合并示意',
+        onStage:text=>message(text),
+        reducedMotion,
+        onProgress:(phase,value)=>{if(alive)updateTransferProgress(items,phase,value);}
+      });
       if(!alive)return;
       if(action(type,args,()=>{if(items.length)state.logs.at(-1).detail+='；用量核对：'+items.map(x=>E.reagents[x.id].name+' '+quantity(x.id,x.amount)).join('；');if(after)after();})&&(type==='batch'||type==='dispense-loaded'&&loaded?.kind==='batch'))message('本次共加入'+state.lastBatch.items.length+'项：'+state.lastBatch.items.map(x=>E.reagents[x.id].name+'：'+quantity(x.id,x.amount)).join('；')+'。完整清单已保存。');
     }finally{busy=false;shell.classList.remove('is-animating');$('#lab-scene').removeAttribute('aria-busy');}
@@ -129,7 +178,24 @@ export function mountBench(host,{snapshot,route,stage,onChange,onLearning,panel=
     svg.addEventListener('pointerdown',e=>{if(busy||e.button!==0)return;const source=e.target.closest('[data-drag]');if(!source)return;if(source.dataset.drag==='vessel'&&!state.ready)return;e.preventDefault();source.focus({preventScroll:true});drag={x:e.clientX,y:e.clientY,moved:false,source,kind:source.dataset.drag,clone:null};});
     function cleanup(){if(!drag)return;drag.source.style.opacity='';drag.source.style.pointerEvents='';drag.clone?.remove();root.querySelectorAll('.drop-hover').forEach(x=>x.classList.remove('drop-hover'));$('#drag-ghost').hidden=true;}
     window.addEventListener('pointermove',e=>{if(!drag)return;if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>7)drag.moved=true;if(!drag.moved)return;e.preventDefault();
-      if(!drag.clone){const clone=drag.source.cloneNode(true);clone.removeAttribute('transform');clone.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));clone.removeAttribute('id');clone.querySelectorAll('[data-object],[data-source],[data-drag]').forEach(el=>{el.removeAttribute('data-object');el.removeAttribute('data-source');el.removeAttribute('data-drag');});clone.removeAttribute('data-object');clone.removeAttribute('data-source');clone.removeAttribute('data-drag');clone.setAttribute('aria-hidden','true');clone.classList.add('drag-copy');clone.style.pointerEvents='none';drag.box=drag.source.getBBox();svg.append(clone);drag.clone=clone;drag.source.style.opacity='.25';drag.source.style.pointerEvents='none';}
+      if(!drag.clone){
+        const clone=drag.source.cloneNode(true);
+        clone.removeAttribute('transform');
+        clone.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
+        clone.removeAttribute('id');
+        clone.querySelectorAll('[data-object],[data-source],[data-drag]').forEach(el=>{el.removeAttribute('data-object');el.removeAttribute('data-source');el.removeAttribute('data-drag');});
+        clone.removeAttribute('data-object');
+        clone.removeAttribute('data-source');
+        clone.removeAttribute('data-drag');
+        clone.setAttribute('aria-hidden','true');
+        clone.classList.add('drag-copy');
+        clone.style.pointerEvents='none';
+        drag.box=drag.source.getBBox();
+        svg.append(clone);
+        drag.clone=clone;
+        drag.source.style.opacity='.25';
+        drag.source.style.pointerEvents='none';
+      }
       const point=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse()),box=drag.box;drag.clone.setAttribute('transform',`translate(${point.x-box.x-box.width/2} ${point.y-box.y-box.height/2})`);
       root.querySelectorAll('.drop-hover').forEach(x=>x.classList.remove('drop-hover'));const target=hitTarget(e.clientX,e.clientY);if(target)target.classList.add('drop-hover');
     },{passive:false,signal:events.signal});
@@ -149,7 +215,24 @@ export function mountBench(host,{snapshot,route,stage,onChange,onLearning,panel=
     if(command==='tlc-info'){showTlc();return;}
     if(command==='select-outlet'){select('outlet');return;}
     if(command==='select-resolvent'){state.selectedReagent='resolvent';select('outlet');return;}
-    const after={'processing-place':()=>state.selected='reactor','cool-start':()=>state.selected='cooler','cool-finish':()=>state.selected='cooler','prep-place':()=>state.selected='processing','dry-load':()=>state.selected='dryer','dry-next':()=>state.selected='dryer',take:()=>{state.selected=state.finished?'processing':'outlet';if(state.route==='R1'&&state.finished){state.selected='outlet';state.selectedReagent='methanol';}if(state.route==='R3'&&state.grown&&!state.finished)state.selectedReagent='qfeed';},move:()=>state.selected='reactor',finish:()=>state.selected='vessel',rack:()=>state.selected='rack',send:()=>state.selected='hplc'}[command];action(command,{},after);
+    const after={
+      'processing-place':()=>state.selected='reactor',
+      'cool-start':()=>state.selected='cooler',
+      'cool-finish':()=>state.selected='cooler',
+      'prep-place':()=>state.selected='processing',
+      'dry-load':()=>state.selected='dryer',
+      'dry-next':()=>state.selected='dryer',
+      take:()=>{
+        state.selected=state.finished?'processing':'outlet';
+        if(state.route==='R1'&&state.finished){state.selected='outlet';state.selectedReagent='methanol';}
+        if(state.route==='R3'&&state.grown&&!state.finished)state.selectedReagent='qfeed';
+      },
+      move:()=>state.selected='reactor',
+      finish:()=>state.selected='vessel',
+      rack:()=>state.selected='rack',
+      send:()=>state.selected='hplc'
+    }[command];
+    action(command,{},after);
   }
   function showPanel(name){
     for(const button of root.querySelectorAll('[data-panel]'))button.setAttribute('aria-pressed',String(button.dataset.panel===name));
@@ -159,7 +242,6 @@ export function mountBench(host,{snapshot,route,stage,onChange,onLearning,panel=
   function drawer(title,body){$('#bench-drawer-title').textContent=title;$('#bench-drawer-body').innerHTML=body;if(!$('#bench-drawer').open)$('#bench-drawer').showModal();}
   function showTlc(){drawer('薄层色谱（TLC） · R2分析步骤',`<svg viewBox="0 0 600 160" role="img" aria-label="TLC点样、展开、显色步骤示意，未显示测得斑点"><g fill="#edf6fa" stroke="#9cb8c9"><rect x="20" y="20" width="100" height="120"/><rect x="217" y="10" width="145" height="135"/><rect x="242" y="30" width="95" height="95"/><path d="M217 119h145"/><rect x="455" y="20" width="110" height="120"/></g><g fill="#295369" font-size="14"><text x="32" y="77">样品与标准品</text><text x="38" y="104">分别点样</text><text x="249" y="73">展开缸</text><text x="247" y="100">移动相上行</text><text x="468" y="77">喷雾显色</text><text x="469" y="104">加热观察</text><text x="151" y="85">→</text><text x="393" y="85">→</text></g></svg><ol><li>硅胶G板上分别点标准品和样品。</li><li>乙酸乙酯/甲醇/水 = 30:5:4展开。</li><li>10%硫酸乙醇液显色后，110°C加热5 min。</li><li>比对有来源的斑点；当前图仅解释设备和顺序，没有生成实测斑点。</li></ol><p>来源：Zhang 2015，期刊页1259。TLC显色加热与反应终止的100°C、30 min是两种不同操作。</p>`);}
   root.addEventListener('click',event=>{
-    // Original task/plan buttons bubble to app.js without instrumentation.
     if(event.target.closest('.bench-lesson,.bench-plan'))return;
     const tab=event.target.closest('[data-panel]');
     if(tab){

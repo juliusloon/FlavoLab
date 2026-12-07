@@ -1,4 +1,4 @@
-import {requiredGroupIds} from './teachingPlan.ts'
+import { acceptedRunHistory, requiredGroupIds } from './teachingPlan.ts'
 import rules from '../config/literature_rules.json' with { type: 'json' }
 import type { DeepReadonly, LabAction, LabSnapshot, RunState, ReagentLot, ValidationIssue, WorkbenchContext } from './types.ts'
 import { createContainerLedger } from './ledger.ts'
@@ -6,17 +6,13 @@ import { createSopTeachingLots, getSopDefinition, isSopLot, sopLotPrefix, type S
 
 export const SOP_INCOMPLETE = '操作未完成：请先补齐当前步骤需要的试剂'
 const block = (ruleId: string, message: string, targetId?: string): ValidationIssue => ({ ruleId, severity: 'block', message, ...(targetId ? { targetId } : {}) })
+// 加入量核对容差 1e-8，相对基准取 max(1, |b|)（b 为计划目标量）；与 calibration.ts 的系数容差（1e-10、基准 max(1, |a|, |b|)）语义不同，刻意不合并。
 const close = (a: number, b: number) => Math.abs(a - b) <= 1e-8 * Math.max(1, Math.abs(b))
 export function hasGuidedSop(s: DeepReadonly<LabSnapshot>, runId: string): boolean {
   return s.operationHistory.some(o => o.result.accepted && o.action.runId === runId && o.action.type === 'sop.enroll')
 }
-function recent(s: DeepReadonly<LabSnapshot>, runId: string) {
-  const own = s.operationHistory.filter(o => o.action.runId === runId && o.result.accepted)
-  const lastReset = own.findLastIndex(o => o.action.type === 'run.reset')
-  return own.slice(lastReset + 1)
-}
 function lastPayload(s: DeepReadonly<LabSnapshot>, context: WorkbenchContext, type: string): Readonly<Record<string, unknown>> | null {
-  const op = recent(s, context.runId).findLast(o => {
+  const op = acceptedRunHistory(s, context.runId).findLast(o => {
     const p = o.action.payload
     return o.action.type === type && typeof p === 'object' && p !== null && 'groupId' in p && p.groupId === context.groupId
   })
@@ -28,9 +24,10 @@ export function getSopDmsoChoice(s: DeepReadonly<LabSnapshot>, context: Workbenc
 }
 export function sopDmsoPercent(s: DeepReadonly<LabSnapshot>, context: WorkbenchContext): number | null {
   const run = s.runs.find(r => r.id === context.runId)
-  return run?.routeMode === 'R1_standard' ? rules.R1_Pei2019.profiles.standard.dmso_percent :
-    run?.routeMode === 'R1_fed_batch' ? rules.R1_Pei2019.profiles.fed_batch.initial_dmso_percent :
-    run?.routeMode === 'R2_hydrolysis' ? getSopDmsoChoice(s, context) : null
+  if (run?.routeMode === 'R1_standard') return rules.R1_Pei2019.profiles.standard.dmso_percent
+  if (run?.routeMode === 'R1_fed_batch') return rules.R1_Pei2019.profiles.fed_batch.initial_dmso_percent
+  if (run?.routeMode === 'R2_hydrolysis') return getSopDmsoChoice(s, context)
+  return null
 }
 export function rolesForLot(lot: DeepReadonly<ReagentLot>): SopRole[] {
   const roles: SopRole[] = []
@@ -56,21 +53,30 @@ export interface SopProgress {
   recommendedLotIds: string[]; remainingVolumeUl: number | null
 }
 export function getSopProgress(s: DeepReadonly<LabSnapshot>, context: WorkbenchContext): SopProgress {
-  const run = s.runs.find(r => r.id === context.runId), group = s.groups.find(g => g.id === context.groupId && g.runId === context.runId)
+  const run = s.runs.find(r => r.id === context.runId)
+  const group = s.groups.find(g => g.id === context.groupId && g.runId === context.runId)
   const enabled = hasGuidedSop(s, context.runId)
   const empty: SopProgress = { enabled, steps: [], current: null, stepNumber: 0, ready: false, missing: [], recommendedLotIds: [], remainingVolumeUl: null }
   if (!run || !group) return empty
   const definition = getSopDefinition(run.routeMode)
   const c = s.containers.find(c => c.groupId === group.id && c.runId === run.id && !s.parallelSources.some(p => p.containerId === c.id))
-  const started = recent(s, run.id).some(o => o.action.type === 'run.transition' && typeof o.action.payload === 'object' && o.action.payload !== null && 'nextPhase' in o.action.payload && o.action.payload.nextPhase === 'running')
-  if (started) return { enabled, steps: definition.steps.map(step => ({ ...step, status: step.id === 'enzymes' && group.kind === 'no_enzyme' || step.id === 'cells' && group.kind === 'no_cells' ? 'skipped' : 'complete' })),
-    current: null, stepNumber: definition.steps.length, ready: true, missing: [], recommendedLotIds: [], remainingVolumeUl: null }
+  const started = acceptedRunHistory(s, run.id).some(o => {
+    const p = o.action.payload
+    return o.action.type === 'run.transition' && typeof p === 'object' && p !== null && 'nextPhase' in p && p.nextPhase === 'running'
+  })
+  if (started) {
+    const steps: SopProgress['steps'] = definition.steps.map(step => ({ ...step,
+      status: step.id === 'enzymes' && group.kind === 'no_enzyme' || step.id === 'cells' && group.kind === 'no_cells' ? 'skipped' : 'complete' }))
+    return { enabled, steps, current: null, stepNumber: definition.steps.length, ready: true, missing: [], recommendedLotIds: [], remainingVolumeUl: null }
+  }
   const activeRoles = definition.requirements.filter(r => group.kind === 'complete' || !r.enzymeId)
   const missingByRole = new Map<SopRole, string>()
   for (const req of activeRoles) {
     if (req.role === 'medium') {
-      if (!c || !(c.nominalVolumeUl.value !== null && close(c.nominalVolumeUl.value,c.targetVolumeUl)) ||
-          !c.transfers.some(t => t.direction === 'input' && s.reagentLots.some(l => l.id === t.lotId && rolesForLot(l).includes('medium')))) missingByRole.set(req.role, '培养基与碳源的来源记录')
+      if (!c || !(c.nominalVolumeUl.value !== null && close(c.nominalVolumeUl.value, c.targetVolumeUl)) ||
+          !c.transfers.some(t => t.direction === 'input' && s.reagentLots.some(l => l.id === t.lotId && rolesForLot(l).includes('medium')))) {
+        missingByRole.set(req.role, '培养基与碳源的来源记录')
+      }
       continue
     }
     const values = req.enzymeId ? c?.enzymeActivitiesMu : c?.soluteAmountsNmol
@@ -79,8 +85,11 @@ export function getSopProgress(s: DeepReadonly<LabSnapshot>, context: WorkbenchC
     if (!actual || actual.status !== 'known' || actual.value === null || expected === null || !close(actual.value, expected)) missingByRole.set(req.role, req.label + '的计划加入量')
   }
   if (run.routeMode.startsWith('R1_') || run.routeMode === 'R2_hydrolysis') {
-    const percent = sopDmsoPercent(s, context), dmso = c?.solventVolumesUl.DMSO
-    if (percent === null || !c || dmso?.status !== 'known' || dmso.value === null || !close(dmso.value, percent * c.targetVolumeUl / 100)) missingByRole.set('dmso', run.routeMode === 'R2_hydrolysis' && percent === null ? 'DMSO配比及选用依据' : 'DMSO计划带入量')
+    const percent = sopDmsoPercent(s, context)
+    const dmso = c?.solventVolumesUl.DMSO
+    if (percent === null || !c || dmso?.status !== 'known' || dmso.value === null || !close(dmso.value, percent * c.targetVolumeUl / 100)) {
+      missingByRole.set('dmso', run.routeMode === 'R2_hydrolysis' && percent === null ? 'DMSO配比及选用依据' : 'DMSO计划带入量')
+    }
   }
   const conditions = lastPayload(s, context, 'sop.conditions')
   const inoculation = lastPayload(s, context, 'sop.inoculation')
@@ -93,25 +102,43 @@ export function getSopProgress(s: DeepReadonly<LabSnapshot>, context: WorkbenchC
   const waived = definition.steps.map(step => step.id === 'enzymes' && group.kind === 'no_enzyme' || step.id === 'cells' && group.kind === 'no_cells')
   const index = complete.findIndex((done, i) => !done && !waived[i])
   const current = index >= 0 ? definition.steps[index] : null
-  const missing = current?.id === 'conditions' ? [
-    ...(!enoughVolume ? ['补足到目标体积'] : []), ...(!c?.mixed ? ['完成混匀'] : []), ...(!conditions ? ['记录设备、温度与pH条件'] : []),
-  ] : current?.id === 'cells' ? ['BS400G菌株及接种依据'] : current ? current.roles.flatMap(role => missingByRole.has(role) ? [missingByRole.get(role)!] : []) : []
+  let missing: string[] = []
+  if (current?.id === 'conditions') {
+    missing = [...(!enoughVolume ? ['补足到目标体积'] : []), ...(!c?.mixed ? ['完成混匀'] : []), ...(!conditions ? ['记录设备、温度与pH条件'] : [])]
+  } else if (current?.id === 'cells') {
+    missing = ['BS400G菌株及接种依据']
+  } else if (current) {
+    missing = current.roles.flatMap(role => missingByRole.has(role) ? [missingByRole.get(role)!] : [])
+  }
   const recommendedLotIds = selectableLots(s, run.id).filter(l => current?.roles.some(role => rolesForLot(l).includes(role)) &&
     (current.id === 'conditions' || rolesForLot(l).some(role => missingByRole.has(role)))).map(l => l.id)
-  return { enabled, steps: definition.steps.map((step, i) => ({ ...step, status: waived[i] ? 'skipped' : complete[i] ? 'complete' : i === index ? 'current' : 'locked' })),
+  const steps = definition.steps.map((step, i) => {
+    let status: 'complete' | 'current' | 'locked' | 'skipped'
+    if (waived[i]) status = 'skipped'
+    else if (complete[i]) status = 'complete'
+    else if (i === index) status = 'current'
+    else status = 'locked'
+    return { ...step, status }
+  })
+  return { enabled, steps,
     current, stepNumber: index < 0 ? definition.steps.length : index + 1, ready: index < 0, missing, recommendedLotIds,
     remainingVolumeUl: c?.nominalVolumeUl.value === null || !c ? null : c.targetVolumeUl - c.nominalVolumeUl.value }
 }
 export function validateSopAddition(s: DeepReadonly<LabSnapshot>, runId: string, containerId: string, lotId: string, volumeUl: number): ValidationIssue[] {
   if (!hasGuidedSop(s, runId)) return []
-  const run = s.runs.find(r => r.id === runId), c = s.containers.find(c => c.id === containerId && c.runId === runId), lot = s.reagentLots.find(l => l.id === lotId)
+  const run = s.runs.find(r => r.id === runId)
+  const c = s.containers.find(c => c.id === containerId && c.runId === runId)
+  const lot = s.reagentLots.find(l => l.id === lotId)
   if (!run || !c || !lot) return [block('sop.source_missing', '请核对当前实验的容器与试剂。')]
-  const context = { runId, groupId: c.groupId }, progress = getSopProgress(s, context), roles = rolesForLot(lot)
+  const context = { runId, groupId: c.groupId }
+  const progress = getSopProgress(s, context)
+  const roles = rolesForLot(lot)
   if (!selectableLots(s, runId).some(l => l.id === lot.id)) return [block('sop.lot_mismatch', '请使用当前路线的试剂，不得混用计算练习或其他路线的母液。')]
   if (!progress.current || !roles.length || roles.some(role => !progress.current!.roles.includes(role))) return [block('sop.order', '请先完成当前步骤：' + (progress.current?.title ?? '核对启动条件') + '。', c.groupId)]
   if (run.routeMode === 'R2_hydrolysis' && progress.current.id === 'substrates' && getSopDmsoChoice(s, context) === null) return [block('sop.dmso_choice', '请先确认采用5%或0.5% DMSO及选用依据。')]
   if (c.nominalVolumeUl.value !== null && c.nominalVolumeUl.value + volumeUl > c.targetVolumeUl + 1e-8) return [block('sop.target_exceeded', '本次加入将超过计划最终体积，请减少加入量。')]
-  const definition = getSopDefinition(run.routeMode), group = s.groups.find(g => g.id === c.groupId)
+  const definition = getSopDefinition(run.routeMode)
+  const group = s.groups.find(g => g.id === c.groupId)
   for (const req of definition.requirements) {
     if (req.role === 'medium') continue
     const added = req.enzymeId ? lot.activities.find(x => x.enzymeId === req.enzymeId)?.activityMuPerMl : lot.solutes.find(x => x.substanceId === req.substanceId)?.concentrationMm
@@ -122,26 +149,31 @@ export function validateSopAddition(s: DeepReadonly<LabSnapshot>, runId: string,
     if (req.enzymeId && group?.kind === 'no_enzyme' && added !== undefined) return [block('sop.control', '无酶对照不加酶；请切换至完整实验组操作。')]
     if (added !== undefined && added !== null && before + added * volumeUl / (req.enzymeId ? 1000 : 1) > target + 1e-8) return [block('sop.amount_exceeded', req.label + '将超过当前步骤的计划加入量，请重新计算体积。')]
   }
-  const percent = sopDmsoPercent(s, context), fraction = lot.solvents.find(x => x.solventId === 'DMSO')?.volumeFraction
+  const percent = sopDmsoPercent(s, context)
+  const fraction = lot.solvents.find(x => x.solventId === 'DMSO')?.volumeFraction
   if (percent !== null && fraction !== null && fraction !== undefined && fraction > 0 && c.solventVolumesUl.DMSO?.value === null) return [block('sop.dmso_unknown', '现有DMSO量未知，请先核对记录，不能按零计算补加。')]
   if (percent !== null && fraction !== null && fraction !== undefined && (c.solventVolumesUl.DMSO?.value ?? 0) + fraction * volumeUl > percent * c.targetVolumeUl / 100 + 1e-8) return [block('sop.dmso_exceeded', '本次DMSO带入量将超过选定配方，请重新核对。')]
   return []
 }
 export function validateSopStart(s: DeepReadonly<LabSnapshot>, run: DeepReadonly<RunState>): ValidationIssue[] {
   if (!hasGuidedSop(s, run.id)) return []
-  return requiredGroupIds(s,run).flatMap(groupId => {
+  return requiredGroupIds(s, run).flatMap(groupId => {
     const progress = getSopProgress(s, { runId: run.id, groupId })
     return progress.ready ? [] : [block('sop.incomplete', SOP_INCOMPLETE + '；' + progress.missing.join('、') + '。', groupId)]
   })
 }
 export function suggestedSopVolume(s: DeepReadonly<LabSnapshot>, context: WorkbenchContext, lotId: string): number | null {
-  const run = s.runs.find(r => r.id === context.runId), c = s.containers.find(c => c.groupId === context.groupId && c.runId === context.runId), lot = s.reagentLots.find(l => l.id === lotId)
+  const run = s.runs.find(r => r.id === context.runId)
+  const c = s.containers.find(c => c.groupId === context.groupId && c.runId === context.runId)
+  const lot = s.reagentLots.find(l => l.id === lotId)
   if (!run || !c || !lot) return null
-  const progress = getSopProgress(s, context), roles = rolesForLot(lot)
+  const progress = getSopProgress(s, context)
+  const roles = rolesForLot(lot)
   if (!roles.some(r => progress.current?.roles.includes(r))) return null
   if (roles.includes('water') || roles.includes('medium')) return progress.remainingVolumeUl
   if (roles.includes('dmso')) {
-    const percent = sopDmsoPercent(s, context), fraction = lot.solvents.find(x => x.solventId === 'DMSO')?.volumeFraction
+    const percent = sopDmsoPercent(s, context)
+    const fraction = lot.solvents.find(x => x.solventId === 'DMSO')?.volumeFraction
     return percent === null || !fraction || c.solventVolumesUl.DMSO?.value === null ? null : (percent * c.targetVolumeUl / 100 - (c.solventVolumesUl.DMSO?.value ?? 0)) / fraction
   }
   const req = getSopDefinition(run.routeMode).requirements.find(req => roles.includes(req.role))
@@ -159,7 +191,7 @@ export function applySopAction(s: LabSnapshot, run: RunState, action: Extract<La
     if (run.dataKind === 'teaching_fixture') {
       for (const lot of createSopTeachingLots(run.routeMode)) if (!s.reagentLots.some(l => l.id === lot.id)) s.reagentLots.push(lot)
       const reference = getSopDefinition(run.routeMode).referenceVolumeUl
-      const target = reference ?? 10000 // explicitly labelled classroom volume, never a literature value
+      const target = reference ?? 10000 // 明确标注的课堂练习体积，绝非文献数值
       for (const groupId of run.groupIds) {
         const old = s.containers.find(c => c.groupId === groupId && c.runId === run.id)
         const capacity = run.routeMode === 'R3_fermenter' ? 1300000 : target * 2
@@ -178,7 +210,8 @@ export function applySopAction(s: LabSnapshot, run: RunState, action: Extract<La
   if (!hasGuidedSop(s, run.id) || !['assembling', 'configuring'].includes(run.phase)) return [block('sop.phase', '请先开启步骤练习并进入配制阶段。')]
   const group = s.groups.find(g => g.id === action.payload.groupId && g.runId === run.id)
   if (!group) return [block('sop.group', '请选择当前实验组。')]
-  const context = { runId: run.id, groupId: group.id }, progress = getSopProgress(s, context)
+  const context = { runId: run.id, groupId: group.id }
+  const progress = getSopProgress(s, context)
   if (action.type === 'sop.dmso') {
     if (run.routeMode !== 'R2_hydrolysis' || !['buffer', 'substrates'].includes(progress.current?.id ?? '')) return [block('sop.dmso_locked', '请在R2加入底物前确认DMSO配比。')]
     const c = s.containers.find(c => c.groupId === group.id && c.runId === run.id)
@@ -189,7 +222,9 @@ export function applySopAction(s: LabSnapshot, run: RunState, action: Extract<La
     group.preparation.cellsPresent = true
   }
   if (action.type === 'sop.conditions') {
-    const p = action.payload, definition = getSopDefinition(run.routeMode), c = s.containers.find(c => c.groupId === group.id && c.runId === run.id)
+    const p = action.payload
+    const definition = getSopDefinition(run.routeMode)
+    const c = s.containers.find(c => c.groupId === group.id && c.runId === run.id)
     if (progress.current?.id !== 'conditions' || !c?.mixed || c.nominalVolumeUl.value === null || !close(c.nominalVolumeUl.value, c.targetVolumeUl)) return [block('sop.conditions_order', '请先补齐本组试剂、补足目标体积并完成混匀。')]
     if (!p.equipmentPlaced || p.temperatureC !== definition.temperatureC || definition.ph !== null && p.ph !== definition.ph) return [block('sop.conditions_mismatch', '本次文献步骤练习请按参考温度、pH设置，并确认容器已放入设备。')]
     if (definition.ph === null && (p.ph !== null || !p.note)) return [block('sop.missing_ph', '摇瓶pH未明确，请保持待确认并填写缺项说明。')]

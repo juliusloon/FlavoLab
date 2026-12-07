@@ -1,4 +1,4 @@
-/* Host layout only. Instrument controls and SVG states live in bench/bench.css. */
+/* 仅宿主布局；仪器控件与 SVG 状态归 bench/bench.css。 */
 .workspace.has-integrated-bench {
   grid-template-columns: var(--fg-rail-width) minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr);
@@ -98,7 +98,7 @@
 }
 .bench-stage-footer .button { width: 100%; }
 
-/* The same numbered rail expands over the canvas without moving its numbers. */
+/* 同一编号栏在画布上方展开，编号位置不移动。 */
 .has-integrated-bench.sidebar-collapsed .left-dock { overflow: visible; }
 .has-integrated-bench #bench-steps { flex: 1; min-height: 0; position: relative; z-index: 20; }
 .bench-step-rail {
@@ -114,7 +114,7 @@
   border: 1px solid var(--fg-color-border);
   border-radius: var(--fg-radius-panel);
   background: var(--fg-color-surface);
-  transition: width .22s ease, box-shadow .22s ease;
+  transition: width 0.22s ease, box-shadow 0.22s ease;
 }
 #bench-steps.is-expanded .bench-step-rail { width: min(280px, calc(100vw - 32px)); box-shadow: 0 12px 36px #17352f1a; }
 .bench-step {
@@ -145,10 +145,10 @@
 .bench-step.current > span:first-child { background: var(--fg-color-accent); border-color: var(--fg-color-accent); color: var(--fg-color-surface); }
 .bench-step.done > span:first-child { background: var(--fg-color-accent-soft); color: var(--fg-color-accent); }
 .bench-step-trigger { justify-content: flex-start; min-width: 0; padding: 6px 10px; white-space: nowrap; }
-.bench-step-label { opacity: 0; transition: opacity .15s ease; }
-#bench-steps.is-expanded .bench-step-label { opacity: 1; transition-delay: .06s; }
+.bench-step-label { opacity: 0; transition: opacity 0.15s ease; }
+#bench-steps.is-expanded .bench-step-label { opacity: 1; transition-delay: 0.06s; }
 
-/* Existing host forms stay in the same DOM and keep their original events. */
+/* 既有宿主表单保留在同一 DOM 中，沿用原有事件。 */
 .bench-lesson .task-workspace, .bench-lesson .task-view { padding: 0; min-height: 0; display: block; }
 .bench-lesson .task-narrative { padding: 0; border: 0; border-radius: 0; background: transparent; min-height: 0; }
 .bench-lesson .task-title { margin: 0 0 16px; }

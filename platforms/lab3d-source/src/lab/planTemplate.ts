@@ -2,9 +2,7 @@ import { teachingOrigin } from './teachingPlan.ts'
 import { createOperationId } from './ids.ts'
 import type { DeepReadonly, LabSnapshot, TeachingPlan, TimelineEvent } from './types.ts'
 
-// Recommended teaching schedules: every time point and volume is a teaching-set
-// value (not reported in the literature), generated so a run can start without
-// manual plan assembly. The timeline panel still allows per-event adjustment.
+// 推荐教学时间表：各时点与用量均为教学设定（文献未报告），可免手工组装直接启动；时间轴面板仍可逐条调整。
 export function buildRecommendedPlan(s: DeepReadonly<LabSnapshot>, runId: string):
   { events: TimelineEvent[]; teachingPlan: TeachingPlan; pausePolicy: 'pause_on_due' } | null {
   const run = s.runs.find(r => r.id === runId)
@@ -49,8 +47,11 @@ export function buildRecommendedPlan(s: DeepReadonly<LabSnapshot>, runId: string
       add('sample', 2900, c.id, { label: '2900min 取样 100µL（教学设定）', volumeUl: 100 })
     }
   }
-  const endpointMin = run.routeMode === 'R1_standard' ? 30 : run.routeMode === 'R1_fed_batch' ? 780
-    : run.routeMode === 'R2_hydrolysis' ? 95 : run.routeMode === 'R3_shake_flask' ? 1560 : 2940
+  let endpointMin = 2940
+  if (run.routeMode === 'R1_standard') endpointMin = 30
+  else if (run.routeMode === 'R1_fed_batch') endpointMin = 780
+  else if (run.routeMode === 'R2_hydrolysis') endpointMin = 95
+  else if (run.routeMode === 'R3_shake_flask') endpointMin = 1560
   add('endpoint', endpointMin, runId, { label: endpointMin + 'min 记录终点（教学设定）' })
   const teachingPlan: TeachingPlan = {
     version: 1, planVersion: version, status: 'confirmed',

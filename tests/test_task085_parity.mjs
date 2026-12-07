@@ -6,11 +6,11 @@ import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import {freshState, STORAGE_KEY} from '../portal/legacy/student/lab-state.js';
+import {assertIndependentLegacyPage, checkIndependentLegacyBaseline, legacyParityOutput, requireIndependentLegacyUrl} from './legacy-parity-baseline.mjs';
 
 const url = process.env.FRONTEND_URL || 'http://127.0.0.1:8789/';
-const legacy = process.env.LEGACY_URL || new URL('/lab/', url).href;
-const out = process.env.QA_OUTPUT || '/tmp/flavoglycolab-task-085/parity';
-await fs.mkdir(out, {recursive: true});
+const legacy = requireIndependentLegacyUrl('TASK-085 parity');
+const out = await legacyParityOutput('task085-parity');
 const browser = await chromium.launch({headless: true, ...(process.env.CHROMIUM_EXECUTABLE ? {executablePath: process.env.CHROMIUM_EXECUTABLE} : {})});
 const checks = [], errors = [];
 const ok = (name, v) => { assert.ok(v, name); checks.push(name); };
@@ -34,6 +34,7 @@ async function snapshot(target, hash, width) {
   p.on('pageerror', e => errors.push(`${target} ${hash}: ${e.message}`));
   await p.route('**/api/health', r => r.fulfill({json: {configured: false}}));
   await p.goto(new URL(hash, target).href, {waitUntil: 'networkidle'});
+  if (target === legacy) await assertIndependentLegacyPage(p, 'TASK-085 parity');
   if (hash === '#/home') await p.waitForSelector('.structure-source', {timeout: 15000}).catch(() => {});
   await p.waitForTimeout(250);
   // WebGL canvases can settle a frame late; hide them equally on both entries.
@@ -52,6 +53,7 @@ async function snapshot(target, hash, width) {
 }
 
 try {
+  await checkIndependentLegacyBaseline(browser, legacy, 'TASK-085 parity');
   // TASK-088: home is intentionally redesigned (five-path search per the teaching
   // design doc); a structural smoke replaces the retired home parity case.
   {

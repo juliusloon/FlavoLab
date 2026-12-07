@@ -11,6 +11,7 @@ const nonnegative = (n: unknown): n is number => finite(n) && n >= 0
 const own = <T>(map: Record<string, T>, id: string): T | undefined =>
   Object.hasOwn(map, id) ? map[id] : undefined
 function put<T>(map: Record<string, T>, key: string, value: T): void {
+  // 用 defineProperty 而非普通赋值：key 即使为 "__proto__" 也只写自有属性，防原型污染。
   Object.defineProperty(map, key, { value, enumerable: true, configurable: true, writable: true })
 }
 const exceeds = (a: number, b: number): boolean => a > b + 1e-12 * Math.max(1, Math.abs(a), Math.abs(b))
@@ -18,8 +19,12 @@ const unique = (values: string[]): string[] => [...new Set(values)]
 function value(n: number | null, unit: string, reasons: string[] = [], deps: string[] = [],
   kind: EvidenceKind = 'nominal', status: ScientificValue['status'] = 'missing'): ScientificValue {
   const valid = n !== null && finite(n)
+  let resolvedStatus: ScientificValue['status']
+  if (valid) resolvedStatus = 'known'
+  else if (n !== null) resolvedStatus = 'invalid'
+  else resolvedStatus = status
   return {
-    value: valid ? n : null, unit, status: valid ? 'known' : n !== null ? 'invalid' : status,
+    value: valid ? n : null, unit, status: resolvedStatus,
     kind, reasonCodes: unique([...reasons, ...(n !== null && !valid ? ['numeric.non_finite'] : [])]),
     dependsOn: unique(deps), asOfVirtualMs: null,
   }
@@ -116,8 +121,8 @@ function checkTransfer(ledger: ContainerLedger, volumeUl: number, policy: Ledger
 }
 function blocked(issues: ValidationIssue[]): boolean { return issues.some(i => i.severity === 'block') }
 
-// Explicit v1 defaults: empty, unmixed, unreacted; no assumed experimental recipe.
-// Physical limits and instrument range are always supplied by the caller.
+// v1 显式默认：空、未混匀、未反应，不预设实验配方。
+// 物理上限与仪器量程一律由调用方提供。
 export function createContainerLedger(config: Limits & { dmsoBudgetUl?: number | null }): ContainerLedger {
   const ledger: ContainerLedger = {
     ...config, schemaVersion: 1, dmsoBudgetUl: config.dmsoBudgetUl ?? null,
@@ -196,9 +201,12 @@ function solventKnown(lot: ReagentLot): boolean {
 }
 function component(lot: ReagentLot, n: number | null, multiplier: number, unit: string,
   reason: string): ScientificValue {
+  let reasons: string[]
+  if (!lot.approvedForQuantitativeUse) reasons = ['lot.unapproved_for_quantitation']
+  else if (n === null) reasons = [reason]
+  else reasons = []
   return value(lot.approvedForQuantitativeUse && n !== null ? n * multiplier : null, unit,
-    !lot.approvedForQuantitativeUse ? ['lot.unapproved_for_quantitation'] : n === null ? [reason] : [],
-    [`lot:${lot.id}`], lot.sourceKind)
+    reasons, [`lot:${lot.id}`], lot.sourceKind)
 }
 function merge(map: Values, deltas: Values, unit: string, priorUnknown = false): Values {
   const result = structuredClone(map)
@@ -245,7 +253,7 @@ function buildAddition(ledger: ContainerLedger, lot: ReagentLot, volumeUl: numbe
 }
 
 function checkCandidate(next: ContainerLedger, issues: ValidationIssue[]): number | null {
-  // Arithmetic overflow is invalid, never silently rendered as zero.
+  // 算术溢出按无效处理，绝不悄悄当作零。
   if (allValues(next).some(v => v.status === 'invalid') ||
       [...Object.values(next.cumulativeSoluteInputsNmol), ...Object.values(next.cumulativeEnzymeInputsMu)]
         .some(v => v.status === 'invalid')) {
@@ -312,8 +320,8 @@ function buildWithdrawal(ledger: ContainerLedger, volumeUl: number, policy: Ledg
   const next = structuredClone(ledger)
   const total = ledger.nominalVolumeUl.value as number
   const fraction = volumeUl / total
-  // Only a known, homogeneous and unreacted composition supports proportional
-  // material balances. Nominal volume remains measurable even when chemistry is unknown.
+  // 只有组成已知、混匀且未反应时才按比例分摊物料余额；
+  // 化学组成未知时名义体积仍可计量。
   const quantifiable = ledger.mixed && !ledger.unknownSolventComposition &&
     ledger.compositionStatus === 'known' && allValues(ledger).every(usable)
   const partition = (map: Values, amountFraction: number): Values => mapValues(map, v =>
@@ -348,8 +356,8 @@ export function previewWithdrawal(ledger: ContainerLedger, volumeUl: number,
   if (result && result.next.compositionStatus !== 'known') {
     issue(issues, 'withdrawal.balance_unknown', '组成未知或未混匀，只扣名义体积；实际物料余额标为未知。', 'warning')
   }
-  // Taking a sample cannot be blocked by an existing DMSO budget overrun:
-  // it removes material. An unknown composition remains explicitly unknown.
+  // 取样只会移出物料，不因既有 DMSO 超预算而被阻止；
+  // 组成未知则保持显式未知。
   return {
     operation: 'withdrawal', ledgerId: ledger.id, expectedRevision: ledger.revision,
     beforeFingerprint: JSON.stringify(ledger), volumeUl, policy: structuredClone(policy),
@@ -374,9 +382,9 @@ function assertFresh(ledger: ContainerLedger, preview: AdditionPreview | Withdra
   }
 }
 
-// Recompute from request data: a modified canCommit/after cannot bypass checks.
-// Both functions are pure and return detached proposals, never mutate inventory.
-// The Store can atomically install the returned ledger and preview.lotAfter.
+// 依据请求数据重算：被篡改的 canCommit/after 无法绕过校验。
+// 两个函数均为纯函数，返回分离的候选结果，不改库存；
+// Store 可原子地安装返回的账本与 preview.lotAfter。
 export function commitAddition(ledger: ContainerLedger, preview: AdditionPreview): ContainerLedger {
   assertFresh(ledger, preview)
   if (!preview.canCommit) throw new LedgerCommitError(preview.issues)

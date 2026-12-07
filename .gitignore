@@ -37,6 +37,8 @@ dist/
 
 # 本地材料与历史构建快照保留在工作区，运行源码及所需资产另行跟踪。
 /docs/copyright/
+/docs/presentations/20261203/
+/docs/presentations/20261205/
 /docs/reports/task096-baseline/
 /platforms/lab3d-dist-reference/
 /platforms/lab3d-source/assets-source/literature/

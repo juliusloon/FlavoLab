@@ -1,9 +1,9 @@
-import {legacyRouteCode,legacyRouteText} from '../route-display.js';
+import {legacyRouteCode} from '../route-display.js';
 import {TASK_REFERENCES,REFERENCE_LABEL} from '../reference-answers.js';
 import {taskScoreView} from './scoring.js';
 import {escapeHTML as e, icon} from '../ui.js';
 import {inquiryTool} from './inquiry-tools.js';
-import {questProgress,taskPassed,canOpenTask,nextTaskId,routeLearningGate} from '../quest-state.js';
+import {questProgress,taskPassed,canOpenTask,nextTaskId} from '../quest-state.js';
 import {introProgress,STAGES} from '../lab-state.js';
 import {stageModeBadge} from './workbench.js';
 import {sidebarToggle} from '../components.js';
@@ -26,7 +26,7 @@ function actQuestion(c,act,block,progress,retry){
  const override=isAdminPass(progress[`act${act}`]),done=override||progress[`act${act}`]===q.answer;
  return `<div class="act-question" data-act-question="${act}"><p class="act-question-prompt">${e(q.prompt)}</p><div class="act-choices">${q.choices.map((choice,i)=>`<button class="intro-choice ${done&&!override&&choice.id===q.answer?'correct':''}" data-act="${act}" data-choice="${choice.id}" ${done?'disabled':''}><span class="answer-letter">${String.fromCharCode(65+i)}</span><span>${e(choice.text)}</span></button>`).join('')}</div>${done?`<p class="intro-feedback success" role="status">${override?'通行词已放行。':e(q.feedback)}</p>`:retry?`<p class="intro-feedback retry" role="status">${e(q.retry)}</p>`:''}</div>`;
 }
-/* TASK-031：导入三幕单幕两区呈现——左侧当前幕叙事，右侧该幕问题/门禁；答对停在本幕显示反馈，由「进入下一幕」显式推进。 */
+/* 导入三幕单幕两区呈现——左侧当前幕叙事，右侧该幕问题/门禁；答对停在本幕显示反馈，由「进入下一幕」显式推进。 */
 function introNarrative(c,block,act,extra=''){
   return `<section class="intro-act" data-act="${act}"><h2>${e(block.title)}</h2><div class="act-prose">${block.points.map(p=>`<p>${e(p.text)}</p>`).join('')}</div>${extra}</section>`;
 }
@@ -97,7 +97,10 @@ const taskSummaries={
 export function questPanel(run,c,activeId){
  if(run.scoringVersion==='notebook-100-v1')return `<div class="quest-heading"><h2>实验笔记本</h2>${sidebarToggle('quests','实验笔记本','steps')}</div><div class="sidebar-content" id="quest-panel-content"><p>预习、演练、文献分析与终稿，共用这一份记录。</p><a class="button secondary" href="#/notebook">打开实验笔记本</a></div>`;
  const progress=questProgress(run,c),introComplete=introProgress(run).complete;
- return `<div class="quest-heading"><h2>主线任务</h2><span class="sidebar-count">${progress.completed}<small> / ${progress.total}</small></span>${sidebarToggle('quests','主线任务','steps')}</div><div class="sidebar-content" id="quest-panel-content"><progress class="quest-progress" aria-label="本阶段自查进度" max="${progress.total||1}" value="${progress.completed}"></progress><div class="quest-list">${progress.tasks.map(t=>{const passed=taskPassed(run,t),active=t.id===(activeId||progress.currentId);return `<button class="quest-row ${active?'current':''} ${passed?'done':''}" data-task="${t.id}" ${introComplete&&canOpenTask(run,c,t.id)?'':'disabled'} ${active?'aria-current="step"':''}><span class="quest-number">${passed?'✓':t.id}${passed?'<span class="sr-only"> 已完成</span>':''}</span><span class="quest-copy"><strong>${e(shortTitles[t.id]||t.title)}</strong><small>${e((run.stage>=1&&run.stage<=3?({'05':'在试剂瓶取用区核对底物与浓度','06':'先配基础组分，再加入催化体系','07':'区分供体再生、去糖与胞内供糖','08':'核对容器、试剂清单与已加入量','09':'结合本路线操作提出可检验问题','10':'核对终浓度、酶活与实际移取量','11':'在反应设备保存温度和计划时长','12':'记录对照、取样时点与条件依据','13':'检查容器、投料清单与设备设置','14':'完成取液、排液与体系装配演练','15':'启动设备，按路线推进培养或反应','16':'取样、终止及前处理后交接检测'}[t.id]):null)||taskSummaries[t.id]||t.goal_requirement)}</small></span>${active?icon('arrow'):''}</button>`;}).join('')}</div></div>`;
+ return `<div class="quest-heading"><h2>主线任务</h2><span class="sidebar-count">${progress.completed}<small> / ${progress.total}</small></span>${sidebarToggle('quests','主线任务','steps')}</div><div class="sidebar-content" id="quest-panel-content"><progress class="quest-progress" aria-label="本阶段自查进度" max="${progress.total||1}" value="${progress.completed}"></progress><div class="quest-list">${progress.tasks.map(t=>{
+  const passed=taskPassed(run,t),active=t.id===(activeId||progress.currentId);
+  return `<button class="quest-row ${active?'current':''} ${passed?'done':''}" data-task="${t.id}" ${introComplete&&canOpenTask(run,c,t.id)?'':'disabled'} ${active?'aria-current="step"':''}><span class="quest-number">${passed?'✓':t.id}${passed?'<span class="sr-only"> 已完成</span>':''}</span><span class="quest-copy"><strong>${e(shortTitles[t.id]||t.title)}</strong><small>${e((run.stage>=1&&run.stage<=3?({'05':'在试剂瓶取用区核对底物与浓度','06':'先配基础组分，再加入催化体系','07':'区分供体再生、去糖与胞内供糖','08':'核对容器、试剂清单与已加入量','09':'结合本路线操作提出可检验问题','10':'核对终浓度、酶活与实际移取量','11':'在反应设备保存温度和计划时长','12':'记录对照、取样时点与条件依据','13':'检查容器、投料清单与设备设置','14':'完成取液、排液与体系装配演练','15':'启动设备，按路线推进培养或反应','16':'取样、终止及前处理后交接检测'}[t.id]):null)||taskSummaries[t.id]||t.goal_requirement)}</small></span>${active?icon('arrow'):''}</button>`;
+}).join('')}</div></div>`;
 }
 export const IDENTITY_MODELS=['isoquercitrin','rutin','quercetin','emiq-example','spiraeoside'];
 export function identityDetail(c,index){
@@ -148,7 +151,7 @@ function paperDigestCards(c,task){
 }
 const NARR_KEY='flavoglycolab.narr-page';
 function narrState(){try{return JSON.parse(sessionStorage.getItem(NARR_KEY)||'{}')}catch{return{}}}
-/* TASK-026 叙事区分页：纯 DOM hidden 切换，绝不触发 render()，避免打断 3Dmol/焦点/评价请求。 */
+/* 叙事区分页：纯 DOM hidden 切换，绝不触发 render()，避免打断 3Dmol/焦点/评价请求。 */
 export function bindTaskNarrative(root,taskId){
  const wrap=root.querySelector('.task-narrative');if(!wrap)return;
  const pages=[...wrap.querySelectorAll('.narr-page')],pager=wrap.querySelector('.narr-pager');
@@ -173,7 +176,12 @@ export function bindTaskNarrative(root,taskId){
  show(index);
 }
 export function taskView(run,c,id,evalInfo=null){
- const task=c.learning.steps.find(t=>t.id===id),entry=run.learning.entries[id]||{},passed=taskPassed(run,task),next=nextTaskId(run,c,id),d01=['01','02','03','04'].includes(id),override=entry.status==='recorded'&&isAdminPass(entry.note);
+ const task=c.learning.steps.find(t=>t.id===id);
+ const entry=run.learning.entries[id]||{};
+ const passed=taskPassed(run,task);
+ const next=nextTaskId(run,c,id);
+ const d01=['01','02','03','04'].includes(id);
+ const override=entry.status==='recorded'&&isAdminPass(entry.note);
  const evaluating=evalInfo?.state==='evaluating';
  const contextPage={title:'探究内容',html:`<div class="narr-prose"><p>${e(task.prompt)}</p>${!d01&&task.guidance?.length?`<ol class="narr-guidance">${task.guidance.map(g=>`<li>${e(g)}</li>`).join('')}</ol>`:''}</div>`};
  const visualPage={title:'视觉证据',html:taskVisual(run,c,task)};
@@ -227,5 +235,8 @@ export function caseComparison(run,c,routeId,{standalone=false,notebook=false}={
  const comparisonRows=[...extraFields,...fields];
  const detailedTable=overview?`<section class="notebook-condition-comparison"><h3>文献条件与结果对照</h3><p>${e(c.case_page.comparison.note)}</p><div class="analysis-table-wrap"><table class="analysis-table"><thead><tr>${c.case_page.comparison.headers.map(header=>`<th scope="col">${e(header)}</th>`).join('')}</tr></thead><tbody>${c.case_page.comparison.rows.map(row=>`<tr>${row.map((cell,i)=>i===0?`<th scope="row">${e(cell)}</th>`:`<td>${e(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="notebook-evidence-boundary">原文报告 · 非本次观测。不同底物、尺度与指标须按原条件解释，不能据此直接排名路线。</p></section>`:'';
 
- return `${notebook?notebookComparisonHeading(c,routeId):comparisonHeading('三篇论文 · 当前阶段对照',standalone)+studyTabs(c,routeId)}<div class="study-matrix"><div class="matrix-inner"><div class="matrix-head"><div class="matrix-corner" aria-hidden="true"></div>${c.routes.map(r=>{const s=stageOf(r),study=studyOf(r),source=sourceOf(r);return `<article class="study ${r.id}"><div class="study-title"><span>${legacyRouteCode(r.id)}</span><div><h3>${e(r.name)}</h3>${notebook?`<button type="button" class="text-button" data-notebook="${r.source_id}">${e(source.label)} ${icon('arrow')}</button>`:`<a href="https://doi.org/${e(source.doi)}" target="_blank" rel="noopener noreferrer">${e(source.label)} ${icon('arrow')}</a>`}</div></div>${routeDiagram(r.id)}<h4>${e(s?.title||study?.title||r.name)}</h4></article>`;}).join('')}</div>${comparisonRows.map(([label,key,get])=>`<div class="matrix-row" data-field="${key}"><div class="matrix-label">${label}</div>${c.routes.map(r=>`<div class="matrix-cell">${e(get(r))}</div>`).join('')}</div>`).join('')}<div class="matrix-row" data-field="locator"><div class="matrix-label">原文位置</div>${c.routes.map(r=>`<div class="matrix-cell"><p class="study-locator">${e(stageOf(r)?.source_locator||sourceOf(r).source_locator)}</p></div>`).join('')}</div>${notebook?'':`<div class="matrix-row matrix-paper"><div class="matrix-label">论文 PDF 与要点</div>${c.routes.map(r=>paperView(run,c,r,sourceOf(r))).join('')}</div>`}</div></div>${detailedTable}`;
+ return `${notebook?notebookComparisonHeading(c,routeId):comparisonHeading('三篇论文 · 当前阶段对照',standalone)+studyTabs(c,routeId)}<div class="study-matrix"><div class="matrix-inner"><div class="matrix-head"><div class="matrix-corner" aria-hidden="true"></div>${c.routes.map(r=>{
+  const s=stageOf(r),study=studyOf(r),source=sourceOf(r);
+  return `<article class="study ${r.id}"><div class="study-title"><span>${legacyRouteCode(r.id)}</span><div><h3>${e(r.name)}</h3>${notebook?`<button type="button" class="text-button" data-notebook="${r.source_id}">${e(source.label)} ${icon('arrow')}</button>`:`<a href="https://doi.org/${e(source.doi)}" target="_blank" rel="noopener noreferrer">${e(source.label)} ${icon('arrow')}</a>`}</div></div>${routeDiagram(r.id)}<h4>${e(s?.title||study?.title||r.name)}</h4></article>`;
+}).join('')}</div>${comparisonRows.map(([label,key,get])=>`<div class="matrix-row" data-field="${key}"><div class="matrix-label">${label}</div>${c.routes.map(r=>`<div class="matrix-cell">${e(get(r))}</div>`).join('')}</div>`).join('')}<div class="matrix-row" data-field="locator"><div class="matrix-label">原文位置</div>${c.routes.map(r=>`<div class="matrix-cell"><p class="study-locator">${e(stageOf(r)?.source_locator||sourceOf(r).source_locator)}</p></div>`).join('')}</div>${notebook?'':`<div class="matrix-row matrix-paper"><div class="matrix-label">论文 PDF 与要点</div>${c.routes.map(r=>paperView(run,c,r,sourceOf(r))).join('')}</div>`}</div></div>${detailedTable}`;
 }

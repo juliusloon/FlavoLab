@@ -1,5 +1,5 @@
 import type {ContainerLedger,DeepReadonly,RunPhase} from '../lab/types.ts'
-/** Current authoritative balance only. An empty known container is 0; unknown never borrows an old input total. */
+/** 仅取当前权威余额：已知空容器为 0；未知绝不借用旧的输入总量。 */
 export function visualFill(ledger:DeepReadonly<ContainerLedger>|undefined,_phase:RunPhase):number|null{
  if(!ledger||!Number.isFinite(ledger.capacityUl)||ledger.capacityUl<=0)return null
  const volume=ledger.nominalVolumeUl

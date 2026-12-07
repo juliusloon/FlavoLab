@@ -9,11 +9,11 @@ const {PNG} = require(require.resolve('playwright-core/package.json').replace(/p
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import {freshState, STORAGE_KEY} from '../portal/legacy/student/lab-state.js';
+import {assertIndependentLegacyPage, checkIndependentLegacyBaseline, legacyParityOutput, requireIndependentLegacyUrl} from './legacy-parity-baseline.mjs';
 
 const url = process.env.FRONTEND_URL || 'http://127.0.0.1:8789/';
-const legacy = process.env.LEGACY_URL || new URL('/lab/', url).href;
-const out = process.env.QA_OUTPUT || '/tmp/flavoglycolab-task-086-notebook';
-await fs.mkdir(out, {recursive: true});
+const legacy = requireIndependentLegacyUrl('TASK-086 notebook parity');
+const out = await legacyParityOutput('task086-notebook');
 const browser = await chromium.launch({headless: true, ...(process.env.CHROMIUM_EXECUTABLE ? {executablePath: process.env.CHROMIUM_EXECUTABLE} : {})});
 const checks = [], errors = [];
 const ok = (name, v) => { assert.ok(v, name); checks.push(name); };
@@ -95,6 +95,7 @@ async function openSeeded(target, seed, label) {
   await p.route('**/api/health', r => r.fulfill({json: {configured: false}}));
   await p.addInitScript(({key, value}) => localStorage.setItem(key, JSON.stringify(value)), {key: STORAGE_KEY, value: seed()});
   await p.goto(new URL('#/notebook', target).href, {waitUntil: 'networkidle'});
+  if (target === legacy) await assertIndependentLegacyPage(p, 'TASK-086 notebook parity');
   await p.waitForTimeout(250);
   return {ctx, p};
 }
@@ -102,6 +103,7 @@ async function openSeeded(target, seed, label) {
 const dom = p => p.evaluate(() => document.querySelector('#main-content').innerHTML);
 
 try {
+  await checkIndependentLegacyBaseline(browser, legacy, 'TASK-086 notebook parity');
   // Byte-identical when possible; otherwise allow only sub-quantization AA noise
 // (±1/255 per channel, far below one thousandth of one percent of pixels) —
 // see the rationale in test_task086_bench.mjs.

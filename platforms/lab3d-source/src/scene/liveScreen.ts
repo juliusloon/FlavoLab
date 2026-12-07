@@ -13,8 +13,8 @@ export function createLiveScreen(width=512,height=256,theme:'dark'|'light'='dark
   ctx.fillStyle=warning?'#602c2c':theme==='light'?'#edf4ee':'#153831';ctx.fillRect(0,0,width,height)
   ctx.strokeStyle=warning?'#e6a0a0':theme==='light'?'#6b8277':'#83b7a1';ctx.lineWidth=3;ctx.strokeRect(4,4,width-8,height-8)
   const shown=lines.slice(0,4),row=height/Math.max(2,shown.length)
-  shown.forEach((line,i)=>{let font=Math.min(width*(i===0?.16:.085),row*.52);do{ctx.font='600 '+font+'px "Microsoft YaHei",sans-serif';if(ctx.measureText(line).width<width-30)break;font-=2}while(font>15)
-   ctx.fillStyle=warning?'#fff0ed':theme==='light'?'#183d2e':i===0?'#f1fff6':'#aed0bf';ctx.fillText(line,16,row*(i+.72))
+  shown.forEach((line,i)=>{let font=Math.min(width*(i===0?0.16:0.085),row*0.52);do{ctx.font='600 '+font+'px "Microsoft YaHei",sans-serif';if(ctx.measureText(line).width<width-30)break;font-=2}while(font>15)
+   ctx.fillStyle=warning?'#fff0ed':theme==='light'?'#183d2e':i===0?'#f1fff6':'#aed0bf';ctx.fillText(line,16,row*(i+0.72))
   })
   texture.needsUpdate=true
  }

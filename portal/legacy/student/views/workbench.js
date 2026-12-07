@@ -23,7 +23,7 @@ export function bench(run,operation=false){
 export function assemblyView(run,c){
   return `${heading('配置反应体系')}${bench(run)}<div class="material-shelf">${Object.entries(MATERIALS).map(([kind,items],i)=>`<form class="material-form ${run.materials[kind]?'added':''}" data-kind="${kind}"><label for="${kind}">${['底物','催化体系','供体方案'][i]}</label><div class="material-picker"><select id="${kind}" name="material"><option value="">选择${['底物','催化体系','供体方案'][i]}</option>${items.map(m=>`<option value="${m.id}" ${run.materials[kind]===m.id?'selected':''}>${e(m.label)}</option>`).join('')}</select><button type="submit" class="button secondary" ${run.materials[kind]?'':'disabled'}>${run.materials[kind]?'✓ 已加入':'加入体系'}</button></div><p class="material-status" role="status">${run.materials[kind]?'已加入体系，可继续选择下一项':'请选择材料，再点击加入体系'}</p></form>`).join('')}</div><p class="fine-print">操作示意，非实验结果。</p><div class="actions">${button('返回路线','back',false)}${button('完成装配，设定条件','assembly')}</div>`;
 }
-// TASK-027 L02 参照练习锁定：有明确文献定位的关键条件只读并按参照预填；缺失参照显示待补（unknown），不填默认值。
+// 参照练习锁定：有明确文献定位的关键条件只读并按参照预填；缺失参照显示待补（unknown），不填默认值。
 function lockedField(run,c,name,label,unit,type,extra){
   const rule=(routeRules(c,run.route,'guided').find(r=>r.rule_kind==='locked_condition'&&r.parameter===name))??null;
   if((run.stageMode??'guided')!=='guided'||!rule)return null;
@@ -37,8 +37,8 @@ function lockedField(run,c,name,label,unit,type,extra){
 }
 export function planView(run,c){
   const p=run.plan;
-  const lock=(name,label,unit,type,extra,render)=>lockedField(run,c,name,label,unit,type,extra)??render(); // L06-fix: 回退必须渲染真实字段，不能把箭头函数源码插进 DOM。
-  // L06-fix: 参照锁定的已知参照值参与投料量预览（只读输入的值尚未写回 run.plan）。
+  const lock=(name,label,unit,type,extra,render)=>lockedField(run,c,name,label,unit,type,extra)??render(); // 回退必须渲染真实字段，不能把箭头函数源码插进 DOM。
+  // 参照锁定的已知参照值参与投料量预览（只读输入的值尚未写回 run.plan）。
   const previewPlan={...p};
   if((run.stageMode??'guided')==='guided')for(const rule of routeRules(c,run.route,'guided')){
     if(rule.rule_kind==='locked_condition'&&rule.reference?.value!=null&&rule.reference.value!=='unknown'&&typeof previewPlan[rule.parameter]==='string')previewPlan[rule.parameter]=String(rule.reference.value);
@@ -145,7 +145,7 @@ export function analysisView(run,selected,c){
 export function reflectionView(run){
   return `${heading('结论与反思')}<div class="inline-note">已记录 ${run.events.length} 次操作、${run.samples.length} 个样品标签；尚无真实观测。</div><form id="reflection-form">${[['conclusion','我的结论','哪些是操作事实，哪些仍然只是假设？'],['limitation','证据与局限','还缺哪些数据，当前不能得出哪些结论？'],['next','下一步实验','准备改变哪个变量，保留哪些对照？']].map(([key,title,placeholder])=>`<label class="field reflection-field"><span>${title}</span><textarea name="${key}" rows="3" maxlength="2000" minlength="8" required placeholder="${placeholder}">${e(run.reflection[key]||reportReference('final.'+({conclusion:'conclusion',limitation:'mechanism',next:'improvement'}[key]),run.route))}</textarea></label>`).join('')}<div class="actions">${button('返回分析','back',false)}<button class="button primary" type="submit">保存练习记录 ${icon('arrow')}</button></div></form><p class="fine-print">保存在当前浏览器。</p>`;
 }
-// TASK-027 L02 两阶段标识与切换：参照练习（guided）/ 开放探究（open）。
+// 两阶段标识与切换：参照练习（guided）/ 开放探究（open）。
 export function stageModeBadge(run){
   const mode=run.stageMode??'guided',open=canEnterOpen(run);
   return `<div class="stage-mode-badge ${mode}" role="status"><span class="mode-chip">${mode==='guided'?'参照练习 · 关键条件只读':'开放探究 · 条件可调整'}</span>${mode==='guided'

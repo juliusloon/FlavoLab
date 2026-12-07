@@ -2,10 +2,23 @@
 export const BENCH_ENGINE=(()=>{
   const reagent=(name,ref,unit,role)=>({name,ref,unit,role});
   const R={
-    buffer75:reagent('磷酸缓冲液 pH 7.5',50,'mM','反应缓冲体系'),quercetin:reagent('槲皮素',1.25,'mM','R1底物'),udp:reagent('UDP',.25,'mM','供体再生组分'),sucrose:reagent('蔗糖',200,'mM','供体再生底物'),dmso10:reagent('DMSO',10,'% v/v','总溶剂比例，含母液带入量'),ugt:reagent('AtUGT78D2',70,'mU/mL','糖基转移酶，最后加酶'),sus:reagent('GmSUS',120,'mU/mL','蔗糖合酶，最后加酶'),
-    buffer65:reagent('磷酸钠缓冲液 pH 6.5',50,'mM','水解反应缓冲体系'),rutin:reagent('芦丁',20,'mM','R2底物'),dmso5:reagent('DMSO',5,'% v/v','方法与图注采用5%'),rham:reagent('α-L-鼠李糖苷酶',1.2,'U/mL','最后加酶，注意U与mU'),
-    medium:reagent('预制摇瓶培养基',1,'份（教学素材）','按所列配方预制，装液体积由教师确定'),cells:reagent('预制BS400G工程菌',1,'份（教学素材）','细胞数量和接种体积未定量'),qfeed:reagent('外加槲皮素',10,'g/L','先培养，再加入底物'),
-    methanol:reagent('甲醇',400,'μL','R1标准反应终止'),resolvent:reagent('甲醇（样品复溶）',null,'μL（拟用）','复溶体积文献未说明，可留空'),udpglc:reagent('UDP-葡萄糖',1.25,'mM','另一供体方案，不直接加入本示意主线')
+    buffer75:reagent('磷酸缓冲液 pH 7.5',50,'mM','反应缓冲体系'),
+    quercetin:reagent('槲皮素',1.25,'mM','R1底物'),
+    udp:reagent('UDP',0.25,'mM','供体再生组分'),
+    sucrose:reagent('蔗糖',200,'mM','供体再生底物'),
+    dmso10:reagent('DMSO',10,'% v/v','总溶剂比例，含母液带入量'),
+    ugt:reagent('AtUGT78D2',70,'mU/mL','糖基转移酶，最后加酶'),
+    sus:reagent('GmSUS',120,'mU/mL','蔗糖合酶，最后加酶'),
+    buffer65:reagent('磷酸钠缓冲液 pH 6.5',50,'mM','水解反应缓冲体系'),
+    rutin:reagent('芦丁',20,'mM','R2底物'),
+    dmso5:reagent('DMSO',5,'% v/v','方法与图注采用5%'),
+    rham:reagent('α-L-鼠李糖苷酶',1.2,'U/mL','最后加酶，注意U与mU'),
+    medium:reagent('预制摇瓶培养基',1,'份（教学素材）','按所列配方预制，装液体积由教师确定'),
+    cells:reagent('预制BS400G工程菌',1,'份（教学素材）','细胞数量和接种体积未定量'),
+    qfeed:reagent('外加槲皮素',10,'g/L','先培养，再加入底物'),
+    methanol:reagent('甲醇',400,'μL','R1标准反应终止'),
+    resolvent:reagent('甲醇（样品复溶）',null,'μL（拟用）','复溶体积文献未说明，可留空'),
+    udpglc:reagent('UDP-葡萄糖',1.25,'mM','另一供体方案，不直接加入本示意主线')
   };
   const routes={
     R1:{title:'双酶协同糖基化',short:'槲皮素 · AtUGT78D2＋GmSUS',vessel:'微量反应管',volume:'100 μL标准体系',device:'恒温孵育设备',temp:35,duration:30,unit:'min',base:['buffer75','quercetin','udp','sucrose','dmso10'],enzymes:['ugt','sus'],menu:['buffer75','quercetin','udp','sucrose','dmso10','ugt','sus','methanol','rutin','udpglc'],paper:'Pei 等，2019',doi:'10.1007/s10600-019-02712-9',source:'期刊页454—457；Table 2及Experimental',principle:'用双酶体系给槲皮素加糖，并以蔗糖＋UDP实现UDP-Glc再生。',cases:[{name:'30 min · GmSUS 120 mU/mL',value:'0.45',unit:'mM',note:'AtUGT78D2为70 mU/mL、GmSUS为120 mU/mL；标准体系30 min。',source:'Pei 2019，Table 2'},{name:'30 min · GmSUS 60 mU/mL',value:'0.23',unit:'mM',note:'固定AtUGT78D2为70 mU/mL，改变GmSUS；不是本组实测值。',source:'Pei 2019，Table 2'},{name:'30 min · GmSUS 240 mU/mL',value:'0.53',unit:'mM',note:'离散文献点，不拟合或预测任意酶量下的产物。',source:'Pei 2019，Table 2'}]},
@@ -92,14 +105,83 @@ export const BENCH_ENGINE=(()=>{
     }
     if(type==='take'){ensure(!s.running&&!s.heating&&!s.cooling&&!s.drying,'设备正在运行，请先完成当前过程。');if(!s.ready){s.ready=true;s.location='bench';log(s,'取用反应容器',p.vessel+'，'+p.volume);}else{ensure(s.location==='reactor','当前容器没有放在反应设备中。');s.location='bench';if(s.finished)s.sampleTaken=true;log(s,s.finished?'取出并建立计划样品':'取出反应容器',s.finished?'S01；对应计划时点，样品量未定量':'移回中央工作位');}return;}
     if(type==='move'){ensure(s.ready,'请先从容器架取用反应容器。');ensure(!s.running&&!s.heating&&!s.cooling&&!s.drying,'设备运行中，不能移动容器。');ensure(s.location==='bench','先把容器移回中央工作位。');ensure(!s.finished,'反应已经完成，请取样和处理，不再重复孵育。');s.location='reactor';s.placed=true;log(s,'将容器放入'+p.device,p.vessel);return;}
-    if(type==='dose'){ensure(!s.pipette,'移液器中已有材料，请先排液或清空。');ensure(s.ready,'请先取用一个反应容器，再取用试剂。');ensure(!s.running&&!s.heating&&!s.cooling&&!s.drying,'请先停止或完成当前设备过程。');const id=a.id;ensure(p.menu.includes(id)&&R[id],'请选择材料菜单中的试剂。');const amount=a.amount===''||a.amount===null?null:Number(a.amount);if(id!=='resolvent')ensure(amount!==null&&Number.isFinite(amount)&&amount>0,'请填写有效的正数，并核对显示单位。');else ensure(amount===null||(Number.isFinite(amount)&&amount>0),'复溶量可留空标记文献未说明；填写时需要正数。');
-      if(id==='methanol'){ensure(s.route==='R1'&&s.finished&&s.sampleTaken&&s.location==='bench','甲醇在标准反应完成、取出样品后用于终止。');ensure(!s.terminated,'该样品已完成甲醇终止。');ensure(amount===400,'本示意的100 μL标准体系，参考加入400 μL甲醇。');s.terminated=true;s.processed=true;s.added.methanol={amount,unit:'μL',kind:'termination_plan'};log(s,'取用甲醇，终止样品','400 μL；100 μL标准反应的文献参考');return;}
-      if(id==='resolvent'){ensure(s.route==='R2'&&s.terminated&&s.extracted&&s.dried,'先完成加热终止、提取和真空冷冻干燥，再用甲醇复溶。');ensure(s.location==='processing'||s.location==='bench','先从真空冷冻干燥机取出样品，移到前处理托盘后复溶。');ensure(!s.redissolved,'该样品已完成复溶。');s.redissolved=true;s.added.resolvent={amount,unit:'μL',kind:'student_plan_or_missing'};log(s,'甲醇复溶',amount===null?'复溶体积文献未说明，不能回算样品浓度':amount+' μL为学生拟用值，未作为原文规定');return;}
-      ensure(s.location==='bench','请把容器取到中央工作位后加样。');ensure(!s.finished,'反应已结束，请执行样品处理。');const expected=[...p.base,...p.enzymes,...(s.route==='R3'?['qfeed']:[])];ensure(expected.includes(id),id==='udpglc'&&s.route==='R2'?'该路线是水解，不需要糖基化供体。':'该试剂不适用于当前路线，请核对底物和催化体系。');ensure(!Object.hasOwn(s.added,id),'该组分已加入；如需重配，请重做本组，不能从反应液中单独移除。');if(p.enzymes.includes(id))ensure(allAdded(s,p.base),'先加入底物、缓冲液等组分，最后加入催化酶。');if(id==='qfeed')ensure(s.grown,'先完成培养步骤，再加入外源槲皮素。');s.added[id]={amount,unit:R[id].unit,kind:['medium','cells'].includes(id)?'symbolic_preset':'target_concentration_or_activity'};log(s,'取用并加入'+R[id].name,amount+' '+R[id].unit+'；组分加样示意，不是母液体积');return;
+    if(type==='dose'){
+      ensure(!s.pipette,'移液器中已有材料，请先排液或清空。');
+      ensure(s.ready,'请先取用一个反应容器，再取用试剂。');
+      ensure(!s.running&&!s.heating&&!s.cooling&&!s.drying,'请先停止或完成当前设备过程。');
+      const id=a.id;
+      ensure(p.menu.includes(id)&&R[id],'请选择材料菜单中的试剂。');
+      const amount=a.amount===''||a.amount===null?null:Number(a.amount);
+      if(id!=='resolvent')ensure(amount!==null&&Number.isFinite(amount)&&amount>0,'请填写有效的正数，并核对显示单位。');
+      else ensure(amount===null||(Number.isFinite(amount)&&amount>0),'复溶量可留空标记文献未说明；填写时需要正数。');
+      if(id==='methanol'){
+        ensure(s.route==='R1'&&s.finished&&s.sampleTaken&&s.location==='bench','甲醇在标准反应完成、取出样品后用于终止。');
+        ensure(!s.terminated,'该样品已完成甲醇终止。');
+        ensure(amount===400,'本示意的100 μL标准体系，参考加入400 μL甲醇。');
+        s.terminated=true;
+        s.processed=true;
+        s.added.methanol={amount,unit:'μL',kind:'termination_plan'};
+        log(s,'取用甲醇，终止样品','400 μL；100 μL标准反应的文献参考');
+        return;
+      }
+      if(id==='resolvent'){
+        ensure(s.route==='R2'&&s.terminated&&s.extracted&&s.dried,'先完成加热终止、提取和真空冷冻干燥，再用甲醇复溶。');
+        ensure(s.location==='processing'||s.location==='bench','先从真空冷冻干燥机取出样品，移到前处理托盘后复溶。');
+        ensure(!s.redissolved,'该样品已完成复溶。');
+        s.redissolved=true;
+        s.added.resolvent={amount,unit:'μL',kind:'student_plan_or_missing'};
+        log(s,'甲醇复溶',amount===null?'复溶体积文献未说明，不能回算样品浓度':amount+' μL为学生拟用值，未作为原文规定');
+        return;
+      }
+      ensure(s.location==='bench','请把容器取到中央工作位后加样。');
+      ensure(!s.finished,'反应已结束，请执行样品处理。');
+      const expected=[...p.base,...p.enzymes,...(s.route==='R3'?['qfeed']:[])];
+      ensure(expected.includes(id),id==='udpglc'&&s.route==='R2'?'该路线是水解，不需要糖基化供体。':'该试剂不适用于当前路线，请核对底物和催化体系。');
+      ensure(!Object.hasOwn(s.added,id),'该组分已加入；如需重配，请重做本组，不能从反应液中单独移除。');
+      if(p.enzymes.includes(id))ensure(allAdded(s,p.base),'先加入底物、缓冲液等组分，最后加入催化酶。');
+      if(id==='qfeed')ensure(s.grown,'先完成培养步骤，再加入外源槲皮素。');
+      s.added[id]={amount,unit:R[id].unit,kind:['medium','cells'].includes(id)?'symbolic_preset':'target_concentration_or_activity'};
+      log(s,'取用并加入'+R[id].name,amount+' '+R[id].unit+'；组分加样示意，不是母液体积');
+      return;
     }
-    if(type==='configure'){ensure(!s.running,'运行中不能改写设备条件，请先结束当前过程。');ensure(!s.finished,'本组反应已经完成，不能改写原样品条件；需要重新配一组。');const temp=Number(a.temp),duration=Number(a.duration);ensure(String(a.temp).trim()!==''&&Number.isFinite(temp)&&temp>=-20&&temp<=150,'请设置有效温度（−20至150 °C）。');ensure(String(a.duration).trim()!==''&&Number.isFinite(duration)&&duration>0&&duration<=10000,'请设置有效的正数时长。');s.settings={temp,duration,configured:true};log(s,'设置'+p.device,temp+' °C，'+duration+' '+p.unit+'；计划参数，非实测读数');return;}
-    if(type==='start'){ensure(s.location==='reactor','请先将反应容器放入设备。');ensure(s.settings.configured,'先设置并保存设备的温度与时长。');ensure(!s.running&&!s.finished,'本组正在运行或已经完成，不重复启动。');ensure(hasMixture(s),'反应组分尚不完整，请移回中央工作位补齐。');s.running=true;s.started=true;s.runPhase=s.route==='R3'&&!s.grown?'culture':'reaction';if(s.route==='R3'&&s.grown)s.conversionStarted=true;s.clock=(s.runPhase==='culture'?'培养':'反应')+'计时已启动';log(s,'启动'+(s.runPhase==='culture'?'培养步骤':'反应步骤'),s.settings.temp+' °C；计划'+s.settings.duration+' '+p.unit);return;}
-    if(type==='finish'){ensure(s.running,'设备尚未运行，请先启动。');s.running=false;if(s.runPhase==='culture'){s.grown=true;s.clock='培养计划 '+s.settings.duration+' h 已演练';s.settings.configured=false;log(s,'快进完成培养步骤','仅演练流程，不生成OD或细胞生长观测；原方法培养12 h后加底物');}else{s.finished=true;s.clock=(s.route==='R3'?'转化计划时点 ':'反应计划 ')+s.settings.duration+' '+p.unit;log(s,'快进到计划取样时点','不模拟真实反应速率，不生成产物浓度');}return;}
+    if(type==='configure'){
+      ensure(!s.running,'运行中不能改写设备条件，请先结束当前过程。');
+      ensure(!s.finished,'本组反应已经完成，不能改写原样品条件；需要重新配一组。');
+      const temp=Number(a.temp),duration=Number(a.duration);
+      ensure(String(a.temp).trim()!==''&&Number.isFinite(temp)&&temp>=-20&&temp<=150,'请设置有效温度（−20至150 °C）。');
+      ensure(String(a.duration).trim()!==''&&Number.isFinite(duration)&&duration>0&&duration<=10000,'请设置有效的正数时长。');
+      s.settings={temp,duration,configured:true};
+      log(s,'设置'+p.device,temp+' °C，'+duration+' '+p.unit+'；计划参数，非实测读数');
+      return;
+    }
+    if(type==='start'){
+      ensure(s.location==='reactor','请先将反应容器放入设备。');
+      ensure(s.settings.configured,'先设置并保存设备的温度与时长。');
+      ensure(!s.running&&!s.finished,'本组正在运行或已经完成，不重复启动。');
+      ensure(hasMixture(s),'反应组分尚不完整，请移回中央工作位补齐。');
+      s.running=true;
+      s.started=true;
+      s.runPhase=s.route==='R3'&&!s.grown?'culture':'reaction';
+      if(s.route==='R3'&&s.grown)s.conversionStarted=true;
+      s.clock=(s.runPhase==='culture'?'培养':'反应')+'计时已启动';
+      log(s,'启动'+(s.runPhase==='culture'?'培养步骤':'反应步骤'),s.settings.temp+' °C；计划'+s.settings.duration+' '+p.unit);
+      return;
+    }
+    if(type==='finish'){
+      ensure(s.running,'设备尚未运行，请先启动。');
+      s.running=false;
+      if(s.runPhase==='culture'){
+        s.grown=true;
+        s.clock='培养计划 '+s.settings.duration+' h 已演练';
+        s.settings.configured=false;
+        log(s,'快进完成培养步骤','仅演练流程，不生成OD或细胞生长观测；原方法培养12 h后加底物');
+      }else{
+        s.finished=true;
+        s.clock=(s.route==='R3'?'转化计划时点 ':'反应计划 ')+s.settings.duration+' '+p.unit;
+        log(s,'快进到计划取样时点','不模拟真实反应速率，不生成产物浓度');
+      }
+      return;
+    }
     if(type==='heat-start'){
       ensure(s.route==='R2'&&s.finished&&s.sampleTaken,'先完成水解并取出样品，再加热终止。');
       ensure(!s.terminated&&!s.heating&&s.location==='termination','先将样品放入水浴的终止工作位；不要重复加热。');

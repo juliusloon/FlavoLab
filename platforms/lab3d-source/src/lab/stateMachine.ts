@@ -32,19 +32,20 @@ export function isCellRoute(route: RouteMode): boolean {
   return route === 'R3_shake_flask' || route === 'R3_fermenter'
 }
 
-// Checked on both entering ready and starting; controls intentionally omit
-// the active biological component and must not accidentally contain it.
-export function validateStart(run: RunState, groups: readonly ExperimentGroup[], requiredIds:readonly string[]=run.groupIds): ValidationIssue[] {
+// 进入 ready 与启动时都会校验：对照组刻意省略活性生物组分，
+// 且不得意外含有该组分。
+export function validateStart(run: RunState, groups: readonly ExperimentGroup[], requiredIds: readonly string[] = run.groupIds): ValidationIssue[] {
   const issues: ValidationIssue[] = []
   const block = (ruleId: string, message: string, targetId = run.id): void => {
     issues.push({ ruleId, severity: 'block', message, targetId, suggestedActionId: 'group.prepare' })
   }
   const selected = groups.filter(group => group.runId === run.id && requiredIds.includes(group.id))
-  if (selected.length !== requiredIds.length || selected.length === 0 || new Set(requiredIds).size!==requiredIds.length || requiredIds.some(id=>!run.groupIds.includes(id))) {
+  if (selected.length !== requiredIds.length || selected.length === 0 || new Set(requiredIds).size !== requiredIds.length || requiredIds.some(id => !run.groupIds.includes(id))) {
     block('start.groups_missing', '必需实验组必须非空、无重复并属于当前实验。')
   }
   const control = isCellRoute(run.routeMode) ? 'no_cells' : 'no_enzyme'
-  for (const kind of (run.groupIds.every(id=>requiredIds.includes(id))?['complete',control]:[]) as Array<'complete'|'no_cells'|'no_enzyme'>) {
+  const kindsToCheck = run.groupIds.every(id => requiredIds.includes(id)) ? ['complete', control] : []
+  for (const kind of kindsToCheck as Array<'complete' | 'no_cells' | 'no_enzyme'>) {
     if (!selected.some(group => group.kind === kind)) {
       block('start.group_kind_missing', `缺少 ${kind} 组。`)
     }

@@ -1,5 +1,5 @@
 <script setup>
-import {analysisReferenceValue,REFERENCE_LABEL} from '../../services/referenceAnswers.js'
+import { analysisReferenceValue, REFERENCE_LABEL } from '../../services/referenceAnswers.js'
 import { CALC_WHITELIST, compute } from '@lab/analysis-engine.js'
 const props = defineProps({ run: { type: Object, required: true }, source: { type: Object, required: true }, content: { type: Object, required: true }, catalog: { type: Object, required: true }, updateField: { type: Function, required: true }, onToFinal: { type: Function, default: null }, onSummarize: { type: Function, default: null } })
 const notebook = props.run.notebook, draft = notebook.analysisDraft

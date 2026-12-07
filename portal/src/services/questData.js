@@ -1,6 +1,4 @@
-// Static display labels for the mainline quest rail, copied verbatim from
-// the historical view module (portal/legacy/student/views/inquiry.js), which
-// stays byte-identical for the /lab/ mirror.
+// 主线任务栏的静态显示文案，逐字复制自历史视图模块 portal/legacy/student/views/inquiry.js；该模块为 /lab/ 镜像保持字节一致，不可改动。
 export const shortTitles = { '01': '明确实验任务', '02': '认识底物和产物', '03': '比较三条路线', '04': '选择路线并说明理由', '05': '选择底物', '06': '选择催化剂', '07': '选择供体方案', '08': '确认体系是否合理' }
 
 export const taskSummaries = {

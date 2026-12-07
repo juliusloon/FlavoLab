@@ -1,10 +1,12 @@
-import type { DeepReadonly, LabSnapshot, SampleRecord, WorkbenchContext } from '../lab/types.ts'
+import type { DeepReadonly, LabSnapshot, RawChromatogramRecord, SampleRecord, WorkbenchContext } from '../lab/types.ts'
 import { sampleProtocol, validateSampleForAnalysis } from '../lab/samples.ts'
-
+import { buildSignalSegments } from '../lab/analysis.ts'
 import { stateLabel, issueText } from './language.ts'
 
 export const escapeHtml = (value: unknown): string => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c] ?? c)
-export function sampleName(snapshot: DeepReadonly<LabSnapshot>, id: string): string { return '样品 ' + String(snapshot.samples.findIndex(s => s.id === id) + 1).padStart(2, '0') }
+export function sampleName(snapshot: DeepReadonly<LabSnapshot>, id: string): string {
+  return '样品 ' + String(snapshot.samples.findIndex(s => s.id === id) + 1).padStart(2, '0')
+}
 export function renderSampleReview(snapshot: DeepReadonly<LabSnapshot>, context: WorkbenchContext, sampleId: string | null): string {
   const state = structuredClone(snapshot) as LabSnapshot
   const samples = state.samples.filter(s => s.runId === context.runId && s.groupId === context.groupId && s.collectedAtMs !== null)
@@ -12,7 +14,8 @@ export function renderSampleReview(snapshot: DeepReadonly<LabSnapshot>, context:
   let html = '<h2>样品与处理</h2>' + (samples.length ? '<div class="choice-row">' + samples.map(s =>
     '<button data-select-sample="' + escapeHtml(s.id) + '" aria-pressed="' + (s.id === sample?.id) + '">' + sampleName(state, s.id) + '</button>').join('') + '</div>' : '<p>本组尚未取样。请点击反应管，选择取样档位。</p>')
   if (!sample) return html
-  const protocol = sampleProtocol(sample), ledger = state.sampleLedgers.find(l => l.id === sample.ledgerId)
+  const protocol = sampleProtocol(sample)
+  const ledger = state.sampleLedgers.find(l => l.id === sample.ledgerId)
   const qualification = validateSampleForAnalysis(sample, ledger, state.sampleProcessingSteps)
   const action = (id: string, label: string, enabled = true) => '<button data-sample-action="' + id + '" data-sample-id="' + escapeHtml(sample.id) + '" ' + (enabled ? '' : 'disabled') + '>' + label + '</button>'
   html += '<article class="review-card"><h3>' + sampleName(state, sample.id) + '</h3><p>状态：' + stateLabel(sample.status) + '</p>' +
@@ -43,39 +46,57 @@ export function renderSampleReview(snapshot: DeepReadonly<LabSnapshot>, context:
 function signalSvg(snapshot: DeepReadonly<LabSnapshot>, sample: DeepReadonly<SampleRecord>): string {
   const raw = snapshot.rawChromatograms.filter(r => r.sampleId === sample.id).at(-1)
   if (!raw) return '<p>尚无原始信号，等待仪器数据。</p>'
-  const points = raw.segments.flatMap(s => s.points).filter(p => p.signal !== null)
+  const segments = buildSignalSegments(structuredClone(raw) as RawChromatogramRecord)
+  const points = segments.flat()
   if (!points.length) return '<p>已导入记录不含可显示的信号点。</p>'
-  const maxX = Math.max(...points.map(p => p.retentionTime), 1), minY = Math.min(...points.map(p => p.signal!), 0), maxY = Math.max(...points.map(p => p.signal!), 1)
-  const x = (value: number) => 30 + value / maxX * 440, y = (value: number) => 170 - (value - minY) / Math.max(1e-12, maxY - minY) * 140
-  const lines: string[] = []
-  for (const segment of raw.segments) {
-    let path: string[] = [], previous: number | null = null
-    const flush = () => { if (path.length) lines.push('<polyline fill="none" stroke="#357b70" stroke-width="1.5" points="' + path.join(' ') + '"/>'); path = [] }
-    for (const point of segment.points) {
-      if (point.signal === null || previous !== null && raw.maxContinuousGap !== null && point.retentionTime - previous > raw.maxContinuousGap) flush()
-      if (point.signal !== null) path.push(x(point.retentionTime) + ',' + y(point.signal))
-      previous = point.retentionTime
-    }
-    flush()
+  const minX = Math.min(...points.map(p => p.retentionTime))
+  const maxX = Math.max(...points.map(p => p.retentionTime))
+  const minY = Math.min(...points.map(p => p.signal))
+  const maxY = Math.max(...points.map(p => p.signal))
+  const xScale = Math.max(Math.abs(minX), Math.abs(maxX), 1)
+  const yScale = Math.max(Math.abs(minY), Math.abs(maxY), 1)
+  let xlo = minX / xScale
+  let xhi = maxX / xScale
+  let ylo = minY / yScale
+  let yhi = maxY / yScale
+  if (xlo === xhi) {
+    xlo -= 0.5
+    xhi += 0.5
   }
-  return '<figure><figcaption>已导入原始信号 · ' + (raw.sourceKind === 'teaching_fixture' ? '模拟数据' : raw.sourceKind === 'observation' ? '实测记录' : '参考资料') +
+  if (ylo === yhi) {
+    ylo -= 0.5
+    yhi += 0.5
+  }
+  const x = (value: number) => 30 + (value / xScale - xlo) / (xhi - xlo) * 440
+  const y = (value: number) => 170 - (value / yScale - ylo) / (yhi - ylo) * 140
+  const lines: string[] = []
+  for (const segment of segments) {
+    if (segment.length > 1) {
+      const path = segment.map(point => x(point.retentionTime) + ',' + y(point.signal)).join(' ')
+      lines.push('<polyline fill="none" stroke="#357b70" stroke-width="1.5" points="' + path + '"/>')
+    }
+  }
+  let sourceKindLabel = '参考资料'
+  if (raw.sourceKind === 'teaching_fixture') sourceKindLabel = '模拟数据'
+  else if (raw.sourceKind === 'observation') sourceKindLabel = '实测记录'
+  return '<figure><figcaption>已导入原始信号 · ' + sourceKindLabel +
     '</figcaption><svg viewBox="0 0 500 200" role="img" aria-label="当前样品已导入的原始色谱"><path d="M30 20V170H470" fill="none" stroke="#aebeba"/>' + lines.join('') +
     '<text x="260" y="194" text-anchor="middle" font-size="11">保留时间（' + escapeHtml(raw.timeUnit) + '）</text></svg></figure>'
 }
-// 文献结果示意接口：图件路径先留空，补充后把 img 填上即显示（图件已在 public/reference-figures/ 就位）。
+// 文献结果示意：img 先留空，填入图件路径即显示；图件已就位 public/reference-figures/。
 function referenceFor(routeMode: string): { img: string | null; caption: string; points: string[] } {
   if (routeMode === 'R2_hydrolysis') return {
-    img: null, // '/reference-figures/r2-zhang-fig4-hplc.png'（Zhang 2015 原文 Fig.4 进程 HPLC）
+    img: null, // 待补图：/reference-figures/r2-zhang-fig4-hplc.png（Zhang 2015 Fig.4）
     caption: '文献结果示意 · 芦丁水解路线（Zhang 2015）',
     points: ['此处将展示原文进程 HPLC 图：随反应进行芦丁峰下降、异槲皮苷峰增强。', '原文报告 60min 约 91%、240min 约 99%（摩尔转化，不是纯度）。'],
   }
   if (routeMode.startsWith('R3_')) return {
-    img: null, // '/reference-figures/r3-niu-fig6-fermentation.png'（Niu 2024 原文 Fig.6 84h 发酵进程）
+    img: null, // 待补图：/reference-figures/r3-niu-fig6-fermentation.png（Niu 2024 Fig.6）
     caption: '文献结果示意 · 全细胞转化路线（Niu 2024）',
     points: ['此处将展示 84h 补料发酵进程图。', '原文 84h：仅葡萄糖 25.7 g/L；葡萄糖＋果糖 35.6 g/L（yield 77.2%）。'],
   }
   return {
-    img: null, // '/reference-figures/r1-pei-fig3-fed-batch.png'（Pei 2019 原文 Fig.3 补料进程）
+    img: null, // 待补图：/reference-figures/r1-pei-fig3-fed-batch.png（Pei 2019 Fig.3）
     caption: '文献结果示意 · 双酶糖基化路线（Pei 2019）',
     points: ['此处将展示双酶补料进程曲线。', '原文补料体系 16h 终点：3830 mg/L，摩尔转化 94.3%（不是纯度）。'],
   }

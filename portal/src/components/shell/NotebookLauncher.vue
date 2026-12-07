@@ -1,5 +1,4 @@
 <script setup>
-// Static launcher button; the engine binds it at boot.
 </script>
 
 <template>

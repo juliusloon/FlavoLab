@@ -56,10 +56,10 @@ test('batch1 pipette liquid and piston react only to accepted non-replayed recei
 test('batch1 ground ring respects depth and bounded radius without changing source glass',()=>{
  const scene=new T.Scene(),vessel=new T.Mesh(new T.BoxGeometry(2,1,2),new T.MeshPhysicalMaterial({transmission:.9}));scene.add(vessel)
  const material=vessel.material,highlight=createTeachingHighlight(scene)
- highlight.update([],vessel,1,true)
+ highlight.update(vessel,1,true)
  const ring=scene.getObjectByName('teaching_unique_highlight').children[0]
  assert.equal(ring.material.depthTest,true);assert.ok(ring.scale.x<=.22);assert.equal(vessel.material,material)
- const size=ring.scale.clone();highlight.update([],vessel,100,true);assert.deepEqual(ring.scale,size)
+ const size=ring.scale.clone();highlight.update(vessel,100,true);assert.deepEqual(ring.scale,size)
  highlight.dispose()
 })
 

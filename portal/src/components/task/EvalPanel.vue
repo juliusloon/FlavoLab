@@ -1,6 +1,6 @@
 <script setup>
-// Port of the legacy `evalPanel(evalInfo, task)` from views/inquiry.js.
-// AI feedback stays visible information only; it never gates task progress.
+// 移植自旧版 views/inquiry.js 的 evalPanel(evalInfo, task)。
+// AI 反馈仅作可见参考信息，绝不阻塞任务进度。
 const props = defineProps({
   onAskTutorEval: { type: Function, default: null },
   evalInfo: { type: Object, default: null },

@@ -1,5 +1,7 @@
 # 实验手册文案与文献参考条件
 
+本页记录旧表单工作台的文案实现背景；TASK-132 已退役 workbench.ts 和其专属面板。language.ts 仍供当前 practicalHud 使用，文献条件配置与来源检查仍由 literatureReference.ts 独立维护并由 literature-reference.test.mjs 覆盖。
+
 当前入口仍由src/app.ts组合现有Store、调度、样品、分析、导师和保存服务。本次仅调整呈现层与文献参考卡，不新增实验状态或物料账本。
 
 - language.ts：将阶段、样品状态、数据来源、缺失原因及核验提示转换为实验用语。原始枚举、校验编号及结构化导入/导出内容保持原有格式，显示转换不回写业务记录。

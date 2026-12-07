@@ -1,8 +1,8 @@
 import {BENCH_ENGINE as E} from './engine.js';
 
-// The host's run.benchV53 is the only persisted instrument state.
+// 宿主 run.benchV53 是唯一持久化的仪器状态。
 export function validBenchState(value, route) {
-  if(value==null)return true; // Records created before TASK-064.
+  if(value==null)return true; // 兼容校验规则引入前创建的旧记录。
   try {
     if(JSON.stringify(value).length>180000||value.schema!==2||value.route!==route||!E.routes[route])return false;
     const base=E.fresh(route);
@@ -34,9 +34,11 @@ export function assemblyReady(s) {
 
 export function rewindBench(s) {
   const fresh=E.fresh(s.route),p=E.routes[s.route];
-  fresh.ready=s.ready;fresh.location=s.ready?'bench':'rack';
+  fresh.ready=s.ready;
+  fresh.location=s.ready?'bench':'rack';
   fresh.added=Object.fromEntries([...p.base,...p.enzymes].filter(id=>s.added[id]).map(id=>[id,structuredClone(s.added[id])]));
-  fresh.logs=[...s.logs];fresh.notes=s.notes;
+  fresh.logs=[...s.logs];
+  fresh.notes=s.notes;
   E.log(fresh,'上游方案修改，重新演练','保留配置组分与历史操作；设备条件、反应和下游样品重新开始。');
   return fresh;
 }

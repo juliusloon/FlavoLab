@@ -1,7 +1,7 @@
 import { escapeHTML as e, icon } from '../ui.js';
 import {isAdminPass} from '../learning-state.js';
 
-// These tools organize student reasoning. They never create observations or grades.
+// 这些工具只组织学生推理，不产生观测或成绩。
 const categories = [
   ['structure', '结构命中'],
   ['paper', '文献报告'],
@@ -114,7 +114,7 @@ export function inquiryTool(taskId, entry = {}) {
 export function bindInquiryTools(root, { onDraftNote } = {}) {
   if (!root?.querySelectorAll) return;
   root.querySelectorAll('[data-inquiry-tool]').forEach(tool => {
-    // A root can be rebound after another region changes without duplicating handlers.
+    // 其他区域变化后可重新绑定 root，而不重复注册处理器。
     if (tool.dataset.inquiryBound === 'true') return;
     tool.dataset.inquiryBound = 'true';
     if (tool.dataset.inquiryTool === '17') {
@@ -152,7 +152,10 @@ export function bindInquiryTools(root, { onDraftNote } = {}) {
           input: tool.querySelector(`[data-hypothesis-field="${field.key}"]`),
         }));
         if(fields.some(field=>isAdminPass(field.input.value))){
-          onDraftNote?.('admin7');result.hidden=false;result.textContent='通行词已带入回答，可提交放行。';return;
+          onDraftNote?.('admin7');
+          result.hidden=false;
+          result.textContent='通行词已带入回答，可提交放行。';
+          return;
         }
         for (const field of fields) {
           field.input.setCustomValidity(field.input.value.trim() ? '' : `请写下“${field.label}”。`);

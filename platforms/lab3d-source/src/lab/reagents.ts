@@ -1,9 +1,7 @@
 import type { ReagentLot } from './types.ts'
 
-// Mathematical fixtures only: no claim of literature provenance, solubility,
-// physical preparation feasibility or suitability for scientific reproduction.
-// approvedForQuantitativeUse here permits teaching ARITHMETIC exclusively;
-// Store enforces a teaching_fixture run for every fixture lot.
+// 仅为教学算术设定的数值夹具：不主张文献出处、溶解度、实际可配制性或科学可复现性。
+// approvedForQuantitativeUse 在此仅授权教学算术；Store 强制每个夹具批次只能用于 teaching_fixture 实验。
 export function createTeachingReagentLots(): ReagentLot[] {
   const base: ReagentLot = {
     id: 'teaching-water', reagentId: '教学水', physicalForm: 'solution',

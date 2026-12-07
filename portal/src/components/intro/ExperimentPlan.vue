@@ -2,18 +2,15 @@
 import { ref } from 'vue'
 import RouteMap from '../course/RouteMap.vue'
 
-const props = defineProps({
+defineProps({
   content: { type: Object, required: true },
 })
 
 const section = ref(null)
 const location = window.location
 
-// The engine's own startIntroAssembly drives the act-3 assembly animation
-// after this page mounts (post-render hooks are gated on page readiness).
-
-const concepts = { R1: ['加一个糖', '体外双酶协作'], R2: ['去掉末端鼠李糖', '保留目标葡萄糖基'], R3: ['让细胞完成转化', '外加底物 · 胞内供体'] }
-const sourceOf = route => props.content.sources.find(s => s.source_id === route.source_id)
+// 引擎自身的 startIntroAssembly 会在本页挂载后驱动第3幕组装动画
+//（渲染后钩子以页面就绪为门槛）。
 </script>
 
 <template>

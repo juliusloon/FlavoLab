@@ -3,11 +3,11 @@ import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import {freshState, STORAGE_KEY} from '../portal/legacy/student/lab-state.js';
+import {assertIndependentLegacyPage, checkIndependentLegacyBaseline, legacyParityOutput, requireIndependentLegacyUrl} from './legacy-parity-baseline.mjs';
 
 const url = process.env.FRONTEND_URL || 'http://127.0.0.1:8789/';
-const legacy = process.env.LEGACY_URL || new URL('/lab/', url).href;
-const out = process.env.QA_OUTPUT || '/tmp/flavoglycolab-task-086';
-await fs.mkdir(out, {recursive: true});
+const legacy = requireIndependentLegacyUrl('TASK-086 components parity');
+const out = await legacyParityOutput('task086-components');
 const browser = await chromium.launch({headless: true, ...(process.env.CHROMIUM_EXECUTABLE ? {executablePath: process.env.CHROMIUM_EXECUTABLE} : {})});
 const checks = [], errors = [];
 const ok = (name, v) => { assert.ok(v, name); checks.push(name); };
@@ -53,11 +53,13 @@ async function openSeeded(target) {
   await p.route('**/api/health', r => r.fulfill({json: {configured: false}}));
   await p.addInitScript(({key, value}) => localStorage.setItem(key, JSON.stringify(value)), {key: STORAGE_KEY, value: seed()});
   await p.goto(new URL('#/records', target).href, {waitUntil: 'networkidle'});
+  if (target === legacy) await assertIndependentLegacyPage(p, 'TASK-086 components parity');
   await p.waitForTimeout(250);
   return {ctx, p};
 }
 
 try {
+  await checkIndependentLegacyBaseline(browser, legacy, 'TASK-086 components parity');
   const fresh = await openSeeded(url);
   const old = await openSeeded(legacy);
   const dom = p => p.evaluate(() => document.querySelector('#main-content').innerHTML);

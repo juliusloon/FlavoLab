@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-/** CPU asset accounting; not a GPU frame-rate measurement. Hidden route duplicates are counted too. */
+/** CPU 资产统计，非 GPU 帧率测量；隐藏路线的副本也计入。 */
 export function modelStats(root:THREE.Object3D){
  let triangles=0,meshes=0
  const materials=new Set<THREE.Material>(),geometries=new Set<THREE.BufferGeometry>()

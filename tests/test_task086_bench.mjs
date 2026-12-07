@@ -10,11 +10,11 @@ import fs from 'node:fs/promises';
 import {freshState, STORAGE_KEY} from '../portal/legacy/student/lab-state.js';
 import {freshNotebook} from '../portal/legacy/student/notebook-state.js';
 import {assembleInstrument, configureInstrument, completeInstrument, openBenchPlan} from './test_v53_bench_helpers.mjs';
+import {assertIndependentLegacyPage, checkIndependentLegacyBaseline, legacyParityOutput, requireIndependentLegacyUrl} from './legacy-parity-baseline.mjs';
 
 const url = process.env.FRONTEND_URL || 'http://127.0.0.1:8789/';
-const legacy = process.env.LEGACY_URL || new URL('/lab/', url).href;
-const out = process.env.QA_OUTPUT || '/tmp/flavoglycolab-task-086-bench';
-await fs.mkdir(out, {recursive: true});
+const legacy = requireIndependentLegacyUrl('TASK-086 bench parity');
+const out = await legacyParityOutput('task086-bench');
 const browser = await chromium.launch({headless: true, ...(process.env.CHROMIUM_EXECUTABLE ? {executablePath: process.env.CHROMIUM_EXECUTABLE} : {})});
 const checks = [], errors = [];
 const ok = (name, v) => { assert.ok(v, name); checks.push(name); };
@@ -51,6 +51,7 @@ async function openJourney(target) {
   await p.route('**/api/health', r => r.fulfill({json: {configured: false}}));
   await p.addInitScript(({key, value}) => localStorage.setItem(key, JSON.stringify(value)), {key: STORAGE_KEY, value: seed()});
   await p.goto(new URL('#/stage/1', target).href, {waitUntil: 'networkidle'});
+  if (target === legacy) await assertIndependentLegacyPage(p, 'TASK-086 bench parity');
   await p.locator('#notebook-launcher').click();
   await p.locator('#notebook-page-report').waitFor();
   await p.locator('[data-notebook-tab=Pei2019]').click();
@@ -104,6 +105,7 @@ async function pSettle(...sides) {
 }
 
 try {
+  await checkIndependentLegacyBaseline(browser, legacy, 'TASK-086 bench parity');
   const fresh = await openJourney(url);
   const old = await openJourney(legacy);
 

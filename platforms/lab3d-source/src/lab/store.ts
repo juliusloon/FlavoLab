@@ -1,4 +1,4 @@
-import {requiredGroupIds,validateTeachingPlanStart,getTeachingPlan} from './teachingPlan.ts'
+import { requiredGroupIds, validateTeachingPlanStart, getTeachingPlan } from './teachingPlan.ts'
 import { isInteractionAction, validateInteractionAction, validateImmersiveAddition, validateImmersiveConditions } from './interactionProtocol.ts'
 import type {
   ActionEnvelope, DeepReadonly, DispatchResult, LabActionObservation, ExperimentGroup,
@@ -10,18 +10,14 @@ import { createExperimentClock, createTimelineEngine } from './timeline.ts'
 import { applyTimelineAction, isTimelineAction, installTimelineResult } from './timelineStore.ts'
 import { isSampleAction, applySampleAction } from './sampleStore.ts'
 import { isAnalysisAction, applyAnalysisAction } from './analysisStore.ts'
-import { decodeLabAction as decode } from './actionCodec.ts'
+import { decodeLabAction as decode, isRoute } from './actionCodec.ts'
 import { restoreLabState } from './persistence.ts'
 import { resetRunCandidate } from './reset.ts'
 import { applySopAction, validateSopAddition, validateSopStart } from './sop.ts'
 import { createRunSummary } from './summary.ts'
 import { refreshAnalysisStaleness } from './analysis.ts'
-import { isCellRoute, routeModes, validateStart, validateTransition } from './stateMachine.ts'
-
-
-function isRoute(value: unknown): value is RouteMode {
-  return typeof value === 'string' && routeModes.some(route => route === value)
-}
+import { isCellRoute, validateStart, validateTransition } from './stateMachine.ts'
+import { contextMatches, isEditingPhase } from './guards.ts'
 
 function frozenCopy<T>(value: T): DeepReadonly<T> {
   const copy: T = structuredClone(value)
@@ -35,16 +31,16 @@ function frozenCopy<T>(value: T): DeepReadonly<T> {
   return copy as DeepReadonly<T>
 }
 
-// getRandomValues also works on HTTP development hosts where randomUUID
-// may be unavailable; creating business state must not break the scene.
+// randomUUID 在 HTTP 开发主机上可能不可用，getRandomValues 仍可用；
+// 创建业务状态不能因此破坏场景。
 function createId(): string {
   if (typeof globalThis.crypto.randomUUID === 'function') return globalThis.crypto.randomUUID()
   return Array.from(globalThis.crypto.getRandomValues(new Uint8Array(16)),
     byte => byte.toString(16).padStart(2, '0')).join('')
 }
 
-// Detached draft factory. Register through store.createRun or run.create.
-// Schema v1: planVersion=1, revision=0, draft, no group references yet.
+// 游离草稿工厂：须经 store.createRun 或 run.create 注册。
+// Schema v1：planVersion=1、revision=0、draft，尚无组别引用。
 export function createRun(routeMode: RouteMode, dataKind: RunDataKind = 'nominal'): RunState {
   if (!isRoute(routeMode)) throw new TypeError('未知实验路线')
   return {
@@ -73,7 +69,7 @@ function createGroups(run: RunState): ExperimentGroup[] {
 }
 
 export function createLabStore(options: { reagentLots?: ReagentLot[]; initialState?: unknown } = {}): LabStore {
-  // Schema v1 default is an empty store. Only dispatch commits business facts.
+  // Schema v1 默认空 store；只有 dispatch 才提交业务事实。
   const initialLots = structuredClone(options.reagentLots ?? [])
   if (new Set(initialLots.map(lot => lot.id)).size !== initialLots.length) throw new TypeError('试剂批次编号重复')
   let state: LabSnapshot = { schemaVersion: 1, runs: [], groups: [], containers: [],
@@ -118,8 +114,8 @@ export function createLabStore(options: { reagentLots?: ReagentLot[]; initialSta
       receipts.set(action.id, { fingerprint, result: structuredClone(result) })
       return result
     }
-    // Charge the elapsed interval at the OLD speed/status before controls or
-    // event operations change it. This hook owns no date or DOM dependency.
+    // 先按旧速度/状态结算已流逝时间，再让控制或事件操作改变它。
+    // 此钩子不依赖日期或 DOM。
     if (!flushingMonotonicTime) {
       flushingMonotonicTime = true
       try { for (const flush of [...beforeDispatch]) flush() }
@@ -133,7 +129,7 @@ export function createLabStore(options: { reagentLots?: ReagentLot[]; initialSta
       return remember(reject(action.runId, 'run.invalid_reference', current ? '实验编号已存在。' : '实验不存在。'))
     }
 
-    // Work on a private candidate. A rejected command never commits any part.
+    // 在私有候选上操作；被拒绝的命令不提交任何部分。
     const candidate = structuredClone(state)
     let updated: RunState
     let issues: ValidationIssue[] = []
@@ -158,22 +154,22 @@ export function createLabStore(options: { reagentLots?: ReagentLot[]; initialSta
       const run = candidate.runs.find(item => item.id === action.runId)
       if (!run) return remember(reject(action.runId, 'run.invalid_reference', '实验不存在。'))
       updated = run
-      if(isInteractionAction(action)){
-        issues=validateInteractionAction(candidate,run,action)
-      }else if (action.type === 'sop.enroll' || action.type === 'sop.dmso' || action.type === 'sop.conditions' || action.type === 'sop.inoculation') {
-        issues=action.type==='sop.conditions'?validateImmersiveConditions(candidate,run,action.payload.groupId,action.payload.agitationRpm):[]
-        if(!issues.length)issues = applySopAction(candidate, run, action)
+      if (isInteractionAction(action)) {
+        issues = validateInteractionAction(candidate, run, action)
+      } else if (action.type === 'sop.enroll' || action.type === 'sop.dmso' || action.type === 'sop.conditions' || action.type === 'sop.inoculation') {
+        issues = action.type === 'sop.conditions' ? validateImmersiveConditions(candidate, run, action.payload.groupId, action.payload.agitationRpm) : []
+        if (!issues.length) issues = applySopAction(candidate, run, action)
       } else if (action.type === 'run.reset') {
         resetRunCandidate(candidate, run)
       } else if (action.type === 'run.transition') {
         issues = validateTransition(run, action.payload.nextPhase)
         if (issues.length === 0 && ['ready', 'running'].includes(action.payload.nextPhase)) {
-          issues = [...validateStart(run,candidate.groups,requiredGroupIds(candidate,run)), ...validateSopStart(candidate, run)]
+          issues = [...validateStart(run, candidate.groups, requiredGroupIds(candidate, run)), ...validateSopStart(candidate, run)]
         }
         if (issues.length === 0 && ['ready', 'running'].includes(action.payload.nextPhase)) {
           const containers = candidate.containers.filter(c => c.runId === run.id)
           if (containers.length) {
-            for (const groupId of requiredGroupIds(candidate,run)) {
+            for (const groupId of requiredGroupIds(candidate, run)) {
               const c = containers.find(item => item.groupId === groupId)
               if (!c || !c.mixed || c.nominalVolumeUl.value === null ||
                   Math.abs(c.nominalVolumeUl.value - c.targetVolumeUl) > 1e-8) {
@@ -183,7 +179,7 @@ export function createLabStore(options: { reagentLots?: ReagentLot[]; initialSta
             }
           }
         }
-        if(action.payload.nextPhase==='running')issues.push(...validateTeachingPlanStart(candidate,run))
+        if (action.payload.nextPhase === 'running') issues.push(...validateTeachingPlanStart(candidate, run))
         const clock = candidate.clocks.find(c => c.runId === run.id)!
         const plannedEvents = candidate.timelineEvents.filter(e => e.runId === run.id)
         if (action.payload.nextPhase === 'running' && plannedEvents.length && clock.planVersion !== run.planVersion) {
@@ -204,7 +200,8 @@ export function createLabStore(options: { reagentLots?: ReagentLot[]; initialSta
             clock.pauseReason = run.phase === 'aborted' ? '实验已中止' : '实验已结束'
             for (const event of plannedEvents) {
               if (!['completed', 'skipped', 'missed'].includes(event.status)) {
-                event.status = 'missed'; event.skipReason = '实验已结束或中止'
+                event.status = 'missed'
+                event.skipReason = '实验已结束或中止'
               }
             }
           }
@@ -216,14 +213,14 @@ export function createLabStore(options: { reagentLots?: ReagentLot[]; initialSta
       } else if (isAnalysisAction(action)) {
         issues = applyAnalysisAction(candidate, run, action)
       } else if (isSampleAction(action)) {
-        const plan=getTeachingPlan(candidate,run.id)?.plan
-        if(plan?.status==='confirmed'&&!plan.allowExtraSamples&&(action.type==='sample.quickCollect'||action.type==='sample.plan')){
-          issues=[{ruleId:'teaching.extra_sample_locked',severity:'block',message:'本次计划不允许额外取样；请执行计划中对应样品的取样事件。'}]
-        }else issues = applySampleAction(candidate, run, action)
+        const plan = getTeachingPlan(candidate, run.id)?.plan
+        if (plan?.status === 'confirmed' && !plan.allowExtraSamples && (action.type === 'sample.quickCollect' || action.type === 'sample.plan')) {
+          issues = [{ ruleId: 'teaching.extra_sample_locked', severity: 'block', message: '本次计划不允许额外取样；请执行计划中对应样品的取样事件。' }]
+        } else issues = applySampleAction(candidate, run, action)
       } else if (isTimelineAction(action)) {
         issues = applyTimelineAction(candidate, run, action)
       } else if (action.type.startsWith('ledger.')) {
-        if (!['assembling', 'configuring'].includes(run.phase)) {
+        if (!isEditingPhase(run.phase)) {
           return remember(reject(run.id, 'ledger.phase_locked', '请先进入装配阶段；运行中及终态不允许装配加液。'))
         }
         if (action.type === 'ledger.configure') {
@@ -257,14 +254,14 @@ export function createLabStore(options: { reagentLots?: ReagentLot[]; initialSta
             const lotIndex = candidate.reagentLots.findIndex(lot => lot.id === p.lotId)
             if (lotIndex < 0) return remember(reject(run.id, 'lot.not_found', '试剂批次不存在。'))
             const lot = candidate.reagentLots[lotIndex]
-            if ((lot.sourceKind === 'teaching_fixture') !== (run.dataKind === 'teaching_fixture')) {
+            if (!contextMatches(lot.sourceKind, run)) {
               return remember(reject(run.id, 'evidence.context_mismatch', '教学母液只能用于独立教学演示，不能混入实验配方。'))
             }
             if (container.revision !== p.expectedLedgerRevision || lot.availableVolumeUl !== p.expectedStockVolumeUl) {
               return remember(reject(run.id, 'ledger.preview_conflict', '账本或库存已变化，请重新预览。'))
             }
-            const transferIssues=validateImmersiveAddition(candidate,run,p)
-            if(transferIssues.length)return remember({accepted:false,issues:transferIssues,resultingRevision:run.revision})
+            const transferIssues = validateImmersiveAddition(candidate, run, p)
+            if (transferIssues.length) return remember({ accepted: false, issues: transferIssues, resultingRevision: run.revision })
             const sopIssues = validateSopAddition(candidate, run.id, container.id, lot.id, p.volumeUl)
             if (sopIssues.length) return remember({ accepted: false, issues: sopIssues, resultingRevision: run.revision })
             const preview = previewAddition(container, lot, p.volumeUl, candidate.ledgerPolicies[container.id])
@@ -293,7 +290,8 @@ export function createLabStore(options: { reagentLots?: ReagentLot[]; initialSta
     const updatedClock = candidate.clocks.find(c => c.runId === updated.id)!
     if (!candidate.timelineEvents.some(e => e.runId === updated.id)) updatedClock.planVersion = updated.planVersion
     else if (updatedClock.planVersion !== updated.planVersion) {
-      updatedClock.status = 'paused'; updatedClock.pauseReason = '方案已修改，请重新登记时间计划'
+      updatedClock.status = 'paused'
+      updatedClock.pauseReason = '方案已修改，请重新登记时间计划'
     }
     refreshAnalysisStaleness(candidate)
     updated.revision += 1
@@ -302,8 +300,8 @@ export function createLabStore(options: { reagentLots?: ReagentLot[]; initialSta
       atVirtualMs: candidate.clocks.find(c => c.runId === action.runId)?.virtualElapsedMs ?? 0,
       planVersion: updated.planVersion })
     state = candidate
-    // Capture this notification batch. Listener failures cannot undo a commit
-    // or prevent other observers receiving it.
+    // 固定本批通知名单：监听器失败不能撤销已提交事务，
+    // 也不能阻止其他观察者收到通知。
     for (const listener of [...listeners]) {
       try { listener() } catch (error) { console.error('Lab store subscriber failed', error) }
     }
@@ -323,8 +321,8 @@ export function createLabStore(options: { reagentLots?: ReagentLot[]; initialSta
       accepted: result.accepted, issues: structuredClone(result.issues),
       resultingRevision: result.resultingRevision, replayed,
     }
-    // Optional observers cannot change this transaction or delay its completion.
-    // Never pass payloads, mutable state, credentials or a dispatch handle here.
+    // 可选观察者不能改变本事务或拖延其完成。
+    // 绝不在此传递 payload、可变状态、凭据或 dispatch 句柄。
     for (const listener of [...actionListeners]) {
       try { listener(frozenCopy(observation)) } catch (error) { console.error('Lab action observer failed', error) }
     }
@@ -332,9 +330,9 @@ export function createLabStore(options: { reagentLots?: ReagentLot[]; initialSta
   }
 
   return {
-    ...{ resetRun(runId: string): DispatchResult {
+    resetRun(runId: string): DispatchResult {
       return dispatch({ id: createId(), type: 'run.reset', runId, expectedRevision: revisionOf(runId), payload: {} })
-    } },
+    },
     getSnapshot: () => frozenCopy(state),
     exportRunSummary: (runId) => createRunSummary(state, runId),
     subscribe(listener) {

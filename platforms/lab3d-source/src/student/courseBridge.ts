@@ -57,5 +57,15 @@ export function createCourseBridge(runId:string,hooks:Hooks){
     }
   },{signal:abort.signal})
   queueMicrotask(ready)
-  return {notify,exitBlocked:()=>post('fgl:exit-blocked'),exit:()=>post('fgl:exit',hooks.state()??{}),retry(){completeSent=false;notify();if(hooks.acknowledged())post('fgl:exit',{completed:true})},dispose:()=>abort.abort()}
+  return {
+    notify,
+    exitBlocked: () => post('fgl:exit-blocked'),
+    exit: () => post('fgl:exit', hooks.state() ?? {}),
+    retry() {
+      completeSent = false
+      notify()
+      if (hooks.acknowledged()) post('fgl:exit', { completed: true })
+    },
+    dispose: () => abort.abort(),
+  }
 }

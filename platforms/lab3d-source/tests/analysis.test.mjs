@@ -6,7 +6,7 @@ import {
   validateRawChromatogramImport, buildSignalSegments, validateAnalysisForReport,
   latestCalibration, latestSignal, buildProcessingLedger, processingDependencyFingerprint, refreshAnalysisStaleness,
 } from '../src/lab/analysis.ts'
-import { renderRawChromatogramSvg, renderCalibrationSvg } from '../src/ui/analysisPanel.ts'
+import { renderAnalysisReview } from '../src/ui/practicalPanels.ts'
 import { createLabStore } from '../src/lab/store.ts'
 import { createTeachingReagentLots } from '../src/lab/reagents.ts'
 import { emptyProcessingParameters } from '../src/lab/sampleProtocols.ts'
@@ -34,6 +34,14 @@ function proof(overrides = {}) {
     approvalStatus:'approved', sourceKind:'teaching_fixture',
     dilutionSteps:[{ id:'dilution', factor:known(5), evidenceRef:'explicit-volume-record' }],
     recoverySteps:[], lossModel:'no_loss_operations', blockers:[], ...overrides }
+}
+function currentAnalysisReview(document) {
+  const runId='analysis-review-run', groupId='analysis-review-group'
+  return renderAnalysisReview({
+    runs:[{id:runId,routeMode:'R1_standard'}],
+    samples:[{id:document.sampleId,runId,groupId,location:'hplc'}],
+    rawChromatograms:[document],calibrations:[],analysisResults:[],
+  },{runId,groupId})
 }
 
 test('explicit teaching A=1000C+50, area1300 gives 1.25mM, unrounded internally', () => {
@@ -125,15 +133,13 @@ test('null gaps, acquisition boundaries and undocumented intervals are never joi
   assert.ok(validateRawChromatogramImport(doc).document)
   assert.deepEqual(buildSignalSegments(doc).map(p=>p.map(x=>x.retentionTime)),[[0,1],[10],[12],[13,14]])
   assert.ok(buildSignalSegments({...doc,maxContinuousGap:null}).every(p=>p.length===1))
-  const svg=renderRawChromatogramSvg(doc)
-  assert.ok(svg.includes('polyline'))
+  const svg=currentAnalysisReview(doc)
+  assert.equal((svg.match(/<polyline\b/g)??[]).length,2)
   assert.ok(!svg.includes('blur'))
-  assert.ok(!renderRawChromatogramSvg({...doc,maxContinuousGap:null}).includes('polyline'))
+  assert.ok(!currentAnalysisReview({...doc,maxContinuousGap:null}).includes('polyline'))
 })
 test('no raw points means no chromatogram is invented, even when peak area exists', () => {
-  assert.ok(!renderRawChromatogramSvg(raw()).includes('<svg'))
-  assert.ok(renderCalibrationSvg(calibration()).includes('<svg'))
-  assert.ok(!renderCalibrationSvg(calibration({points:[],slope:null,intercept:null,validRangeMm:null})).includes('<svg'))
+  assert.ok(!currentAnalysisReview(raw()).includes('<svg'))
 })
 
 let serial=0
@@ -217,13 +223,12 @@ test('raw signal remains visible when curve is absent; recorded concentration is
   assert.equal(result.capabilities.canShowSignal,true)
   assert.equal(result.injectionResult.value,null)
   assert.ok(result.injectionResult.reasonCodes.includes('calibration.missing'))
-  assert.ok(renderRawChromatogramSvg(structuredClone(store.getSnapshot().rawChromatograms[0])).includes('<svg'))
+  assert.ok(currentAnalysisReview(structuredClone(store.getSnapshot().rawChromatograms[0])).includes('<svg'))
 })
-test('curve without sample signal can be stored, approved and viewed independently',()=>{
+test('curve without sample signal can be stored and approved independently',()=>{
   const store=createLabStore()
   const run=store.createRun('R1_standard','teaching_fixture')
   const c=saveCal(store,run);approve(store,run)
-  assert.ok(renderCalibrationSvg(c).includes('<svg'))
   assert.equal(store.getSnapshot().rawChromatograms.length,0)
   assert.equal(store.getSnapshot().analysisResults.length,0)
   const caps=evaluateAnalysisCapabilities({sample:null,signal:null,peakId:null,
@@ -367,10 +372,10 @@ test('SVG positions stay finite for finite extreme signals and flat acquisition 
   const doc=raw('sample',{maxContinuousGap:1,segments:[{id:'extreme',points:[
     {retentionTime:0,signal:-1e308},{retentionTime:1,signal:1e308}]}]})
   assert.ok(validateRawChromatogramImport(doc).document)
-  const svg=renderRawChromatogramSvg(doc)
+  const svg=currentAnalysisReview(doc)
   assert.ok(!svg.includes('NaN'))
   assert.ok(!svg.includes('Infinity'))
-  const flat=renderRawChromatogramSvg(raw('sample',{segments:[{id:'one',points:[{retentionTime:1e308,signal:1e308}]}]}))
+  const flat=currentAnalysisReview(raw('sample',{segments:[{id:'one',points:[{retentionTime:1e308,signal:1e308}]}]}))
   assert.ok(!flat.includes('NaN'))
   assert.ok(!flat.includes('Infinity'))
 })

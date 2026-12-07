@@ -2,6 +2,7 @@ import {toolForVolume} from './transferPreparation.ts'
 import type {DeepReadonly,LabSnapshot,SampleRecord,WorkbenchContext} from '../lab/types.ts'
 import type {GuideState} from '../teaching/steps.ts'
 import {sampleProtocol} from '../lab/samples.ts'
+import {nextDueEvent} from '../lab/timeline.ts'
 import {primaryContainer} from './presets.ts'
 import {lotLiquidColor} from './liquidPalette.ts'
 import type {InSceneView,SceneCommand} from './inSceneTypes.ts'
@@ -10,7 +11,7 @@ export function operationBinding(s:DeepReadonly<LabSnapshot>,ctx:WorkbenchContex
  const run=s.runs.find(r=>r.id===ctx.runId)
  return{scope:view.contextKey+'|'+(run?.planVersion??0)+'|'+(view.visualResetKey??''),stage:view.phase+'|'+(guide.currentStepId??'')+'|'+(view.phase==='running'?view.selectedSampleId??'':'')}
 }
-/** Reads existing plans/protocols. No defaults for missing experimental quantities. */
+/** 只读取既有计划／协议；缺失的实验量绝不给默认值。 */
 export function getOperationPlan(s:DeepReadonly<LabSnapshot>,ctx:WorkbenchContext,view:InSceneView,guide:GuideState):OperationPlan{
  const run=s.runs.find(r=>r.id===ctx.runId),a=guide.addition,c=primaryContainer(s,ctx),lot=s.reagentLots.find(l=>l.id===(a?.lotId??view.selectedLotId))
  const volume=a?.volumeUl??a?.suggestedVolumeUl,scale=Math.max(0,...view.volumes)
@@ -28,7 +29,8 @@ export function getOperationPlan(s:DeepReadonly<LabSnapshot>,ctx:WorkbenchContex
  if(['choose','volume','retrieve','aspirate','dispense'].includes(step??'')){
   if(view.pending){
    if(!a?.canDispense)return deny(a?.missing[0]??'吸液依据已变化，请先弃液，再重新选择批次与量程。')
-   plan.actions=[command('dispense','排液入反应管')];return plan
+   plan.actions=[command('dispense','排液入反应管')]
+   return plan
   }
   if(a?.plannedRemainingUl===null||!transfer||!a?.presets.some(p=>p.volumeUl===transfer.volumeUl&&p.enabled))return deny('当前用量或试剂依据不完整，请手动核对当前批次与可用量程。')
   plan.label='本次加入'+a.reagentName+' '+transfer.volumeUl+' μL'
@@ -40,25 +42,40 @@ export function getOperationPlan(s:DeepReadonly<LabSnapshot>,ctx:WorkbenchContex
   plan.actions.push(command('aspirate','吸液 '+transfer.volumeUl+' μL','pipette',{lotId:transfer.lotId}),command('dispense','排液入反应管'))
   return plan
  }
- if(step==='mix'){demo('mix','reaction','混匀动作演示');plan.actions=[command('mix','混匀本组反应液')];return plan}
+ if(step==='mix'){
+  demo('mix','reaction','混匀动作演示')
+  plan.actions=[command('mix','混匀本组反应液')]
+  return plan
+ }
  if(['place','commit','reference'].includes(step??'')){
   demo('place','equipment','放置与设备设定动作演示')
-  plan.actions=[select('equipment','选择本组设备'),...(!view.placed?[command('place','放入设备','equipment')]:[]),command('reference','选择文献拟设定值','equipment'),command('commit','确认条件（非实测）','equipment')];return plan
+  plan.actions=[select('equipment','选择本组设备'),...(!view.placed?[command('place','放入设备','equipment')]:[]),command('reference','选择文献拟设定值','equipment'),command('commit','确认条件（非实测）','equipment')]
+  return plan
  }
- if(step==='audit'){demo('device','equipment','设备启动动作演示');plan.actions=[command('audit','核对启动条件'),command('start','启动反应','equipment')];return plan}
- if(step==='start'){demo('device','equipment','设备启动动作演示');plan.actions=[command('start','启动反应','equipment')];return plan}
+ if(step==='audit'){
+  demo('device','equipment','设备启动动作演示')
+  plan.actions=[command('audit','核对启动条件'),command('start','启动反应','equipment')]
+  return plan
+ }
+ if(step==='start'){
+  demo('device','equipment','设备启动动作演示')
+  plan.actions=[command('start','启动反应','equipment')]
+  return plan
+ }
  if(step==='inoculate'){
   demo('inoculate','inoculation','接种身份记录动作示意')
   if(run.dataKind!=='teaching_fixture')return deny('接种量或依据待确认，请手动核对；不自动生成细胞量。')
-  plan.actions=[select('inoculation','选择接种区'),command('inoculate','记录教学接种身份（细胞量未知）','inoculation')];return plan
+  plan.actions=[select('inoculation','选择接种区'),command('inoculate','记录教学接种身份（细胞量未知）','inoculation')]
+  return plan
  }
  if(step==='event'){
   if(guide.primaryAction?.intent.kind==='hud'&&guide.primaryAction.intent.command==='timeline')return deny('请先手动核对操作计划；自动辅助不决定取样时点、策略或补料量。')
-  const event=s.timelineEvents.filter(e=>e.runId===ctx.runId&&['due','in_progress'].includes(e.status)).sort((a,b)=>a.dueAtMs-b.dueAtMs||a.sameTimeOrder-b.sameTimeOrder)[0]
+  const event=nextDueEvent(s,ctx.runId)
   if(!event||(event.type==='endpoint'?event.targetId!==run.id:event.targetId!==c?.id))return deny('请先定位当前到期任务对应的实验组。')
   const id=event.actionSpecification.lotId
   if(['feed','enzyme_feed'].includes(event.type)&&(typeof id!=='string'||typeof event.actionSpecification.volumeUl!=='number'))return deny('补料用量或来源未确认，请先手动核对计划。')
-  plan.actions=[command('event','执行已确认的到期任务','reaction',typeof id==='string'?{lotId:id}:{})];return plan
+  plan.actions=[command('event','执行已确认的到期任务','reaction',typeof id==='string'?{lotId:id}:{})]
+  return plan
  }
  if(step==='process'){
   const sample=s.samples.find(v=>v.id===view.selectedSampleId&&v.runId===ctx.runId&&v.groupId===ctx.groupId)

@@ -5,7 +5,7 @@
 .zone-explorer-bar{position:absolute;top:18px;left:220px;right:18px;display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;padding:10px 12px;border-radius:12px;background:#f9fcf9f5;border:1px solid #c5d8cd;pointer-events:auto}
 .zone-explorer-bar strong{font-size:16px}.zone-explorer-bar span{font-size:12px;color:#527568}
 #zone-explorer button{font:inherit;color:#245d4c;background:#f9fcf9;border:1px solid #8fb7a3;border-radius:8px;padding:7px 10px;cursor:pointer}
-#zone-explorer button:disabled{opacity:.45;cursor:default}#zone-explorer button:focus-visible{outline:3px solid #e0ae48;outline-offset:3px}
+#zone-explorer button:disabled{opacity:0.45;cursor:default}#zone-explorer button:focus-visible{outline:3px solid #e0ae48;outline-offset:3px}
 .zone-explorer-note{position:absolute;bottom:16px;left:230px;right:18px;margin:0;text-align:center;font-size:12px;background:#f6faf5ec;padding:8px;border-radius:8px}
 #zone-explorer .zone-object-label{position:fixed;transform:translate(-50%,-100%);max-width:190px;box-shadow:0 2px 10px #2346321c;pointer-events:auto;font-weight:600;background:#f9fcf5f5}
 #zone-explorer .zone-object-label[aria-pressed=true]{background:#256b52;color:white}

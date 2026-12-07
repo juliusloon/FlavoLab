@@ -157,7 +157,7 @@ test('task card and timeline escape text, expose keyboard buttons and never enco
 test('main dock is not clipped in immersive WebGL and HUD hooks reuse the existing subscription',()=>{
  const css=readFileSync(new URL('../src/ui/practicalHud.css',import.meta.url),'utf8')
  assert.ok(!css.includes('clip-path:inset(50%)'))
- assert.match(css,/\[data-dock-actions\]\{position:relative;width:auto;height:auto/)
+ assert.match(css,/\[data-dock-actions\]\s*\{\s*position:\s*relative;\s*width:\s*auto;\s*height:\s*auto/)
  const hud=readFileSync(new URL('../src/ui/practicalHud.ts',import.meta.url),'utf8')
  assert.match(hud,/data-guide-steps/);assert.match(hud,/data-guide-task/)
  assert.match(hud,/const unsubscribe=store.subscribe/)

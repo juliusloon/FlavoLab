@@ -1,6 +1,6 @@
-/* TASK-088 创新优化：目标搜索 + 五条路径 + 比较工作区。全部复用全局设计令牌。 */
+/* 创新优化：目标搜索 + 五条路径 + 比较工作区。全部复用全局设计令牌。 */
 .search-hero { max-width: var(--fg-page-width); margin: 0 auto; padding: var(--fg-space-8) var(--fg-page-gutter) var(--fg-space-6); }
-.search-hero-kicker { color: var(--fg-color-accent); font-size: var(--fg-text-sm); font-weight: 700; letter-spacing: .08em; }
+.search-hero-kicker { color: var(--fg-color-accent); font-size: var(--fg-text-sm); font-weight: 700; letter-spacing: 0.08em; }
 .search-hero h2 { font-size: var(--fg-text-title); margin: var(--fg-space-2) 0 var(--fg-space-1); }
 .search-hero-lead { color: var(--fg-color-muted); margin-bottom: var(--fg-space-4); }
 .search-bar { display: flex; gap: var(--fg-space-2); max-width: 560px; }

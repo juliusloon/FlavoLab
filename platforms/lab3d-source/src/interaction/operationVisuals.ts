@@ -4,11 +4,12 @@ import {lotLiquidColor,mixedTeachingColor,defaultLiquidColor} from './liquidPale
 import {createAdditionPresets} from './presets.ts'
 const record=(value:unknown):value is Record<string,unknown>=>!!value&&typeof value==='object'&&!Array.isArray(value)
 const positive=(value:unknown):value is number=>typeof value==='number'&&Number.isFinite(value)&&value>0
-/** Only projects existing accepted operation facts; no guessed sample identity or quantities. */
+/** 只投影已接受操作的既有事实；绝不猜测样品身份或数量。 */
 export function operationVisuals(s:DeepReadonly<LabSnapshot>,ctx:WorkbenchContext,id:string):AcceptedVisualReceipt[]{
  const operation=s.operationHistory.find(o=>o.action.id===id&&o.action.runId===ctx.runId&&o.result.accepted)
  if(!operation)return[]
- const {type,payload}=operation.action;if(!record(payload))return[]
+ const {type,payload}=operation.action
+ if(!record(payload))return[]
  const base={id,accepted:true as const,contextKey:ctx.runId+'|'+ctx.groupId}
  const container=(cid:unknown)=>s.containers.find(c=>c.id===cid&&c.runId===ctx.runId&&c.groupId===ctx.groupId)
  const lot=(lid:unknown)=>s.reagentLots.find(l=>l.id===lid)
@@ -17,7 +18,12 @@ export function operationVisuals(s:DeepReadonly<LabSnapshot>,ctx:WorkbenchContex
   const c=container(payload.containerId)
   if(!c&&payload.groupId!==ctx.groupId)return[]
   const scales=typeof payload.lotId==='string'?createAdditionPresets(s,ctx,payload.lotId,'receipt-scale').map(p=>p.volumeUl):[]
-  return[{...base,kind:type==='interaction.discard'?'discard':type==='interaction.aspirate'?'aspirate':type==='ledger.mix'?'mix':'addition',targetId:'reaction',transfer:transfer(payload.lotId,payload.volumeUl,Math.max(0,...scales))}]
+  return[{
+   ...base,
+   kind:type==='interaction.discard'?'discard':type==='interaction.aspirate'?'aspirate':type==='ledger.mix'?'mix':'addition',
+   targetId:'reaction',
+   transfer:transfer(payload.lotId,payload.volumeUl,Math.max(0,...scales))
+  }]
  }
  const sample=s.samples.find(v=>v.runId===ctx.runId&&v.groupId===ctx.groupId&&(v.id===payload.sampleId||v.collectionOperationId===id))
  if(['sample.quickCollect','sample.collect'].includes(type)&&sample&&positive(sample.collectedVolumeUl)){

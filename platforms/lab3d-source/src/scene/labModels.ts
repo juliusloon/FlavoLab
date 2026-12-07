@@ -14,7 +14,6 @@ import { createR3ShakeFlask } from './r3ShakeFlask.ts'
 import { createR3Fermenter } from './r3Fermenter.ts'
 import { createAnalysisEquipment } from './analysisEquipment.ts'
 
-// Composition only: component factories share the original resource pool.
 export function createLabModels(scene:THREE.Scene){
   const assets=createRenderAssets(),b=createModelBuilder(assets)
   const common=createCommonAssets(b,scene),r1=createR1Equipment(b,scene),r2=createR2Equipment(b,scene)
@@ -22,11 +21,11 @@ export function createLabModels(scene:THREE.Scene){
   scene.add(shake.cleanBench)
   const groups={bench:common.bench,r1:r1.root,r2:r2.root,shakeFlask:shake.root,fermenter:fermenter.root}
   const liquids=new Map<RouteMode,LiquidTarget>([
-    ['R1_standard',{object:r1.tube.group,radius:.0058,bottomY:0,height:.045,profile:r1.tube.profile,setCapacity:r1.tube.setCapacity}],
-    ['R1_fed_batch',{object:r1.tube.group,radius:.0058,bottomY:0,height:.045,profile:r1.tube.profile,setCapacity:r1.tube.setCapacity}],
-    ['R2_hydrolysis',{object:r2.tube.group,radius:.025,bottomY:0,height:.10,profile:r2.tube.profile,setCapacity:r2.tube.setCapacity}],
-    ['R3_shake_flask',{object:shake.flask.group,radius:.051,bottomY:0,height:.148,profile:shake.flask.profile,setCapacity:shake.flask.setCapacity,color:0xe7d596}],
-    ['R3_fermenter',{object:fermenter.tank.group,radius:.23,bottomY:0,height:.68,profile:fermenter.tank.profile,setCapacity:fermenter.tank.setCapacity}],
+    ['R1_standard',{object:r1.tube.group,radius:0.0058,bottomY:0,height:0.045,profile:r1.tube.profile,setCapacity:r1.tube.setCapacity}],
+    ['R1_fed_batch',{object:r1.tube.group,radius:0.0058,bottomY:0,height:0.045,profile:r1.tube.profile,setCapacity:r1.tube.setCapacity}],
+    ['R2_hydrolysis',{object:r2.tube.group,radius:0.025,bottomY:0,height:0.10,profile:r2.tube.profile,setCapacity:r2.tube.setCapacity}],
+    ['R3_shake_flask',{object:shake.flask.group,radius:0.051,bottomY:0,height:0.148,profile:shake.flask.profile,setCapacity:shake.flask.setCapacity,color:0xe7d596}],
+    ['R3_fermenter',{object:fermenter.tank.group,radius:0.23,bottomY:0,height:0.68,profile:fermenter.tank.profile,setCapacity:fermenter.tank.setCapacity}],
   ])
   const devices=new Map<RouteMode,InstrumentRig>([['R1_standard',r1.rig],['R1_fed_batch',r1.rig],['R3_shake_flask',shake.rig],['R2_hydrolysis',r2.rig]])
   const modes:RouteMode[]=['R1_standard','R1_fed_batch','R2_hydrolysis','R3_shake_flask','R3_fermenter']
@@ -44,7 +43,6 @@ export function createLabModels(scene:THREE.Scene){
       groups.shakeFlask.visible=mode==='R3_shake_flask';groups.fermenter.visible=mode==='R3_fermenter'
       groups.bench.visible=mode!=='R3_fermenter';common.ice.visible=mode.startsWith('R1_')||mode==='R2_hydrolysis'
       shake.cleanBench.visible=mode.startsWith('R3_');analysis.updateMode(mode)
-      for(const item of getStationItems(mode)){const object=objects(mode).get(item.id)!;object.userData.label=item.label;object.userData.stepUse=item.use;object.userData.evidence=item.source}
     },
   }
   const staticTargets:Array<{entityId:string;object:THREE.Object3D;label:string}>=[]

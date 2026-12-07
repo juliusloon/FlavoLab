@@ -18,11 +18,11 @@ import fs from 'node:fs/promises';
 import {freshState, STORAGE_KEY} from '../portal/legacy/student/lab-state.js';
 import {freshNotebook, confirmNotebook} from '../portal/legacy/student/notebook-state.js';
 import {assembleInstrument, configureInstrument, completeInstrument} from './test_v53_bench_helpers.mjs';
+import {assertIndependentLegacyPage, checkIndependentLegacyBaseline, legacyParityOutput, requireIndependentLegacyUrl} from './legacy-parity-baseline.mjs';
 
 const url = process.env.FRONTEND_URL || 'http://127.0.0.1:8789/';
-const legacy = process.env.LEGACY_URL || new URL('/lab/', url).href;
-const out = process.env.QA_OUTPUT || '/tmp/flavoglycolab-task-086-stage';
-await fs.mkdir(out, {recursive: true});
+const legacy = requireIndependentLegacyUrl('TASK-086 stage parity');
+const out = await legacyParityOutput('task086-stage');
 const browser = await chromium.launch({headless: true, args: ['--disable-lcd-text'], ...(process.env.CHROMIUM_EXECUTABLE ? {executablePath: process.env.CHROMIUM_EXECUTABLE} : {})});
 const checks = [], errors = [];
 const ok = (name, v) => { assert.ok(v, name); checks.push(name); };
@@ -95,6 +95,7 @@ async function openJourney(target) {
   await p.route('**/api/health', r => r.fulfill({json: {configured: false}}));
   await p.addInitScript(({key, value}) => localStorage.setItem(key, JSON.stringify(value)), {key: STORAGE_KEY, value: seedJourneyStart()});
   await p.goto(new URL('#/stage/1', target).href, {waitUntil: 'networkidle'});
+  if (target === legacy) await assertIndependentLegacyPage(p, 'TASK-086 stage parity');
   await p.locator('#notebook-launcher').click();
   await p.locator('#notebook-page-report').waitFor();
   return {ctx, p};
@@ -138,6 +139,7 @@ const closeNotebook = async side => side.p.locator('#paper-notebook [data-notebo
 const settle = async (...sides) => { for (const side of sides) await side.p.waitForTimeout(1000); };
 
 try {
+  await checkIndependentLegacyBaseline(browser, legacy, 'TASK-086 stage parity');
   const fresh = await openJourney(url);
   const old = await openJourney(legacy);
 
@@ -249,6 +251,7 @@ p.on('pageerror', e => errors.push(`${target}: ${e.message}`));
     await p.route('**/api/health', r => r.fulfill({json: {configured: false}}));
     await p.addInitScript(({key, value}) => localStorage.setItem(key, JSON.stringify(value)), {key: STORAGE_KEY, value: seed});
     await p.goto(new URL('#/stage/6', target).href, {waitUntil: 'networkidle'});
+    if (target === legacy) await assertIndependentLegacyPage(p, 'TASK-086 stage parity');
     await p.waitForTimeout(1000);
     return {ctx, p};
   }

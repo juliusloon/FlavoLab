@@ -1,4 +1,4 @@
-// Schema v1 defaults are constructed by createRun/createLabStore; no scene state belongs here.
+// Schema v1 默认值由 createRun/createLabStore 构造；场景状态不属于这里。
 export type RouteMode =
   | 'R1_standard'
   | 'R1_fed_batch'
@@ -69,8 +69,8 @@ export interface DispatchResult {
 
 export type GroupKind = 'complete' | 'no_enzyme' | 'no_cells'
 
-// Explicit recorded preparation facts, never inferred from rendering.
-// Schema v1: every flag defaults to false, including controls.
+// 显式记录的准备事实，绝不从渲染推断。
+// Schema v1：所有标志默认 false，对照组也不例外。
 export interface GroupPreparation {
   containerReady: boolean
   substratePresent: boolean
@@ -105,7 +105,7 @@ export interface LabSnapshot {
   timelineEvents: TimelineEvent[]
   timelineOperations: TimelineOperation[]
   ledgerPolicies: Record<string, LedgerPolicy>
-  // Accepted operation receipts and audit trail; failed candidates never enter this array.
+  // 已接受操作的回执与审计轨迹；失败候选绝不进入此数组。
   operationHistory: LabOperationRecord[]
 }
 
@@ -147,7 +147,7 @@ export interface LabStore {
 }
 
 
-// Ledger schema v1. Units are uL, nmol, mU; no display rounding is stored.
+// 账本 Schema v1。单位为 uL、nmol、mU；不存储显示用的舍入值。
 export interface ReagentLot {
   id: string
   reagentId: string
@@ -176,7 +176,7 @@ export interface ContainerLedger {
   mixed: boolean
   compositionStatus: 'known' | 'partly_unknown' | 'reaction_unknown'
   revision: number
-  // Required v1 extensions; createContainerLedger supplies explicit defaults.
+  // v1 必备扩展字段；createContainerLedger 提供显式默认值。
   schemaVersion: 1
   dmsoBudgetUl: number | null
   unknownSolventComposition: boolean
@@ -196,8 +196,8 @@ export interface LedgerTransfer {
   enzymeActivitiesMu: Record<string, ScientificValue>
 }
 
-// Instrument range is explicit, never inferred from the scene.
-// null dmsoBudgetUl means use the container's budget; both null = no set budget.
+// 仪器量程显式给出，绝不从场景推断。
+// dmsoBudgetUl 为 null 表示沿用容器预算；两者皆 null 即未设预算。
 export interface LedgerPolicy {
   minTransferUl: number
   maxTransferUl: number
@@ -233,7 +233,7 @@ export interface LedgerPreviewBase {
 export interface AdditionPreview extends LedgerPreviewBase {
   operation: 'addition'
   lot: ReagentLot
-  // Returned proposal only; the input lot is never mutated.
+  // 仅返回提案；绝不修改传入的批次对象。
   lotAfter: ReagentLot | null
 }
 export interface WithdrawalPreview extends LedgerPreviewBase {
@@ -251,11 +251,11 @@ export interface LedgerConfiguration {
   maxTransferUl: number
 }
 export type InteractionAction =
-  | { type:'interaction.enroll'; payload:{version:1} }
-  | { type:'interaction.retrieve'; payload:{groupId:string;lotId:string} }
-  | { type:'interaction.aspirate'; payload:LedgerAddition }
-  | { type:'interaction.discard'; payload:{groupId:string} }
-  | { type:'interaction.place'; payload:{groupId:string;deviceId:string} }
+  | { type: 'interaction.enroll'; payload: { version: 1 } }
+  | { type: 'interaction.retrieve'; payload: { groupId: string; lotId: string } }
+  | { type: 'interaction.aspirate'; payload: LedgerAddition }
+  | { type: 'interaction.discard'; payload: { groupId: string } }
+  | { type: 'interaction.place'; payload: { groupId: string; deviceId: string } }
 
 export interface LedgerAddition {
   aspirationOperationId?: string
@@ -343,7 +343,7 @@ export interface SampleRecord {
   processingStepIds: string[]
   ledgerId: string
   quantitativeBlockers: ValidationIssue[]
-  // Schema v1 defaults are supplied by planSample, no actual times come from UI.
+  // Schema v1 默认值由 planSample 提供，实际时间不来自 UI。
   schemaVersion: 1
   routeMode: RouteMode
   sourceKind: EvidenceKind
@@ -436,7 +436,7 @@ export type SampleAction =
   | { type: 'sample.quickCollect'; payload: { sourceContainerId: string; volumeUl: number; sampleId?: never } }
   | { type: 'sample.startQuench'; payload: SampleQuenchInput }
   | { type: 'sample.completeQuench' | 'sample.ready'; payload: { sampleId: string } }
-  | { type:'sample.handoff'; payload:{sampleId:string;confirmReady?:boolean} }
+  | { type: 'sample.handoff'; payload: { sampleId: string; confirmReady?: boolean } }
   | { type: 'sample.process'; payload: { sampleId: string; stepType: SampleProcessingKind; parameters: SampleProcessingParameters } }
   | { type: 'sample.split'; payload: { sampleId: string; volumeUl: number } }
   | { type: 'sample.control'; payload: { sampleId: string; command: 'pause' | 'resume' | 'speed'; speed?: number; reason?: string } }
@@ -591,7 +591,7 @@ export interface LabActionObservation {
 }
 
 export interface LabOperationRecord {
-  // Missing in older local records; never invent historic wall timestamps.
+  // 旧本地记录可能缺失；绝不臆造历史真实时间戳。
   occurredAt?: string
   action: ActionEnvelope
   result: DispatchResult
@@ -614,7 +614,7 @@ export interface RestoreResult {
   issues: ValidationIssue[]
 }
 export interface RunSummary {
-  teachingProgress?:{plan:TeachingPlan|null;groups:Array<{groupId:string;steps:StepAssessment[]}>;analyses:SampleAnalysisAssessment[]}
+  teachingProgress?: { plan: TeachingPlan | null; groups: Array<{ groupId: string; steps: StepAssessment[] }>; analyses: SampleAnalysisAssessment[] }
   schemaVersion: 1
   exportedAt: string
   identity: RunState
@@ -656,8 +656,8 @@ export interface RunSummary {
 }
 
 
-// Versioned plan metadata lives in accepted timeline.plan payloads, not a second Store.
-// Legacy payloads have no metadata and are treated as unconfirmed teaching plans.
+// 带版本的计划元数据存于已接受的 timeline.plan payload，不另设 Store。
+// 旧 payload 无元数据，按未确认教学计划处理。
 export interface TeachingPlan {
   version: 1
   planVersion: number

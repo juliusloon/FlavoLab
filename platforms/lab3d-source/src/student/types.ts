@@ -122,8 +122,8 @@ export interface RouteSession {
   routeId: RouteId
   planId?: string
   caseIds?: string[]
-  analysisSamples?: Array<{id:string;label:string}>
-  nmrSamples?: Array<{id:string;label:string}>
+  analysisSamples?: Array<{ id: string; label: string }>
+  nmrSamples?: Array<{ id: string; label: string }>
   started: boolean
   complete: boolean
   stepIndex: number

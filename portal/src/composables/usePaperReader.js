@@ -1,4 +1,5 @@
 import { onBeforeUnmount, ref } from 'vue'
+import { probePaperPdf } from '../services/paperPdfProbe.js'
 
 export function usePaperReader(sourceId, onChange) {
   const expanded = ref(false)
@@ -15,8 +16,8 @@ export function usePaperReader(sourceId, onChange) {
     timer = setTimeout(() => { status.value = '加载较慢；若持续无显示，请稍后重试。' }, 8000)
     controller = new AbortController()
     try {
-      const response = await fetch(`./api/paper/${sourceId()}`, { method: 'HEAD', signal: controller.signal })
-      if (!response.ok || !(response.headers.get('Content-Type') || '').includes('application/pdf')) throw Error('unavailable')
+      const { available } = await probePaperPdf(`./api/paper/${sourceId()}`, controller.signal)
+      if (!available) throw Error('unavailable')
       frameUrl.value = `./api/paper/${sourceId()}`
     } catch (error) {
       if (error.name === 'AbortError') return
@@ -25,7 +26,13 @@ export function usePaperReader(sourceId, onChange) {
       status.value = '此入口暂未提供论文 PDF 在线阅读。'
     }
   }
-  function loaded() { clearTimeout(timer); status.value = '' }
-  onBeforeUnmount(() => { clearTimeout(timer); controller?.abort() })
+  function loaded() {
+    clearTimeout(timer)
+    status.value = ''
+  }
+  onBeforeUnmount(() => {
+    clearTimeout(timer)
+    controller?.abort()
+  })
   return { expanded, status, statusError, frameUrl, toggle, loaded }
 }

@@ -5,17 +5,20 @@ import type {
 import { planSample, collectSample, startQuench, completeQuench, recordProcessingStep, splitSample,
   validateSampleForAnalysis, sampleActualTime, SampleError } from './samples.ts'
 import { createContainerLedger, previewAddition, commitAddition, markLedgerMixed, LedgerCommitError } from './ledger.ts'
+import { isPlainRecord, contextMatches, isEditingPhase } from './guards.ts'
 
-const object = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v)
 const numberOrNull = (v: unknown): v is number | null => v === null || typeof v === 'number'
 const stringOrNull = (v: unknown): v is string | null => v === null || typeof v === 'string'
 export function decodeSampleAction(action: ActionEnvelope): (ActionEnvelope & SampleAction) | null {
-  if (!object(action.payload)) return null
+  if (!isPlainRecord(action.payload)) return null
   const p = action.payload
   if (['collectedAtMs', 'quenchStartedAtMs', 'quenchCompletedAtMs', 'actualExecutedAtMs', 'atMs', 'processingElapsedMs']
     .some(key => Object.hasOwn(p, key))) return null
   const base = { id: action.id, runId: action.runId, expectedRevision: action.expectedRevision }
-  if (action.type === 'sample.quickCollect' && typeof p.sourceContainerId === 'string' && typeof p.volumeUl === 'number' && !Object.hasOwn(p, 'sampleId')) return { ...base, type: 'sample.quickCollect', payload: { sourceContainerId: p.sourceContainerId, volumeUl: p.volumeUl } }
+  if (action.type === 'sample.quickCollect' && typeof p.sourceContainerId === 'string' &&
+      typeof p.volumeUl === 'number' && !Object.hasOwn(p, 'sampleId')) {
+    return { ...base, type: 'sample.quickCollect', payload: { sourceContainerId: p.sourceContainerId, volumeUl: p.volumeUl } }
+  }
   if (action.type === 'sample.plan' && typeof p.sourceContainerId === 'string' &&
     (p.samplingMode === 'serial' || p.samplingMode === 'parallel') && typeof p.volumeUl === 'number' &&
     typeof p.capacityUl === 'number' && numberOrNull(p.plannedAtMs)) {
@@ -31,7 +34,8 @@ export function decodeSampleAction(action: ActionEnvelope): (ActionEnvelope & Sa
     case 'sample.collect': case 'sample.completeQuench': case 'sample.ready':
       return { ...base, type: action.type, payload: { sampleId: p.sampleId } }
     case 'sample.handoff':
-      return p.confirmReady===undefined||typeof p.confirmReady==='boolean'?{...base,type:action.type,payload:{sampleId:p.sampleId,...(p.confirmReady===undefined?{}:{confirmReady:p.confirmReady})}}:null
+      return p.confirmReady === undefined || typeof p.confirmReady === 'boolean'
+        ? { ...base, type: action.type, payload: { sampleId: p.sampleId, ...(p.confirmReady === undefined ? {} : { confirmReady: p.confirmReady }) } } : null
     case 'sample.startQuench':
       return ['r1_standard_methanol', 'r2_heat', 'unknown'].includes(String(p.protocolId)) &&
         stringOrNull(p.methanolLotId) && numberOrNull(p.methanolVolumeUl)
@@ -49,7 +53,7 @@ export function decodeSampleAction(action: ActionEnvelope): (ActionEnvelope & Sa
     case 'sample.process': {
       const raw = p.parameters
       if (!['extraction', 'freeze_dry', 'methanol_reconstitution', 'filter_0_45um', 'custom_processing'].includes(String(p.stepType)) ||
-        !object(raw) || !stringOrNull(raw.solventId) || typeof raw.note !== 'string') return null
+        !isPlainRecord(raw) || !stringOrNull(raw.solventId) || typeof raw.note !== 'string') return null
       if (![raw.solventVolumeUl, raw.recoveredVolumeUl, raw.recoveryFraction, raw.durationMs, raw.poreSizeUm].every(numberOrNull)) return null
       const parameters: SampleProcessingParameters = {
         solventId: raw.solventId, solventVolumeUl: raw.solventVolumeUl as number | null,
@@ -125,12 +129,12 @@ export function applySampleAction(state: LabSnapshot, run: RunState, action: Act
       requireCondition(!['finished', 'aborted'].includes(run.phase), 'sample.plan_locked', '已结束实验不能新建取样计划。')
       planIntoCandidate(state, run, action.payload, `sample:${action.id}`)
     } else if (action.type === 'sample.parallel') {
-      requireCondition(['assembling', 'configuring'].includes(run.phase), 'sample.parallel_phase', '平行管必须在装配/配置阶段独立准备，不能复制运行中的主容器余额。')
+      requireCondition(isEditingPhase(run.phase), 'sample.parallel_phase', '平行管必须在装配/配置阶段独立准备，不能复制运行中的主容器余额。')
       const p = action.payload
       requireCondition(run.groupIds.includes(p.groupId), 'sample.group_mismatch', '组别不属于当前实验。')
       const lotIndex = state.reagentLots.findIndex(l => l.id === p.lotId)
       const lot = state.reagentLots[lotIndex]
-      requireCondition(!!lot && ((lot.sourceKind === 'teaching_fixture') === (run.dataKind === 'teaching_fixture')),
+      requireCondition(!!lot && contextMatches(lot.sourceKind, run),
         'sample.lot_mismatch', '独立平行管必须使用当前上下文的实际登记批次。')
       let container = createContainerLedger({ id: `parallel:${action.id}`, runId: run.id, groupId: p.groupId,
         capacityUl: p.capacityUl, maxWorkingVolumeUl: p.capacityUl, targetVolumeUl: p.volumeUl, dmsoBudgetUl: null })
@@ -138,7 +142,8 @@ export function applySampleAction(state: LabSnapshot, run: RunState, action: Act
       const preview = previewAddition(container, lot, p.volumeUl, policy)
       if (!preview.canCommit || !preview.lotAfter) return preview.issues
       container = markLedgerMixed(commitAddition(container, preview))
-      state.containers.push(container); state.ledgerPolicies[container.id] = policy
+      state.containers.push(container)
+      state.ledgerPolicies[container.id] = policy
       state.reagentLots[lotIndex] = preview.lotAfter
       state.parallelSources.push({ containerId: container.id, runId: run.id, groupId: p.groupId, preparationOperationId: action.id })
       run.planVersion++
@@ -155,25 +160,31 @@ export function applySampleAction(state: LabSnapshot, run: RunState, action: Act
         const lotIndex = state.reagentLots.findIndex(l => l.id === action.payload.methanolLotId)
         requireCondition(action.payload.methanolLotId === null || lotIndex >= 0, 'sample.lot_missing', '所选甲醇批次不存在。')
         const result = startQuench(sample, ledger, action.payload, state.reagentLots[lotIndex] ?? null)
-        sample = result.sample; state.sampleLedgers[ledgerIndex] = result.ledger
+        sample = result.sample
+        state.sampleLedgers[ledgerIndex] = result.ledger
         if (result.lotAfter) state.reagentLots[lotIndex] = result.lotAfter
       } else if (action.type === 'sample.completeQuench') sample = completeQuench(sample)
       else if (action.type === 'sample.process') {
         const result = recordProcessingStep(sample, ledger, state.sampleProcessingSteps, {
           type: action.payload.stepType, parameters: action.payload.parameters, operationId: action.id,
         })
-        sample = result.sample; state.sampleLedgers[ledgerIndex] = result.ledger; state.sampleProcessingSteps.push(result.step)
+        sample = result.sample
+        state.sampleLedgers[ledgerIndex] = result.ledger
+        state.sampleProcessingSteps.push(result.step)
       } else if (action.type === 'sample.split') {
         const result = splitSample(sample, ledger, { childId: `sample:${action.id}`, volumeUl: action.payload.volumeUl, operationId: action.id })
-        sample = result.parent; state.sampleLedgers[ledgerIndex] = result.parentLedger
-        state.samples.push(result.child); state.sampleLedgers.push(result.childLedger)
+        sample = result.parent
+        state.sampleLedgers[ledgerIndex] = result.parentLedger
+        state.samples.push(result.child)
+        state.sampleLedgers.push(result.childLedger)
       } else if (action.type === 'sample.ready' || action.type === 'sample.handoff') {
         const validation = validateSampleForAnalysis(sample, ledger, state.sampleProcessingSteps)
-        requireCondition(validation.flowReady, 'sample.flow_incomplete', sample.quenchCompletedAtMs===null?'样品未完成灭活或终止处理，不能进样；请先完成终止与前处理。':'规定前处理链未完成，不能交接进样。')
+        requireCondition(validation.flowReady, 'sample.flow_incomplete',
+          sample.quenchCompletedAtMs === null ? '样品未完成灭活或终止处理，不能进样；请先完成终止与前处理。' : '规定前处理链未完成，不能交接进样。')
         requireCondition(sample.location !== 'hplc', 'sample.already_handed_off', '此样品编号已经交接，不能重复交接。')
         if (action.type === 'sample.ready') sample.status = 'ready_for_analysis'
         else {
-          if(action.type==='sample.handoff'&&action.payload.confirmReady)sample.status='ready_for_analysis'
+          if (action.type === 'sample.handoff' && action.payload.confirmReady) sample.status = 'ready_for_analysis'
           requireCondition(sample.status === 'ready_for_analysis', 'sample.not_ready', '请先检查并标记流程分析就绪。')
           state.analysisHandoffs.push({
             id: `handoff:${action.id}`, runId: run.id, sampleId: sample.id, ledgerId: sample.ledgerId,
@@ -181,7 +192,9 @@ export function applySampleAction(state: LabSnapshot, run: RunState, action: Act
             quantitativeEligible: validation.quantitativeEligible, quantitativeBlockers: structuredClone(validation.issues),
             chromatogram: null, concentration: null,
           })
-          sample.location = 'hplc'; sample.processingClock.status = 'finished'; sample.processingClock.pauseReason = '已按样品编号向HPLC交接'
+          sample.location = 'hplc'
+          sample.processingClock.status = 'finished'
+          sample.processingClock.pauseReason = '已按样品编号向HPLC交接'
         }
       } else if (action.type === 'sample.control') {
         requireCondition(!['planned', 'invalid', 'exhausted'].includes(sample.status) && sample.location !== 'hplc',

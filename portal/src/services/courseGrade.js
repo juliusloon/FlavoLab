@@ -41,7 +41,6 @@ export async function requestGrade(data) {
   if (!response.ok) throw Error(payload.error || '评分服务暂不可用。')
   return payload
 }
-const request = requestGrade
 
 export function gradeDraft(route) {
   try { return JSON.parse(localStorage.getItem('flavoglycolab.grade.draft.'+route) || '{}') }
@@ -105,7 +104,7 @@ function poll(credentials, count=0) {
   attempts.set(id,setTimeout(async()=>{
     attempts.delete(id)
     try {
-      const result = await request({ action:'read', ...credentials })
+      const result = await requestGrade({ action:'read', ...credentials })
       update(id,{ data:result })
       if (result.aiStatus==='queued') poll(credentials,count+1)
     } catch { if (gradeOf(id).data?.aiStatus==='queued') poll(credentials,count+1) }
@@ -129,7 +128,7 @@ export function syncGrade(record, {refresh=false}={}) {
     const gradeInput = workflow
       ? {version:record.grading.version,preparation:record.grading.preparation}
       : {answers:record.grading.answers}
-    const registered = await request({action:'register',...credentials,plan:record.plan,...gradeInput})
+    const registered = await requestGrade({action:'register',...credentials,plan:record.plan,...gradeInput})
     if (workflow && registered.version !== record.grading.version) throw Error('本轮评分版本暂不可用。')
     if (!record.result) { update(id,{data:registered}); return }
     if (registered.final || !refresh && registered.score) {
@@ -143,7 +142,7 @@ export function syncGrade(record, {refresh=false}={}) {
     const analysis = workflow
       ? {analysis:{text:record.conclusion?.reason,evidenceKey:record.conclusion?.evidence?.[0]}}
       : {openAnswers:openAnswers(record)}
-    const response = await request({action:'complete',...credentials,result,...analysis,retry:refresh})
+    const response = await requestGrade({action:'complete',...credentials,result,...analysis,retry:refresh})
     update(id,{data:response})
     if (response.aiStatus==='queued') poll(credentials)
   })().catch(error=>update(id,{error:error.message || '评分暂不可用，可稍后重试。'})).finally(()=>{
@@ -156,7 +155,7 @@ export function syncGrade(record, {refresh=false}={}) {
 function teacherRequest(action, runId, assessment) {
   const token = localStorage.getItem('flavoglycolab.grade.key.'+runId)
   if (!token) throw Error('请在这轮实验所在的浏览器打开评阅稿。')
-  return request({action,runId,token,...assessment})
+  return requestGrade({action,runId,token,...assessment})
 }
 
 export async function openTeacherGrade(runId, teacherCode) {

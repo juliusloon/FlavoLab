@@ -1,4 +1,5 @@
 import { selectableLots } from '../lab/sop.ts'
+import { isEditingPhase } from '../lab/guards.ts'
 import type { DeepReadonly, LabSnapshot, RouteMode } from '../lab/types.ts'
 
 export interface EntityContext { runId: string; groupId: string }
@@ -19,13 +20,18 @@ export function equipmentObjectName(mode:RouteMode):string{
   return mode.startsWith('R1_')?'R1_incubator':mode==='R2_hydrolysis'?'R2_water_bath':
     mode==='R3_shake_flask'?'R3_shaker':'R3_fermenter_group'
 }
+export function deviceIdForRoute(mode:RouteMode):string{
+  if(mode.startsWith('R1_'))return 'R1_incubator'
+  if(mode==='R2_hydrolysis')return 'R2_water_bath'
+  if(mode==='R3_shake_flask')return 'R3_shaker'
+  return 'R3_fermenter_control_cabinet'
+}
 export function createEntityRegistry(){
   function list(snapshot:DeepReadonly<LabSnapshot>,context:EntityContext):LabEntity[]{
     const run=snapshot.runs.find(r=>r.id===context.runId)
     const group=snapshot.groups.find(g=>g.id===context.groupId&&g.runId===context.runId)
     if(!run||!group)return[]
-    // One shared physical model represents the selected group's PRIMARY source.
-    // Parallel tubes retain their own identities in the sample panel.
+    // 共享物理模型仅代表所选组的主源；平行管在样品面板中保留各自身份。
     const container=snapshot.containers.find(c=>c.runId===run.id&&c.groupId===group.id&&
       !snapshot.parallelSources.some(p=>p.containerId===c.id))
     const base={...context,containerId:container?.id??null,lotId:null}
@@ -37,7 +43,7 @@ export function createEntityRegistry(){
       {...base,id:'sample-rack',kind:'sample_rack',label:'样品架',icon:'▦',sceneObjectName:'sample_rack'},
       {...base,id:'hplc',kind:'hplc',label:'HPLC分析台',icon:'▥',sceneObjectName:'HPLC_machine'},
     ]
-    const editing=['assembling','configuring'].includes(run.phase)
+    const editing=isEditingPhase(run.phase)
     const dueLots=new Set(snapshot.timelineEvents.filter(e=>e.runId===run.id&&['due','in_progress'].includes(e.status))
       .map(e=>e.actionSpecification.lotId))
     const needsMethanol=snapshot.samples.some(s=>s.runId===run.id&&s.groupId===group.id&&s.status==='collected'&&s.routeMode==='R1_standard')
@@ -63,7 +69,8 @@ export function createEntityRegistry(){
       return null
     },
     fromSceneObject(snapshot:DeepReadonly<LabSnapshot>,context:EntityContext,name:string):LabEntity|null{
-      const matches=list(snapshot,context).filter(e=>e.sceneObjectName===name);return matches.length===1?matches[0]:null
+      const matches=list(snapshot,context).filter(e=>e.sceneObjectName===name)
+      return matches.length===1?matches[0]:null
     },
   }
 }

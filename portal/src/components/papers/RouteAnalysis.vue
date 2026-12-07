@@ -1,5 +1,5 @@
 <script setup>
-import {legacyRouteCode,legacyRouteText} from '../../services/routeDisplay.js'
+import { legacyRouteCode, legacyRouteText } from '../../services/routeDisplay.js'
 
 const props = defineProps({
   content: { type: Object, required: true },

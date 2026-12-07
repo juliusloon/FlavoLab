@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import { journeyRoute } from '@lab/lab-state.js'
 import { GUIDED_PROCEDURES } from './guidedData.js'
 import ReportAudit from './ReportAudit.vue'
+import { calcText as calc } from './calcText.js'
 const props = defineProps({ run: { type: Object, required: true }, content: { type: Object, required: true }, route: { type: Object, required: true }, index: { type: Number, required: true }, kind: { type: String, required: true } })
 const r = props.route, c = props.content
 const session = computed(() => journeyRoute(props.run, r.id))
@@ -12,7 +13,6 @@ const group = computed(() => c.notebook.condition_groups.find(x => x.id === n.va
 const record = computed(() => c.data_query.records.find(x => x.id === group.value?.recordId))
 const entries = computed(() => n.value?.analysis?.entries.filter(x => x.sourceId === r.source_id) || [])
 const planValue = (value, unit = '') => !value || value === 'unknown' ? '未给出' : `${value}${unit ? ` ${unit}` : ''}`
-const calc = x => `公式：${x.expression}\n代入：${x.substituted}\n结果：${x.result === null ? '无法计算' : x.result + ' ' + x.unit}。${x.note || ''}`
 </script>
 <template>
   <section class="guided-report-block"><h3>{{ kind === 'principle' ? '1' : kind === 'scheme' ? '2' : '3' }}.{{ index + 1 }} {{ source.label }} · {{ r.name }}</h3>

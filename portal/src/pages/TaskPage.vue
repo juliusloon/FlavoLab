@@ -29,8 +29,8 @@ const props = defineProps({
   onStageWorkspace: { type: Function, default: null },
 })
 
-// pageHost passes the whole engine payload; undeclared keys would otherwise be
-// inherited onto the single <section> root and break byte parity.
+// pageHost 传入引擎的完整载荷；未声明的键否则会落到唯一的 <section> 根上，
+// 破坏字节一致性（byte parity）。
 defineOptions({ inheritAttrs: false })
 
 const run = props.state.current

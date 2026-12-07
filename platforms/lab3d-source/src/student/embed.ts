@@ -6,7 +6,7 @@ import type { RouteId, RouteSession } from './types.ts'
 // 与宿主页（教学平台）通过 postMessage 交互，协议 messageVersion 2（v2 仅新增可选字段，旧宿主可忽略）。
 // 访客→宿主：fgl:ready / fgl:progress / fgl:complete / fgl:error / fgl:zone / fgl:exit；宿主→访客：fgl:start / fgl:reset（source 'fgl-host'）。
 // fgl:zone 在学生切换配液区／反应区／分析区时上报，宿主据此联动教学面板（如分析区滑出结果面板）。
-// fgl:exit 在学生点击台内返回按钮时上报，宿主负责把页面带回实验总览（TASK-083 新增可选消息，协议版本不变）。
+// fgl:exit 在学生点击台内返回按钮时上报，宿主负责把页面带回实验总览（新增可选消息，协议版本不变）。
 export interface EmbedConfig { enabled: boolean; route: RouteId | null; sessionId: string; returnLabel: string }
 
 export function parseEmbedConfig(search: string): EmbedConfig {
@@ -62,7 +62,7 @@ export function createEmbedBridge(config: EmbedConfig, hooks: EmbedHooks): { not
     if (key !== lastProgress) { lastProgress = key; post('fgl:progress', payload) }
     if (session.complete && !completeSent) {
       completeSent = true
-      // TASK-086：样品携带 HPLC 仿真结果（route.hplc.results 登记的文献标定值）过桥到宿主。
+      // 样品携带 HPLC 仿真结果（route.hplc.results 登记的文献标定值）过桥到宿主。
       // 新增 simulated 字段为可选扩展，旧宿主按既有字段读取、直接忽略，协议版本升为 2。
       const method = { instrument: route.hplc.instrument, column: route.hplc.column, calibration: route.hplc.calibration }
       post('fgl:complete', { route: active, finishedAt: new Date().toISOString(), samples: route.hplc.results.map(r => ({ id: r.sample, group: route.id, plannedTime: plannedMinutes(r.sample), simulated: { peaks: r.peaks.map(p => ({ analyte: p.analyte, retentionMin: p.retentionMin, area: p.area })), productConcentrationMm: r.productConcentrationMm, productConcentrationGL: r.productConcentrationGL ?? null, conversionPercent: r.conversionPercent, residualSubstrateGL: r.residualSubstrateGL ?? null, yieldPercent: r.yieldPercent ?? null, evidenceLabel: r.evidenceLabel ?? '', method } })), log: session.log.map(e => e.text) })

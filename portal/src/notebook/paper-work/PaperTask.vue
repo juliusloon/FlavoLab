@@ -1,12 +1,22 @@
 <script setup>
 import { ref } from 'vue'
 import { PAPER_TASKS, PAPER_LOCATIONS } from './taskData.js'
+import { reviewMatchesDraft } from '../reviewMatch.js'
 const props = defineProps({ id: { type: String, required: true }, routeId: { type: String, required: true }, run: { type: Object, required: true }, source: { type: Object, required: true }, saveExcerpt: { type: Function, required: true }, onPaperHint: { type: Function, default: null }, onPaperReview: { type: Function, default: null } })
 const item = PAPER_TASKS[props.id]
 const entry = props.run.notebook.reading[props.id]
 const ready = props.id !== 'results' || props.run.operation === 'sampled'
-const matchingReview = entry.review && entry.draft.includes(entry.review.evidence) && (entry.review.steps || []).every(step => entry.draft.includes(step))
-const initialStatus = matchingReview ? `可选 AI 摘录核对记录已保存 · PDF 第 ${entry.review.pages.join('、')} 页；请回到原文自行对照。` : entry.review ? '已有 AI 摘录记录；请按当前摘录自行核对。' : entry.reviewHistory?.length ? `${entry.reviewHistory.length} 条较早的 AI 摘录核对记录保存在历史中；当前流程不受影响。` : '摘录核对为可选工具，可跳过继续。'
+const matchingReview = entry.review && reviewMatchesDraft(entry.review, entry.draft)
+let initialStatus
+if (matchingReview) {
+  initialStatus = `可选 AI 摘录核对记录已保存 · PDF 第 ${entry.review.pages.join('、')} 页；请回到原文自行对照。`
+} else if (entry.review) {
+  initialStatus = '已有 AI 摘录记录；请按当前摘录自行核对。'
+} else if (entry.reviewHistory?.length) {
+  initialStatus = `${entry.reviewHistory.length} 条较早的 AI 摘录核对记录保存在历史中；当前流程不受影响。`
+} else {
+  initialStatus = '摘录核对为可选工具，可跳过继续。'
+}
 const status = ref(initialStatus)
 function updateExcerpt(event) {
   const message = props.saveExcerpt(props.id, event.target.value)

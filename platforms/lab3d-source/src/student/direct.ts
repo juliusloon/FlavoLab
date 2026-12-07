@@ -12,6 +12,7 @@ import { finishTlcMigration } from './workflowMigration.ts'
 import { currentStep, currentRoute, performPrimary, startSession, selectTool } from './session.ts'
 import { toolSpecs, parseSessionVolume, expectedToolMatches } from './volume.ts'
 import type { RouteSession, SettingField, ToolId } from './types.ts'
+import {step as action} from './instruction.ts'
 
 export type Gesture = 'tap' | 'drop' | 'hold' | 'adjust' | 'panel'
 export interface Intent { kind: Gesture; source: string; target?: string; delta?: number }
@@ -25,9 +26,6 @@ export interface Physical {
   settings?: Record<string,number>; transfers?: Array<{step:string;source:string;target:string;volume:number}>; clock: number; busyUntil: number; pending: Instruction | null; events: Array<{ step: string; source: string; target?: string; kind: string; method?:'batch'|'inspect' }>;
 }
 type Session = RouteSession & { physical?: Physical }
-const action = (kind: Gesture, source: string, text: string, target?: string, detail = ''): Instruction => ({
-  kind, source, target, text, detail, focus: [source, ...(target ? [target] : [])],
-})
 export function physical(s: RouteSession): Physical {
   const session = s as Session
   if (!session.physical || session.physical.version !== 1) {
@@ -51,7 +49,11 @@ export function physical(s: RouteSession): Physical {
 export function reagentName(id:string):string {
   if(id.startsWith('reagent:acid-stock:'))return '10% '+acidName(id).replace(/^[\d.]+% /,'')+'预稀释液（配制 '+acidName(id)+'）'
   const names:Record<string,string>={'buffer':'磷酸缓冲液','quercetin':'槲皮素母液','rutin':'芦丁分散液','sucrose':'蔗糖母液','udp':'UDP母液','udp-glucose':'UDP-葡萄糖母液','ugt':'AtUGT78D2酶液','sus':'GmSUS酶液','water':'纯水','cd3od':'氘代甲醇 CD₃OD','methanol':'甲醇','dmso':'DMSO','dmso-half':'50% DMSO 教学工作液','rhamnosidase':'α-L-鼠李糖苷酶','medium':'培养基','cells':'BS400G种子液'}
-  return id==='chem:nmr:prep'?'本组独立核磁制样瓶':id==='nmr:tube'?'本组独立核磁管':id==='chem:product'?'最终葡萄糖苷分析溶液':id==='vial:chem:product'?'葡萄糖苷送检瓶':id==='reaction'?'反应容器':id==='reagent:acid-rutin'?'芦丁储液':id.startsWith('chem:tube:')||id.startsWith('aliquot:chem:tube:')?acidName(id):id.startsWith('sample:')?displaySampleId(id):names[id.replace('reagent:','')]??id
+  const special:Record<string,string>={'chem:nmr:prep':'本组独立核磁制样瓶','nmr:tube':'本组独立核磁管','chem:product':'最终葡萄糖苷分析溶液','vial:chem:product':'葡萄糖苷送检瓶','reaction':'反应容器','reagent:acid-rutin':'芦丁储液'}
+  if(Object.hasOwn(special,id))return special[id]
+  if(id.startsWith('chem:tube:')||id.startsWith('aliquot:chem:tube:'))return acidName(id)
+  if(id.startsWith('sample:'))return displaySampleId(id)
+  return names[id.replace('reagent:','')]??id
 }
 function acidTube(id:string){return 'chem:tube:'+id}
 function acidAliquot(id:string){return 'aliquot:'+id}
@@ -79,7 +81,7 @@ function fieldList(s: RouteSession): SettingField[] {
 }
 export function currentField(s: RouteSession): SettingField | undefined { return fieldList(s)[physical(s).fieldIndex] }
 export function fieldValue(s: RouteSession): number { const f = currentField(s); return f ? physical(s).fields[f.key] ?? 0 : 0 }
-function perSample(s: RouteSession, station: string, _verb: string): Instruction[] {
+function perSample(s: RouteSession, station: string): Instruction[] {
  return sampleIds(s).slice(0,s.sampleCount).flatMap(id => {
   const source=s.routeId==='chem-acid'?acidAliquot(id):id
   return station==='filter' ? [
@@ -144,7 +146,7 @@ function actionPlan(s: RouteSession): Instruction[] {
       action('tap','chem:heat-start','关闭加热装置'),
       action('hold','chem:cool','停热后等待模型冷却至可操作温度',undefined,'冷却过程为教学时间压缩，未填写原文未披露的实际冷却时长。'),
       action('drop','chem:flask','确认冷却后将反应瓶移回支撑圈','chem:flask-rest'),
-    ]:[ 
+    ]:[
       action('panel','a-protect-start','配制本组保护反应',undefined,chemical.position==='5-O'?'槲皮素、溴化苄和碳酸钾加入 DMF，氩气保护下室温搅拌 16 h。':'槲皮素与二氯二苯甲烷混合，按原方案加热至 180°C，反应 10 min。'),
       action('panel','a-protect-end','完成反应并冷却至后处理温度',undefined,chemical.position==='5-O'?'用乙酸乙酯稀释，水洗，保留有机相，蒸去溶剂得到粗品。':'冷却后得到缩酮保护反应粗品，随后上柱分离。'),
     ]
@@ -156,7 +158,7 @@ function actionPlan(s: RouteSession): Instruction[] {
     case 'chem-a-isolate':return s.planId==='scheme-2002'?[
       ...columnInstructions(),
       action('panel','a-protected-evidence','记录本组已分离保护物并查看结构参照'),
-    ]:[ 
+    ]:[
       action('panel','a-protect-column','将粗品加到层析柱',undefined,'上样后按原方案洗脱。'),
       action('hold','chem:column-valve','打开活塞，分管收集馏分',undefined,'洗脱液从柱下口流入收集管。'),
       action('panel','a-protect-dry',chemical.position==='5-O'?'浓缩并干燥保护产物':'重结晶、过滤并干燥',undefined,chemical.position==='7-O'?'先分离缩酮保护物；3 位苄基化作为下一独立反应。':'收集干燥的保护产物，供糖基化使用。'),
@@ -226,7 +228,7 @@ function actionPlan(s: RouteSession): Instruction[] {
         ...(odd?[action('drop','acid-balance','取回配平管','rack:15')]:[]),
       ]
     }
-    case 'chem-b-filter':return perSample(s,'filter','针式滤器')
+    case 'chem-b-filter':return perSample(s,'filter')
   }
   if(s.planId==='scheme-2002'&&id==='chem-a-6')return [...columnInstructions(),action('panel','a-map-isolate','记录本组糖基化中间体与鉴定依据')]
   if(s.planId==='scheme-2002'&&id==='chem-a-9')return [
@@ -294,20 +296,17 @@ function actionPlan(s: RouteSession): Instruction[] {
     case 'r2-prewarm':return i===0?[close,action('hold','reaction','长按反应管，轻柔颠倒混匀',undefined,'先盖紧管盖；按住管身至少0.3秒后松开，观看颠倒和液体流动，结束后放回支座。')]:i===1?place:[action('hold','equipment:start','预温至55°C；温度平衡后再加酶')]
     case 'r2-mix':return i===0?[close,action('hold','reaction','长按反应管，轻柔颠倒混匀',undefined,'盖紧容器后长按管身，松开后观看完整混匀动作。')]:place
     case 'r3-place':return i===0?[close]:place
-    case 'r1-filter':return perSample(s,i===0?'vortex':'filter',i===0?'涡旋器':'过滤装置')
+    case 'r1-filter':return perSample(s,i===0?'vortex':'filter')
     case 'r2-dry':return i===0?[action('tap','dryer:lid','打开冻干机'),...samples.flatMap(id=>[action('tap',id+':cap','打开 '+displaySampleId(id)+' 冻干容器'),action('drop',id,'放入 '+displaySampleId(id),'dryer:slot')]),action('tap','dryer:lid','关闭冻干机')]:[action('hold','dryer:start','启动冻干示意',undefined,'未提供真实冻干时长或回收率。'),action('tap','dryer:lid','打开冻干机'),...samples.map(id=>action('drop',id,'取出干燥样品 '+displaySampleId(id),'rack'))]
-    case 'r2-filter':return perSample(s,'filter','0.45 μm过滤装置')
-    case 'r3-prepare':return i===0?perSample(s,'vortex','涡旋器'):i===1?[action('tap','centrifuge:lid','打开离心机'),...samples.map((id,index)=>action('drop',id,'将 '+displaySampleId(id)+' 放入对称转子孔位','centrifuge:slot:'+index*4)),action('tap','centrifuge:lid','关闭离心机盖'),action('panel','centrifuge:settings','应用12000 ×g / 5 min'),action('hold','centrifuge:start','启动离心；停止后才允许开盖'),action('tap','centrifuge:lid','转子停止后开盖'),...samples.map(id=>action('drop',id,'取回 '+displaySampleId(id),'rack'))]:perSample(s,'filter','0.22 μm过滤装置')
+    case 'r2-filter':return perSample(s,'filter')
+    case 'r3-prepare':return i===0?perSample(s,'vortex'):i===1?[action('tap','centrifuge:lid','打开离心机'),...samples.map((id,index)=>action('drop',id,'将 '+displaySampleId(id)+' 放入对称转子孔位','centrifuge:slot:'+index*4)),action('tap','centrifuge:lid','关闭离心机盖'),action('panel','centrifuge:settings','应用12000 ×g / 5 min'),action('hold','centrifuge:start','启动离心；停止后才允许开盖'),action('tap','centrifuge:lid','转子停止后开盖'),...samples.map(id=>action('drop',id,'取回 '+displaySampleId(id),'rack'))]:perSample(s,'filter')
   }
   if(id.startsWith('r2-heat')) {
     const time=id.slice(7),sample='sample:R2-'+time+'min'
     return [
-      ...[
-        action('tap','reaction:cap','盖紧主反应容器'),
-        
-        action('drop','reaction','主反应放回55°C水浴继续反应','equipment:slot'),
-        action('tap','equipment:lid','关闭水浴盖，独立处理取样管')
-      ],
+      action('tap','reaction:cap','盖紧主反应容器'),
+      action('drop','reaction','主反应放回55°C水浴继续反应','equipment:slot'),
+      action('tap','equipment:lid','关闭水浴盖，独立处理取样管'),
       action('tap','quench:lid','移开干式恒温器防护罩'),action('tap',sample+':cap','盖紧 '+displaySampleId(sample)),action('drop',sample,'放入 '+displaySampleId(sample),'quench:slot'),action('tap','quench:lid','盖好干式恒温器防护罩'),action('panel','quench:settings','应用100 °C / 30 min终止条件'),action('hold','quench:start','启动独立终止',undefined,'样品独立终止30 min；主反应继续，同步计入这段时间。'),action('tap','quench:lid','加热结束，移开防护罩'),action('drop',sample,'取出并冷却 '+displaySampleId(sample),'rack'),action('tap','quench:lid','放回干式恒温器防护罩')]
   }
   if(id==='r2-separate')return samples.flatMap(sample=>[action('tap',sample+':cap','盖紧 '+displaySampleId(sample)),action('drop',sample,'将 '+displaySampleId(sample)+' 放入分相器','separator:slot'),action('hold','separator:start','静置分层并转移目标相 · '+displaySampleId(sample)),action('drop',sample,'将目标相洁净管放回管架','rack')])
@@ -420,12 +419,12 @@ export function adjust(s: RouteSession, source: string, delta: number): boolean 
   return true
 }
 export function adjustmentScale(s: RouteSession, source: string): number {
-  if (source === 'spatula') return .01
+  if (source === 'spatula') return 0.01
   if (source.includes('rcf')) return 1000
   const step = currentStep(s)
   if (step.kind === 'transfer') return toolSpecs[s.selectedTool].micro ? (s.selectedTool === 'P20' ? 1 : 10) : 100
   const f = currentField(s)
-  return f?.key === 'flow' || f?.key === 'ph' ? .1 : f?.key === 'wavelength' ? 10 : 1
+  return f?.key === 'flow' || f?.key === 'ph' ? 0.1 : f?.key === 'wavelength' ? 10 : 1
 }
 function fail(s: RouteSession, text: string): false { s.message = text; s.messageKind = 'error'; return false }
 function canKeepGlassTool(s:RouteSession):boolean {
@@ -446,7 +445,7 @@ export function canRepeatProcedure(s:RouteSession):boolean {
   if(s.routeId==='chem-acid'){
     const want=instruction(s)
     if(step.id==='chem-b-prepare')return want.source.startsWith('acid-prepare:')
-  if(step.id==='chem-b-load'||step.id==='chem-b-sample')return p.cursor>0&&want.source!=='acid-cool'
+    if(step.id==='chem-b-load'||step.id==='chem-b-sample')return p.cursor>0&&want.source!=='acid-cool'
     if(step.id==='chem-b-spin'){
       const previous=p.events.filter(event=>event.step===step.id)
       return want.kind==='drop'&&(want.target?.startsWith('centrifuge:slot:')&&previous.some(event=>event.target?.startsWith('centrifuge:slot:'))||
@@ -464,7 +463,6 @@ export function canRepeatProcedure(s:RouteSession):boolean {
     const completed=p.events.filter(e=>e.step===step.id&&e.target?.startsWith('vial-rack:')).length
     return completed>0&&completed<Math.min(s.sampleCount,sampleIds(s).length)
   }
-  if(step.id==='r2-tlc')return false
   return false
 }
 
@@ -567,9 +565,10 @@ function commitInstruction(s: RouteSession, want: Instruction): boolean {
       } else {
         performPrimary(s)
         if (s.cycleDispensed) {
-          ;(p.transfers??=[]).push({step:step.id,source:step.source,target,volume})
+          p.transfers??=[]
+          p.transfers.push({step:step.id,source:step.source,target,volume})
           p.volumes[target] = (p.volumes[target] ?? 0) + volume
-          // Source was debited during aspiration; never debit it twice.
+          // 源容器已在吸液时扣量，此处绝不能二次扣减。
           p.processed[target] = [...(p.processed[target] ?? []),step.id]
           if(step.id==='r2-enzyme')p.clock=0
           p.dock = null
@@ -763,8 +762,8 @@ function commitInstruction(s: RouteSession, want: Instruction): boolean {
   performPrimary(s)
   return true
 }
-/** Optional teaching handoff, only before a transfer has started.
- * It commits each labelled aliquot once and records that no manual operation occurred.
+/** 可选的教学交接，仅允许在本步移液尚未开始前使用。
+ * 每支编号分装管只交接一次，并记录为未发生手动操作。
  */
 export function canTeachingTransfer(s:RouteSession):boolean {
  const step=currentStep(s),p=physical(s)
@@ -784,7 +783,8 @@ export function teachingTransfer(s:RouteSession):boolean {
    const target=transferTarget(s)
    p.volumes[step.source]=(p.volumes[step.source]??100000)-volume
    p.volumes[target]=(p.volumes[target]??0)+volume
-   ;(p.transfers??=[]).push({step:step.id,source:step.source,target,volume})
+   p.transfers??=[]
+   p.transfers.push({step:step.id,source:step.source,target,volume})
    p.processed[target]=[...(p.processed[target]??[]),step.id+':teaching']
    p.caps[target]=false
    p.events.push({step:step.id,source:step.source,target,kind:'teaching-handoff'})

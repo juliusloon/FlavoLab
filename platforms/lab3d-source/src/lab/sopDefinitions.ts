@@ -13,7 +13,9 @@ export interface SopDefinition {
 }
 export function getSopDefinition(mode: RouteMode): SopDefinition {
   if (mode.startsWith('R1_')) {
-    const standard = mode === 'R1_standard', p = rules.R1_Pei2019.profiles.standard, f = rules.R1_Pei2019.profiles.fed_batch
+    const standard = mode === 'R1_standard'
+    const p = rules.R1_Pei2019.profiles.standard
+    const f = rules.R1_Pei2019.profiles.fed_batch
     return { routeMode: mode, temperatureC: standard ? p.temperature : f.temperature, ph: p.ph,
       referenceVolumeUl: standard ? p.reaction_volume_ul : f.initial_reaction_volume_ul,
       requirements: [
@@ -35,7 +37,8 @@ export function getSopDefinition(mode: RouteMode): SopDefinition {
         '母液浓度不等于反应终浓度；酶活定义不得跨酶替代。'] }
   }
   if (mode === 'R2_hydrolysis') {
-    const r = rules.R2_Zhang2015, p = r.profiles.methods_and_figure5
+    const r = rules.R2_Zhang2015
+    const p = r.profiles.methods_and_figure5
     return { routeMode: mode, temperatureC: r.temperature, ph: r.ph, referenceVolumeUl: p.reaction_volume_ul,
       requirements: [
         { role: 'buffer', label: '磷酸钠缓冲液', substanceId: 'phosphate', targetConcentrationMm: p.buffer.concentration_mm },
@@ -49,7 +52,8 @@ export function getSopDefinition(mode: RouteMode): SopDefinition {
         { id: 'conditions', title: '补足体积并设置水浴条件', instruction: '补足体积并混匀，记录55°C、pH 6.5与放入水浴设备；取样后另行进行100°C、30 min终止。', roles: ['water'], target: 'equipment' },
       ], notes: ['原文DMSO存在5%与0.5%冲突，须明确选用依据。', '芦丁母液浓度、甲醇带入量及前处理回收率不得自行补为已知。'] }
   }
-  const fermenter = mode === 'R3_fermenter', r = rules.R3_Niu2024
+  const fermenter = mode === 'R3_fermenter'
+  const r = rules.R3_Niu2024
   return { routeMode: mode, temperatureC: r.temperature, ph: fermenter ? r.profiles.fermenter.ph : null,
     referenceVolumeUl: fermenter ? r.profiles.fermenter.initial_working_volume_ul : null,
     requirements: [{ role: 'medium', label: '培养基与碳源', substanceId: 'culture-medium' }],
@@ -61,7 +65,9 @@ export function getSopDefinition(mode: RouteMode): SopDefinition {
       '本步骤练习不生成生长曲线、细胞浓度、产率或样品分析结果。'] }
 }
 export const isSopLot = (lot: Pick<ReagentLot, 'id'>): boolean => lot.id.startsWith('sop-')
-export function sopLotPrefix(mode: RouteMode): string { return 'sop-' + mode + '-' }
+export function sopLotPrefix(mode: RouteMode): string {
+  return 'sop-' + mode + '-'
+}
 export function createSopTeachingLots(mode: RouteMode): ReagentLot[] {
   const prefix = sopLotPrefix(mode)
   const make = (role: SopRole, name: string, concentration?: number, substanceId?: string, activity?: number, enzymeId?: string, dmso = false): ReagentLot => ({
@@ -86,7 +92,7 @@ export function createSopTeachingLots(mode: RouteMode): ReagentLot[] {
     make('rhamnosidase', '鼠李糖苷酶（60000 mU/mL）', undefined, undefined, 60000, 'alpha-L-rhamnosidase'),
     make('dmso', 'DMSO', undefined, undefined, undefined, undefined, true), make('water', '水'),
   ]
-  // A labelled volume-only placeholder, never a physically specified culture medium.
+  // 仅为标注体积的占位液，绝不是有物理配方的培养基（故下方关闭定量授权）。
   const medium = make('medium', '培养基占位液（仅体积演练）', undefined, 'culture-medium')
   medium.approvedForQuantitativeUse = false
   return [medium, make('water', '水')]

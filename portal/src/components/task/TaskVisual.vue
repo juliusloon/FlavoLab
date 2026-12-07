@@ -1,9 +1,8 @@
 <script setup>
-import {legacyRouteCode,legacyRouteText} from '../../services/routeDisplay.js'
+import { legacyRouteCode, legacyRouteText } from '../../services/routeDisplay.js'
 
-// Port of the legacy `taskVisual(run, c, task)` from views/inquiry.js. Blocks
-// that already exist as exported single-source renderers stay reused via
-// v-html; only their private composition is replicated here.
+// 移植自旧版 views/inquiry.js 的 taskVisual(run, c, task)。已有导出单一来源
+// 渲染器的区块仍经 v-html 复用；这里只复刻其私有组合方式。
 import { ref, computed } from 'vue'
 import { routeDiagram, caseCards, moleculeStage, identityDetail } from '@lab/views/inquiry.js'
 import { inquiryTool } from '@lab/views/inquiry-tools.js'
@@ -25,10 +24,14 @@ const cardsInner = innerOf(caseCards(props.run, props.content, { compact: true, 
 const moleculeInner = innerOf(moleculeStage())
 const selectedIdentity = ref(0)
 const touched = ref(false)
-// The legacy view ships an empty [data-structure-source] host on first render
-// and drops it once a tile selection re-renders the detail panel.
+// 旧版视图首次渲染时输出空的 [data-structure-source] 宿主，
+// 一旦点选结构块重渲染详情面板即移除它。
 const identityInner = computed(() => identityDetail(props.content, selectedIdentity.value) + (touched.value ? '' : '<div data-structure-source></div>'))
-function selectIdentity(i) { touched.value = true; selectedIdentity.value = i; props.onIdentitySelect && props.onIdentitySelect(i) }
+function selectIdentity(i) {
+  touched.value = true
+  selectedIdentity.value = i
+  props.onIdentitySelect && props.onIdentitySelect(i)
+}
 
 const route = props.content.routes.find(r => r.id === props.run.route)
 const study = props.content.case_studies?.find(x => x.route_id === props.run.route)?.stages.find(x => x.stage === props.run.stage)

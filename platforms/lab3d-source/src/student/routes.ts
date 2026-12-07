@@ -6,7 +6,6 @@ import type { LabRoute, LabStep, SettingField, TransferStep } from './types.ts'
 const transfer = (step: Omit<TransferStep, 'kind'>): TransferStep => ({ kind: 'transfer', ...step })
 const exact = (key: string, label: string, unit: string, expected: number, teaching = false): SettingField => ({ key, label, unit, expected, teaching })
 
-// Quantified endpoints are available without raw chromatogram or calibration data.
 const r1Results = [{sample:'R1-30min',peaks:[],productConcentrationMm:0.45,conversionPercent:36,evidenceLabel:'Pei 2019 Table 2：标准体系（AtUGT78D2/GmSUS = 70/120 mU/mL，30 min）报告 0.45 mM；36% 由 0.45 ÷ 1.25 计算，非分离收率。残余槲皮素 0.80 mM 按 1∶1 化学计量推算，原文未直接报告。'}]
 const r2Results = [
  {sample:'R2-0min',peaks:[],productConcentrationMm:null,conversionPercent:null,evidenceLabel:'起始样品用于定性对照；无定量读数。'},
@@ -106,8 +105,13 @@ export const benchRoutes = [...chemistryRoutes, ...labRoutes]
 
 export function routeById(id: string, planId?: string): LabRoute {
   const route = benchRoutes.find(item => item.id === id) ?? labRoutes[0]
-  if(route.id==='chem-acid')return acidRoute(route,planId)
-  return planId?(route.id==='R1'?enzymeRoute(route,planId):route.id==='R3'?cellRoute(route,planId):route.id==='R2'?(planId==='enzyme-blank'?blankRoute(route):studyRoute(route,planId)):route.id==='chem-synthesis'?synthesisRoute(route,planId):route):route
+  if (route.id === 'chem-acid') return acidRoute(route, planId)
+  if (!planId) return route
+  if (route.id === 'R1') return enzymeRoute(route, planId)
+  if (route.id === 'R3') return cellRoute(route, planId)
+  if (route.id === 'R2') return planId === 'enzyme-blank' ? blankRoute(route) : studyRoute(route, planId)
+  if (route.id === 'chem-synthesis') return synthesisRoute(route, planId)
+  return route
 }
 
 export const enzymeOptions=peiChoices.map(({id,name})=>({id,name}))
@@ -218,8 +222,8 @@ function blankRoute(base:LabRoute):LabRoute {
 }
 
 export const feedCases = [
-  {id:'feed-4',dose:4,concentration:5.83,residual:.11,yield:97},
-  {id:'feed-6',dose:6,concentration:8.24,residual:.52,yield:91},
+  {id:'feed-4',dose:4,concentration:5.83,residual:0.11,yield:97},
+  {id:'feed-6',dose:6,concentration:8.24,residual:0.52,yield:91},
   {id:'feed-8',dose:8,concentration:10.01,residual:1.19,yield:85},
   {id:'feed-10',dose:10,concentration:10.60,residual:2.76,yield:72},
   {id:'feed-12',dose:12,concentration:10.66,residual:4.65,yield:60},
@@ -232,7 +236,7 @@ function cellRoute(base:LabRoute,id:string):LabRoute {
   if(!choice||choice.dose===8)return base
   const cached=cellVariants.get(id)
   if(cached)return cached
-  const expectedG=choice.dose*.049
+  const expectedG=choice.dose*0.049
   const steps=base.steps.map(step=>{
     if(strain&&step.id==='r3-inoculum')return {...step,title:'接种 '+strain.name,reference:'预配种子液：'+strain.name+'。',instruction:'按样品标签核对本组菌株。'}
     return step.kind==='mass'?{
@@ -262,7 +266,7 @@ function niuPeaks(base:LabRoute):LabRoute{
   return route
 }
 
-/** Legacy sample identifiers are kept in saved sessions and device mounts. */
+/** 旧版样品编号仍保留在存档会话与设备挂载中，须维持兼容映射。 */
 export function displaySampleId(id:string):string {
   return id.replace(/^(?:vial:)?sample:/,'').replace(/(^|:)R([123])-/g,(_,prefix,route)=>prefix+({'1':'R3-','2':'R4-','3':'拓展-'}[route as '1'|'2'|'3']))
 }
