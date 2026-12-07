@@ -1,7 +1,7 @@
 # TASK-144：同步 FlavoLab 至 GitHub
 
 ## 合同元数据
-- 任务ID：TASK-144；状态：In Progress。
+- 任务ID：TASK-144；状态：Completed。
 - 基线分支：本地 `main`。
 - 基线提交：`67a56a806f87082659617a3d0344c58e24d90355`；预检远端 `main`：`85b9b68e9dcd15ce123b83877756930e6a299c4f`。
 - 授权来源：human_direct，用户要求将项目同步到改名后的 FlavoLab GitHub 仓库。
@@ -58,12 +58,12 @@
 7. 写REPORT并更新STATE/PROGRESS，再提交和推送记录。
 
 ## 验收标准
-- [ ] remote URL和目标仓库确认无误，远端 `main` 更新不使用强推。
-- [ ] 远端原有27个提交及本地提交历史均可从合并后 `main` 到达。
-- [ ] 同步提交只包含授权变更，不包含 `.qwen/`、凭据或受限数据。
-- [ ] `git diff --check`通过；同步后工作区干净。
-- [ ] GitHub `main` SHA与本地最终提交SHA一致。
-- [ ] REPORT/STATE/PROGRESS记录实际结果；科学、教学、公众发布门均保持原状态。
+- [x] remote URL和目标仓库确认无误，远端 `main` 更新不使用强推。
+- [x] 远端原有27个提交及本地提交历史均可从合并后 `main` 到达。
+- [x] 同步提交只包含授权变更，不包含 `.qwen/`、凭据或受限数据。
+- [x] `git diff --check`通过；同步后工作区干净。
+- [x] GitHub `main` SHA与本地最终提交SHA一致。
+- [x] REPORT/STATE/PROGRESS记录实际结果；科学、教学、公众发布门均保持原状态。
 
 ## 验证
     git diff --check

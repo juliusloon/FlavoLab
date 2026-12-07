@@ -1,3 +1,7 @@
+## 2026-12-07 · TASK-144 GitHub同步
+
+已将当前项目树及既有TASK-132—143记录同步到公开仓库 `juliusloon/FlavoLab`。以非强制合并保留双方历史，GitHub `main` 与本地主线一致；科学、教学和公众发布门不变。未运行产品测试或核验CI，详见[REPORT-144](docs/reports/REPORT-144-github-sync.md)。
+
 ## 2026-12-05 · TASK-143 完整链路展示版
 
 以Mpro与异槲皮苷文献为案例，完成26页新版介绍和实际渲染PDF。前段增加靶点、候选与证据判断，后段增加自动化与检测反馈展陈。旧版原字节保留。见[REPORT-143](docs/reports/REPORT-143-target-to-synthesis-presentation.md)。

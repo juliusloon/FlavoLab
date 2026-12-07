@@ -1,5 +1,9 @@
 # FlavoLab 当前状态
 
+## 2026-12-07 · TASK-144 GitHub同步
+
+当前项目工作区已同步至公开仓库 [juliusloon/FlavoLab](https://github.com/juliusloon/FlavoLab) 的 `main`。以非强制合并提交 `a85ea03` 保留原远端历史并接入本地项目主线；任务/状态报告随后推送，最终本地与远端主线一致、工作区干净。同步未提升科学、教学或公众发布状态。Git差异范围、边界核验和未运行CI见[REPORT-144](docs/reports/REPORT-144-github-sync.md)。
+
 ## 2026-12-05 · TASK-143 完整链路展示版
 
 已完成本地[26页项目介绍](docs/presentations/20261205/项目介绍_从蛋白靶点到自动化合成_20261205.pptx)和同版PDF。开篇用SARS-CoV-2 Mpro和异槲皮苷介绍文献证据，中段展示现有逆合成和三维虚拟实验，结尾展示自动化、检测反馈与网页入口构想。26页实际渲染及423段文字核对通过。现行产品和三门状态沿原登记。见[REPORT-143](docs/reports/REPORT-143-target-to-synthesis-presentation.md)。
